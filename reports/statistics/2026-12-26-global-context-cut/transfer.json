@@ -1,0 +1,16 @@
+{
+  "scale_power": 4,
+  "error_factor_rounded_up": 3807686,
+  "worst_distance": 512,
+  "half_gap_billionths_rounded_down": 231666561,
+  "first_width_with_overlap": 24,
+  "lines_per_batch16": {
+    "16": 2,
+    "24": 4,
+    "32": 4,
+    "48": 6,
+    "64": 8,
+    "112": 14,
+    "113": 15
+  }
+}

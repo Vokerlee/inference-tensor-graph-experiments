@@ -14,6 +14,7 @@ Choose the role first. The most useful entry points are marked P1. Historical la
 
 | Role | Collection | Reading priorities |
 |---|---|---|
+| foundation | [Interaction across sites](memory/foundation-interactions.md) | P1 |
 | foundation | [Spatial windows and residual reads](memory/foundation-windows.md) | P1 |
 | foundation | [Storage, reuse and compression](memory/foundation-all.md) | P1, P3 |
 | application | [grn](memory/application-grn.md) | P1, P2, P3 |
