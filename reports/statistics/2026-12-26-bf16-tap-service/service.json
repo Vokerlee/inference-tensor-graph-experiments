@@ -1,0 +1,108 @@
+{
+  "raw": {
+    "field_bytes": {
+      "raw": 128,
+      "stage1": 41,
+      "stage2": 41
+    },
+    "line_reservation_per_256_ticks": 758,
+    "actual_transfers": 3103928,
+    "external_skip_reads_bytes": 0,
+    "max_wait_ticks": 2,
+    "ring_lines": 2199,
+    "staging_lines": 66,
+    "window_lines": 9,
+    "control_lines": 10,
+    "work_lines": 6,
+    "charged_bytes": 586240
+  },
+  "two_copies": {
+    "field_bytes": {
+      "tap": 41,
+      "bypass": 128,
+      "stage1": 41,
+      "stage2": 41
+    },
+    "line_reservation_per_256_ticks": 625,
+    "actual_transfers": 2559508,
+    "external_skip_reads_bytes": 0,
+    "max_wait_ticks": 2,
+    "ring_lines": 2529,
+    "staging_lines": 63,
+    "window_lines": 6,
+    "control_lines": 11,
+    "work_lines": 6,
+    "charged_bytes": 669440
+  },
+  "lane6": {
+    "field_bytes": {
+      "tap": 49,
+      "bypass": 80,
+      "stage1": 41,
+      "stage2": 41
+    },
+    "line_reservation_per_256_ticks": 602,
+    "actual_transfers": 2465268,
+    "external_skip_reads_bytes": 0,
+    "max_wait_ticks": 3,
+    "ring_lines": 2213,
+    "staging_lines": 64,
+    "window_lines": 6,
+    "control_lines": 12,
+    "work_lines": 6,
+    "charged_bytes": 589056
+  },
+  "group20": {
+    "field_bytes": {
+      "tap": 41,
+      "bypass": 84,
+      "stage1": 41,
+      "stage2": 41
+    },
+    "line_reservation_per_256_ticks": 578,
+    "actual_transfers": 2366996,
+    "external_skip_reads_bytes": 0,
+    "max_wait_ticks": 3,
+    "ring_lines": 2165,
+    "staging_lines": 64,
+    "window_lines": 6,
+    "control_lines": 12,
+    "work_lines": 6,
+    "charged_bytes": 576768
+  },
+  "group21": {
+    "field_bytes": {
+      "tap": 43,
+      "bypass": 80,
+      "stage1": 41,
+      "stage2": 41
+    },
+    "line_reservation_per_256_ticks": 578,
+    "actual_transfers": 2366988,
+    "external_skip_reads_bytes": 0,
+    "max_wait_ticks": 3,
+    "ring_lines": 2141,
+    "staging_lines": 64,
+    "window_lines": 6,
+    "control_lines": 12,
+    "work_lines": 6,
+    "charged_bytes": 570624
+  },
+  "external_replay": {
+    "field_bytes": {
+      "tap": 41,
+      "stage1": 41,
+      "stage2": 41
+    },
+    "line_reservation_per_256_ticks": 369,
+    "actual_transfers": 1510932,
+    "external_skip_reads_bytes": 134217728,
+    "max_wait_ticks": 4,
+    "ring_lines": 990,
+    "staging_lines": 45,
+    "window_lines": 6,
+    "control_lines": 9,
+    "work_lines": 6,
+    "charged_bytes": 270336
+  }
+}
