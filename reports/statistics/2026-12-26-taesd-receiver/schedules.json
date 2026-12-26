@@ -1,0 +1,51 @@
+{
+  "alphabets": [
+    {
+      "limit": 7,
+      "lane_and_site_scale_pairs": 1102209,
+      "labels": 15
+    },
+    {
+      "limit": 15,
+      "lane_and_site_scale_pairs": 1103888,
+      "labels": 31
+    }
+  ],
+  "conditional_minimum_bits": 634258,
+  "Q7_single": {
+    "budget_bytes": 69632,
+    "record_bytes": 33,
+    "ring": 2051,
+    "seam_records": 0,
+    "payload_lines": 265,
+    "work_bytes": 1536,
+    "deliveries": 1048576,
+    "input_visits": 1048576,
+    "repeats": 0,
+    "peak_bytes": 69376
+  },
+  "Q15_replay": {
+    "budget_bytes": 69632,
+    "record_bytes": 41,
+    "ring": 1029,
+    "seam_records": 630,
+    "payload_lines": 266,
+    "work_bytes": 1536,
+    "deliveries": 1048576,
+    "input_visits": 1049994,
+    "repeats": 1418,
+    "peak_bytes": 69632
+  },
+  "Q15_single": {
+    "budget_bytes": 86016,
+    "record_bytes": 41,
+    "ring": 2051,
+    "seam_records": 0,
+    "payload_lines": 329,
+    "work_bytes": 1536,
+    "deliveries": 1048576,
+    "input_visits": 1048576,
+    "repeats": 0,
+    "peak_bytes": 85760
+  }
+}
