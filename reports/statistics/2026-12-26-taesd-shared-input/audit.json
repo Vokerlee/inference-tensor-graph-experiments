@@ -1,0 +1,8 @@
+{
+  "pre_add_vectors_verified": 25,
+  "anchor_and_free_inputs_per_vector": 12034,
+  "invariant_channels": 26,
+  "variable_channels": 38,
+  "minimum_witness_lanes_per_probe": 24,
+  "missing_offsets": []
+}
