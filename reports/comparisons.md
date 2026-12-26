@@ -154,6 +154,7 @@ a fallback priced at direct INT8 catches the ideal choice.
 
 | Comparison | What it isolates |
 |---|---|
+| [TAESD shared input](statistics/2026-12-26-taesd-shared-input/README.md) | Enforce the common source of both paths across three convolutions. Compare the finite replay exclusion with three simultaneous storage plans. |
 | [TAESD after skip and ReLU](statistics/2026-12-26-taesd-receiver/README.md) | Transfer the window argument to a different decoder and final BF16 block packet. At one store compare two nonnegative ranges and an exact replay program. |
 | [SDXL unfinished windows](statistics/2026-12-25-sdxl-window-frontier/README.md) | The same trained W8 taps and proposed activation rule exclude 128 KiB for one visit per site. With one-shot delivery the source order can trade higher peak state for fewer auxiliary transfers. Compare both with replay. |
 | [LTX decision timing](statistics/2026-12-18-ltx-decision-source-cut/README.md) → [input observations](statistics/2026-12-18-ltx-before-gemm-observers/README.md) | Start with known eligibility for im2col and Winograd. Then fit decisions on four operators and hold out the fifth in rotation. Every tested score family accepts at least one invalid region. The operators come from one capture. |

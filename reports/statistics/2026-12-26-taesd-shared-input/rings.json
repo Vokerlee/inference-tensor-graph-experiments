@@ -1,0 +1,52 @@
+{
+  "trace": {
+    "visits_by_stage": [
+      1048576,
+      1048576,
+      1048576,
+      1048576
+    ],
+    "nonpadding_taps_by_stage": [
+      9424900,
+      9424900,
+      9424900
+    ],
+    "max_lags": [
+      2050,
+      2050,
+      2050,
+      3075
+    ],
+    "window_records": 2051,
+    "skip_records": 3076
+  },
+  "layouts": {
+    "separate": {
+      "coded_rings": 3,
+      "coded_lines_each": 329,
+      "raw_lines": 1538,
+      "work_lines": 6,
+      "bytes": 647936,
+      "repeat_source_visits": 0,
+      "first_tap_payload_bytes_direct": 386420900
+    },
+    "shared_raw": {
+      "coded_rings": 2,
+      "coded_lines_each": 329,
+      "raw_lines": 1538,
+      "work_lines": 6,
+      "bytes": 563712,
+      "repeat_source_visits": 0,
+      "first_tap_payload_bytes_direct": 1206387200
+    },
+    "external_skip": {
+      "coded_rings": 3,
+      "coded_lines_each": 329,
+      "raw_lines": 0,
+      "work_lines": 6,
+      "bytes": 254208,
+      "repeat_source_visits": 1048576,
+      "first_tap_payload_bytes_direct": 386420900
+    }
+  }
+}

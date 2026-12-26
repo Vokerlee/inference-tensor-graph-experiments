@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-26-taesd-shared-input](../../../statistics/2026-12-26-taesd-shared-input/README.md) | With one input to both paths, the identity branch excludes 84 KiB. At 128 KiB the certificate is inconclusive. A shared raw ring saves capacity but widens taps. | reviewed |
 | P1 | foundation | [2026-12-26-taesd-receiver](../../../statistics/2026-12-26-taesd-receiver/README.md) | After skip and ReLU a 68 KiB store admits 0–7 in one pass. For 0–15 one visit is impossible and 1,418 repeated vectors suffice. | reviewed |
 | P1 | foundation | [2026-12-25-sdxl-window-frontier](../../../statistics/2026-12-25-sdxl-window-frontier/README.md) | Rounded W8A4 windows force at least 151,576 bytes in one pass. Ordered delivery trades auxiliary capacity for fewer transfers. A replayable source gives another program. | reviewed |
 | P1 | foundation | [2026-12-25-activation-prefix-storage](../../../statistics/2026-12-25-activation-prefix-storage/README.md) | One grouping attains every prefix minimum in 5,492 feasible cases. Changing producer order can defer the first occupied cell. | reviewed |
