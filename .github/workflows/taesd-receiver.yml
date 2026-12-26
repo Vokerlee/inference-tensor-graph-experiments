@@ -23,11 +23,14 @@ jobs:
                       /scripts/check_taesd_receiver.py
                       /scripts/audit_window_frontier.py
                       /scripts/audit_taesd_receiver.py
+                      /scripts/window_stripe.py
+                      /scripts/check_taesd_records.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
             - run: python -B scripts/check_taesd_receiver.py --output certificate.json
             - run: python -B scripts/audit_taesd_receiver.py --certificate certificate.json --output audit.json
+            - run: python -B scripts/check_taesd_records.py --output schedules.json
             - uses: actions/upload-artifact@v4
               with:
                   name: taesd-receiver
@@ -35,4 +38,5 @@ jobs:
                   path: |
                       certificate.json
                       audit.json
+                      schedules.json
                   if-no-files-found: error
