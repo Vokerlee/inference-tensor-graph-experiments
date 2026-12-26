@@ -19,14 +19,17 @@ jobs:
                   sparse-checkout: |
                       /scripts/bf16_tap_record.py
                       /scripts/audit_bf16_tap_record.py
+                      /scripts/check_tap_record_service.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
             - run: python -B scripts/audit_bf16_tap_record.py --output coverage.json
+            - run: python -B scripts/check_tap_record_service.py --output service.json
             - uses: actions/upload-artifact@v4
               with:
                   name: dual-bf16
                   retention-days: 2
                   path: |
                       coverage.json
+                      service.json
                   if-no-files-found: error
