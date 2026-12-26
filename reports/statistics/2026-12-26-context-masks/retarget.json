@@ -1,0 +1,89 @@
+{
+  "classes": 64,
+  "compiler_lower": {
+    "0": {
+      "bias_count": 64,
+      "lower": 4097,
+      "separate_fixes": 0
+    },
+    "1": {
+      "bias_count": 62,
+      "lower": 4159,
+      "separate_fixes": 1
+    },
+    "2": {
+      "bias_count": 61,
+      "lower": 4217,
+      "separate_fixes": 0
+    },
+    "3": {
+      "bias_count": 59,
+      "lower": 4271,
+      "separate_fixes": 0
+    },
+    "8": {
+      "bias_count": 51,
+      "lower": 4505,
+      "separate_fixes": 7
+    }
+  },
+  "grouped": [
+    {
+      "end_with_drain": 4353,
+      "exclusive_retarget_ticks": 0,
+      "issue_horizon": 4225,
+      "matrix_issues": 4224,
+      "queue_packets": 2048,
+      "retained_bytes": 1048576,
+      "schedule_sha256": "3a7c5c94204079c65e12ee6cd02970a9b88fa02fed8bf62400079ae145bafbdd",
+      "selector_bits_if_not_grouped": 12288,
+      "table_bytes": 65536
+    },
+    {
+      "end_with_drain": 4480,
+      "exclusive_retarget_ticks": 1,
+      "issue_horizon": 4352,
+      "matrix_issues": 4224,
+      "queue_packets": 2048,
+      "retained_bytes": 1048576,
+      "schedule_sha256": "5c1e6e8b3d960bf97e1af5d4f8aa4d02aff937679684af6543ae7646c4397503",
+      "selector_bits_if_not_grouped": 12288,
+      "table_bytes": 65536
+    },
+    {
+      "end_with_drain": 4607,
+      "exclusive_retarget_ticks": 2,
+      "issue_horizon": 4479,
+      "matrix_issues": 4224,
+      "queue_packets": 2048,
+      "retained_bytes": 1048576,
+      "schedule_sha256": "1b6bd3e77baadf849da4c5e2db5f15d31f3b624caf2c68fcea503bbc66edf155",
+      "selector_bits_if_not_grouped": 12288,
+      "table_bytes": 65536
+    },
+    {
+      "end_with_drain": 4734,
+      "exclusive_retarget_ticks": 3,
+      "issue_horizon": 4606,
+      "matrix_issues": 4224,
+      "queue_packets": 2106,
+      "retained_bytes": 1078272,
+      "schedule_sha256": "b308786ccb14a60992540cb04d85cff93587211f8970966629a7f1110f3dd8ec",
+      "selector_bits_if_not_grouped": 12288,
+      "table_bytes": 65536
+    },
+    {
+      "end_with_drain": 5369,
+      "exclusive_retarget_ticks": 8,
+      "issue_horizon": 5241,
+      "matrix_issues": 4224,
+      "queue_packets": 2352,
+      "retained_bytes": 1204224,
+      "schedule_sha256": "e6fed3b8deb70c5058d5512844dfb0ab6a2b8914bc8be7ed1792726a7bd113ad",
+      "selector_bits_if_not_grouped": 12288,
+      "table_bytes": 65536
+    }
+  ],
+  "latency": 128,
+  "position_count": 2048
+}

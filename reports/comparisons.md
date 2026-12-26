@@ -154,6 +154,7 @@ a fallback priced at direct INT8 catches the ideal choice.
 
 | Comparison | What it isolates |
 |---|---|
+| [Saturating context](statistics/2026-12-26-context-masks/README.md) | Compare indexed correction, free row regrouping and ordinary bias switching. The structured input domain differs from the earlier saturation counterexample. |
 | [Service through a second projection](statistics/2026-12-26-context-service/README.md) | Price early occupancy and vector service at identical integer outputs. Check saturation and the ordinary programmable bias control. |
 | [Context and expansion](statistics/2026-12-26-context-expansion/README.md) | Check the next held-out projection and compare direct versus globally updated accumulators at fixed ownership. |
 | [Shared-source context](statistics/2026-12-26-global-context-cut/README.md) | Compare channel and token partitions on the complete learned context output. Distinguish the BF16 subfamily and uniform error on a full input box. |

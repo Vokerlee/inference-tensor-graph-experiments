@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| A dedicated table must improve service | [Structured saturation](statistics/2026-12-26-context-masks/README.md) | Free ordinary retargeting matches the same 4225-tick issue schedule. | Establish a non-overlapped cost and actual mask recurrence before proposing a separate structure. |
 | Always moving a residual into the output bias | [Context service](statistics/2026-12-26-context-service/README.md) | Saturating first changes 122,539 final entries. At vector interval two early work saves at most two model ticks in the tested schedule. | Prove absence of saturation or pay for the exceptions and check actual vector service. |
 | Adding the separate price of context | [Held-out expansion](statistics/2026-12-26-context-expansion/README.md) | The same exchange attains the exact line minimum with or without the update. | Test a receiver that no longer reveals the same directions. |
 | One raw row should be insufficient | [TAESD shared input](statistics/2026-12-26-taesd-shared-input/README.md) | The fixed family certifies 95,318 bytes. It excludes 84 KiB but fails to exclude 128 KiB. | A stronger joint distinction or a fitting program, without replacing the original test. |
