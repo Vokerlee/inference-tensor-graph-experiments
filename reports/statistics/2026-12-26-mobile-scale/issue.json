@@ -1,0 +1,120 @@
+{
+  "independent": {
+    "all_four_direct_early": 3840,
+    "all_four_reuse_early": 2400,
+    "late_issues": {
+      "current_direct": 416,
+      "one_prefix_step_worst_balanced": 476,
+      "preview": 404,
+      "split": 500,
+      "split_balanced": 476,
+      "split_current": 406,
+      "wait": 980
+    },
+    "pre_reply_slots": 576,
+    "split_with_spare_max_pending_bytes": 294912
+  },
+  "one_panel": {
+    "all_prepared_fixed_slot": {
+      "hits": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "observed": 82,
+      "worst": 82
+    },
+    "early_12_slots_1": {
+      "hits": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "observed": 127,
+      "worst": 127
+    },
+    "early_12_slots_2": {
+      "hits": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "observed": 124,
+      "worst": 124
+    },
+    "early_12_slots_4": {
+      "hits": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "observed": 118,
+      "worst": 118
+    },
+    "early_48_slots_1": {
+      "hits": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "observed": 118,
+      "worst": 118
+    },
+    "early_48_slots_2": {
+      "hits": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "observed": 106,
+      "worst": 106
+    },
+    "early_48_slots_4": {
+      "hits": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "observed": 82,
+      "worst": 82
+    },
+    "prefix_48": {
+      "duration": [
+        114,
+        114,
+        114,
+        114
+      ],
+      "hits": [
+        16,
+        16,
+        16,
+        48
+      ]
+    },
+    "wait_with_first_tile_loaded": 130
+  },
+  "resident_bytes": {
+    "all_five_panels": 1638400,
+    "all_four_answers": 983040,
+    "compact_rhs": 409600,
+    "one_pending": 245760,
+    "padded_wait_rhs": 655360,
+    "profiles_per_256B_row": 12544
+  },
+  "serial": {
+    "drain_assumption": 128,
+    "no_drain_split": 1568,
+    "no_drain_wait": 1568,
+    "producer": 588,
+    "with_drain_128_prepared": 1568,
+    "with_drain_wait": 1696
+  }
+}
