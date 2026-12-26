@@ -154,6 +154,7 @@ a fallback priced at direct INT8 catches the ideal choice.
 
 | Comparison | What it isolates |
 |---|---|
+| [Context and expansion](statistics/2026-12-26-context-expansion/README.md) | Check the next held-out projection and compare direct versus globally updated accumulators at fixed ownership. |
 | [Shared-source context](statistics/2026-12-26-global-context-cut/README.md) | Compare channel and token partitions on the complete learned context output. Distinguish the BF16 subfamily and uniform error on a full input box. |
 
 ## Can convolution wait for a decision?

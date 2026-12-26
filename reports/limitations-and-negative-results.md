@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Adding the separate price of context | [Held-out expansion](statistics/2026-12-26-context-expansion/README.md) | The same exchange attains the exact line minimum with or without the update. | Test a receiver that no longer reveals the same directions. |
 | One raw row should be insufficient | [TAESD shared input](statistics/2026-12-26-taesd-shared-input/README.md) | The fixed family certifies 95,318 bytes. It excludes 84 KiB but fails to exclude 128 KiB. | A stronger joint distinction or a fitting program, without replacing the original test. |
 | Assuming equal final size implies equal lifetimes | [Two banks](statistics/2026-12-25-activation-prefix-storage/README.md) | Two orders need two cells at the end but differ after the second input. | Compare the production calendar with the release of the competing live branch. |
 | Treating two names as two different requests | [Adaptive replay](statistics/2026-12-25-activation-replay/README.md) | Two identical views can omit the same record despite a slot deficit. | Check response classes at one common input before applying the obstruction. |
