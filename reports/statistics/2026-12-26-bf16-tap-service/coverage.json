@@ -1,0 +1,35 @@
+{
+  "scalar_exponent_pairs": 2204418,
+  "domains": {
+    "-127": {
+      "distinct": 29,
+      "total": 706,
+      "largest": 66
+    },
+    "-2": {
+      "distinct": 29,
+      "total": 32706,
+      "largest": 31746
+    },
+    "0": {
+      "distinct": 23,
+      "total": 33218,
+      "largest": 32258
+    },
+    "1": {
+      "distinct": 9,
+      "total": 33282,
+      "largest": 32514
+    }
+  },
+  "20+42": {
+    "ranks": 1044864,
+    "products": 707281,
+    "sites": 516
+  },
+  "21+40": {
+    "ranks": 2072064,
+    "products": 707281,
+    "sites": 516
+  }
+}

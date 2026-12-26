@@ -2,11 +2,11 @@
 
 [Resources](../resources.md) · [Reading order](../README.md#reading-order) · [Cross-references by day](../../catalogue/README.md)
 
-**Finding.** Simultaneous readers determine the useful storage bound. A raw GRN schedule needs 49,152 B while an alternative fits at 48,960 B. An ordinary staged move can match direct operand deadlines with two early reads and two banks.
+**Finding.** A reversible record reduces local transfers by sharing quantized taps and an exact skip. GRN can fit at 48,960 B instead of 49,152 B. Staged moves can match direct operand deadlines with two early reads and two banks.
 
 **Limit.** The capacity example uses slower ingress. Compare identical deadlines, recovery and arithmetic before ruling out a device.
 
-**Evidence.** [Staged operands](../../statistics/2026-12-23-staged-operands/README.md) · [grn relative capacity](../../statistics/2026-12-20-grn-relative-capacity/README.md) · [grn selective packing](../../statistics/2026-12-21-grn-selective-packing/README.md)
+**Evidence.** [Window and bypass service](../../statistics/2026-12-26-bf16-tap-service/README.md) · [Staged operands](../../statistics/2026-12-23-staged-operands/README.md) · [grn relative capacity](../../statistics/2026-12-20-grn-relative-capacity/README.md) · [grn selective packing](../../statistics/2026-12-21-grn-selective-packing/README.md)
 
 ## Records
 
@@ -14,6 +14,7 @@ Choose the role first. The most useful entry points are marked P1. Historical la
 
 | Role | Collection | Reading priorities |
 |---|---|---|
+| foundation | [Spatial windows and residual reads](memory/foundation-windows.md) | P1 |
 | foundation | [Storage, reuse and compression](memory/foundation-all.md) | P1, P3 |
 | application | [grn](memory/application-grn.md) | P1, P2, P3 |
 | application | [convnext](memory/application-convnext.md) | P2, P3 |

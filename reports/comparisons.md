@@ -154,6 +154,7 @@ a fallback priced at direct INT8 catches the ideal choice.
 
 | Comparison | What it isolates |
 |---|---|
+| [Reversible BF16 tap records](statistics/2026-12-26-bf16-tap-service/README.md) | Compare exact shared tap fields, direct lanes, early release and external replay on the same streaming line schedule. |
 | [TAESD shared input](statistics/2026-12-26-taesd-shared-input/README.md) | Enforce the common source of both paths across three convolutions. Compare the finite replay exclusion with three simultaneous storage plans. |
 | [TAESD after skip and ReLU](statistics/2026-12-26-taesd-receiver/README.md) | Transfer the window argument to a different decoder and final BF16 block packet. At one store compare two nonnegative ranges and an exact replay program. |
 | [SDXL unfinished windows](statistics/2026-12-25-sdxl-window-frontier/README.md) | The same trained W8 taps and proposed activation rule exclude 128 KiB for one visit per site. With one-shot delivery the source order can trade higher peak state for fewer auxiliary transfers. Compare both with replay. |
