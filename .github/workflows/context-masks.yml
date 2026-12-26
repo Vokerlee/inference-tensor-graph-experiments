@@ -1,0 +1,41 @@
+name: Check clipped projection under reassignment
+on:
+    push:
+        branches: [ci/context-masks-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    certify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/global_context_source.py
+                      /scripts/check_context_expansion.py
+                      /scripts/context_mask_service.py
+                      /scripts/context_repair.py
+                      /scripts/context_masks.py
+                      /reports/statistics/2026-12-26-context-expansion/expansion.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B scripts/context_mask_service.py --output retarget.json
+            - run: >-
+                  python -B scripts/context_masks.py
+                  --certificate reports/statistics/2026-12-26-context-expansion/expansion.json
+                  --output masks.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: context-masks
+                  retention-days: 2
+                  path: |
+                      retarget.json
+                      masks.json
+                  if-no-files-found: error
