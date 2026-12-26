@@ -164,7 +164,7 @@ def output_function(p):
     gain, bias = p["mlp_add.norm.weight"], p["mlp_add.norm.bias"]
     last = [[Box.point(w) for w in row] for row in p["mlp_add.fc2.weight"]]
 
-    def outputs(distance):
+    def outputs(distance, *, rounded=True):
         rho = F(N - 2 * distance, N)
         denom = a * b * rho + 1
         x, y = (a + b * rho) / denom, (b + a * rho) / denom
@@ -177,7 +177,10 @@ def output_function(p):
             add = dot(row, h) + offset
             for sign in (-1, 1):
                 value = add + (1 + sign * delta)
-                yield bf16(value.lo), bf16(value.hi)
+                if rounded:
+                    yield bf16(value.lo), bf16(value.hi)
+                else:
+                    yield value
 
     return outputs
 
