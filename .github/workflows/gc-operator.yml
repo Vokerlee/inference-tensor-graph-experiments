@@ -19,14 +19,17 @@ jobs:
                   sparse-checkout: |
                       /scripts/global_context_source.py
                       /scripts/check_global_context_cut.py
+                      /scripts/audit_global_context_cut.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
             - run: python -B scripts/check_global_context_cut.py --output certificate.json
+            - run: python -B scripts/audit_global_context_cut.py --certificate certificate.json --output audit.json
             - uses: actions/upload-artifact@v4
               with:
                   name: gc-operator
                   retention-days: 2
                   path: |
                       certificate.json
+                      audit.json
                   if-no-files-found: error
