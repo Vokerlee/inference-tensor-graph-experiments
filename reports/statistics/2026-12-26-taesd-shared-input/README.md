@@ -63,7 +63,12 @@ columns. If rows finish first, at least 1018 − 2 columns are incomplete
 and each has at least three seen vertices. Every run of seen vertices
 in a mixed column contributes its length capped at three toward an
 adjacent hole. Thus at least 3 × 1016 = 3048 earlier representatives
-are still needed. The transposed case is identical.
+are still needed. The transposed case is identical. If both counts
+reach three on the same visit, stop just before that visit once
+its address has been selected. There are 1016 incomplete columns.
+Each other column has three visited sites from the two completed
+rows and the nearly finished row. The selected column itself has
+1017 visited sites. Thus the same count holds in a tie.
 
 Draw the representatives uniformly and independently. To encode
 the image, send B fast bits at the stop and one K-ary symbol per
