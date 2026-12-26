@@ -150,6 +150,12 @@ on two calls under the named 36 KiB profile. The ideal choice never improves
 the worst observed region per call. A fixed route with a free reject flag and
 a fallback priced at direct INT8 catches the ideal choice.
 
+## Which interactions survive operator fusion?
+
+| Comparison | What it isolates |
+|---|---|
+| [Shared-source context](statistics/2026-12-26-global-context-cut/README.md) | Compare channel and token partitions on the complete learned context output. Distinguish the BF16 subfamily and uniform error on a full input box. |
+
 ## Can convolution wait for a decision?
 
 | Comparison | What it isolates |
