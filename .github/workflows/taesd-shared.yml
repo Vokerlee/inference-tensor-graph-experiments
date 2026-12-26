@@ -25,12 +25,14 @@ jobs:
                       /scripts/audit_window_frontier.py
                       /scripts/audit_taesd_receiver.py
                       /scripts/audit_taesd_shared.py
+                      /scripts/check_taesd_block_rings.py
                       /reports/statistics/2026-12-26-taesd-receiver/certificate.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
             - run: python -B scripts/check_taesd_shared.py --output shared.json
             - run: python -B scripts/audit_taesd_shared.py --certificate shared.json --output audit.json
+            - run: python -B scripts/check_taesd_block_rings.py --output rings.json
             - uses: actions/upload-artifact@v4
               with:
                   name: taesd-shared
@@ -38,4 +40,5 @@ jobs:
                   path: |
                       shared.json
                       audit.json
+                      rings.json
                   if-no-files-found: error
