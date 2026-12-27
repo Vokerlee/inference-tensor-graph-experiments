@@ -23,6 +23,7 @@ jobs:
                       /scripts/pbqp_stage_costs.py
                       /scripts/pbqp_frontier.py
                       /scripts/pbqp_residual.cpp
+                      /scripts/pbqp_residual.hpp
                       /scripts/pbqp_residual.py
                       /scripts/pbqp_frontier.hpp
                       /reports/statistics/2026-12-27-pbqp-anchor/*.json
