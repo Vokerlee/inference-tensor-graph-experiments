@@ -1,0 +1,39 @@
+name: Check full PBQP incumbents without exchange reductions
+on:
+    push:
+        branches: [ci/pavt-decision-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    host:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_PROC_BIND: "close"
+            OMP_PLACES: "threads"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_decision.py
+                      /requirements-pbqp-sat.txt
+                      /reports/statistics/2026-12-27-pbqp-sat/capture/*.json
+                      /reports/statistics/2026-12-27-pbqp-groups/indexed/*.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install numpy==2.5.4 typing-extensions==4.16.0 -r requirements-pbqp-sat.txt
+                  python -B scripts/pbqp_decision.py reports/statistics out
+                  python -m pip freeze > out/environment.txt
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: pavt-decision
+                  path: out/
+                  retention-days: 7
