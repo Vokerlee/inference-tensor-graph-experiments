@@ -24,7 +24,7 @@ def encode(array):
     return np.asarray(array, dtype="<i8").tobytes()
 
 
-def row_model(h, weights):
+def row_model(h, weights, cross=None, energy=0.):
     w = weights.reshape(144, 4)
     center = .5*weights
     assert np.array_equal(DROP[:3]+DROP[::-1][:3], np.ones((3, 4)))
@@ -32,7 +32,14 @@ def row_model(h, weights):
     matrix = h.reshape(144, 4, 144, 4)
     left = np.einsum("iak,ikjl->iajl", dirs, matrix)
     edge = np.einsum("iajl,jbl->iajb", left, dirs)
-    field = 2*np.einsum("iak,ik->ia", dirs, (h @ center).reshape(144, 4))
+    # For activation matrix X and current residual r, minimize
+    # mean ||r - X e||². Only the linear field and the constant change.
+    linear = h @ center
+    constant = float(center @ linear)
+    if cross is not None:
+        linear = linear - cross
+        constant += float(energy - 2*center @ cross)
+    field = 2*np.einsum("iak,ik->ia", dirs, linear.reshape(144, 4))
     ids = np.arange(144)
     base = np.diagonal(edge[ids, :, ids, :], axis1=1, axis2=2)
     assert np.max(np.abs(edge-edge.transpose(2, 3, 0, 1))) < 1e-12
@@ -45,7 +52,7 @@ def row_model(h, weights):
     seeds = [np.argmin(np.abs(w) @ DROP.T, axis=1), np.argmin(unary @ DROP.T, axis=1),
              np.argmin(isolated, axis=1)]
     data = encode(seeds) + encode(np.rint(SCALE*raw))
-    return data, float(center @ h @ center), seeds
+    return data, constant, seeds
 
 
 def profile(net, batch):
