@@ -56,7 +56,20 @@ def export(net, block, latent, name, path, select, statistics=None):
 
 
 def fit_application(args, net, block, latent):
-    """Run one of the tested one-pass exports using explicit local executables."""
+    """Run the selected writer with only the requested local libraries."""
+    if args.policy == "orders" and args.library:
+        from concurrent.futures import ThreadPoolExecutor
+
+        from pbqp_direct import SelectCodes
+
+        choose = SelectCodes(args.library, method="ball", threads=1)
+        with ThreadPoolExecutor(max_workers=args.threads, initializer=torch.set_num_threads,
+                                initargs=(1,)) as pool:
+            return write_joint(args, net, block, latent, choose, pool)
+    return write_joint(args, net, block, latent)
+
+
+def write_joint(args, net, block, latent, direct=None, pool=None):
     from functools import partial
 
     from pbqp_packet import write_packet
@@ -77,11 +90,13 @@ def fit_application(args, net, block, latent):
             return guided(tables, guide, args.threads, library=args.guide_library)
 
         domain, method = "ball", partial(combine, "exact", probes=[], planner=plan,
-                                         library=args.guide_library)
+                                         library=args.guide_library, pool=pool,
+                                         audit=direct is None)
 
     def choose(program, layer, dense, current, skip, pos, domain, sweeps, solver):
-        request = partial(solver, workers=args.threads)
-        return method(args.solver.resolve(), layer, dense, current, skip, pos,
+        request = direct if direct is not None else partial(solver, workers=args.threads)
+        program = args.library if direct is not None else args.solver.resolve()
+        return method(program, layer, dense, current, skip, pos,
                       domain, sweeps, request)
 
     start = time.perf_counter_ns()
@@ -198,7 +213,7 @@ def options(argv):
                         default="mixed", help="use one mixed pass or a joint PBQP rule")
     writer.add_argument("--statistics", choices=("patch", "batch", "reuse"),
                         help="per-image patches, batched patches or corrected relative products")
-    writer.add_argument("--library", type=Path, help="mixed policy code selection library")
+    writer.add_argument("--library", type=Path, help="code selection library for mixed or concurrent orders")
     writer.add_argument("--solver", type=Path, help="code selection executable for joint policies")
     writer.add_argument("--guide-library", type=Path, help="orders policy residual search library")
     reader = commands.add_parser("preview", parents=[common])
@@ -212,14 +227,17 @@ def options(argv):
                 parser.error("mixed requires --library only")
             args.statistics = args.statistics or "patch"
         else:
-            if args.solver is None or args.library:
-                parser.error("joint policies require --solver instead of --library")
+            if args.policy == "orders":
+                if bool(args.solver) == bool(args.library):
+                    parser.error("orders requires exactly one of --solver or --library")
+                if args.threads > 4:
+                    parser.error("orders supports up to four workers")
+            elif args.solver is None or args.library:
+                parser.error("switches and upgrades require --solver only")
             if args.statistics not in (None, "reuse"):
                 parser.error("joint policies use --statistics reuse")
             if (args.policy == "orders") != bool(args.guide_library):
                 parser.error("--guide-library is required only for orders")
-            if args.policy == "orders" and args.threads > 4:
-                parser.error("orders supports up to four workers")
             args.statistics = "reuse"
     dest = args.file if args.command == "fit" else args.image
     if dest.exists():

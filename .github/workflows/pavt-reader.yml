@@ -1,5 +1,5 @@
 name: Check compact decoder deployment in a fresh process
-# No source weights in the reader's input directory. Compare every
+# No source weights in the reader's input directory. Check both export schedules. Compare every
 # output byte with the verified oneDNN path. Do not retain any weights,
 # images, or working tensors as artifacts. The single sample tests the
 # interface and first-use overhead, not image quality.
@@ -19,6 +19,8 @@ jobs:
         name: Check four complete files on ${{ matrix.checkpoint }}
         timeout-minutes: 18
         env:
+            OMP_NUM_THREADS: "1"
+            MKL_NUM_THREADS: "1"
             OPENBLAS_NUM_THREADS: "1"
             OMP_PROC_BIND: "false"
             OMP_PLACES: "threads"

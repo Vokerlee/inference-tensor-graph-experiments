@@ -89,6 +89,14 @@ def main(models, dest, name):
         info = invoke(leaf, ["fit", *common, "--policy", key, "--inputs", models.resolve(),
                             "--statistics", "reuse", *flags])
         assert info["bytes"] == 524108 and info["policy"] == key
+        if key == "orders":
+            fast = leaf/"concurrent.bin"
+            parallel = invoke(leaf, ["fit", "--model", name, "--policy", key, "--inputs",
+                                     models.resolve(), "--file", fast, "--threads", "4",
+                                     "--library", Path("libquartet.so").resolve(),
+                                     "--guide-library", Path("orders.so").resolve()])
+            assert parallel["sha256"] == info["sha256"] and fast.read_bytes() == path.read_bytes()
+            info["parallel_export_ns"] = parallel["export_ns"]
         expected = reference(path, arch, name, z, lib)
         output = invoke(leaf, ["preview", *common, "--inputs", leaf, "--latent", latent,
                               "--image", image, "--native-library", native])
