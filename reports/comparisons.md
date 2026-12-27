@@ -22,6 +22,7 @@ and the exact baseline.
 | [Can a serialized PBQP offload beat host search?](statistics/2026-12-27-pbqp-dispatch/README.md) | Explicit packing alone loses. Shared IDs and chunked cost tables reduce input size while increasing lookups. Device time remains unmeasured. |
 | [Does exact convolution error predict transfer?](statistics/2026-12-27-pbqp-channels/README.md) | Exact linear readout, unstable choice at eight A4 pairs. |
 | [Is there room to improve LLVM register choices?](statistics/2026-12-27-pbqp-registers/README.md) | Exact witnesses for 20 rounds. Cross-clique moves hit 19 optima versus 17 natively. |
+| [When can equal-volume exchanges remove most PBQP masks?](statistics/2026-12-27-pbqp-domains/README.md) | Two decoder instances retain 31680 and 24960 assignments under a strict exchange test, with identical exact frontiers. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |
