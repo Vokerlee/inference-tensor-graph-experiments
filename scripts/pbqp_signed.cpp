@@ -12,6 +12,7 @@
 #include <numeric>
 #include <omp.h>
 #include <random>
+#include <sched.h>
 #include <stdexcept>
 #include <tuple>
 #include <vector>
@@ -292,6 +293,17 @@ int main()
 {
     std::ios::sync_with_stdio(false);
     omp_set_dynamic(0);
+    std::array<int, 4> cpus { };
+#pragma omp parallel num_threads(4)
+    {
+        if (omp_get_num_threads() != 4)
+            std::terminate();
+        cpus[omp_get_thread_num()] = sched_getcpu();
+    }
+    std::cerr << "places " << omp_get_num_places();
+    for (auto cpu : cpus)
+        std::cerr << " " << cpu;
+    std::cerr << "\n";
     const int size = number(1, 32);
     std::vector<Graph> graphs(size);
     if (std::cin.peek() != std::char_traits<char>::eof())
