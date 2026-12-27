@@ -15,6 +15,7 @@ and the exact baseline.
 |---|---|
 | [Do joint activation choices improve RGB error?](statistics/2026-12-27-pbqp-decoder/README.md) | Exact optimization of an additive response approximation ties or loses to direct calibration on two decoders. |
 | [Which PBQP decisions survive execution?](statistics/2026-12-27-pbqp-applications/README.md) | XNNPACK tile timing reverses by shape. Optimized layouts track a constant plan on two decoders. |
+| [Can a higher precision reference rescue joint selection?](statistics/2026-12-27-pbqp-anchor/README.md) | Enumeration loses or ties independent selection on two decoders with new inputs. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |
