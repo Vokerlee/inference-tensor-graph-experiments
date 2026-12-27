@@ -1,0 +1,97 @@
+{
+  "groups": 4,
+  "pe": {
+    "load_before_first": 256,
+    "overwrite_after_last": 1
+  },
+  "storage_bytes": {
+    "carry": 8192,
+    "charged_to_arguments": 1540096,
+    "contexts": 65536,
+    "lhs": 1048576,
+    "results": 2097152,
+    "ring": 131072,
+    "scratch": 24576,
+    "source_and_sink": 3407872,
+    "weights": 262144
+  },
+  "tiles": 256,
+  "trace": {
+    "busy_ticks": {
+      "answer-0": 8192,
+      "answer-1": 8192,
+      "arg-0": 8192,
+      "arg-1": 8192,
+      "carry": 2048,
+      "context-0": 6144,
+      "context-1": 6144,
+      "final-0": 8192,
+      "final-1": 8192,
+      "gather-0": 8192,
+      "gather-1": 8192,
+      "horizontal": 8192,
+      "input-0": 8192,
+      "input-1": 8192,
+      "inverse": 8192,
+      "matrix": 8192,
+      "middle-0": 8192,
+      "middle-1": 8192,
+      "pair": 8192,
+      "result-0": 8192,
+      "result-1": 8192,
+      "ring-read": 8192,
+      "ring-write": 8192,
+      "sink": 8192,
+      "source": 9216,
+      "vertical": 8192,
+      "weight": 5120
+    },
+    "collisions": {
+      "horizontal_one_op": 8192,
+      "inverse_one_op": 8192,
+      "one_context": 3968,
+      "one_global_port": 3791,
+      "one_ring_access": 8184,
+      "vertical_one_op": 8192
+    },
+    "drain_period": 2048,
+    "end_exclusive": {
+      "cold": 1024,
+      "collect": 13601,
+      "compress": 11552,
+      "drain": 13617,
+      "gather": 9224,
+      "horizontal": 9232,
+      "issue": 11296,
+      "produce": 9216,
+      "reconstruct": 13609,
+      "reload": 10912,
+      "return": 11553,
+      "store": 9248,
+      "vertical": 9240
+    },
+    "first": {
+      "cold": 0,
+      "collect": 5409,
+      "compress": 3360,
+      "drain": 5425,
+      "gather": 1032,
+      "horizontal": 1040,
+      "issue": 3104,
+      "produce": 1024,
+      "reconstruct": 5417,
+      "reload": 1024,
+      "return": 3361,
+      "store": 1056,
+      "vertical": 1048
+    },
+    "issue_period": 2048,
+    "live_records": {
+      "arg": 2048,
+      "carry": 256,
+      "result": 2048,
+      "ring": 8,
+      "w": 1024
+    }
+  }
+}
