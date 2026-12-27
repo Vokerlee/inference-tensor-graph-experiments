@@ -1,0 +1,181 @@
+{
+  "greedy": {
+    "changed": 13,
+    "compile_median_sum_ns": 152167793.5,
+    "kernel_median_sum_ns": 2272771,
+    "saved_ns": 16756,
+    "lost_ns": 126999
+  },
+  "pbqp": {
+    "changed": 0,
+    "compile_median_sum_ns": 156525996.0,
+    "kernel_median_sum_ns": 2162528,
+    "saved_ns": 0,
+    "lost_ns": 0,
+    "rounds": 20,
+    "graph_totals": {
+      "n": 1286,
+      "edges": 9177,
+      "cells": 2106494,
+      "pooled": 49980,
+      "core": 1146,
+      "matrices": 297,
+      "tried": 0,
+      "accepted": 0,
+      "moved": 0
+    },
+    "peel": [
+      92,
+      21,
+      27
+    ],
+    "initial": [
+      77,
+      32,
+      24,
+      1153
+    ],
+    "spilled": [
+      0,
+      488,
+      3,
+      27
+    ],
+    "allocated": [
+      5386,
+      8308,
+      2499,
+      318
+    ],
+    "saved": 0.0
+  },
+  "repair1": {
+    "changed": 0,
+    "compile_median_sum_ns": 157166732.0,
+    "kernel_median_sum_ns": 2157823,
+    "saved_ns": 0,
+    "lost_ns": 0,
+    "rounds": 20,
+    "graph_totals": {
+      "n": 1286,
+      "edges": 9177,
+      "cells": 2106494,
+      "pooled": 49980,
+      "core": 1146,
+      "matrices": 297,
+      "tried": 518,
+      "accepted": 0,
+      "moved": 0
+    },
+    "peel": [
+      92,
+      21,
+      27
+    ],
+    "initial": [
+      77,
+      32,
+      24,
+      1153
+    ],
+    "spilled": [
+      0,
+      488,
+      3,
+      27
+    ],
+    "allocated": [
+      5386,
+      8308,
+      2499,
+      318
+    ],
+    "saved": 0.0
+  },
+  "repair2": {
+    "changed": 0,
+    "compile_median_sum_ns": 157294640.5,
+    "kernel_median_sum_ns": 2159485,
+    "saved_ns": 0,
+    "lost_ns": 0,
+    "rounds": 20,
+    "graph_totals": {
+      "n": 1286,
+      "edges": 9177,
+      "cells": 2106494,
+      "pooled": 49980,
+      "core": 1146,
+      "matrices": 297,
+      "tried": 518,
+      "accepted": 0,
+      "moved": 0
+    },
+    "peel": [
+      92,
+      21,
+      27
+    ],
+    "initial": [
+      77,
+      32,
+      24,
+      1153
+    ],
+    "spilled": [
+      0,
+      488,
+      3,
+      27
+    ],
+    "allocated": [
+      5386,
+      8308,
+      2499,
+      318
+    ],
+    "saved": 0.0
+  },
+  "repair8": {
+    "changed": 0,
+    "compile_median_sum_ns": 157567447.5,
+    "kernel_median_sum_ns": 2156260,
+    "saved_ns": 0,
+    "lost_ns": 0,
+    "rounds": 20,
+    "graph_totals": {
+      "n": 1286,
+      "edges": 9177,
+      "cells": 2106494,
+      "pooled": 49980,
+      "core": 1146,
+      "matrices": 297,
+      "tried": 518,
+      "accepted": 0,
+      "moved": 0
+    },
+    "peel": [
+      92,
+      21,
+      27
+    ],
+    "initial": [
+      77,
+      32,
+      24,
+      1153
+    ],
+    "spilled": [
+      0,
+      488,
+      3,
+      27
+    ],
+    "allocated": [
+      5386,
+      8308,
+      2499,
+      318
+    ],
+    "saved": 0.0
+  }
+}
