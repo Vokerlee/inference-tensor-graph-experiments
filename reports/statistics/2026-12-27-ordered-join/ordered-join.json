@@ -1,0 +1,100 @@
+{
+  "masks": {
+    "cases": 756,
+    "infeasible": 315,
+    "channel_vertices": 23558
+  },
+  "panels": [
+    {
+      "ready": 96,
+      "late": 224,
+      "steps": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "rows": 17,
+      "issues": 3,
+      "reads": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "channel_vertices": 864,
+      "late_lanes": [
+        224,
+        256
+      ],
+      "entries": 8704,
+      "mismatches": 0,
+      "changed_if_second_read_dropped": 2174,
+      "observed_peak_partial_repair_or_final": 26061
+    },
+    {
+      "ready": 224,
+      "late": 160,
+      "steps": [
+        16,
+        34,
+        72,
+        152,
+        320,
+        672,
+        1408,
+        2944
+      ],
+      "rows": 17,
+      "issues": 5,
+      "reads": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4
+        ]
+      ],
+      "channel_vertices": 3808,
+      "late_lanes": [
+        160,
+        256
+      ],
+      "entries": 17408,
+      "mismatches": 0,
+      "changed_if_second_read_dropped": 6526,
+      "observed_peak_partial_repair_or_final": 615442
+    }
+  ],
+  "dense_residual": -14
+}

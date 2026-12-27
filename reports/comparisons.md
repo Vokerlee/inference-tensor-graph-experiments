@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Late branches and register reads](statistics/2026-12-27-ordered-join/README.md) | Constrain the available channels. Test a two-read program against arbitrary register masks and exact integer projections. |
 | [Early dynamic scale prediction](statistics/2026-12-26-mobile-scale/README.md) | Separate exact INT4 repair from the opportunity to issue early. Compare direct forecasts, scale preview, a serial producer and restricted weight refills. |
 | [Streaming accumulation](statistics/2026-12-25-activation-prefix-storage/README.md) | Preserve the late memory target and compare the whole producer trace with all feasible omission sets and groupings. Compare packed replies with recovery before transmission. |
 | [Request-dependent reads](statistics/2026-12-25-activation-replay/README.md) | Compare a slot condition with arbitrary one-bit encoders and adaptive decoders under exact quantized outputs. |
