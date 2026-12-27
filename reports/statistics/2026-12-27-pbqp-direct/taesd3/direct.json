@@ -1,0 +1,291 @@
+{
+  "trials": [
+    {
+      "enumerate": {
+        "bytes": 524108,
+        "export_ns": 14002007633,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 335812243,
+        "selection_ns": 426546748,
+        "checked_ns": 14438986399
+      },
+      "conditional": {
+        "bytes": 524108,
+        "export_ns": 13669689362,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 338320201,
+        "selection_ns": 179515185,
+        "checked_ns": 14118272463
+      },
+      "tree": {
+        "bytes": 524108,
+        "export_ns": 13929594562,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 343933081,
+        "selection_ns": 44484612,
+        "checked_ns": 14391547336
+      }
+    },
+    {
+      "enumerate": {
+        "bytes": 524108,
+        "export_ns": 13942024888,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 337409604,
+        "selection_ns": 424222119,
+        "checked_ns": 14406058819
+      },
+      "tree": {
+        "bytes": 524108,
+        "export_ns": 13760213051,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 342390201,
+        "selection_ns": 43882485,
+        "checked_ns": 14236221366
+      },
+      "conditional": {
+        "bytes": 524108,
+        "export_ns": 13727251756,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 342589544,
+        "selection_ns": 182090893,
+        "checked_ns": 14174960868
+      }
+    },
+    {
+      "conditional": {
+        "bytes": 524108,
+        "export_ns": 13570844621,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 328673101,
+        "selection_ns": 178399619,
+        "checked_ns": 14023574352
+      },
+      "tree": {
+        "bytes": 524108,
+        "export_ns": 13633316573,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 329413818,
+        "selection_ns": 41456291,
+        "checked_ns": 14094857340
+      },
+      "enumerate": {
+        "bytes": 524108,
+        "export_ns": 13881909636,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 336356799,
+        "selection_ns": 422858302,
+        "checked_ns": 14340102737
+      }
+    },
+    {
+      "conditional": {
+        "bytes": 524108,
+        "export_ns": 13742458171,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 330254891,
+        "selection_ns": 179781514,
+        "checked_ns": 14189465944
+      },
+      "tree": {
+        "bytes": 524108,
+        "export_ns": 13315985172,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 326357957,
+        "selection_ns": 40203830,
+        "checked_ns": 13763619414
+      },
+      "enumerate": {
+        "bytes": 524108,
+        "export_ns": 13873936390,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 332814107,
+        "selection_ns": 421754479,
+        "checked_ns": 14322243600
+      }
+    },
+    {
+      "tree": {
+        "bytes": 524108,
+        "export_ns": 13149841041,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 325131853,
+        "selection_ns": 40124827,
+        "checked_ns": 13605837549
+      },
+      "enumerate": {
+        "bytes": 524108,
+        "export_ns": 13650908049,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 325413546,
+        "selection_ns": 407338150,
+        "checked_ns": 14102701447
+      },
+      "conditional": {
+        "bytes": 524108,
+        "export_ns": 12926745140,
+        "sha256": "6c4ef81d55a81fbee97070f0344aa801e6ead7c95bbb76344953e653f8cbea4f",
+        "factors_ns": 325438166,
+        "selection_ns": 172744333,
+        "checked_ns": 13243490141
+      }
+    }
+  ],
+  "preview": {
+    "width": 512,
+    "height": 512,
+    "rgb_sha256": "1580bc41e664781c131925bc484b55a30a11b407101eb417a8cb70ac46e7fcd0"
+  },
+  "export_ns": {
+    "enumerate": {
+      "ms": [
+        14002.007633,
+        13942.024888,
+        13881.909636,
+        13873.93639,
+        13650.908049
+      ],
+      "median_ms": 13881.909636,
+      "median_ratio": 1.0182342324165143,
+      "wins": 5
+    },
+    "conditional": {
+      "ms": [
+        13669.689362,
+        13727.251756,
+        13570.844621,
+        13742.458171,
+        12926.74514
+      ],
+      "median_ms": 13669.689362,
+      "median_ratio": 0.9954176995989573,
+      "wins": 1
+    },
+    "tree": {
+      "ms": [
+        13929.594562,
+        13760.213051,
+        13633.316573,
+        13315.985172,
+        13149.841041
+      ],
+      "median_ms": 13633.316573,
+      "median_ratio": 1.0,
+      "wins": 0
+    }
+  },
+  "checked_ns": {
+    "enumerate": {
+      "ms": [
+        14438.986399,
+        14406.058819,
+        14340.102737,
+        14322.2436,
+        14102.701447
+      ],
+      "median_ms": 14340.102737,
+      "median_ratio": 1.0173996366961455,
+      "wins": 5
+    },
+    "conditional": {
+      "ms": [
+        14118.272463,
+        14174.960868,
+        14023.574352,
+        14189.465944,
+        13243.490141
+      ],
+      "median_ms": 14118.272463,
+      "median_ratio": 0.9949426243713936,
+      "wins": 1
+    },
+    "tree": {
+      "ms": [
+        14391.547336,
+        14236.221366,
+        14094.85734,
+        13763.619414,
+        13605.837549
+      ],
+      "median_ms": 14094.85734,
+      "median_ratio": 1.0,
+      "wins": 0
+    }
+  },
+  "selection_ns": {
+    "enumerate": {
+      "ms": [
+        426.546748,
+        424.222119,
+        422.858302,
+        421.754479,
+        407.33815
+      ],
+      "median_ms": 422.858302,
+      "median_ratio": 10.151773364655254,
+      "wins": 5
+    },
+    "conditional": {
+      "ms": [
+        179.515185,
+        182.090893,
+        178.399619,
+        179.781514,
+        172.744333
+      ],
+      "median_ms": 179.515185,
+      "median_ratio": 4.303318379350435,
+      "wins": 5
+    },
+    "tree": {
+      "ms": [
+        44.484612,
+        43.882485,
+        41.456291,
+        40.20383,
+        40.124827
+      ],
+      "median_ms": 41.456291,
+      "median_ratio": 1.0,
+      "wins": 0
+    }
+  },
+  "factors_ns": {
+    "enumerate": {
+      "ms": [
+        335.812243,
+        337.409604,
+        336.356799,
+        332.814107,
+        325.413546
+      ],
+      "median_ms": 335.812243,
+      "median_ratio": 1.000866396194039,
+      "wins": 3
+    },
+    "conditional": {
+      "ms": [
+        338.320201,
+        342.589544,
+        328.673101,
+        330.254891,
+        325.438166
+      ],
+      "median_ms": 330.254891,
+      "median_ratio": 1.000582210003142,
+      "wins": 3
+    },
+    "tree": {
+      "ms": [
+        343.933081,
+        342.390201,
+        329.413818,
+        326.357957,
+        325.131853
+      ],
+      "median_ms": 329.413818,
+      "median_ratio": 1.0,
+      "wins": 0
+    }
+  }
+}
