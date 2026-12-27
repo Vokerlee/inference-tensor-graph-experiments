@@ -33,6 +33,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Independent CP-SAT test](../2026-12-27-pbqp-sat/README.md) — the same implications also reduce branching without grouping.
 
+[Multi-level allocations](../2026-12-27-pbqp-groups/README.md) — a third width and a six-group graph require a stronger bound.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).

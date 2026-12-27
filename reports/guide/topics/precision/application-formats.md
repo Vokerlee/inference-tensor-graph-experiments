@@ -13,4 +13,5 @@
 | P1 | application | [2026-12-27-pbqp-channels](../../../statistics/2026-12-27-pbqp-channels/README.md) | Exact linear readout, unstable choice at eight A4 pairs. | reviewed |
 | P1 | application | [2026-12-27-pbqp-domains](../../../statistics/2026-12-27-pbqp-domains/README.md) | Two decoder instances retain 31680 and 24960 assignments under a strict exchange test, with identical exact frontiers. | reviewed |
 | P1 | application | [2026-12-27-pbqp-sat](../../../statistics/2026-12-27-pbqp-sat/README.md) | Identical certified costs, fewer CP-SAT branches at all ten nontrivial model-budget pairs. | reviewed |
+| P1 | application | [2026-12-27-pbqp-groups](../../../statistics/2026-12-27-pbqp-groups/README.md) | A residual-volume index resolves the 48-site ternary timeout. All seven shared curves agree. | reviewed |
 | P1 | application | [2026-11-22-activation-representations.md](../../../2026-11-22-activation-representations.md) | Compare activation representations and inspect 2:4 sparsity accuracy losses under the recorded inputs. | reviewed |
