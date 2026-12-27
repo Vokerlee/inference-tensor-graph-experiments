@@ -8,6 +8,7 @@ would justify another experiment rather than repeating the same measurement.
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
 | Isolated RGB changes add across blocks | [pbqp-decoder](statistics/2026-12-27-pbqp-decoder/README.md) | The predicted and measured rankings already disagree on calibration data. | Require actual-output validation or change the response model. |
+| Static spill count predicts kernel time | [pbqp-applications](statistics/2026-12-27-pbqp-applications/README.md) | A kernel with more reload sites ran faster. | Trace the executed path on matched hosts. |
 | Residual values can wait until the sum is drained | [Cold finish](statistics/2026-12-27-residual-finish/README.md) | A single skip port collides unless reads move earlier. | Change the banking or phases. |
 | Final code equality always identifies a row | [Rounding test](statistics/2026-12-27-tied-receiver/README.md) | Fractional bias and half-away rounding allow nonidentity rescaling. | Check attainable active thresholds and the output tolerance. |
 | Enough individually legal points guarantee a basis | [Dense operands](statistics/2026-12-27-dense-operands/README.md) | All ten layers have more rays than required but every critical span is deficient. | Change the word budget, transform class or numerical target. |

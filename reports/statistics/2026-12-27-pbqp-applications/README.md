@@ -1,0 +1,77 @@
+# PBQP application pilots
+
+[Experiment map](../../comparisons.md) · [Activation evidence](../2026-12-27-pbqp-decoder/README.md)
+
+## Read this before adding cases
+
+The three questions are separate. Can a solver lower a graph cost?
+Does this predict application performance? Is the search itself cheaper?
+No CUDA execution or historical register-allocation data enter this release.
+The paired inputs below are frozen, including the weak results.
+
+| Question | Evidence | What changes the decision |
+|---|---|---|
+| Should a compiler always select PBQP? | [Kernel timings](registers.json) | Different full tiles favor different allocators. Inspect actual hot instructions before inferring cost from spill sites. |
+| Should layout vary across stages? | [Layout profiles and samples](layout.json) | A fixed channels-last decoder matches the timing of the optimized chain within 1% in this run. |
+| Does minimizing predicted RGB distortion suffice? | [Single changes and measured outputs](../2026-12-27-pbqp-decoder/README.md) | No. Require a check on the actual decoder before accepting a new plan. |
+
+## X86 register allocation
+
+[Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).
+
+We compare two built-in allocators on all 13 FP32 minmax FMA3 broadcast C
+kernels in [XNNPACK](https://github.com/google/XNNPACK/tree/6323538cd8ac1e27dc3436eb1e4aa829ffe32525/src/f32-gemm/gen).
+No hand assembly, solver substitution, timing-based sampling or per-case
+compiler tuning. Clang 18.1.3 produces one IR file per kernel.
+LLVM 18.1.3 llc targets Haswell at O3. Test one full tile per function,
+K=128, with integer-valued FP32 arrays and a bias row. All outputs match
+the reference exactly on this test. Only inputs for the correctness
+check are generated. Workload code comes from the repository.
+
+On AMD EPYC 9V74, sample both allocators in randomized order within
+each round. Discard three initial rounds, record 21 batches of 1,000
+calls through a compiled loop, and compare medians. The code counts
+assembly annotations over the whole function. The full-tile path
+need not execute every spill or reload. For 6 by 16, Greedy and PBQP
+respectively use 23 and 35 static reload sites, yet the medians are
+524,547 and 389,887 ns per batch. For 10 by 8 the times are 225,163
+and 250,341 ns. The effect reverses. No speed claim about the solver,
+compiler, a whole model or other processors follows.
+
+## Layout selection
+
+[Replay program](../../../scripts/pbqp_layout.py) · [Environment and inputs](../../../.github/workflows/pavt-layout.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52100903576).
+
+The decoder checkpoints and image transform come from the linked
+activation study. The first of its ten test images now supplies the
+profile and the other nine supply execution inputs. These are related
+uses of one sample. Batch one, one PyTorch thread, FP32 CPU on Intel
+Xeon Platinum 8573C. Each of 20 top-level stages has prearranged weights
+and a choice of contiguous NCHW or channels-last storage. Entry and exit
+use NCHW. Price materialized format changes and stage times separately
+using three warmups and 21 samples per term. Compare fixed, independent,
+one- and adjacent-two-stage descent, and exact dynamic programming.
+Test one copy of each unique plan in shuffled order after six warmups,
+with 63 paired rounds. The maximum absolute raw RGB difference from
+the unmodified decoder must be at most 0.0001 for this pilot. All plans
+pass, with maximum below 0.000013. This is a numerical check only.
+
+| Decoder | NCHW | Channels last | Independent | Local and exact |
+|---|---:|---:|---:|---:|
+| TAESD | 69.959 | 59.909 | 59.968 | 59.611 |
+| TAESDXL | 70.902 | 58.722 | 58.597 | 58.772 |
+
+Entries are median milliseconds. Both optimizers keep only the first
+stage in NCHW. The fixed channels-last path is a required control.
+The estimated advantage over this control is just 83 and 98 ns.
+Do not infer a scheduling benefit from a single host session.
+
+## Replay and extension
+
+The workflows pin all input revisions and list the commands. Run the
+register script from a clean directory containing the specified XNNPACK
+checkout and header. Run the layout script with the same input directory
+structure as the activation workflow. Capture the host again. Times
+will vary. Keep every observed shape, the exact score, the selected
+options and the application result together. Test throughput and
+single-problem latency separately before making a parallel speed claim.
