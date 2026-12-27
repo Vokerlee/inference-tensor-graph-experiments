@@ -59,7 +59,15 @@ def fit(program, layer, dense, current, skip_delta, pos, domain, passes, solver)
         value = F.conv2d(x.double(), kernels(code.double()*steps.double()), padding=1)
         measured = (value-target).square().mean(dim=(0, 2, 3)).numpy()
         discrepancy = float(np.max(np.abs(measured-after)))
-        assert discrepancy < 1e-9
+        if not discrepancy < 1e-9:
+            worst = int(np.argmax(np.abs(measured-after)))
+            raise ArithmeticError(dict(
+                position=pos, shape=list(x.shape), row=worst,
+                original=float(before[worst]), estimated=float(after[worst]),
+                measured=float(measured[worst]), max_delta=discrepancy,
+                activation_peak=float(x.abs().max()), target_peak=float(target.abs().max()),
+                target_energy=float(energy[worst]), environment=row,
+            ))
         row.update(before=float(before.mean()), after=float(after.mean()),
                    discrepancy=discrepancy)
     expected = kernels(code*steps.float())
