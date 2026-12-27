@@ -25,7 +25,7 @@ from pbqp_quartet_codec import alphabet
 
 def check_moves(upper, rhs, scale, code, domain, width):
     """Independently enumerate four moves in the first row."""
-    if domain == "int4":
+    if domain in ("int4", "tap4"):
         assert width == 4
         options = np.indices((16,)*4, dtype=np.int16).reshape(4, -1).T-8
     else:
@@ -56,7 +56,8 @@ def causal(solver, original, mode, program, domain, scale, initial, gram, cross,
     factors = time.perf_counter_ns()-start
     width = 1 if mode == "scalar" else 4
     prefix = "scalar-" if width == 1 else "block-"
-    proposal, info = solver(program, prefix+domain, scale, initial, upper, rhs, 1)
+    search_domain = "int4" if domain == "tap4" else domain
+    proposal, info = solver(program, prefix+search_domain, scale, initial, upper, rhs, 1)
     check_moves(upper, rhs, scale, proposal, domain, width)
 
     def loss(code):

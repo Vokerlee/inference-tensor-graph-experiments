@@ -61,7 +61,7 @@ def convention(decoder, table):
     return options[best], dict(pilot=pilot, scores=errors, convention=best)
 
 
-def compare(table, transform, plans, *, transfer=False, budget=False):
+def compare(table, transform, plans, *, transfer=False, budget=False, complete=False):
     rows = {key:dict(source=[], ssim=[], deviation=[], ms=[]) for key in plans}
     rng = np.random.default_rng(108)
     records = []
@@ -73,6 +73,10 @@ def compare(table, transform, plans, *, transfer=False, budget=False):
         if budget:
             indices = np.setdiff1d(fresh, indices)
             assert len(indices) == 82
+    if complete:
+        if transfer or budget:
+            raise ValueError("use complete only on a separate shard")
+        indices = np.arange(table.num_rows)
     for index in indices:
         z, source, sample = pair(table, index)
         z = transform(z)
