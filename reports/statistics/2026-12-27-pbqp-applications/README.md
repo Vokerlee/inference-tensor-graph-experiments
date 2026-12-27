@@ -12,6 +12,7 @@ of a deployed plan are separate claims.
 | Decision | Strongest evidence | Limitation |
 |---|---|---|
 | Which file preserves a generated preview? | [FLUX.1-schnell transfer](../2026-12-27-pbqp-generated/README.md) | Mixed feedback wins against both equal-size controls. The original FP32 TAEF1 still has lower error. |
+| Can fitting time be reduced after search is cheap? | [Patch overlap](../2026-12-27-pbqp-moments/README.md) | 1.20–1.46× full export versus explicit patches. Border corrections matter. |
 | Can a complete weight file fit in 512 KiB? | [Standalone decoder](../2026-12-27-pbqp-packet/README.md) | 524,108 bytes with lower source error than both same-size formats on two models. The runtime requires additional memory. |
 | Can the remaining codes compensate for a decision? | [Forward feedback](../2026-12-27-pbqp-feedback/README.md) | Better FP32 fidelity against scalar and sparse feedback. Sparse wins on TAESD3 source error. |
 | Which four-weight representation to store? | [Fixed 12-bit comparison](../2026-12-27-pbqp-quartet/README.md) | Lower deviation from floating-point decoders at equal bytes. Not a general gain over dense four-bit weights. |
@@ -29,6 +30,7 @@ a choice of positions from a joint choice of positions and integers.
 - [Complete file](../2026-12-27-pbqp-packet/README.md) — a fresh reader, all 35 convolutions, file bytes and both image error references.
 - [Native photographs](../2026-12-27-pbqp-native-size/README.md) — a second corpus, fixed packets at two sizes and a large individual loss.
 - [Generated outputs](../2026-12-27-pbqp-generated/README.md) — 64 FLUX.1-schnell latents without calibration on generated images.
+- [Graph construction](../2026-12-27-pbqp-moments/README.md) — 13 displacement products with border corrections shorten whole-file preparation at identical output bytes.
 - [Complete export and reader](../2026-12-27-pbqp-direct/README.md) — a runnable command, identical file checks and a small overall gain despite faster code selection.
 - [Triangular search](../2026-12-27-pbqp-tree/README.md) — matched four-coordinate decisions, two CPU families and separate process overhead.
 - [Continuous suffix and discrete refinement](../2026-12-27-pbqp-feedback/README.md) — a single forward pass is a strong alternative to six sweeps. Reference choice changes the ranking.
