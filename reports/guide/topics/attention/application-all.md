@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-27-score-phase](../../../statistics/2026-12-27-score-phase/README.md) | Score packets carry exact integer responses. Local maxima reduce receiver error on the archive. | reviewed |
 | P1 | application | [2026-12-20-sana-retained-qkv](../../../statistics/2026-12-20-sana-retained-qkv/README.md) | SANA QKV. Compare retaining normalized rows with windowed input under the same transfer budget. | reviewed |
 | P2 | application | [2026-12-20-sana-attention-consumer](../../../statistics/2026-12-20-sana-attention-consumer/README.md) | Carrying SANA's QKV placement through linear attention | comparison |
 | P2 | application | [2026-12-20-sana-attention-output](../../../statistics/2026-12-20-sana-attention-output/README.md) | The SANA output projection after the attention quotient | comparison |
