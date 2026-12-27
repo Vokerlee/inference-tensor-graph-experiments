@@ -18,15 +18,15 @@ from pbqp_quartet_codec import alphabet, decode
 from pbqp_quartet_quality import evaluate
 
 
-def calibrate(net, z, block, domain, sweeps):
+def calibrate(net, z, block, domain, sweeps, fit_layer=fit):
     original = net.decoder
     candidate = copy.deepcopy(original)
     dense, current = z, z
     records, filters = [], []
 
-    def internal(layer, copy_layer, pos, correction=None):
-        bank, report, data = fit(Path("solve").resolve(), layer, dense, current, correction,
-                                 pos, domain, sweeps, search)
+    def internal(copy_layer, pos, correction=None):
+        bank, report, data = fit_layer(Path("solve").resolve(), copy_layer, dense, current,
+                                       correction, pos, domain, sweeps, search)
         records.append(report)
         filters.append(data)
         copy_layer.weight.copy_(bank)
@@ -39,7 +39,7 @@ def calibrate(net, z, block, domain, sweeps):
             for pos, part in enumerate(stage.conv):
                 branch = candidate[i].conv
                 if isinstance(part, torch.nn.Conv2d):
-                    branch[pos] = internal(part, branch[pos], pos, delta)
+                    branch[pos] = internal(branch[pos], pos, delta)
                 dense = part(dense)
                 current = branch[pos](current)
             dense = stage.fuse(dense+a)
@@ -48,7 +48,7 @@ def calibrate(net, z, block, domain, sweeps):
             if isinstance(stage, torch.nn.Conv2d):
                 if stage.in_channels == stage.out_channels == 64:
                     assert stage.bias is None and current.min() >= 0
-                    candidate[i] = internal(stage, candidate[i], 2)
+                    candidate[i] = internal(candidate[i], 2)
                 else:
                     w = candidate[i].weight
                     w.copy_(w.half().float())
