@@ -84,7 +84,7 @@ def graph_shape(path):
                                for i in range(4)]}
 
 
-def benchmark(work, m, n, result):
+def benchmark(work, m, n, result, allocators=ALLOCATORS, rounds=21):
     k = 128
     # Small integers keep the reference and FMA dot products exactly representable.
     rng = np.random.default_rng(m * 100 + n)
@@ -100,7 +100,7 @@ def benchmark(work, m, n, result):
     ptr, size = ctypes.c_void_p, ctypes.c_size_t
     args = (m, n, 4*k, a.ctypes.data, 4*k, w.ctypes.data, out.ctypes.data,
             4*n, 4*n, limits.ctypes.data)
-    for allocator in ALLOCATORS:
+    for allocator in allocators:
         library = ctypes.CDLL(str(work / (allocator + ".so")))
         f = library.measure
         f.argtypes = [size, size, size, size, ptr, size, ptr, ptr, size, size, ptr]
@@ -110,9 +110,9 @@ def benchmark(work, m, n, result):
         np.testing.assert_array_equal(out, reference)
         functions[allocator] = f
         result[allocator]["times_ns"] = []
-    order = list(ALLOCATORS)
+    order = list(allocators)
     shuffle = random.Random(2027)
-    for r in range(24):
+    for r in range(rounds + 3):
         shuffle.shuffle(order)
         for key in order:
             f = functions[key]
@@ -121,7 +121,7 @@ def benchmark(work, m, n, result):
             elapsed = time.perf_counter_ns() - start
             if r >= 3:
                 result[key]["times_ns"].append(elapsed)
-    for key in ALLOCATORS:
+    for key in allocators:
         result[key]["median_ns"] = statistics.median(result[key]["times_ns"])
 
 
