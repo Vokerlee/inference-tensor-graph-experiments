@@ -20,23 +20,27 @@ METHODS = ["greedy", "pbqp"] + [f"repair{cap}" for cap in MOVES]
 ROUNDS = 31
 
 
-def options(llc, key):
-    result = [llc, "-O3", "-mcpu=haswell", "-relocation-model=pic",
+def options(llc, key, cpu='haswell'):
+    result = [llc, "-O3", f"-mcpu={cpu}", "-relocation-model=pic",
               "-regalloc=" + ("greedy" if key == "greedy" else "pbqp"),
               "-enable-new-pm=false"]
     if key.startswith("repair"):
         result.append("-pbqp-repair=" + key[6:])
+    if key in ("chain", "both"):
+        result.append("-pbqp-chains")
+    if key in ("star", "both"):
+        result.append("-pbqp-stars")
     return result
 
 
-def trace_case(work, llc, key):
+def trace_case(work, llc, key, cpu='haswell'):
     capture = work / key
     capture.mkdir()
     source = work / "kernel.ll"
     # Keep copies of both the traced assembly and the uninstrumented object.
     (capture / "kernel.ll").symlink_to(source)
     out = capture / "code.s"
-    args = options(llc, key)
+    args = options(llc, key, cpu)
     trace = subprocess.run([*args, "-verify-machineinstrs", "-pbqp-dump-graphs", "-pbqp-report",
                             "kernel.ll", "-o", out], cwd=capture, text=True, capture_output=True)
     if trace.returncode:
@@ -44,7 +48,8 @@ def trace_case(work, llc, key):
     lines = [line for line in trace.stderr.splitlines() if line.startswith("PBQP-ROUND ")]
     graphs = sorted(capture.glob("*.pbqpgraph"), key=lambda f: int(f.name.split(".")[-2]))
     assert len(lines) == len(graphs) > 0
-    reports = [inspect(g, line) for g, line in zip(graphs, lines, strict=True)]
+    reports = [inspect(g, line, allow_exchanges=key in ("chain", "star", "both"))
+               for g, line in zip(graphs, lines, strict=True)]
     assert [r["round"] for r in reports] == list(range(len(lines)))
     regular = work / (key + ".s")
     obj = work / (key + ".o")
@@ -58,11 +63,11 @@ def trace_case(work, llc, key):
                 asm=hashlib.sha256(regular.read_bytes()).hexdigest())
 
 
-def compiler_time(work, llc, record):
+def compiler_time(work, llc, record, methods=METHODS, cpu='haswell'):
     """Include process launch and code generation. Omit I/O-heavy traces."""
     rng = random.Random(3329)
-    commands = {key: [*options(llc, key), "-filetype=obj", work / "kernel.ll", "-o", "/dev/null"]
-                for key in METHODS}
+    commands = {key: [*options(llc, key, cpu), "-filetype=obj", work / "kernel.ll", "-o", "/dev/null"]
+                for key in methods}
     order = list(commands)
     for key in order:
         record[key]["compile_ns"] = []
