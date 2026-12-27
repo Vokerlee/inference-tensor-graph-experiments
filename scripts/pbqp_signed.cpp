@@ -55,9 +55,9 @@ struct Graph {
     std::vector<Square> expanded;
     std::vector<Cost> width = std::vector<Cost>(N * N);
 
-    Graph()
+    explicit Graph(bool dense = true)
         : edges(N * N)
-        , expanded(N * N)
+        , expanded(dense ? N * N : 0)
     {
         for (auto& seed : seeds)
             for (auto& a : seed)
@@ -77,6 +77,8 @@ struct Graph {
                         bound = std::max(bound, 4 * (v < 0 ? -v : v));
                         edges[i * N + j][a][b] = edges[j * N + i][b][a] = v;
                     }
+                if (!dense)
+                    continue;
                 for (int a = 0; a < Labels; ++a)
                     for (int b = 0; b < Labels; ++b)
                         expanded[i * N + j][a][b] = expanded[j * N + i][b][a]
@@ -339,8 +341,10 @@ Batch optimize(const std::vector<Graph>& graphs, int method, int team)
 int main(int argc, char** argv)
 {
     const bool compare = argc == 2 && std::string(argv[1]) == "--screen";
-    if (argc != 1 && !compare)
-        throw std::invalid_argument("expected --screen");
+    const bool layer = argc == 2 && std::string(argv[1]) == "--layer";
+    const bool pairOnly = argc == 2 && std::string(argv[1]) == "--paired-layer";
+    if (argc != 1 && !compare && !layer && !pairOnly)
+        throw std::invalid_argument("expected --screen, --layer or --paired-layer");
     std::ios::sync_with_stdio(false);
     omp_set_dynamic(0);
     std::array<int, 4> cpus { };
@@ -354,37 +358,48 @@ int main(int argc, char** argv)
     for (auto cpu : cpus)
         std::cerr << " " << cpu;
     std::cerr << "\n";
-    const int size = number(1, 32);
-    std::vector<Graph> graphs(size);
+    const int size = number(1, layer || pairOnly ? 64 : 32);
+    std::vector<Graph> graphs;
+    graphs.reserve(size);
+    for (int i = 0; i < size; ++i)
+        graphs.emplace_back(!layer && !pairOnly);
     if (std::cin.peek() != std::char_traits<char>::eof())
         throw std::invalid_argument("excess data");
     std::array<Batch, 7> answers;
-    std::vector<int> order(compare ? 14 : 8);
-    std::iota(order.begin(), order.end(), 0);
-    std::mt19937 rng(782);
-    for (int r = -1; r < 15; ++r) {
-        std::shuffle(order.begin(), order.end(), rng);
-        for (auto job : order) {
-            int method = job / 2, team = job % 2 ? 4 : 1;
-            const auto start = Clock::now();
-            auto result = optimize(graphs, method, team);
-            const auto elapsed
-                = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - start)
-                      .count();
-            if (answers[method].empty())
-                answers[method] = result;
-            if (answers[method] != result)
-                throw std::logic_error("inconsistent results");
-            if (r >= 0)
-                std::cout << "run " << method << " " << team << " " << elapsed << "\n";
+    if (layer || pairOnly) {
+        if (layer) {
+            answers[Single] = optimize(graphs, Single, 4);
+            answers[Multi] = optimize(graphs, Multi, 4);
         }
+        answers[Small] = optimize(graphs, ScreenSigned, 4);
+    } else {
+        std::vector<int> order(compare ? 14 : 8);
+        std::iota(order.begin(), order.end(), 0);
+        std::mt19937 rng(782);
+        for (int r = -1; r < 15; ++r) {
+            std::shuffle(order.begin(), order.end(), rng);
+            for (auto job : order) {
+                int method = job / 2, team = job % 2 ? 4 : 1;
+                const auto start = Clock::now();
+                auto result = optimize(graphs, method, team);
+                const auto elapsed
+                    = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - start)
+                          .count();
+                if (answers[method].empty())
+                    answers[method] = result;
+                if (answers[method] != result)
+                    throw std::logic_error("inconsistent results");
+                if (r >= 0)
+                    std::cout << "run " << method << " " << team << " " << elapsed << "\n";
+            }
+        }
+        if (compare
+            && (answers[Forward] != answers[Small] || answers[ScreenWide] != answers[Small]
+                || answers[ScreenSigned] != answers[Small]))
+            throw std::logic_error("a screening or traversal change affected the solution");
+        if (answers[Wide] != answers[Small])
+            throw std::logic_error("expanded and signed pair minima disagree");
     }
-    if (compare
-        && (answers[Forward] != answers[Small] || answers[ScreenWide] != answers[Small]
-            || answers[ScreenSigned] != answers[Small]))
-        throw std::logic_error("a screening or traversal change affected the solution");
-    if (answers[Wide] != answers[Small])
-        throw std::logic_error("expanded and signed pair minima disagree");
     for (int mode : { Single, Multi, Small })
         for (const auto& row : answers[mode]) {
             std::cout << "plan " << mode << " " << row.cost << " " << row.sweeps << " "
