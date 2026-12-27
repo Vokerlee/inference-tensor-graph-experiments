@@ -16,17 +16,18 @@ are separate dependencies. The file does not bound peak memory.
 
 ## Reproduce from the experiments repository root
 
-Use the [tested setup](https://github.com/Vokerlee/tensor-inference-experiments/blob/fc18a22f13d54c0df08b9d6766e8e27e7d6242f5/.github/workflows/pavt-reader.yml)
+Use the [tested setup](https://github.com/Vokerlee/tensor-inference-experiments/blob/b2b8db65851443be487374f66ab9a098c702c385/.github/workflows/pavt-reader.yml)
 for the pinned model, OpenCV examples, CPU dependencies and engine.
 The workflow checks out the matching engine revision under `engine`.
 A recursive checkout supplies it under `deps/tensor-inference-engine`.
 With those inputs in `inputs/`, compile for the local x86 host:
 
 ```bash
-export OPENBLAS_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 cxx=(g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror)
 inc=-Ideps/tensor-inference-engine/include
 "${cxx[@]}" -ffp-contract=off -fopenmp "$inc" scripts/pbqp_quartet.cpp -o solve
+"${cxx[@]}" -ffp-contract=off -fopenmp "$inc" -fPIC -shared scripts/pbqp_quartet.cpp -o libquartet.so
 "${cxx[@]}" -fopenmp -fPIC -shared scripts/pbqp_recombine.cpp -o orders.so
 flags=(-DFULL_PACKET_TABLE)
 if grep -qw avx512_vnni /proc/cpuinfo; then flags+=(-DWIDE_KERNEL); fi
@@ -40,7 +41,7 @@ in the expected convention of the named decoder.
 
 ```bash
 python -B scripts/pbqp_preview.py fit --policy orders --model taef1 \
-    --solver ./solve --guide-library ./orders.so --inputs inputs \
+    --library ./libquartet.so --guide-library ./orders.so --inputs inputs \
     --file orders.bin --threads 4
 mkdir -p reader
 cp inputs/taesd.py reader/
@@ -49,12 +50,17 @@ python -B scripts/pbqp_preview.py preview --model taef1 --file orders.bin \
     --native-library ./packet.so --threads 4
 ```
 
+The example uses [concurrent order generation](../2026-12-27-pbqp-parallel/README.md).
+Replace `--library ./libquartet.so` with `--solver ./solve` to run the
+sequential executable route with extra diagnostics. Each route is
+checked against the other before running the native reader.
+
 The reader verifies the architecture hash against the repository
 manifest. It needs neither the fitting executable nor the guide.
 The native path expands weights and prepares the packed convolutions
 on first use. Removing `--native-library` selects a floating-point
 execution path with different activation arithmetic. For `switches`
-or `upgrades` keep `--solver` and omit `--guide-library`. For
+or `upgrades` use `--solver ./solve` instead of `--library` and omit `--guide-library`. For
 `mixed` use the shared quartet library built in the workflow.
 
 ## What was checked
