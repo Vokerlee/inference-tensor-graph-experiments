@@ -11,7 +11,7 @@ import torch
 
 class SelectCodes:
     def __init__(self, library, method="tree", threads=4):
-        self.method = ("enumerate", "conditional", "tree").index(method)
+        self.method = ("enumerate", "conditional", "tree", "ball").index(method)
         self.threads = threads
         self.choose = ctypes.CDLL(str(Path(library).resolve())).select_quartets
         self.choose.argtypes = [
@@ -24,8 +24,9 @@ class SelectCodes:
         self.choose.restype = ctypes.c_int
 
     def __call__(self, program, domain, steps, initial, upper, rhs, passes):
-        if domain != "block-hybrid" or passes != 1:
-            raise ValueError("the direct interface is for one mixed feedback pass")
+        expected = "block-ball" if self.method == 3 else "block-hybrid"
+        if domain != expected or passes != 1:
+            raise ValueError(f"the direct interface requires one {expected} pass")
         begin = time.perf_counter_ns()
         matrix = np.ascontiguousarray(upper, dtype=np.float64)
         target = np.ascontiguousarray(rhs, dtype=np.float64)
