@@ -1,0 +1,93 @@
+name: Compare panel lowering with full im2col for LLVM schedules
+on:
+    push:
+        branches: [ci/pavt-panels-*]
+    workflow_dispatch:
+        inputs:
+            artifact:
+                description: Replacement artifact ID from the same LLVM fork
+                required: false
+                type: string
+            digest:
+                description: SHA256 of the replacement ZIP
+                required: false
+                type: string
+            revision:
+                description: Expected LLVM commit of replacement build
+                required: false
+                type: string
+permissions:
+    contents: read
+    actions: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_registers.py
+                      /scripts/pbqp_trace.py
+                      /scripts/pbqp_repair.py
+                      /scripts/pbqp_decoder.py
+                      /scripts/pbqp_deploy.py
+                      /scripts/pbqp_panel.c
+                      /reports/statistics/2026-12-27-pbqp-sat/capture/manifest.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  repository: google/XNNPACK
+                  ref: 6323538cd8ac1e27dc3436eb1e4aa829ffe32525
+                  path: xnnpack
+                  persist-credentials: false
+                  sparse-checkout: |
+                      src/f32-gemm/gen
+                      src/xnnpack
+                      include
+            - name: Fetch the assertion-enabled backend
+              env:
+                  ARCHIVE: ${{ inputs.artifact || '17979707310' }}
+                  DIGEST: ${{ inputs.digest || 'cbd6beb5ddc4d3264ff44f3781043817683aeb2fa98918d6409947bc63535353' }}
+                  COMMIT: ${{ inputs.revision || '0335368ea552ca9ea1d76583956ace17c0d1b974' }}
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  [[ "$ARCHIVE" =~ ^[0-9]+$ && "$DIGEST" =~ ^[a-f0-9]{64}$ && "$COMMIT" =~ ^[a-f0-9]{40}$ ]]
+                  gh api "repos/Vokerlee/llvm-project-experiments/actions/artifacts/$ARCHIVE/zip" > tools.zip
+                  echo "$DIGEST  tools.zip" | sha256sum --check
+                  mkdir backend
+                  unzip -p tools.zip llvm-pavt-linux-x86_64.tar.gz | tar -xzC backend
+                  grep -Fx "$COMMIT" backend/revision.txt
+                  cat backend/config.txt backend/version.txt
+            - name: Run machine verification and time the selected objects
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  gh api -H 'Accept: application/vnd.github.raw+json' 'repos/google/pthreadpool/contents/include/pthreadpool.h?ref=29d52fac2d329118e0223a9348c5ca761bceda5e' > xnnpack/include/pthreadpool.h
+                  python -m pip install numpy==2.5.4 pillow==13.0.0
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu
+                  mkdir inputs
+                  for file in taesd.py taesd3_{encoder,decoder}.pth; do
+                      echo "$file"
+                      curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/madebyollin/taesd/contents/$file?ref=fdbae2df989db95761f482efb8977e1182fb68d2" > "inputs/$file"
+                  done
+                  for file in aloeL.jpg apple.jpg basketball1.png box.png building.jpg butterfly.jpg fruits.jpg graf1.png; do
+                      curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/opencv/opencv/contents/samples/data/$file?ref=49486f61fb25722cbcf586b7f4320921d46fb38e" > "inputs/$file"
+                  done
+                  python -B scripts/pbqp_deploy.py "$PWD/backend/bin/llc" inputs reports/statistics/2026-12-27-pbqp-sat/capture/manifest.json out --stream
+                  cp backend/{revision,config,version}.txt out/
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: pavt-panels
+                  path: out/
+                  retention-days: 7
