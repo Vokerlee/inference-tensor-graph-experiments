@@ -4,6 +4,15 @@
 
 [Fit a file and run the standalone reader](../2026-12-27-pbqp-reader/README.md)
 
+## Current conclusion
+
+The exact solver is faster than the original exact controls at
+identical file contents. Local search can be cheaper and produce
+better final images. Read the [third](../2026-12-27-pbqp-third/README.md)
+and [fourth](../2026-12-27-pbqp-domain/README.md) shards together.
+The sign of the image advantage changed across fits. The primary
+claim is about preparation cost at a fixed mathematical objective.
+
 ## Read this before adding cases
 
 Start with the decision and the evidence boundary. The reports below
@@ -13,6 +22,7 @@ of a deployed plan are separate claims.
 
 | Decision | Strongest evidence | Limitation |
 |---|---|---|
+| Does the image gain transfer? | [Fourth shard and two calibration sources](../2026-12-27-pbqp-domain/README.md) | No. Exact selection lost to two-position descent for both sources. Using generator crops helped each of the three methods on this test. |
 | Why optimize more than two decisions at once? | [Nine real counterexamples](../2026-12-27-pbqp-distance/README.md) | Pairwise descent matched 217 of 226 minima. In one TAEF1 row every better assignment changed eight of nine positions. |
 | Is a stronger local method sufficient? | [Two-site changes and eight refits](../2026-12-27-pbqp-challengers/README.md) | Pair moves recover much of the gain. Exact search improved MSE by another 3.65% on a reused shard. The interval over new calibration sets versus single moves includes zero. |
 | What do exact combinations buy on new images? | [Third shard](../2026-12-27-pbqp-third/README.md) | 6.37% lower MSE than nine-start descent on one TAEF1 fit. Larger per-position INT4 wins on error. Host and calibration can change the stored codes. |
