@@ -1,0 +1,607 @@
+{
+  "small_grid": {
+    "ordinary": 700,
+    "moves_3": 105,
+    "replies": 218,
+    "moves_4": 16
+  },
+  "boundaries": [
+    {
+      "K": 128,
+      "C": 48,
+      "replies": 1,
+      "program": {
+        "issues": 3,
+        "early_products": 16,
+        "port_bounds": [
+          5,
+          9,
+          1
+        ],
+        "native_split": [
+          5,
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "K": 128,
+      "C": 48,
+      "replies": 2,
+      "program": {
+        "issues": 3,
+        "early_products": 32,
+        "port_bounds": [
+          5,
+          9,
+          1
+        ],
+        "native_split": [
+          5,
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "K": 128,
+      "C": 48,
+      "replies": 3,
+      "program": {
+        "issues": 3,
+        "early_products": 48,
+        "port_bounds": [
+          5,
+          9,
+          1
+        ],
+        "native_split": [
+          5,
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "K": 128,
+      "C": 48,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 64,
+      "replies": 1,
+      "program": {
+        "issues": 3,
+        "early_products": 64,
+        "port_bounds": [
+          5,
+          9,
+          1
+        ],
+        "native_split": [
+          5,
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "K": 128,
+      "C": 64,
+      "replies": 2,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 64,
+      "replies": 3,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 64,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 96,
+      "replies": 1,
+      "program": {
+        "issues": 4,
+        "early_products": 64,
+        "port_bounds": [
+          6,
+          10,
+          2
+        ],
+        "native_split": null
+      }
+    },
+    {
+      "K": 128,
+      "C": 96,
+      "replies": 2,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 96,
+      "replies": 3,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 96,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 93,
+      "replies": 1,
+      "program": {
+        "issues": 4,
+        "early_products": 46,
+        "port_bounds": [
+          6,
+          10,
+          2
+        ],
+        "native_split": null
+      }
+    },
+    {
+      "K": 128,
+      "C": 93,
+      "replies": 2,
+      "program": {
+        "issues": 4,
+        "early_products": 92,
+        "port_bounds": [
+          7,
+          10,
+          2
+        ],
+        "native_split": null
+      }
+    },
+    {
+      "K": 128,
+      "C": 93,
+      "replies": 3,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 93,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 94,
+      "replies": 1,
+      "program": {
+        "issues": 4,
+        "early_products": 52,
+        "port_bounds": [
+          6,
+          10,
+          2
+        ],
+        "native_split": null
+      }
+    },
+    {
+      "K": 128,
+      "C": 94,
+      "replies": 2,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 94,
+      "replies": 3,
+      "program": null
+    },
+    {
+      "K": 128,
+      "C": 94,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 96,
+      "replies": 1,
+      "program": {
+        "issues": 3,
+        "early_products": 32,
+        "port_bounds": [
+          5,
+          9,
+          1
+        ],
+        "native_split": [
+          5,
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "K": 256,
+      "C": 96,
+      "replies": 2,
+      "program": {
+        "issues": 3,
+        "early_products": 64,
+        "port_bounds": [
+          5,
+          9,
+          1
+        ],
+        "native_split": [
+          5,
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "K": 256,
+      "C": 96,
+      "replies": 3,
+      "program": {
+        "issues": 3,
+        "early_products": 96,
+        "port_bounds": [
+          5,
+          9,
+          1
+        ],
+        "native_split": [
+          5,
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "K": 256,
+      "C": 96,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 128,
+      "replies": 1,
+      "program": {
+        "issues": 3,
+        "early_products": 128,
+        "port_bounds": [
+          5,
+          9,
+          1
+        ],
+        "native_split": [
+          5,
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "K": 256,
+      "C": 128,
+      "replies": 2,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 128,
+      "replies": 3,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 128,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 192,
+      "replies": 1,
+      "program": {
+        "issues": 4,
+        "early_products": 128,
+        "port_bounds": [
+          6,
+          10,
+          2
+        ],
+        "native_split": null
+      }
+    },
+    {
+      "K": 256,
+      "C": 192,
+      "replies": 2,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 192,
+      "replies": 3,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 192,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 186,
+      "replies": 1,
+      "program": {
+        "issues": 4,
+        "early_products": 92,
+        "port_bounds": [
+          6,
+          10,
+          2
+        ],
+        "native_split": null
+      }
+    },
+    {
+      "K": 256,
+      "C": 186,
+      "replies": 2,
+      "program": {
+        "issues": 4,
+        "early_products": 184,
+        "port_bounds": [
+          7,
+          10,
+          2
+        ],
+        "native_split": null
+      }
+    },
+    {
+      "K": 256,
+      "C": 186,
+      "replies": 3,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 186,
+      "replies": 4,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 187,
+      "replies": 1,
+      "program": {
+        "issues": 4,
+        "early_products": 98,
+        "port_bounds": [
+          6,
+          10,
+          2
+        ],
+        "native_split": null
+      }
+    },
+    {
+      "K": 256,
+      "C": 187,
+      "replies": 2,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 187,
+      "replies": 3,
+      "program": null
+    },
+    {
+      "K": 256,
+      "C": 187,
+      "replies": 4,
+      "program": null
+    }
+  ],
+  "wan": {
+    "sha256": "96e357676452d0a1615d0ebdf18d1b7e76b1a8553e4a1b6e68e9fbe525040b01",
+    "coverage": {
+      "calls": 100,
+      "dense_temporal": 90,
+      "output_planes": 180,
+      "paired_calls": 38,
+      "two_cache_and_pair": 19
+    },
+    "kernel_cin_cache_pairs_calls": [
+      [
+        "1x1x1",
+        512,
+        0,
+        0,
+        1
+      ],
+      [
+        "1x1x1",
+        512,
+        0,
+        2,
+        2
+      ],
+      [
+        "1x1x1",
+        1024,
+        0,
+        0,
+        1
+      ],
+      [
+        "1x1x1",
+        1024,
+        0,
+        2,
+        2
+      ],
+      [
+        "3x1x1",
+        1024,
+        0,
+        0,
+        1
+      ],
+      [
+        "3x1x1",
+        1024,
+        0,
+        1,
+        1
+      ],
+      [
+        "3x1x1",
+        1024,
+        2,
+        0,
+        1
+      ],
+      [
+        "3x1x1",
+        1024,
+        2,
+        1,
+        1
+      ],
+      [
+        "3x3x3",
+        48,
+        0,
+        0,
+        1
+      ],
+      [
+        "3x3x3",
+        48,
+        1,
+        0,
+        1
+      ],
+      [
+        "3x3x3",
+        48,
+        2,
+        0,
+        1
+      ],
+      [
+        "3x3x3",
+        256,
+        0,
+        0,
+        6
+      ],
+      [
+        "3x3x3",
+        256,
+        1,
+        2,
+        6
+      ],
+      [
+        "3x3x3",
+        256,
+        2,
+        2,
+        6
+      ],
+      [
+        "3x3x3",
+        512,
+        0,
+        0,
+        6
+      ],
+      [
+        "3x3x3",
+        512,
+        1,
+        2,
+        6
+      ],
+      [
+        "3x3x3",
+        512,
+        2,
+        2,
+        6
+      ],
+      [
+        "3x3x3",
+        1024,
+        0,
+        0,
+        17
+      ],
+      [
+        "3x3x3",
+        1024,
+        1,
+        0,
+        10
+      ],
+      [
+        "3x3x3",
+        1024,
+        1,
+        1,
+        6
+      ],
+      [
+        "3x3x3",
+        1024,
+        1,
+        2,
+        1
+      ],
+      [
+        "3x3x3",
+        1024,
+        2,
+        0,
+        10
+      ],
+      [
+        "3x3x3",
+        1024,
+        2,
+        1,
+        6
+      ],
+      [
+        "3x3x3",
+        1024,
+        2,
+        2,
+        1
+      ]
+    ],
+    "eligible_axes_width_q_calls": []
+  }
+}
