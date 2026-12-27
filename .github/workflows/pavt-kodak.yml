@@ -1,0 +1,55 @@
+name: Test matched PBQP activation volumes on Kodak
+on:
+    push:
+        branches: [ci/pavt-kodak-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_decoder.py
+                      /scripts/pbqp_anchor.py
+                      /scripts/pbqp_stages.py
+                      /scripts/pbqp_stage_costs.py
+                      /scripts/pbqp_kodak.py
+                      /reports/statistics/2026-12-27-pbqp-frontier/*-frontier.json
+                      /reports/statistics/2026-12-27-pbqp-anchor/*.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install numpy==2.5.4 pillow==13.0.0
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu
+                  mkdir inputs
+                  cd inputs
+                  for file in taesd.py taesd_{encoder,decoder}.pth taesdxl_{encoder,decoder}.pth; do
+                      curl -fsSL --retry 3 "https://raw.githubusercontent.com/madebyollin/taesd/fdbae2df989db95761f482efb8977e1182fb68d2/$file" -o "$file"
+                  done
+                  for file in aloeL.jpg apple.jpg basketball1.png box.png building.jpg butterfly.jpg fruits.jpg graf1.png; do
+                      curl -fsSL --retry 3 "https://raw.githubusercontent.com/opencv/opencv/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data/$file" -o "$file"
+                  done
+                  for i in $(seq -w 1 24); do
+                      curl -fsSL --retry 3 "https://r0k.us/graphics/kodak/kodak/kodim$i.png" -o "kodim$i.png"
+                  done
+                  mkdir ../out
+                  sha256sum kodim*.png > ../out/kodak.sha256
+                  lscpu > ../out/cpu.txt
+            - run: python -B scripts/pbqp_kodak.py inputs out reports/statistics
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-kodak
+                  path: out/
+                  retention-days: 7
