@@ -6,6 +6,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-27-pbqp-mobile](../../../statistics/2026-12-27-pbqp-mobile/README.md) | MobileNetV2 gains 1.095× over independent kernels at a quarter of the error budget. Keeping channels last reproduces all four joint plans. | reviewed |
 | P1 | application | [2026-12-27-pbqp-applications](../../../statistics/2026-12-27-pbqp-applications/README.md) | XNNPACK tile timing reverses by shape. Optimized layouts track a constant plan on two decoders. | reviewed |
 | P1 | application | [2026-12-27-pbqp-registers](../../../statistics/2026-12-27-pbqp-registers/README.md) | Exact witnesses for 20 rounds. Cross-clique moves hit 19 optima versus 17 natively. | reviewed |
 | P1 | application | [2026-12-27-pbqp-codegen](../../../statistics/2026-12-27-pbqp-codegen/README.md) | Native solver changes have mixed effects. A schedule change removes nine hot spill and reload sites in a triggered case. | reviewed |
