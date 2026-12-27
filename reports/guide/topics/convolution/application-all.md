@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-27-dense-operands](../../../statistics/2026-12-27-dense-operands/README.md) | Even trained-weight specialization lacks independent directions for a cheaper minimal dense transform. | reviewed |
 | P1 | application | [2026-12-27-paired-spatial](../../../statistics/2026-12-27-paired-spatial/README.md) | A fixed signed row removes carry state on five filter banks. The eight-tick path requires independent ports. | reviewed |
 | P1 | application | [2026-12-27-winograd-carry](../../../statistics/2026-12-27-winograd-carry/README.md) | Four shared bits recover the trained integer response. Odd reduction ties and direct convolution can select better precision. | reviewed |
 | P1 | application | [2026-12-24-folded-volume](../../../statistics/2026-12-24-folded-volume/README.md) | On 32 retained tiles 1810 of 2048 positions fit one issue. Two temporary banks sustain even the all-short stream. | reviewed |
