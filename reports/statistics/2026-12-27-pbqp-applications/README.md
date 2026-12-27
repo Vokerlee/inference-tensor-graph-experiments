@@ -16,6 +16,16 @@ For deployment start with [eight unlabeled inputs](../2026-12-27-pbqp-prospectiv
 The selected file beat a photo-calibrated baseline on 120 new images,
 but the added exact candidates were not needed for this decision.
 
+## Recheck the headline results
+
+From the experiment repository root, run
+`python3 -B scripts/pbqp_check_results.py` with Python 3.10 or later.
+This [independent summary](../../../scripts/pbqp_check_results.py) reads
+only the archived JSON. It recomputes the channel counts, paired timings,
+codebook comparisons and deployment choice without packages or model
+downloads. It checks consistency of the records. Use the individual
+reports below for instructions to repeat enumeration, fitting and inference.
+
 ## Read this before adding cases
 
 Start with the decision and the evidence boundary. The reports below

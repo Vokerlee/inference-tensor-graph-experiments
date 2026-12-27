@@ -1,0 +1,31 @@
+name: Check archived PBQP results without model downloads
+on:
+    push:
+        branches: [ci/pavt-verify-records-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    records:
+        runs-on: ubuntu-24.04
+        name: Recompute the figures from archived decoder records
+        timeout-minutes: 4
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_check_results.py
+                      /reports/statistics/2026-12-27-pbqp-census/
+                      /reports/statistics/2026-12-27-pbqp-distance/
+                      /reports/statistics/2026-12-27-pbqp-repeated/
+                      /reports/statistics/2026-12-27-pbqp-reductions/
+                      /reports/statistics/2026-12-27-pbqp-stability/
+                      /reports/statistics/2026-12-27-pbqp-confirmation/
+                      /reports/statistics/2026-12-27-pbqp-prospective/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B scripts/pbqp_check_results.py
