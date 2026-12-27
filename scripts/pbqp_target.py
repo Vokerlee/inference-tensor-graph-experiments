@@ -76,10 +76,29 @@ def centered_fit(program, layer, dense, current, delta, pos, domain, sweeps, sol
     return bank, report, data
 
 
+def post_fit(program, layer, dense, current, delta, pos, domain, sweeps, solver):
+    """Fit codes first and only then subtract their measured output bias."""
+    bank, report, data = fit(program, layer, dense, current, delta, pos, domain, sweeps, solver)
+    if layer.bias is not None:
+        x = activation(current, pos != 0)
+        target = F.conv2d(dense.double(), layer.weight.double(), padding=1)
+        if pos == 4:
+            target -= delta
+        error = target-F.conv2d(x.double(), bank.double(), padding=1)
+        before = float(error.square().mean())
+        old = layer.bias.clone()
+        layer.bias.copy_(old.double()+error.mean(dim=(0, 2, 3)))
+        actual = (layer.bias.double()-old.double())[None, :, None, None]
+        after = float((error-actual).square().mean())
+        assert after <= before+1e-10
+        report.update(before_offset=before, after_offset=after)
+    return bank, report, data
+
+
 class Policy:
-    def __init__(self, correct_skip, eliminate_bias):
+    def __init__(self, correct_skip, eliminate_bias=False, *, objective=None):
         self.correct = correct_skip
-        self.fit = centered_fit if eliminate_bias else fit
+        self.fit = objective or (centered_fit if eliminate_bias else fit)
         self.biases = []
 
     def __call__(self, program, layer, dense, current, delta, pos, *args):
@@ -105,7 +124,7 @@ class Policy:
 
 
 @torch.inference_mode()
-def main(models, root, images, dest, name):
+def main(models, root, images, dest, name, suite="target"):
     known = json.loads((root/"2026-12-27-pbqp-sat/capture/manifest.json").read_text())
     for path in models.iterdir():
         if path.is_file():
@@ -121,13 +140,20 @@ def main(models, root, images, dest, name):
     z = net.encoder(inputs(models, CALIBRATION))
     factory = native_reader(configure("packet"))
     plans = {}
+    if suite == "target":
+        recipes = (("local", False, fit, 6), ("skip", True, fit, 6),
+                   ("center", True, centered_fit, 6))
+    elif suite == "bias":
+        recipes = (("offset", True, post_fit, 0), ("post", True, post_fit, 6),
+                   ("center", True, centered_fit, 6))
+    else:
+        raise ValueError(suite)
     for domain in ("dense", "sparse", "hybrid"):
-        for key, skip, center in (("local", False, False), ("skip", True, False),
-                                  ("center", True, True)):
+        for key, skip, objective, sweeps in recipes:
             tag = f"{domain}_{key}"
-            policy = Policy(skip, center)
+            policy = Policy(skip, objective=objective)
             start = time.perf_counter()
-            packets, rows, expected = calibrate(net, z, taesd.Block, domain, 6, policy)
+            packets, rows, expected = calibrate(net, z, taesd.Block, domain, sweeps, policy)
             path = dest/(tag+".bin")
             policy.write(path, name, domain, net.decoder, taesd.Block, packets)
             assert path.stat().st_size == SIZE
@@ -147,4 +173,4 @@ def main(models, root, images, dest, name):
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:5]), sys.argv[5])
+    main(*map(Path, sys.argv[1:5]), *sys.argv[5:])
