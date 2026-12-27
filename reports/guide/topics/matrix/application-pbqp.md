@@ -31,4 +31,5 @@
 | P1 | application | [2026-12-27-pbqp-alphabet](../../../statistics/2026-12-27-pbqp-alphabet/README.md) | Mixed reduced generated-image MSE by 9.90% against 3,750 two-slot labels. A magnitude budget matched it. | reviewed |
 | P1 | application | [2026-12-27-pbqp-batching](../../../statistics/2026-12-27-pbqp-batching/README.md) | Across two decoder and CPU pairs, export accelerated 1.09–1.45× at four threads and identical file bytes. | reviewed |
 | P1 | application | [2026-12-27-pbqp-taps](../../../statistics/2026-12-27-pbqp-taps/README.md) | On 96 unused generated outputs, joint switches reduced MSE 5.92% against the best fixed code and 2.42% against independent switches. | reviewed |
+| P1 | application | [2026-12-27-pbqp-metadata](../../../statistics/2026-12-27-pbqp-metadata/README.md) | Joint allocation at the same file length cut published-image MSE 8.36% over unary ranking on 82 additional FLUX inputs. | reviewed |
 | P1 | application | [2026-12-27-pbqp-runtime](../../../statistics/2026-12-27-pbqp-runtime/README.md) | Wide byte dot products beat FP32 on two hosts. Prepacked oneDNN wins on latency and output fidelity at higher filter storage. | reviewed |
