@@ -12,7 +12,7 @@ from pbqp_quartet_codec import decode
 
 
 DOMAINS = ("dense", "sparse", "hybrid")
-FILE_TAGS = DOMAINS+("pair12", "ball", "adaptive", "budget", "int4")
+FILE_TAGS = DOMAINS+("pair12", "ball", "adaptive", "budget", "int4", "tap4")
 MODELS = ("taesd3", "taef1")
 MAGIC = b"PBQPD001"
 HEADER = struct.Struct("<8sBBI18x32s")
@@ -21,6 +21,8 @@ SIZE = HEADER.size + 33*FILTER + (16+3)*64*9*2 + (31*64+3)*4
 
 
 def filter_bytes(domain):
+    if domain == 'tap4':
+        return 64*9*2+64*576//2
     return 64*2+64*576//2 if domain == "int4" else FILTER
 
 

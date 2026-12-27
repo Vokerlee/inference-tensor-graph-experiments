@@ -8,11 +8,14 @@ import torch
 from pbqp_codecs import grouped, kernels
 from pbqp_correlations import correlated
 from pbqp_feedback import causal
+from pbqp_lattice import aligned
 from pbqp_quartet import fit
 
 
 def initialize(weight, domain):
     """Same step candidates as dense three-bit codes, shared across the row."""
+    if domain == "tap4":
+        return aligned(weight, domain, 63)
     assert domain == "int4"
     source = grouped(weight)
     peak = source.abs().amax(dim=(1, 2, 3), keepdim=True)
@@ -30,21 +33,24 @@ def initialize(weight, domain):
     return chosen.int(), scale.half().repeat(1, 9, 1, 1)
 
 
-def pack(code, scale):
+def pack(code, scale, *, per_tap=False):
     steps = scale.numpy().reshape(64, 9)
-    assert np.all(steps == steps[:, :1])
+    if not per_tap:
+        assert np.all(steps == steps[:, :1])
+        steps = steps[:, 0]
     q = code.numpy().reshape(-1, 2)
     assert np.all((-8 <= q) & (q <= 7))
     data = (q[:, 0]+8) | ((q[:, 1]+8) << 4)
-    return steps[:, 0].astype("<f2").tobytes()+data.astype(np.uint8).tobytes()
+    return steps.astype("<f2").tobytes()+data.astype(np.uint8).tobytes()
 
 
-def unpack(data):
-    if len(data) != 18560:
+def unpack(data, *, per_tap=False):
+    count = 576 if per_tap else 64
+    if len(data) != 18432+2*count:
         raise ValueError("invalid INT4 length")
-    scale = np.frombuffer(data, "<f2", count=64).astype(np.float32)
-    raw = np.frombuffer(data, np.uint8, offset=128)
-    q = np.stack((raw & 15, raw >> 4), axis=1).reshape(64, 576).astype(np.int16)-8
+    scale = np.frombuffer(data, "<f2", count=count).astype(np.float32)
+    raw = np.frombuffer(data, np.uint8, offset=count*2)
+    q = np.stack((raw & 15, raw >> 4), axis=1).reshape(count, -1).astype(np.int16)-8
     return kernels(torch.from_numpy(q*scale[:, None]))
 
 

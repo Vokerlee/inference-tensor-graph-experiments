@@ -1,4 +1,4 @@
-"""Read only selected columns of the first public FLUX.1-schnell shard."""
+"""Read only selected columns of the pinned public FLUX.1-schnell shard."""
 
 import hashlib
 from io import BytesIO
@@ -19,14 +19,18 @@ SIZE = 671354572
 COLUMNS = ["id", "latent", "image"]
 
 
-def fetch(partial, start, end):
+SECOND_URL = URL.replace("00000.parquet", "00001.parquet")
+SECOND_SIZE = 671998453
+
+
+def fetch(partial, start, end, url, size):
     """Write a bounded byte range into a sparse temporary file."""
-    assert 0 <= start < end <= SIZE and end-start <= 128*1024**2
+    assert 0 <= start < end <= size and end-start <= 128*1024**2
     # Redirect responses can be larger than a tiny metadata column.
     # Limit the transfer and verify the final body length separately.
     data = subprocess.check_output([
         "curl", "-fsSL", "--retry", "3", "--max-time", "75",
-        "--range", f"{start}-{end-1}", "--max-filesize", str(max(16384, end-start)), URL,
+        "--range", f"{start}-{end-1}", "--max-filesize", str(max(16384, end-start)), url,
     ], timeout=240)
     assert len(data) == end-start
     with partial.open("r+b") as stream:
@@ -35,11 +39,12 @@ def fetch(partial, start, end):
     return dict(start=start, end=end, sha256=hashlib.sha256(data).hexdigest())
 
 
-def subset():
+def subset(*, second=False):
+    url, size = (SECOND_URL, SECOND_SIZE) if second else (URL, SIZE)
     with TemporaryDirectory() as tmp:
         path = Path(tmp)/"selected.parquet"
         path.write_bytes(b"PAR1")
-        spans = [fetch(path, SIZE-65536, SIZE)]
+        spans = [fetch(path, size-65536, size, url, size)]
         with ParquetFile(path) as reader:
             meta = reader.metadata
             for index in range(meta.num_row_groups):
@@ -49,12 +54,12 @@ def subset():
                     if entry.path_in_schema.split(".")[0] not in COLUMNS:
                         continue
                     offset = entry.dictionary_page_offset or entry.data_page_offset
-                    spans.append(fetch(path, offset, offset+entry.total_compressed_size))
+                    spans.append(fetch(path, offset, offset+entry.total_compressed_size, url, size))
                     assert sum(row["end"]-row["start"] for row in spans) < 160*1024**2
         with ParquetFile(path) as reader:
             table = reader.read(columns=COLUMNS)
     assert table.num_rows >= 72
-    return table, dict(ranges=spans, revision=REVISION, rows=table.num_rows, url=URL)
+    return table, dict(ranges=spans, revision=REVISION, rows=table.num_rows, url=url)
 
 
 def pair(table, i):

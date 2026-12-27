@@ -33,15 +33,18 @@ def alternatives():
     yield "int4", "int4", fit_dense
 
 
-def fit_files(net, arch, z, dest, name):
+def fit_files(net, arch, z, dest, name, *, tap4=False):
     records = {}
-    for key, domain, method in alternatives():
+    methods = list(alternatives())
+    if tap4:
+        methods.append(("tap4", "tap4", fit_dense))
+    for key, domain, method in methods:
         begin = time.perf_counter()
         data, rows, expected = calibrate(net, z, arch.Block, domain, 1, method)
         path = dest/(key+".bin")
         write_packet(path, name, domain, net.decoder, arch.Block, data)
         size = path.stat().st_size
-        assert size == file_bytes(domain) == (642380 if domain == "int4" else 524108)
+        assert size == file_bytes(domain) == {"int4":642380, "tap4":676172}.get(domain, 524108)
         assert torch.equal(load_packet(path, arch, name)(z), expected)
         records[key] = dict(file_hash=hashlib.sha256(path.read_bytes()).hexdigest(),
                             seconds=time.perf_counter()-begin, bytes=size, layers=rows)

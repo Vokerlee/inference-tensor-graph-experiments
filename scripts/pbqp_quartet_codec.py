@@ -9,7 +9,7 @@ import torch
 from pbqp_codecs import grouped, kernels
 
 
-LIMIT = {"dense":4, "hybrid":7, "sparse":7, "pair12":12, "ball":8}
+LIMIT = {"dense":4, "hybrid":7, "sparse":7, "pair12":12, "ball":8, "tap4":8}
 
 
 @lru_cache(maxsize=5)
@@ -42,6 +42,9 @@ def alphabet(domain):
 
 
 def encode(code, scale, domain):
+    if domain == "tap4":
+        from pbqp_int4 import pack
+        return pack(code, scale, per_tap=True)
     if domain == "int4":
         from pbqp_int4 import pack
         return pack(code, scale)
@@ -56,6 +59,9 @@ def encode(code, scale, domain):
 
 
 def decode(data, domain):
+    if domain == "tap4":
+        from pbqp_int4 import unpack
+        return unpack(data, per_tap=True)
     if domain == "int4":
         from pbqp_int4 import unpack
         return unpack(data)
@@ -86,6 +92,8 @@ def decode(data, domain):
 
 def nearest(w, step, domain):
     raw = (w/step).round()
+    if domain == "tap4":
+        return raw.clamp(-8, 7)
     if domain == "dense":
         return raw.clamp(-4, 3)
     if domain == "ball":
