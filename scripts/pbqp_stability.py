@@ -45,21 +45,31 @@ def draws(root):
         yield {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
-def crossed_interval(errors):
+def rotations():
+    from pbqp_recombine import fit
+    from pbqp_squares import embed, guided
+
+    def plan(codes, steps, gram, cross, tables, probe):
+        return guided(tables, embed(codes, steps, gram, cross, tables), 4)
+
+    yield "ball", "ball", partial(fit_layer, "block", statistics=correlated)
+    for key in ("intact", "descent", "exact"):
+        yield key, "ball", partial(fit, key, probes=[], planner=plan)
+
+
+def crossed_interval(errors, keys):
     """Resample files and examples separately. Every comparison stays paired."""
     a = np.asarray(errors, dtype=np.float64)
-    assert a.shape == (8, 7, 32)
+    assert a.shape == (8, len(keys), 32)
     rng = np.random.default_rng(4171)
     files = rng.integers(8, size=(10000, 8))
     examples = rng.integers(32, size=(10000, 32))
     values = []
-    for case in range(7):
+    for case in range(len(keys)):
         x = a[:, case, :]
         values.append(x[files[:, :, None], examples[:, None, :]].mean(axis=(1, 2)))
     result = {}
-    for i, (key, _, _) in enumerate(alternatives()):
-        if key == "joint":
-            continue
+    for i, key in enumerate(keys[:-1]):
         per_file = 1-a[:, -1].mean(1)/a[:, i].mean(1)
         result[key] = dict(gain=float(1-a[:, -1].mean()/a[:, i].mean()),
                            by_fit=per_file.tolist(),
@@ -69,7 +79,9 @@ def crossed_interval(errors):
 
 
 @torch.inference_mode()
-def main(models, train, dest):
+def main(models, train, dest, mode="switches"):
+    policies = {"switches": alternatives, "orders": rotations}[mode]
+    keys = [key for key, _, _ in policies()]
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -89,7 +101,7 @@ def main(models, train, dest):
     for group in draws(train):
         z = net.encoder(inputs(train, " ".join(group)))
         trial = {}
-        for key, domain, method in alternatives():
+        for key, domain, method in policies():
             start = time.perf_counter()
             data, rows, expected = calibrate(net, z, arch.Block, domain, 1, method)
             path = dest/"scratch.bin"
@@ -103,14 +115,17 @@ def main(models, train, dest):
                               seconds=time.perf_counter()-start)
             if domain == "adaptive":
                 trial[key]["layer_losses"] = [r["costs"] for r in rows]
+            elif mode == "orders" and key != "ball":
+                trial[key]["layer_losses"] = [dict(local=r["local"], actual=r["actual"],
+                                                    strict=r["strict_vs_descent"]) for r in rows]
             path.unlink()
             print(len(records), key, np.mean(scores), trial[key]["seconds"], flush=True)
         records.append(dict(calibration=group, scores=trial))
         errors.append([row["errors"] for row in trial.values()])
     assert len({h for r in records for h in r["calibration"].values()}) == 64
-    report = dict(inputs=info, records=records, changes=crossed_interval(errors))
+    report = dict(inputs=info, records=records, changes=crossed_interval(errors, keys))
     (dest/"stability.json").write_text(json.dumps(report, allow_nan=False)+"\n")
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:4]))
+    main(*map(Path, sys.argv[1:4]), *sys.argv[4:])
