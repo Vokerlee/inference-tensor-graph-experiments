@@ -11,6 +11,7 @@ of a deployed plan are separate claims.
 
 | Decision | Strongest evidence | Limitation |
 |---|---|---|
+| Can a complete weight file fit in 512 KiB? | [Standalone decoder](../2026-12-27-pbqp-packet/README.md) | 524,108 bytes with lower source error than both same-size formats on two models. The runtime requires additional memory. |
 | Which four-weight representation to store? | [Fixed 12-bit comparison](../2026-12-27-pbqp-quartet/README.md) | Lower deviation from floating-point decoders at equal bytes. Not a general gain over dense four-bit weights. |
 | Which search work can be removed? | [Conditional integer updates](../2026-12-27-pbqp-prefix/README.md) and [storage profiles](../2026-12-27-pbqp-profiles/README.md) | One method preserves a local minimum. The other solves a fitted integer problem exactly. Neither result times inference. |
 | Which choices matter for the final output? | [Fixed-family and independent controls](../2026-12-27-pbqp-coupling/README.md) and [activation replay](../2026-12-27-pbqp-uniform/README.md) | Single sweeps can fail. The additive activation predictor beat the fitted joint objective at a matched volume. |
@@ -22,6 +23,7 @@ of a deployed plan are separate claims.
 Start with the matched code comparison. Trace backward to distinguish
 a choice of positions from a joint choice of positions and integers.
 
+- [Complete file](../2026-12-27-pbqp-packet/README.md) — a fresh reader, all 35 convolutions, file bytes and both image error references.
 - [Mixed 12-bit codes](../2026-12-27-pbqp-quartet/README.md) — joint integer positions and values on two test decoders.
 - [Conditional timing and arithmetic](../2026-12-27-pbqp-prefix/README.md) — matched parallel search and cross-run drift.
 - [Which choices matter?](../2026-12-27-pbqp-coupling/README.md) — fixed families, independent updates and a one-sweep failure.
