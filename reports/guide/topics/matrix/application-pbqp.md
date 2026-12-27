@@ -28,4 +28,5 @@
 | P1 | application | [2026-12-27-pbqp-generated](../../../statistics/2026-12-27-pbqp-generated/README.md) | Mixed group feedback lowered image error by 41.2% and 14.8% against equal-length dense and two-slot feedback on 64 generated outputs. | reviewed |
 | P1 | application | [2026-12-27-pbqp-direct](../../../statistics/2026-12-27-pbqp-direct/README.md) | Whole export gained 1.018–1.027× versus enumeration. A new process reproduced all pixels without original weights. | reviewed |
 | P1 | application | [2026-12-27-pbqp-moments](../../../statistics/2026-12-27-pbqp-moments/README.md) | Thirteen relative products plus corrected borders yielded identical files at 1.20–1.46× export speed. | reviewed |
+| P1 | application | [2026-12-27-pbqp-alphabet](../../../statistics/2026-12-27-pbqp-alphabet/README.md) | Mixed reduced generated-image MSE by 9.90% against 3,750 two-slot labels. A magnitude budget matched it. | reviewed |
 | P1 | application | [2026-12-27-pbqp-runtime](../../../statistics/2026-12-27-pbqp-runtime/README.md) | Wide byte dot products beat FP32 on two hosts. Prepacked oneDNN wins on latency and output fidelity at higher filter storage. | reviewed |

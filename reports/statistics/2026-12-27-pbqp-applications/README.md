@@ -29,6 +29,7 @@ a choice of positions from a joint choice of positions and integers.
 
 - [Complete file](../2026-12-27-pbqp-packet/README.md) — a fresh reader, all 35 convolutions, file bytes and both image error references.
 - [Native photographs](../2026-12-27-pbqp-native-size/README.md) — a second corpus, fixed packets at two sizes and a large individual loss.
+- [Alphabet controls](../2026-12-27-pbqp-alphabet/README.md) — a wider two-slot code closes part of the gap. A shared magnitude budget is competitive with the mixed code.
 - [Generated outputs](../2026-12-27-pbqp-generated/README.md) — 64 FLUX.1-schnell latents without calibration on generated images.
 - [Graph construction](../2026-12-27-pbqp-moments/README.md) — 13 displacement products with border corrections shorten whole-file preparation at identical output bytes.
 - [Complete export and reader](../2026-12-27-pbqp-direct/README.md) — a runnable command, identical file checks and a small overall gain despite faster code selection.
