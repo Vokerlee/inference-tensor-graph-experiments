@@ -1,0 +1,32 @@
+{
+  "dense_skip": {
+    "sha256": "34195ad146ffb3f19be03607e26eefabde8beaa8473e0e1ef72b9844edc8ff92",
+    "bytes": 524108,
+    "layers": 33
+  },
+  "dense_center": {
+    "sha256": "18dec61b5f0fcfd95fd14276635ae2042453e697de759bfc125fbb72090d6851",
+    "bytes": 524108,
+    "layers": 33
+  },
+  "sparse_skip": {
+    "sha256": "56f58a3ac347db465f9db2923c70a7bd80aec6a1ea5dbe014627c7f71c3183b3",
+    "bytes": 524108,
+    "layers": 33
+  },
+  "sparse_center": {
+    "sha256": "913c3494a946132e57a631a4cca11646031a0c73b000f01841d7cbfd1bc18627",
+    "bytes": 524108,
+    "layers": 33
+  },
+  "hybrid_skip": {
+    "sha256": "8da50790141e5f152643b6ff4b1f346c3ceff1576d601e8542428c15e2e810e8",
+    "bytes": 524108,
+    "layers": 33
+  },
+  "hybrid_center": {
+    "sha256": "54ba124ae1e5f386da348debba703b0af8b33c0e7f2acc861cb9ab031b3f75d0",
+    "bytes": 524108,
+    "layers": 33
+  }
+}
