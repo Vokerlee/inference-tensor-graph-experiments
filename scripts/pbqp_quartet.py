@@ -40,7 +40,8 @@ def search(program, domain, steps, initial, gram, cross, passes, workers=4):
     return code.view_as(initial), row
 
 
-def fit(program, layer, dense, current, skip_delta, pos, domain, passes, solver, initializer=initialize):
+def fit(program, layer, dense, current, skip_delta, pos, domain, passes, solver,
+        initializer=initialize, statistics=moments):
     started = time.perf_counter_ns()
     initial, steps = initializer(layer.weight, domain)
     code = initial
@@ -50,7 +51,7 @@ def fit(program, layer, dense, current, skip_delta, pos, domain, passes, solver,
         target = F.conv2d(dense.double(), layer.weight.double(), padding=1)
         if pos == 4:
             target -= skip_delta
-        gram, cross, energy = moments(x, target)
+        gram, cross, energy = statistics(x, target)
         gram = (gram+gram.T)*.5
         code, row = solver(program, domain, steps, initial, gram, cross, passes)
 

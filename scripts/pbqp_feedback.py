@@ -16,6 +16,7 @@ from pbqp_decoder import CALIBRATION, inputs
 from pbqp_expand import prepared, quality
 from pbqp_filter_runtime import configure
 from pbqp_lattice import aligned
+from pbqp_mask_flow import moments
 from pbqp_packet import SIZE, load_packet, write_packet
 from pbqp_packet_eval import calibrate
 from pbqp_quartet import fit
@@ -75,12 +76,13 @@ def causal(solver, original, mode, program, domain, scale, initial, gram, cross,
     return code, info
 
 
-def fit_layer(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver):
+def fit_layer(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver,
+              statistics=moments):
     if mode != "local":
         original = grouped(layer.weight).double().flatten(1).numpy()
         solver = partial(causal, solver, original, mode)
     return fit(program, layer, dense, current, skip, pos, domain, sweeps, solver,
-               initializer=partial(aligned, limit=63))
+               initializer=partial(aligned, limit=63), statistics=statistics)
 
 
 @torch.inference_mode()
