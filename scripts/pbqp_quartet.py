@@ -17,6 +17,7 @@ from pbqp_codecs import activation, kernels
 from pbqp_decoder import CALIBRATION, inputs
 from pbqp_joint import Compressed
 from pbqp_mask_flow import evaluate, moments
+from pbqp_quartet_quality import evaluate as evaluate_test
 from pbqp_quartet_codec import decode, encode, initialize
 
 
@@ -110,7 +111,7 @@ def make_plan(program, decoder, latent, block_type, domain, passes, dest):
 
 
 @torch.inference_mode()
-def main(program, models, root, images, dest):
+def main(program, models, root, images, dest, checkpoint='taesd3'):
     known = json.loads((root/"2026-12-27-pbqp-sat/capture/manifest.json").read_text())
     for path in models.iterdir():
         if path.is_file():
@@ -121,7 +122,8 @@ def main(program, models, root, images, dest):
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     dest.mkdir(exist_ok=True)
-    net = TAESD(str(models/"taesd3_encoder.pth"), str(models/"taesd3_decoder.pth")).eval()
+    assert checkpoint in ("taesd3", "taef1")
+    net = TAESD(str(models/f"{checkpoint}_encoder.pth"), str(models/f"{checkpoint}_decoder.pth")).eval()
     latent = net.encoder(inputs(models, CALIBRATION))
     networks = {}
     for domain in ("dense", "sparse", "hybrid", "wide"):
@@ -134,9 +136,14 @@ def main(program, models, root, images, dest):
             print(key, time.perf_counter()-start, flush=True)
             (dest/(key+".json")).write_text(json.dumps(rows)+"\n")
     files = sorted(images.glob("*.jpg"))
-    assert len(files) == 100
     ids = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
-    assert ids == json.loads((root/"2026-12-27-pbqp-uniform/manifest.json").read_text())
+    validation = json.loads((root/"2026-12-27-pbqp-uniform/manifest.json").read_text())
+    if images.name == "test":
+        assert len(files) == 200 and not set(ids.values()) & set(validation.values())
+        assert ids == json.loads((root/"2026-12-27-pbqp-prune/test/test.json").read_text())
+        evaluate_test(net, networks, images, dest, files)
+        return
+    assert len(files) == 100 and ids == validation
     evaluate(net, networks, images, dest, files)
     dense_mse = []
     for i in range(0, len(files), 4):
@@ -147,4 +154,4 @@ def main(program, models, root, images, dest):
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:]))
+    main(*map(Path, sys.argv[1:6]), *sys.argv[6:])
