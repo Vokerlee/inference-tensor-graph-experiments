@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-27-side-record](../../../statistics/2026-12-27-side-record/README.md) | All smaller normalized maps need at least 56 visits. A 21-state BF16 program uses 42. Separated weights escape with per-output decoding. | reviewed |
 | P1 | foundation | [2026-12-27-ordered-join](../../../statistics/2026-12-27-ordered-join/README.md) | The compiler meets an unrestricted read-mask bound on every feasible case. Two ordered projection panels verify bounded corrections. | reviewed |
 | P1 | foundation | [2026-12-24-result-credit-information](../../../statistics/2026-12-24-result-credit-information/README.md) | One result slot replaces future eligibility information on a constructed family. A causal stop rule suffices with unrestricted storage. | reviewed |
 | P1 | foundation | [2026-12-20-graph-deadline-screen](../../../statistics/2026-12-20-graph-deadline-screen/README.md) | Rules out 52 of 56 infeasible schedules in a fork fixture. Four misses require a joint operand check. | reviewed |
