@@ -1,0 +1,90 @@
+{
+  "grid_and_converse": {
+    "words": 34302,
+    "profiles": 445,
+    "nonnegative_top_bit_set": 95,
+    "normalized_lower": 175,
+    "minimum_upper_offsets": 6,
+    "small_normalized_maps": 216,
+    "masks_checked": 55296,
+    "masks_not_rejected": 15302,
+    "minimum_hit_size": {
+      "1": 196,
+      "2": 20
+    }
+  },
+  "dense_42": {
+    "states": 21,
+    "max_operand": 65,
+    "max_correction": 4
+  },
+  "dense_56": {
+    "states": 15,
+    "max_operand": 64,
+    "max_correction": 4
+  },
+  "separate_max": 15,
+  "panels": {
+    "tight": {
+      "entries": 4096,
+      "mismatches": 0,
+      "changed_without_correction": 3868,
+      "old_lanes_per_reply": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "peak_late_issues": 1
+    },
+    "wide": {
+      "entries": 4096,
+      "mismatches": 0,
+      "changed_without_correction": 2338,
+      "old_lanes_per_reply": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        0,
+        0
+      ],
+      "peak_late_issues": 2
+    },
+    "separate": {
+      "entries": 4096,
+      "mismatches": 0,
+      "changed_without_correction": 935,
+      "old_lanes_per_reply": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "peak_late_issues": 1
+    }
+  },
+  "streaming_int4": {
+    "words": 33218,
+    "profiles": 29,
+    "side": [
+      -1,
+      0,
+      1
+    ],
+    "bounds": [
+      28672,
+      16384
+    ]
+  }
+}

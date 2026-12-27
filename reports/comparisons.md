@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [How much of the activation must remain](statistics/2026-12-27-side-record/README.md) | Fix five early products and limit the remaining lanes. Check the smaller-record exclusion and a separated-output escape on the actual BF16 grid. |
 | [Late branches and register reads](statistics/2026-12-27-ordered-join/README.md) | Constrain the available channels. Test a two-read program against arbitrary register masks and exact integer projections. |
 | [Early dynamic scale prediction](statistics/2026-12-26-mobile-scale/README.md) | Separate exact INT4 repair from the opportunity to issue early. Compare direct forecasts, scale preview, a serial producer and restricted weight refills. |
 | [Streaming accumulation](statistics/2026-12-25-activation-prefix-storage/README.md) | Preserve the late memory target and compare the whole producer trace with all feasible omission sets and groupings. Compare packed replies with recovery before transmission. |
