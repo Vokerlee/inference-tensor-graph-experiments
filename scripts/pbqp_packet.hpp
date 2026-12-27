@@ -1,11 +1,10 @@
 #pragma once
 #include "pbqp_frontier.hpp"
+#include <tensor_inference_engine/indexed_factors.hpp>
 
 // Four contiguous subsequences of a shared table of sorted option IDs.
-struct Packet {
-    std::array<std::uint16_t, 4> begin{}, extent{};
-    std::uint32_t volume = 0, states = 1;
-};
+using Packet = tensor_inference_engine::boxes::Packet;
+using Slice = tensor_inference_engine::boxes::Slice;
 
 struct Queue {
     std::array<std::uint16_t, 1544> ids{};
@@ -32,8 +31,9 @@ struct Queue {
             for (const auto& h : list) {
                 if (h.lower > upper)
                     break;
-                Packet p;
-                p.volume = b;
+                Packet p{};
+                p.states = 1;
+                p.tag = b;
                 for (unsigned i = 0; i < Groups; i++) {
                     p.begin[i] = starts[i][h.k[i]];
                     const auto threshold = upper - h.lower + g.unary[i][h.start[i]];
@@ -113,10 +113,6 @@ inline Plan decode(std::uint32_t m)
 {
     return {m & 511u, (m >> 9) & 511u, (m >> 18) & 511u, m >> 27};
 }
-
-struct Slice {
-    unsigned packet, first;
-};
 
 inline std::vector<Slice> split(const Queue& q, unsigned limit)
 {

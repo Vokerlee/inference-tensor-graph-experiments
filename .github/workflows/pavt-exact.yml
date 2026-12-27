@@ -30,7 +30,7 @@ jobs:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
               with:
                   repository: Vokerlee/tensor-inference-engine
-                  ref: f2b3a2dbf43ed5c16edc9140c6e5be383c648eeb
+                  ref: e1e687f9824b334d49bbfdef0a8b4153fde2f7fc
                   persist-credentials: false
                   path: engine
                   sparse-checkout: include
