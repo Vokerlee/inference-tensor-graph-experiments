@@ -1,9 +1,9 @@
-name: Check escape paths from pairwise minima in decoder PBQP
+name: Certify the least peak cost for escaping a pair solution
 # Fixed work per problem for controls. A separate bounded diagnostic
 # continues only on known misses to measure the minimum uphill cost.
 on:
     push:
-        branches: [ci/pavt-escape-*]
+        branches: [ci/pavt-escapepath-*]
     workflow_dispatch:
 permissions:
     contents: read
@@ -25,6 +25,8 @@ jobs:
                   sparse-checkout: |
                       /scripts/pbqp_census.py
                       /scripts/pbqp_escape.py
+                      /scripts/pbqp_barrier.py
+                      /scripts/pbqp_barrier.cpp
                       /reports/statistics/2026-12-27-pbqp-distance/
                       /reports/statistics/2026-12-27-pbqp-rotations/
                       /reports/statistics/2026-12-27-pbqp-squares/
@@ -35,8 +37,10 @@ jobs:
               run: |
                   python -m pip install numpy==2.5.4
                   python -B scripts/pbqp_escape.py reports/statistics out
+                  g++ -std=c++20 -Wall -Wextra -Werror -O3 scripts/pbqp_barrier.cpp -o barrier
+                  python -B scripts/pbqp_barrier.py reports/statistics out
             - uses: actions/upload-artifact@v4
               with:
-                  name: pavt-escape
+                  name: pavt-barrier
                   path: out/
                   retention-days: 7
