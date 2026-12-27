@@ -9,7 +9,7 @@ import time
 import numpy as np
 import torch
 
-from pbqp_correlations import correlated
+from pbqp_correlations import batched, correlated
 from pbqp_decoder import CALIBRATION, inputs
 from pbqp_direct import SelectCodes
 from pbqp_export_benchmark import summaries
@@ -26,9 +26,9 @@ def exact_cases():
         y = torch.randint(-8, 10, x.shape, generator=gen)
         for data in (x, x.flip(3), x.flip(2), torch.ones_like(x)):
             reference = moments(data, y.double())
-            alternative = correlated(data, y)
-            for a, b in zip(reference, alternative):
-                np.testing.assert_array_equal(a, b)
+            for method in (batched, correlated):
+                for a, b in zip(reference, method(data, y), strict=True):
+                    np.testing.assert_array_equal(a, b)
             checked += 1
     return checked
 

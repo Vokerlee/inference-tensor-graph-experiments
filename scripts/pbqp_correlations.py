@@ -67,3 +67,15 @@ def correlated(x, target, correct=True):
     assert len(shared) == 13
     gram = blocks.reshape(9*c, 9*c)
     return tuple((v/count).numpy() for v in (gram, rhs, energy))
+
+
+def batched(x, target):
+    """Materialize one NHWC patch tensor, including all images in the product."""
+    n, c, h, w = x.shape
+    count = n*h*w
+    image = x.permute(0, 2, 3, 1).double().contiguous()
+    padded = pad(image, (0, 0, 1, 1, 1, 1))
+    windows = padded.unfold(1, 3, 1).unfold(2, 3, 1)
+    matrix = windows.permute(0, 1, 2, 4, 5, 3).reshape(count, 9*c)
+    t = target.permute(0, 2, 3, 1).double().reshape(count, c).contiguous()
+    return tuple((v/count).numpy() for v in (matrix.T@matrix, t.T@matrix, t.square().sum(0)))
