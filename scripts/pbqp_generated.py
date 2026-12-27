@@ -93,7 +93,7 @@ def compare(table, transform, plans):
 
 
 @torch.inference_mode()
-def main(models, root, dest):
+def main(models, root, dest, controls=False):
     name = 'taef1'
     known = json.loads((root/"2026-12-27-pbqp-sat/capture/manifest.json").read_text())
     for path in models.iterdir():
@@ -114,7 +114,20 @@ def main(models, root, dest):
     z = net.encoder(inputs(models, CALIBRATION))
     recipes = {}
     # Freeze all compression choices before reading any generated pair.
-    for domain, mode, sweeps in TRIALS:
+    trials = TRIALS
+    if controls:
+        from pbqp_quartet_codec import alphabet, nearest
+        # Compare nearest-code initialization against explicit enumeration
+        # independently of the triangular conditional checks in fit_layer.
+        rng = torch.Generator().manual_seed(416)
+        for tag in ("ball", "pair12"):
+            options = torch.from_numpy(alphabet(tag)[0]).double()
+            x = torch.randn((64, 4), dtype=torch.float64, generator=rng)*5
+            z0 = nearest(x, torch.ones((64, 1), dtype=x.dtype), tag)
+            best = (x[:, None, :]-options).square().sum(dim=-1).amin(dim=1)
+            assert torch.allclose((x-z0).square().sum(dim=1), best)
+        trials = [(d, "block", 1) for d in ("dense", "sparse", "hybrid", "pair12", "ball")]
+    for domain, mode, sweeps in trials:
         key = domain+"_"+mode if sweeps else "hybrid_initial"
         method = partial(fit_layer, mode)
         data, rows, expected = calibrate(net, z, taesd.Block, domain, sweeps, method)
@@ -144,4 +157,6 @@ def main(models, root, dest):
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:4]))
+    if sys.argv[4:] not in ([], ["--controls"]):
+        raise SystemExit("expected inputs reports dest [--controls]")
+    main(*map(Path, sys.argv[1:4]), controls=bool(sys.argv[4:]))

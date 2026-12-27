@@ -44,6 +44,8 @@ enum class Domain {
     All,
     Tree,
     Count,
+    Pair12,
+    Ball,
 };
 
 // Exhaustive control: same factorization and prefix sums, all last-coordinate
@@ -107,7 +109,7 @@ struct Visits {
     unsigned leaves = 0;
 };
 
-template<bool Count, class Matrix>
+template<bool Count, int Dense = 3, int Wide = 7, int Budget = 4 * Wide, class Matrix>
 Op::Code bounded(const Matrix& upper, const Row& residual, double scale, int p, Visits& visits)
 {
     tensor_inference_engine::TriangularQuartet local{};
@@ -116,7 +118,7 @@ Op::Code bounded(const Matrix& upper, const Row& residual, double scale, int p, 
         for (int j = i; j < 4; ++j)
             local.upper[i][j] = scale * upper[p + i][p + j];
     }
-    const auto result = local.minimum<3, 7, Count>();
+    const auto result = local.minimum<Dense, Wide, Count, Budget>();
     if constexpr (Count) {
         visits.prefixes += result.prefixes;
         visits.leaves += result.leaves;
@@ -135,6 +137,10 @@ int feedback(const Matrix& upper, Row residual, const Steps& scales, Codes& x, D
         if (block == 1) {
             double ideal = residual[p] / (scale * upper[p][p]);
             code[0] = static_cast<int>(std::nearbyint(std::clamp(ideal, -4., 3.)));
+        } else if (domain == Domain::Ball) {
+            code = bounded<false, 8, 8, 8>(upper, residual, scale, p, visits);
+        } else if (domain == Domain::Pair12) {
+            code = bounded<false, 0, 12>(upper, residual, scale, p, visits);
         } else if (domain == Domain::Tree || domain == Domain::Count) {
             code = domain == Domain::Count ? bounded<true>(upper, residual, scale, p, visits)
                                            : bounded<false>(upper, residual, scale, p, visits);
@@ -270,7 +276,11 @@ int main(int argc, char** argv)
     if (triangular)
         mode = mode.substr(mode.find('-') + 1);
     Domain domain;
-    if (triangular && mode == "tree")
+    if (triangular && mode == "pair12")
+        domain = Domain::Pair12;
+    else if (triangular && mode == "ball")
+        domain = Domain::Ball;
+    else if (triangular && mode == "tree")
         domain = Domain::Tree;
     else if (triangular && mode == "count")
         domain = Domain::Count;
@@ -313,12 +323,13 @@ int main(int argc, char** argv)
                 !std::isfinite(gram[i][j]))
                 throw std::invalid_argument("invalid patch gram");
     }
+    const int limit = domain == Domain::Ball ? 8 : domain == Domain::Pair12 ? 12 : 7;
     for (int i = 0; i < N; ++i) {
         for (double s : scales[i])
             if (!(s > 0) || !std::isfinite(s))
                 throw std::invalid_argument("invalid step");
         for (int j = 0; j < K; ++j)
-            if (!std::isfinite(cross[i][j]) || codes[i][j] < -7 || codes[i][j] > 7)
+            if (!std::isfinite(cross[i][j]) || codes[i][j] < -limit || codes[i][j] > limit)
                 throw std::invalid_argument("invalid initial field or code");
     }
     std::vector<int> cpus(threads, -1);

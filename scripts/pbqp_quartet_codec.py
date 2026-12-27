@@ -9,26 +9,33 @@ import torch
 from pbqp_codecs import grouped, kernels
 
 
-@lru_cache(maxsize=3)
+LIMIT = {"dense":4, "hybrid":7, "sparse":7, "pair12":12, "ball":8}
+
+
+@lru_cache(maxsize=5)
 def alphabet(domain):
     rows = []
     if domain == "dense":
         rows.extend(product(range(-4, 4), repeat=4))
     if domain == "hybrid":
         rows.extend(product(range(-3, 4), repeat=4))
-    if domain in ("hybrid", "sparse"):
+    if domain == "ball":
+        rows.extend(v for v in product(range(-8, 9), repeat=4) if sum(map(abs, v)) <= 8)
+    if domain in ("hybrid", "sparse", "pair12"):
+        limit = LIMIT[domain]
         for i, j in combinations(range(4), 2):
-            for a, b in product(range(-7, 8), repeat=2):
+            for a, b in product(range(-limit, limit+1), repeat=2):
                 v = [0]*4
                 v[i], v[j] = a, b
                 rows.append(v)
     # Different supports can give the same code when a retained value
     # rounds to zero. Prefer the lowest index, including dense aliases.
-    assert len(rows) == {"dense": 4096, "hybrid": 3751, "sparse": 1350}[domain]
+    assert len(rows) == {"dense": 4096, "hybrid": 3751, "sparse": 1350,
+                         "pair12": 3750, "ball": 3649}[domain]
     table = np.array(rows, np.int16)
-    inverse = np.full((15,)*4, -1, np.int32)
+    inverse = np.full((2*LIMIT[domain]+1,)*4, -1, np.int32)
     for i, v in enumerate(rows):
-        key = tuple(a+7 for a in v)
+        key = tuple(a+LIMIT[domain] for a in v)
         if inverse[key] == -1:
             inverse[key] = i
     return table, inverse
@@ -36,9 +43,9 @@ def alphabet(domain):
 
 def encode(code, scale, domain):
     _, inverse = alphabet(domain)
-    assert int(code.abs().max()) <= 7
+    assert int(code.abs().max()) <= LIMIT[domain]
     z = code.numpy().reshape(-1, 4).T
-    index = inverse[tuple(z+7)]
+    index = inverse[tuple(z+LIMIT[domain])]
     assert np.all((0 <= index) & (index < 4096))
     p, q = index.reshape(-1, 2).T
     stream = np.stack((p, (p >> 8) | (q << 4), q >> 4), axis=1)
@@ -62,14 +69,24 @@ def nearest(w, step, domain):
     raw = (w/step).round()
     if domain == "dense":
         return raw.clamp(-4, 3)
-    wide = raw.clamp(-7, 7)
+    if domain == "ball":
+        # Adding one unit to a magnitude m decreases the error by
+        # 2*step*(abs(w)-(m+.5)*step). The gains in a column decrease.
+        # Greedily take up to eight largest positive gains per group.
+        magnitude = torch.zeros_like(raw)
+        for _ in range(8):
+            gain, position = (w.abs()-(magnitude+.5)*step).max(dim=-1, keepdim=True)
+            magnitude.scatter_add_(-1, position, (gain > 0).to(raw.dtype))
+        return magnitude*w.sign()
+    width = 12 if domain == "pair12" else 7
+    wide = raw.clamp(-width, width)
     if domain == "wide":
         return wide
     # Retain positions with greatest error reduction from zero.
     gain = wide*step*(2*w-wide*step)
     order = gain.argsort(dim=-1, descending=True, stable=True)
     sparse = wide.scatter(-1, order[..., 2:], 0)
-    if domain == "sparse":
+    if domain in ("sparse", "pair12"):
         return sparse
     dense = raw.clamp(-3, 3)
     diff = (dense*step-w).square()-(sparse*step-w).square()
@@ -79,12 +96,12 @@ def nearest(w, step, domain):
 def initialize(weight, domain):
     w = grouped(weight)
     peak = w.abs().amax(dim=(2, 3), keepdim=True)
-    # Same 32 FP16 candidates for every domain, including the 3- and
-    # 7-level peak scales. Minimize unweighted SSE inside each tap.
+    # Keep the original 32 candidates. For the twelve-level control
+    # extend the upper end by five levels to include its peak step.
     best = torch.full_like(peak, float("inf"))
     code = torch.zeros_like(w)
     scale = torch.zeros_like(peak)
-    for n in range(6, 38):
+    for n in range(6, 58 if domain == "pair12" else 38):
         step = (peak/(n/4)).half().clamp_min(2**-24).float()
         candidate = nearest(w, step, domain)
         error = (candidate*step-w).square().sum(dim=(2, 3), keepdim=True)
