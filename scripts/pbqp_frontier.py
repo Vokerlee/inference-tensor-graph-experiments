@@ -10,7 +10,7 @@ import numpy as np
 
 from pbqp_stage_costs import SCALE
 
-METHOD = ("separate", "shared", "descent")
+METHOD = ("separate", "shared", "descent", "screened", "unrefined")
 
 
 def site_model(record):
@@ -65,9 +65,14 @@ def run(program, record):
                                           **verify(entry[:5], b, q))
             if mode == 1:
                 seeds[b] = verify(entry[5:], b, q)
-    assert len(timings) == 6 and all(len(r) == 9 for r in timings.values())
+    assert len(timings) == 10 and all(len(r) == 31 for r in timings.values())
     assert all(len(table) == 382 for table in tables.values()) and len(seeds) == 382
     optimum = tables["shared"]
+    for b in range(382):
+        assert tables["descent"][b]["cost"] == tables["screened"][b]["cost"]
+        for method in ("separate", "unrefined"):
+            for key in ("sites", "cost"):
+                assert tables[method][b][key] == optimum[b][key]
     controls = {}
     for b, (_, sites) in independent(q).items():
         controls[b] = dict(sites=sites, cost=int(q[np.ix_(sites, sites)].sum()))
@@ -82,9 +87,20 @@ def run(program, record):
              for label, rows in tables.items()}
     times = {key: dict(median_ns=median(map(sum, rows)), median_search_ns=median(x[2] for x in rows))
              for key, rows in timings.items()}
+    ratios = {}
+    for key in ("shared", "unrefined"):
+        for t in ("1", "4"):
+            for ref in ["separate"+t, "screened"+t, key+"1"]:
+                target = key+t
+                r = np.sum(timings[ref], axis=1)/np.sum(timings[target], axis=1)
+                samples = np.random.default_rng(814).choice(r, size=(5000, len(r)))
+                ratios[f"{ref}/{target}"] = [float(np.median(r)), *np.quantile(
+                    np.median(samples, axis=1), [.025, .975])]
     return dict(gaps=gaps, totals=total, times=times, exhaustive_ns=reference_ns,
+                paired_ratios=ratios,
                 paired_ns=timings, orders=orders, table=optimum, seeds=seeds,
-                independent=controls, descent=tables["descent"], separate=tables["separate"])
+                independent=controls, descent=tables["descent"], separate=tables["separate"],
+                screened=tables["screened"], unrefined=tables["unrefined"])
 
 
 def main(program, source, out):
