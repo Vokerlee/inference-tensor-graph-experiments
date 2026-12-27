@@ -49,6 +49,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Two-of-four masks](../2026-12-27-pbqp-prune/README.md) — explicit and signed graphs, test images and worker placement.
 
+[Residual branches](../2026-12-27-pbqp-mask-flow/README.md) — joint moves and correction across 30 convolutions.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).
