@@ -94,6 +94,23 @@ RGB PNG from each file on a ninth input. The three policies wrote
 different files. This checks usability, not their quality ordering.
 [Records](latents/cli.json) · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52163936510).
 
+## Select among already fitted files
+
+Use another eight raw latents for validation, disjoint from fitting
+and evaluation. The [file selection example](../2026-12-27-pbqp-prospective/README.md)
+checks this command against a separate process and evaluates the
+decision on 120 other inputs. For example, to choose between two files:
+
+```bash
+python -B scripts/pbqp_select_preview.py --model taef1 --inputs decoder \
+    --latents validation.npy --native-library ./packet.so --threads 4 \
+    pairs.bin orders.bin
+```
+
+The `picked` field identifies the file minimizing disagreement with the
+original FP32 decoder. A lower value need not imply better images on
+new inputs. Take only the chosen file to the preview step.
+
 ## What was checked
 
 The [test](../../../scripts/pbqp_cli_check.py) creates a latent by
