@@ -1,0 +1,47 @@
+name: Solve one activation budget with matched screened domains
+on:
+    push:
+        branches: [ci/pavt-single-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    host:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_PROC_BIND: "close"
+            OMP_PLACES: "threads"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_groups.py
+                      /scripts/pbqp_profiles.py
+                      /scripts/pbqp_profiles.hpp
+                      /scripts/pbqp_single.cpp
+                      /scripts/pbqp_single.py
+                      /requirements-pbqp-sat.txt
+                      /reports/statistics/2026-12-27-pbqp-groups/indexed/*.json
+                      /scripts/pbqp_groups.hpp
+                      /scripts/pbqp_suffix.hpp
+                      /reports/statistics/2026-12-27-pbqp-sat/capture/*.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install numpy==2.5.4 typing-extensions==4.16.0 -r requirements-pbqp-sat.txt
+                  g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp scripts/pbqp_single.cpp -o timing
+                  python -B scripts/pbqp_single.py ./timing reports/statistics out
+                  lscpu > out/cpu.txt
+                  g++ --version > out/compiler.txt
+                  python -m pip freeze > out/environment.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-single
+                  path: out/
+                  retention-days: 7
