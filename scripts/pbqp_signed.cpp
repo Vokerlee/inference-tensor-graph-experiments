@@ -14,6 +14,7 @@
 #include <random>
 #include <sched.h>
 #include <stdexcept>
+#include <string>
 #include <tuple>
 #include <vector>
 
@@ -52,6 +53,7 @@ struct Graph {
     std::array<Plan, 3> seeds { };
     std::vector<Pair::Edge> edges;
     std::vector<Square> expanded;
+    std::vector<Cost> width = std::vector<Cost>(N * N);
 
     Graph()
         : edges(N * N)
@@ -71,6 +73,8 @@ struct Graph {
                 for (int a = 0; a < 3; ++a)
                     for (int b = 0; b < 3; ++b) {
                         auto v = number();
+                        auto& bound = width[i * N + j];
+                        bound = std::max(bound, 4 * (v < 0 ? -v : v));
                         edges[i * N + j][a][b] = edges[j * N + i][b][a] = v;
                     }
                 for (int a = 0; a < Labels; ++a)
@@ -168,22 +172,53 @@ struct State {
         return u;
     }
 
-    template <bool Compact> Move bestPair() const
+    template <bool Compact, bool Forward, bool Filter> Move bestPair() const
     {
         Move best;
         std::array<Row, N> single;
+        std::array<Cost, N> current, gap;
+        if constexpr (Forward || Filter)
+            for (int i = 0; i < N; ++i) {
+                current[i] = unary(local[i], x[i]);
+                if constexpr (Filter) {
+                    Cost next = std::numeric_limits<Cost>::max();
+                    for (int a = 0; a < Labels; ++a)
+                        if (a != x[i])
+                            next = std::min(next, unary(local[i], a));
+                    gap[i] = next - current[i];
+                    if (gap[i] < 0)
+                        throw std::logic_error("screen requires single-site stationarity");
+                }
+            }
         if constexpr (!Compact)
             for (int i = 0; i < N; ++i)
                 for (int k = 0; k < Labels; ++k)
                     single[i][k] = unary(local[i], k);
         for (int i = 0; i < N; ++i)
             for (int j = i + 1; j < N; ++j) {
+                // The two individual changes include the interactions with
+                // the old endpoints. The mixed correction has four terms
+                // whose magnitudes are bounded by the largest coefficient.
+                if constexpr (Filter)
+                    if (gap[i] + gap[j] - g.width[i * N + j] >= best.change)
+                        continue;
                 if constexpr (Compact) {
                     const auto& table = g.edges[i * N + j];
                     auto a = exclude(local[i], table, x[j]);
-                    auto b = exclude(local[j], g.edges[j * N + i], x[i]);
-                    const auto initial
-                        = unary(a, x[i]) + unary(b, x[j]) + interaction(table, x[i], x[j]);
+                    Pair::Unary b;
+                    Cost initial;
+                    if constexpr (Forward) {
+                        // The fixed left label selects a contiguous row
+                        // of the same block. Do not fetch a transposed copy.
+                        b = local[j];
+                        const auto& row = table[Pair::axis(x[i])];
+                        for (int k = 0; k < 3; ++k)
+                            b.field[k] -= Pair::sign(x[i]) * row[k];
+                        initial = current[i] + current[j] - interaction(table, x[i], x[j]);
+                    } else {
+                        b = exclude(local[j], g.edges[j * N + i], x[i]);
+                        initial = unary(a, x[i]) + unary(b, x[j]) + interaction(table, x[i], x[j]);
+                    }
                     const auto delta = Pair::minimumCostUnchecked(a, b, table) - initial;
                     if (delta < best.change) {
                         const auto chosen = Pair::minimize(a, b, table);
@@ -214,7 +249,7 @@ struct State {
     }
 };
 
-enum Method { Single, Multi, Wide, Small };
+enum Method { Single, Multi, Wide, Small, Forward, ScreenWide, ScreenSigned };
 constexpr int Restarts = 16;
 
 template <Method Mode> Outcome solve(const Graph& graph)
@@ -236,7 +271,10 @@ template <Method Mode> Outcome solve(const Graph& graph)
                 } while (state.sweep(order));
                 if constexpr (Mode == Single || Mode == Multi)
                     break;
-                const auto move = state.bestPair<Mode == Small>();
+                const auto move
+                    = state.bestPair<Mode == Small || Mode == Forward || Mode == ScreenSigned,
+                        Mode == Forward || Mode == ScreenSigned,
+                        Mode == ScreenWide || Mode == ScreenSigned>();
                 if (!move.change)
                     break;
                 state.update(move.i, move.a);
@@ -278,6 +316,15 @@ Batch optimize(const std::vector<Graph>& graphs, int method, int team)
             case Small:
                 answers[i] = solve<Small>(graphs[i]);
                 break;
+            case Forward:
+                answers[i] = solve<Forward>(graphs[i]);
+                break;
+            case ScreenWide:
+                answers[i] = solve<ScreenWide>(graphs[i]);
+                break;
+            case ScreenSigned:
+                answers[i] = solve<ScreenSigned>(graphs[i]);
+                break;
             default:
                 std::terminate();
             }
@@ -289,8 +336,11 @@ Batch optimize(const std::vector<Graph>& graphs, int method, int team)
 }
 } // namespace
 
-int main()
+int main(int argc, char** argv)
 {
+    const bool compare = argc == 2 && std::string(argv[1]) == "--screen";
+    if (argc != 1 && !compare)
+        throw std::invalid_argument("expected --screen");
     std::ios::sync_with_stdio(false);
     omp_set_dynamic(0);
     std::array<int, 4> cpus { };
@@ -308,8 +358,9 @@ int main()
     std::vector<Graph> graphs(size);
     if (std::cin.peek() != std::char_traits<char>::eof())
         throw std::invalid_argument("excess data");
-    std::array<Batch, 4> answers;
-    std::array<int, 8> order { 0, 1, 2, 3, 4, 5, 6, 7 };
+    std::array<Batch, 7> answers;
+    std::vector<int> order(compare ? 14 : 8);
+    std::iota(order.begin(), order.end(), 0);
     std::mt19937 rng(782);
     for (int r = -1; r < 15; ++r) {
         std::shuffle(order.begin(), order.end(), rng);
@@ -328,6 +379,10 @@ int main()
                 std::cout << "run " << method << " " << team << " " << elapsed << "\n";
         }
     }
+    if (compare
+        && (answers[Forward] != answers[Small] || answers[ScreenWide] != answers[Small]
+            || answers[ScreenSigned] != answers[Small]))
+        throw std::logic_error("a screening or traversal change affected the solution");
     if (answers[Wide] != answers[Small])
         throw std::logic_error("expanded and signed pair minima disagree");
     for (int mode : { Single, Multi, Small })

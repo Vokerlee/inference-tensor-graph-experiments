@@ -37,10 +37,14 @@ def capture(models, root, output):
         print(json.dumps(sorted(os.sched_getaffinity(0))))
 
 
-def replay(program, path, cpus):
+def replay(program, path, cpus, screen=False):
     import numpy as np
 
     command = ["taskset", "--cpu-list", ",".join(map(str, cpus)), program]
+    methods = ["single", "restart", "expanded", "pair"]
+    if screen:
+        command.append("--screen")
+        methods.extend(["forward", "wide_filter", "signed_filter"])
     with path.open("rb") as stream:
         run = subprocess.run(command, stdin=stream, text=True, capture_output=True,
                              timeout=160, check=True)
@@ -56,13 +60,19 @@ def replay(program, path, cpus):
             continue
         op, method, team, elapsed = line.split()
         assert op == "run"
-        key = ("single", "restart", "expanded", "pair")[int(method)]+team
+        key = methods[int(method)]+team
         times.setdefault(key, []).append(int(elapsed))
         order.append(key)
-    assert len(plans) == 75 and len(times) == 8 and all(len(t) == 15 for t in times.values())
+    assert len(plans) == 75 and len(times) == 2*len(methods) and all(len(t) == 15 for t in times.values())
     ratios = {}
-    for a, b in [("expanded1", "pair1"), ("expanded4", "pair4"),
-                 ("pair1", "pair4"), ("restart4", "pair4"), ("restart1", "restart4")]:
+    pairs = [("expanded1", "pair1"), ("expanded4", "pair4"),
+             ("pair1", "pair4"), ("restart4", "pair4"), ("restart1", "restart4")]
+    if screen:
+        pairs.extend([("expanded4", "forward4"), ("pair4", "forward4"),
+                      ("wide_filter4", "signed_filter4"), ("forward4", "signed_filter4"),
+                      ("forward1", "forward4"), ("signed_filter1", "signed_filter4"),
+                      ("expanded4", "wide_filter4"), ("expanded4", "signed_filter4")])
+    for a, b in pairs:
         values = np.array(times[a])/times[b]
         ix = np.random.default_rng(108).integers(0, len(values), size=(5000, len(values)))
         ratios[a+"_over_"+b] = [float(np.median(values)),
@@ -87,6 +97,10 @@ def main(program, models, root, dest):
         print(key, row["threads"], row["medians_ms"], flush=True)
         result[key] = row
     assert result["inherited"]["plan_sha256"] == result["restored"]["plan_sha256"]
+    screened = replay(program.resolve(), path, cpus, screen=True)
+    assert screened["plan_sha256"] == result["restored"]["plan_sha256"]
+    result["comparison"] = screened
+    print("screen", screened["medians_ms"], flush=True)
     dest.mkdir(exist_ok=True)
     (dest / "placement.json").write_text(json.dumps(result, indent=2)+"\n")
 
