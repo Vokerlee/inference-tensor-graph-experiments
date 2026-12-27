@@ -41,10 +41,13 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /BSDS500/data/images/test/*.jpg
+            - name: Read the engine revision from the experiment tree
+              id: pin
+              run: echo "sha=$(git rev-parse HEAD:deps/tensor-inference-engine)" >> "$GITHUB_OUTPUT"
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
               with:
                   repository: Vokerlee/tensor-inference-engine
-                  ref: aeec047f6dbcf5dc37f9b160f74181121912b6f7
+                  ref: ${{ steps.pin.outputs.sha }}
                   persist-credentials: false
                   path: engine
                   sparse-checkout: |
