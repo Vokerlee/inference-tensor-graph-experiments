@@ -311,7 +311,9 @@ struct Row {
             local.accept(solution.choice, solution.cost);
         }
         best = local;
-        if (method >= 2) {
+        if (method == 4) {
+            // Supply just the common initial upper bound to the embedded search.
+        } else if (method >= 2) {
             meet(method == 3);
         } else {
             if (method == 1)
@@ -326,6 +328,147 @@ struct Row {
                 *out++ = k;
         }
         *out = nodes;
+    }
+};
+
+// The guide is any integer embedding with zeros before each tap.
+// Floating-point construction only affects pruning, never the optimum.
+struct PrefixSquares {
+    static constexpr int Width = L - 1;
+    static constexpr int Rank = T * Width;
+    static constexpr int Stride = 1 + (1 + Rank) * Rank;
+    using Axis = std::array<Cost, Width>;
+    using Vector = std::array<Axis, T>;
+    using Vectors = std::array<std::array<Vector, L>, T>;
+
+    Cost scale, initial{};
+    Vector origin{};
+    Vectors vectors{};
+    Fields linear{};
+    Interactions pair{};
+    std::array<int, T> active{};
+    Labels x{};
+    Row& row;
+
+    static Cost dot(const Vector& a, const Vector& b)
+    {
+        Cost sum = 0;
+        for (int i = 0; i < T; ++i)
+            for (int j = 0; j < Width; ++j)
+                sum += a[i][j] * b[i][j];
+        return sum;
+    }
+
+    static bool read(Vector& v, const Cost*& data, int first)
+    {
+        for (int i = 0; i < T; ++i)
+            for (auto& value : v[i]) {
+                value = *data++;
+                if (value < -5000000 || value > 5000000 || (i < first && value != 0))
+                    return false;
+            }
+        return true;
+    }
+
+    // Labels producing identical factors are interchangeable. Keep the
+    // earliest one in the original depth-first traversal for tied optima.
+    bool equivalent(int i, int a, int b) const
+    {
+        if (row.unary[i][a] != row.unary[i][b])
+            return false;
+        for (int j = 0; j < i; ++j)
+            for (int k = 0; k < L; ++k)
+                if (row.edge[j][i][k][a] != row.edge[j][i][k][b])
+                    return false;
+        for (int j = i + 1; j < T; ++j)
+            if (row.edge[i][j][a] != row.edge[i][j][b])
+                return false;
+        return true;
+    }
+
+    explicit PrefixSquares(Row& r)
+        : scale(0)
+        , row(r)
+    {
+    }
+
+    bool prepare(const Cost* data, bool aliases)
+    {
+        scale = *data++;
+        if (scale < 1 || scale > 1048576 || !read(origin, data, 0))
+            return false;
+        for (int i = 0; i < T; ++i)
+            for (int a = 1; a < L; ++a)
+                if (!read(vectors[i][a], data, i))
+                    return false;
+        // |each guide entry| <= 5e6, so each norm <= sqrt(72)*5e6.
+        // Each scaled original entry is at most 1e15. With nine taps
+        // all squared sums and the 45 remainders fit signed int64.
+        initial = -dot(origin, origin);
+        for (int i = 0; i < T; ++i) {
+            active[i] = (1 << L) - 1;
+            Cost m = Infinity;
+            for (int a = 0; a < L; ++a) {
+                if (aliases)
+                    for (int b = 0; b < a; ++b)
+                        if (equivalent(i, a, b)) {
+                            active[i] &= ~(1 << a);
+                            break;
+                        }
+                auto& v = vectors[i][a];
+                linear[i][a] = scale * row.unary[i][a] - 2 * dot(v, origin) - dot(v, v);
+                m = std::min(m, linear[i][a]);
+            }
+            initial += m;
+            for (auto& value : linear[i])
+                value -= m;
+            for (int j = i + 1; j < T; ++j) {
+                auto& e = pair[i][j];
+                m = Infinity;
+                for (int a = 0; a < L; ++a)
+                    for (int b = 0; b < L; ++b) {
+                        e[a][b] =
+                            scale * row.edge[i][j][a][b] - 2 * dot(vectors[i][a], vectors[j][b]);
+                        m = std::min(m, e[a][b]);
+                    }
+                initial += m;
+                for (auto& line : e)
+                    for (auto& value : line)
+                        value -= m;
+            }
+        }
+        return true;
+    }
+
+    void visit(int i, Cost base, const Vector& acc)
+    {
+        ++row.nodes;
+        Site costs = linear[i];
+        for (int j = 0; j < i; ++j)
+            for (int a = 0; a < L; ++a)
+                costs[a] += pair[j][i][x[j]][a];
+        for (int a = 0; a < L; ++a) {
+            if (!(active[i] & (1 << a)))
+                continue;
+            const auto& v = vectors[i][a];
+            Cost bound = base + costs[a];
+            for (int k = 0; k < Width; ++k) {
+                Cost value = acc[i][k] + v[i][k];
+                bound += value * value;
+            }
+            if (bound >= scale * row.best.cost)
+                continue;
+            x[i] = a;
+            if (i + 1 == T) {
+                row.best.accept(x, bound / scale);
+                continue;
+            }
+            Vector next;
+            for (int j = i + 1; j < T; ++j)
+                for (int k = 0; k < Width; ++k)
+                    next[j][k] = acc[j][k] + v[j][k];
+            visit(i + 1, bound, next);
+        }
     }
 };
 
@@ -358,4 +501,43 @@ extern "C" int replay_orders(const std::int64_t* tables, std::int64_t* out, int 
         row.run(out + r * (3 * (1 + T) + 1), method);
     }
     return 0;
+}
+
+extern "C" int solve_squares(const std::int64_t* tables, const std::int64_t* guides,
+    std::int64_t* out, int rows, int threads, int aliases)
+{
+    constexpr int stride = T * L + (T * (T - 1) / 2) * L * L;
+    if (rows <= 0 || rows > 4096 || threads < 1 || threads > 4)
+        return 1;
+    int bad = 0;
+#pragma omp parallel for num_threads(threads) schedule(dynamic, 1) reduction(| : bad)
+    for (int r = 0; r < rows; ++r) {
+        auto costs = tables + r * stride;
+        auto guide = guides + r * PrefixSquares::Stride;
+        if (*guide < 1 || *guide > 1048576) {
+            bad = 1;
+            continue;
+        }
+        Cost cap = 1000000000000000LL / (*guide);
+        if (!std::all_of(costs, costs + stride, [cap](Cost w) { return w >= -cap && w <= cap; })) {
+            bad = 1;
+            continue;
+        }
+        Row row(costs, L);
+        PrefixSquares solver(row);
+        if (!solver.prepare(guide, aliases != 0)) {
+            bad = 1;
+            continue;
+        }
+        auto dest = out + r * 31;
+        row.run(dest, 4);
+        solver.visit(0, solver.initial, solver.origin);
+        if (row.best.cost != row.score(row.best.choice))
+            bad = 1;
+        dest[20] = row.best.cost;
+        for (int i = 0; i < T; ++i)
+            dest[21 + i] = row.best.choice[i];
+        dest[30] = row.nodes;
+    }
+    return bad;
 }
