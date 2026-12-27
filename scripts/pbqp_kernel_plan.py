@@ -31,15 +31,23 @@ def price(row, previous, option, treatment="shared"):
 
 def optimize(rows, final, cap, treatment="shared", *, fixed=None):
     """Keep the least cost at each (output storage, spent error units)."""
-    frontier = {(1, 0): (0, ())}
-    for i, row in enumerate(rows):
+    def transitions(i, row):
         options = OPTIONS
         if fixed is not None:
             options = [opt for opt in options if mode(opt) == fixed[i]]
         if treatment == "nhwc":
             options = [opt for opt in options if FORMATS[opt[0]] == opt[1] == FORMATS[opt[2]] == 1]
-        transitions = {prev: [(o, FORMATS[o[2]], row["units"][mode(o)], price(row, prev, o, treatment))
+        return {prev: [(o, FORMATS[o[2]], row["units"][mode(o)], price(row, prev, o, treatment))
                               for o in options] for prev in (0, 1)}
+
+    tables = [transitions(i, row) for i, row in enumerate(rows)]
+    return chain(tables, 1, (0 if treatment == "independent" else final, 0), cap)
+
+
+def chain(tables, start, exit_costs, cap):
+    """Eliminate successive groups, keeping one optimum per separator and resource total."""
+    frontier = {(start, 0): (0, ())}
+    for transitions in tables:
         after = {}
         for (prev, used), (total, path) in frontier.items():
             for opt, last, error, latency in transitions[prev]:
@@ -50,7 +58,7 @@ def optimize(rows, final, cap, treatment="shared", *, fixed=None):
                 if key not in after or candidate < after[key]:
                     after[key] = candidate
         frontier = after
-    return min((total + (final if last == 0 and treatment != "independent" else 0), path)
+    return min((total + exit_costs[last], path)
                for (last, _), (total, path) in frontier.items())
 
 
