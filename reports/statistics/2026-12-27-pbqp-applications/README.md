@@ -13,6 +13,7 @@ of a deployed plan are separate claims.
 
 | Decision | Strongest evidence | Limitation |
 |---|---|---|
+| Is a stronger local method sufficient? | [Two-site changes and eight refits](../2026-12-27-pbqp-challengers/README.md) | Pair moves recover much of the gain. Exact search improved MSE by another 3.65% on a reused shard. The interval over new calibration sets versus single moves includes zero. |
 | What do exact combinations buy on new images? | [Third shard](../2026-12-27-pbqp-third/README.md) | 6.37% lower MSE than nine-start descent on one TAEF1 fit. Larger per-position INT4 wins on error. Host and calibration can change the stored codes. |
 | How much time can the writer save? | [Repeated full exports](../2026-12-27-pbqp-repeated/README.md) | 2.21–2.23× against split and 3.46–3.47× against projection with identical files. Descent alone is faster with different files. |
 | Does the choice survive refitting? | [Eight calibration sets](../2026-12-27-pbqp-stability/README.md) | Joint selection beat uniform codes on every fit. Despite 264 local improvements, the full file beat descent on mean image error in just one fit. |
