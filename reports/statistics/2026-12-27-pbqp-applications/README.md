@@ -15,6 +15,8 @@ The paired inputs below are frozen, including the weak results.
 | Should layout vary across stages? | [Layout profiles and samples](layout.json) | A fixed channels-last decoder matches the timing of the optimized chain within 1% in this run. |
 | Does minimizing predicted RGB distortion suffice? | [Single changes and measured outputs](../2026-12-27-pbqp-decoder/README.md) | No. Require a check on the actual decoder before accepting a new plan. |
 
+[New activation reference](../2026-12-27-pbqp-anchor/README.md) — a second input sample rules out a consistent gain over independent selection.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).
