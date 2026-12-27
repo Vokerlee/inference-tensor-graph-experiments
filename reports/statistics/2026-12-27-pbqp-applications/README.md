@@ -17,6 +17,8 @@ The paired inputs below are frozen, including the weak results.
 
 [New activation reference](../2026-12-27-pbqp-anchor/README.md) — a second input sample rules out a consistent gain over independent selection.
 
+[Resolution budgets](../2026-12-27-pbqp-stages/README.md) — a larger choice set helps, but the strongest simple control still matters.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).
