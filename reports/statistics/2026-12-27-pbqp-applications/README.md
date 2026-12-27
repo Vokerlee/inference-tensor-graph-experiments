@@ -167,6 +167,8 @@ compiler, a whole model or other processors follows.
 
 ## Layout selection
 
+[ResMLP-12](../2026-12-27-pbqp-axis/README.md) alternates multiplication axes. A mixed plan at 16.20 ms retained five FP32 products. The separate method recovered every joint plan. Treat this as a precision trade-off, not a speedup over that method.
+
 [MobileNetV2 with dynamic precision](../2026-12-27-pbqp-mobile/README.md) adds real matrix kernels and residual copies. All joint plans tied the channels-last restricted optimizer, despite beating independent selection.
 
 [Replay program](../../../scripts/pbqp_layout.py) · [Environment and inputs](../../../.github/workflows/pavt-layout.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52100903576).
