@@ -1,0 +1,68 @@
+name: Test linear readout PBQP across channel pairs
+on:
+    push:
+        branches: [ci/pavt-channels-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 14
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_decoder.py
+                      /scripts/pbqp_channel_search.py
+                      /scripts/pbqp_channels.py
+                      /scripts/pbqp_frontier.cpp
+                      /scripts/pbqp_frontier.hpp
+                      /scripts/pbqp_frontier.py
+                      /scripts/pbqp_stage_costs.py
+                      /reports/statistics/2026-12-27-pbqp-anchor/*.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install numpy==2.5.4 pillow==13.0.0
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu
+                  mkdir inputs
+                  cd inputs
+                  for file in taesd.py taesd_{encoder,decoder}.pth taesdxl_{encoder,decoder}.pth; do
+                      echo "$file"
+                      curl -fsSL --retry 3 "https://raw.githubusercontent.com/madebyollin/taesd/fdbae2df989db95761f482efb8977e1182fb68d2/$file" -o "$file"
+                  done
+                  for file in aloeL.jpg apple.jpg basketball1.png box.png building.jpg butterfly.jpg fruits.jpg graf1.png; do
+                      curl -fsSL --retry 3 "https://raw.githubusercontent.com/opencv/opencv/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data/$file" -o "$file"
+                  done
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  repository: BIDS/BSDS500
+                  ref: a04b7c6c3a9f0ace74bf205c72a43d32e1c72722
+                  path: corpus
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /BSDS500/data/images/val/*.jpg
+            - name: Verify the spatial configuration after sharing solver code
+              run: |
+                  g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp scripts/pbqp_frontier.cpp -o spatial
+                  python -B scripts/pbqp_frontier.py ./spatial reports/statistics/2026-12-27-pbqp-anchor regression
+            - name: Check pair plans and the actual RGB projection
+              run: |
+                  g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -DPBQP_CHANNEL_PAIRS scripts/pbqp_frontier.cpp -o channel
+                  python -B scripts/pbqp_channels.py ./channel inputs corpus/BSDS500/data/images/val out
+                  lscpu > out/cpu.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-channels
+                  path: out/
+                  retention-days: 7

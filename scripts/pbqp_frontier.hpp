@@ -19,10 +19,21 @@
 using Cost = std::int64_t;
 using Plan = std::array<unsigned, 4>;
 constexpr unsigned Groups = 4;
-constexpr unsigned Buckets = 382;
-constexpr unsigned Sites = 30;
+#if defined(PBQP_CHANNEL_PAIRS)
+constexpr Plan Width{8, 8, 8, 8};
+constexpr Plan Weight{1, 1, 1, 1};
+#else
 constexpr Plan Width{9, 9, 9, 3};
 constexpr Plan Weight{1, 4, 16, 64};
+#endif
+constexpr auto start_site(unsigned i)
+{
+    return std::accumulate(Width.begin(), Width.begin() + i, 0u);
+}
+
+constexpr unsigned Sites = start_site(Groups);
+constexpr unsigned Buckets = 1 + std::inner_product(Width.begin(), Width.end(), Weight.begin(), 0u);
+static_assert(*std::max_element(Width.begin(), Width.end()) <= 9);
 constexpr Cost Infinity = std::numeric_limits<Cost>::max();
 
 struct Entry {
@@ -112,11 +123,11 @@ struct Source {
             const unsigned ni = 1u << Width[i];
             g.unary[i].resize(ni);
             for (unsigned a = 1; a < ni; a++) {
-                const unsigned k = 9 * i + std::countr_zero(a);
+                const unsigned k = start_site(i) + std::countr_zero(a);
                 const auto prev = a & (a - 1);
                 auto v = g.unary[i][prev] + sums[k][k];
                 for (auto rest = prev; rest; rest &= rest - 1)
-                    v += sums[k][9 * i + std::countr_zero(rest)];
+                    v += sums[k][start_site(i) + std::countr_zero(rest)];
                 g.unary[i][a] = v;
             }
             for (unsigned j = i + 1; j < Groups; j++) {
@@ -125,13 +136,14 @@ struct Source {
                 e.cols = nj;
                 e.table.resize(ni * nj);
                 for (unsigned a = 1; a < ni; a++) {
-                    const unsigned k = 9 * i + std::countr_zero(a);
+                    const unsigned k = start_site(i) + std::countr_zero(a);
                     auto* row = e.table.data() + a * nj;
                     const auto prev = a & (a - 1);
                     const auto* base = e.table.data() + prev * nj;
                     for (unsigned b = 1; b < nj; b++)
-                        row[b] = prev ? base[b] + e.at(a ^ prev, b)
-                                      : row[b & (b - 1)] + sums[k][9 * j + std::countr_zero(b)];
+                        row[b] = prev
+                            ? base[b] + e.at(a ^ prev, b)
+                            : row[b & (b - 1)] + sums[k][start_site(j) + std::countr_zero(b)];
                 }
             }
         }
@@ -164,10 +176,10 @@ struct Index {
                 std::stable_sort(options.begin(), options.end(),
                     [&](auto a, auto b) { return u[a] < u[b]; });
         }
-        for (unsigned a = 0; a <= 9; a++)
-            for (unsigned b = 0; b <= 9; b++)
-                for (unsigned c = 0; c <= 9; c++)
-                    for (unsigned d = 0; d <= 3; d++) {
+        for (unsigned a = 0; a <= Width[0]; a++)
+            for (unsigned b = 0; b <= Width[1]; b++)
+                for (unsigned c = 0; c <= Width[2]; c++)
+                    for (unsigned d = 0; d <= Width[3]; d++) {
                         Histogram h;
                         h.k = {a, b, c, d};
                         for (unsigned i = 0; i < Groups; i++) {
