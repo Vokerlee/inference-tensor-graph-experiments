@@ -57,6 +57,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Conditional timing and arithmetic](../2026-12-27-pbqp-prefix/README.md) — matched parallel search and cross-run drift.
 
+[Which choices matter?](../2026-12-27-pbqp-coupling/README.md) — fixed families, independent updates and a one-sweep failure.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).
