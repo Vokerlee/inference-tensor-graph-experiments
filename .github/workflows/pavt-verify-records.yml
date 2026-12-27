@@ -23,6 +23,8 @@ jobs:
                       /reports/statistics/2026-12-27-pbqp-repeated/
                       /reports/statistics/2026-12-27-pbqp-reductions/
                       /reports/statistics/2026-12-27-pbqp-stability/
+                      /reports/statistics/2026-12-27-pbqp-domain/test.json
+                      /reports/statistics/2026-12-27-pbqp-third/test.json
                       /reports/statistics/2026-12-27-pbqp-confirmation/
                       /reports/statistics/2026-12-27-pbqp-prospective/
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
