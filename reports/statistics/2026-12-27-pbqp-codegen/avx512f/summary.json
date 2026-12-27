@@ -1,0 +1,313 @@
+{
+  "greedy": {
+    "changed": 42,
+    "rounds": 0,
+    "accepted": 0,
+    "compile_ns": 460970228,
+    "32": {
+      "tested": 42,
+      "faster": [
+        "f32-gemm-10x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-10x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-10x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-1x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-5x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-7x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-8x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-8x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x32-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-12x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-1x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-1x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-4x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x16-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 1250.431,
+      "lost": 351.033
+    },
+    "128": {
+      "tested": 42,
+      "faster": [
+        "f32-gemm-10x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-5x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-7x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-8x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x16-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-10x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-1x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-7x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-8x32-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 4305.275000000001,
+      "lost": 1467.162
+    },
+    "512": {
+      "tested": 42,
+      "faster": [
+        "f32-gemm-10x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-5x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-7x32-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-12x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x64-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 16735.376,
+      "lost": 5195.860000000001
+    }
+  },
+  "pbqp": {
+    "changed": 0,
+    "rounds": 101,
+    "accepted": 0,
+    "compile_ns": 588938601,
+    "32": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    },
+    "128": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    },
+    "512": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    }
+  },
+  "chain": {
+    "changed": 12,
+    "rounds": 101,
+    "accepted": 22,
+    "compile_ns": 607622115,
+    "32": {
+      "tested": 12,
+      "faster": [
+        "f32-gemm-7x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x16-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [],
+      "saved": 5.328,
+      "lost": 3.037
+    },
+    "128": {
+      "tested": 12,
+      "faster": [],
+      "slower": [],
+      "saved": 16.63,
+      "lost": 18.048
+    },
+    "512": {
+      "tested": 12,
+      "faster": [
+        "f32-gemm-9x16-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [],
+      "saved": 108.044,
+      "lost": 36.328
+    }
+  },
+  "star": {
+    "changed": 33,
+    "rounds": 104,
+    "accepted": 86,
+    "compile_ns": 793206253,
+    "32": {
+      "tested": 33,
+      "faster": [
+        "f32-gemm-10x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-10x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x32-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-11x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x16-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 279.382,
+      "lost": 26.247
+    },
+    "128": {
+      "tested": 33,
+      "faster": [
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-13x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x32-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 421.712,
+      "lost": 135.267
+    },
+    "512": {
+      "tested": 33,
+      "faster": [
+        "f32-gemm-10x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x16-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-13x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-8x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x64-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 2425.356,
+      "lost": 649.508
+    }
+  },
+  "both": {
+    "changed": 36,
+    "rounds": 104,
+    "accepted": 142,
+    "compile_ns": 802604355,
+    "32": {
+      "tested": 36,
+      "faster": [
+        "f32-gemm-10x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-10x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-7x32-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-11x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-7x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-8x16-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 298.878,
+      "lost": 17.228
+    },
+    "128": {
+      "tested": 36,
+      "faster": [
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x32-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-10x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-7x64-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 413.672,
+      "lost": 105.55
+    },
+    "512": {
+      "tested": 36,
+      "faster": [
+        "f32-gemm-10x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-11x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x64-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x16-minmax-avx512f-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-11x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-12x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-13x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-14x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-15x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-16x32-minmax-avx512f-broadcast.c",
+        "f32-gemm-6x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-8x16-minmax-avx512f-broadcast.c",
+        "f32-gemm-9x32-minmax-avx512f-broadcast.c"
+      ],
+      "saved": 2429.804,
+      "lost": 461.516
+    }
+  }
+}

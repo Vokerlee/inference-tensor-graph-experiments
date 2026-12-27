@@ -1,0 +1,187 @@
+{
+  "greedy": {
+    "changed": 10,
+    "rounds": 0,
+    "accepted": 0,
+    "compile_ns": 123899890,
+    "32": {
+      "tested": 10,
+      "faster": [
+        "f32-gemm-4x16-minmax-avx-broadcast.c",
+        "f32-gemm-4x8-minmax-avx-broadcast.c",
+        "f32-gemm-5x16-minmax-avx-broadcast.c",
+        "f32-gemm-5x8-minmax-avx-broadcast.c",
+        "f32-gemm-7x8-minmax-avx-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-1x16-minmax-avx-broadcast.c",
+        "f32-gemm-1x8-minmax-avx-broadcast.c",
+        "f32-gemm-6x16-minmax-avx-broadcast.c"
+      ],
+      "saved": 9.402,
+      "lost": 7.522
+    },
+    "128": {
+      "tested": 10,
+      "faster": [
+        "f32-gemm-4x8-minmax-avx-broadcast.c",
+        "f32-gemm-5x16-minmax-avx-broadcast.c",
+        "f32-gemm-5x8-minmax-avx-broadcast.c",
+        "f32-gemm-7x8-minmax-avx-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-6x16-minmax-avx-broadcast.c"
+      ],
+      "saved": 35.504,
+      "lost": 65.45
+    },
+    "512": {
+      "tested": 10,
+      "faster": [
+        "f32-gemm-1x16-minmax-avx-broadcast.c",
+        "f32-gemm-4x8-minmax-avx-broadcast.c",
+        "f32-gemm-5x8-minmax-avx-broadcast.c",
+        "f32-gemm-7x8-minmax-avx-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-1x8-minmax-avx-broadcast.c",
+        "f32-gemm-4x16-minmax-avx-broadcast.c",
+        "f32-gemm-6x16-minmax-avx-broadcast.c"
+      ],
+      "saved": 129.72400000000002,
+      "lost": 317.716
+    }
+  },
+  "pbqp": {
+    "changed": 0,
+    "rounds": 15,
+    "accepted": 0,
+    "compile_ns": 127196598,
+    "32": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    },
+    "128": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    },
+    "512": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    }
+  },
+  "chain": {
+    "changed": 2,
+    "rounds": 15,
+    "accepted": 2,
+    "compile_ns": 127446018,
+    "32": {
+      "tested": 2,
+      "faster": [
+        "f32-gemm-7x8-minmax-avx-broadcast.c"
+      ],
+      "slower": [],
+      "saved": 0.07,
+      "lost": 0
+    },
+    "128": {
+      "tested": 2,
+      "faster": [],
+      "slower": [
+        "f32-gemm-7x8-minmax-avx-broadcast.c"
+      ],
+      "saved": 0,
+      "lost": 0.139
+    },
+    "512": {
+      "tested": 2,
+      "faster": [],
+      "slower": [],
+      "saved": 0.924,
+      "lost": 0
+    }
+  },
+  "star": {
+    "changed": 3,
+    "rounds": 13,
+    "accepted": 3,
+    "compile_ns": 128059562,
+    "32": {
+      "tested": 3,
+      "faster": [
+        "f32-gemm-5x16-minmax-avx-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-6x16-minmax-avx-broadcast.c"
+      ],
+      "saved": 0.109,
+      "lost": 0.02
+    },
+    "128": {
+      "tested": 3,
+      "faster": [
+        "f32-gemm-5x16-minmax-avx-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-6x16-minmax-avx-broadcast.c"
+      ],
+      "saved": 3.916,
+      "lost": 9.384
+    },
+    "512": {
+      "tested": 3,
+      "faster": [],
+      "slower": [],
+      "saved": 1.0,
+      "lost": 3.32
+    }
+  },
+  "both": {
+    "changed": 5,
+    "rounds": 13,
+    "accepted": 7,
+    "compile_ns": 127064721,
+    "32": {
+      "tested": 5,
+      "faster": [
+        "f32-gemm-5x16-minmax-avx-broadcast.c",
+        "f32-gemm-5x8-minmax-avx-broadcast.c",
+        "f32-gemm-6x16-minmax-avx-broadcast.c",
+        "f32-gemm-6x8-minmax-avx-broadcast.c",
+        "f32-gemm-7x8-minmax-avx-broadcast.c"
+      ],
+      "slower": [],
+      "saved": 0.65,
+      "lost": 0
+    },
+    "128": {
+      "tested": 5,
+      "faster": [
+        "f32-gemm-5x16-minmax-avx-broadcast.c",
+        "f32-gemm-6x16-minmax-avx-broadcast.c",
+        "f32-gemm-6x8-minmax-avx-broadcast.c"
+      ],
+      "slower": [],
+      "saved": 6.371,
+      "lost": 0.109
+    },
+    "512": {
+      "tested": 5,
+      "faster": [
+        "f32-gemm-6x16-minmax-avx-broadcast.c"
+      ],
+      "slower": [],
+      "saved": 12.428,
+      "lost": 0.2
+    }
+  }
+}

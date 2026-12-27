@@ -1,0 +1,164 @@
+{
+  "greedy": {
+    "changed": 13,
+    "rounds": 0,
+    "accepted": 0,
+    "compile_ns": 161184901,
+    "32": {
+      "tested": 13,
+      "faster": [
+        "f32-gemm-10x8-minmax-fma3-broadcast.c",
+        "f32-gemm-6x8-minmax-fma3-broadcast.c",
+        "f32-gemm-7x8-minmax-fma3-broadcast.c",
+        "f32-gemm-8x8-minmax-fma3-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-1x16-minmax-fma3-broadcast.c",
+        "f32-gemm-2x16-minmax-fma3-broadcast.c",
+        "f32-gemm-5x16-minmax-fma3-broadcast.c",
+        "f32-gemm-5x8-minmax-fma3-broadcast.c",
+        "f32-gemm-6x16-minmax-fma3-broadcast.c"
+      ],
+      "saved": 13.061,
+      "lost": 18.317
+    },
+    "128": {
+      "tested": 13,
+      "faster": [
+        "f32-gemm-10x8-minmax-fma3-broadcast.c",
+        "f32-gemm-5x16-minmax-fma3-broadcast.c",
+        "f32-gemm-7x8-minmax-fma3-broadcast.c",
+        "f32-gemm-8x8-minmax-fma3-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-3x16-minmax-fma3-broadcast.c",
+        "f32-gemm-6x16-minmax-fma3-broadcast.c"
+      ],
+      "saved": 11.528,
+      "lost": 124.095
+    },
+    "512": {
+      "tested": 13,
+      "faster": [
+        "f32-gemm-10x8-minmax-fma3-broadcast.c"
+      ],
+      "slower": [
+        "f32-gemm-1x8-minmax-fma3-broadcast.c",
+        "f32-gemm-5x8-minmax-fma3-broadcast.c",
+        "f32-gemm-6x16-minmax-fma3-broadcast.c"
+      ],
+      "saved": 12.612,
+      "lost": 524.6560000000001
+    }
+  },
+  "pbqp": {
+    "changed": 0,
+    "rounds": 20,
+    "accepted": 0,
+    "compile_ns": 165245674,
+    "32": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    },
+    "128": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    },
+    "512": {
+      "tested": 0,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0
+    }
+  },
+  "chain": {
+    "changed": 2,
+    "rounds": 20,
+    "accepted": 4,
+    "compile_ns": 165584997,
+    "32": {
+      "tested": 2,
+      "faster": [],
+      "slower": [
+        "f32-gemm-10x8-minmax-fma3-broadcast.c"
+      ],
+      "saved": 0.12,
+      "lost": 0.03
+    },
+    "128": {
+      "tested": 2,
+      "faster": [],
+      "slower": [],
+      "saved": 0.0,
+      "lost": 0.119
+    },
+    "512": {
+      "tested": 2,
+      "faster": [],
+      "slower": [],
+      "saved": 0.48,
+      "lost": 0.64
+    }
+  },
+  "star": {
+    "changed": 1,
+    "rounds": 20,
+    "accepted": 2,
+    "compile_ns": 167141924,
+    "32": {
+      "tested": 1,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 0.311
+    },
+    "128": {
+      "tested": 1,
+      "faster": [],
+      "slower": [],
+      "saved": 0,
+      "lost": 2.194
+    },
+    "512": {
+      "tested": 1,
+      "faster": [],
+      "slower": [],
+      "saved": 4.768,
+      "lost": 0
+    }
+  },
+  "both": {
+    "changed": 3,
+    "rounds": 20,
+    "accepted": 9,
+    "compile_ns": 166448164,
+    "32": {
+      "tested": 3,
+      "faster": [],
+      "slower": [],
+      "saved": 0.02,
+      "lost": 0.22
+    },
+    "128": {
+      "tested": 3,
+      "faster": [],
+      "slower": [],
+      "saved": 0.351,
+      "lost": 0.301
+    },
+    "512": {
+      "tested": 3,
+      "faster": [],
+      "slower": [],
+      "saved": 0.964,
+      "lost": 9.452
+    }
+  }
+}
