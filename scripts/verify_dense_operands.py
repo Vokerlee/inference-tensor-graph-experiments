@@ -37,13 +37,13 @@ def region(url, offset, size):
             sleep(attempt + 1)
 
 
-def inspect(url, revision, baseline=None):
+def coded_layers(url, baseline=None):
     size, = unpack("<Q", region(url, 0, 8))
     raw = region(url, 8, size)
     header = json.loads(raw)
-    result = dict(revision=revision, header=sha256(raw).hexdigest(), layers={})
+    header_digest = sha256(raw).hexdigest()
     if baseline:
-        assert baseline["header"] == result["header"]
+        assert baseline["header"] == header_digest
     for name in NAMES:
         info = header[name]
         assert info["shape"] == [128, 128, 3, 3]
@@ -60,6 +60,13 @@ def inspect(url, revision, baseline=None):
         assert np.abs(codes).max() == 7
         peak = int(min(16, 32767 // np.abs(codes).sum(axis=(1, 2, 3)).max()))
         assert peak >= 1
+        yield name, header_digest, digest, codes, peak
+
+
+def inspect(url, revision, baseline=None):
+    result = dict(revision=revision, header=None, layers={})
+    for name, header, digest, codes, peak in coded_layers(url, baseline):
+        result["header"] = header
         bounds = np.stack([row_limits(g, peak) for g in codes])
         cert = certify(codes)
         summary = dict(sha256=digest, codes=sha256(codes.astype("i1").tobytes()).hexdigest(),
