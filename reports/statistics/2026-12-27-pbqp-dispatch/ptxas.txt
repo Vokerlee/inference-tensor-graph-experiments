@@ -1,0 +1,18 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN23tensor_inference_engine5boxes14indexed_detail6kernelILj30ELj6EEEvNS0_13IndexedSearchEPNS0_7MinimumE' for 'sm_89'
+ptxas info    : Function properties for _ZN23tensor_inference_engine5boxes14indexed_detail6kernelILj30ELj6EEEvNS0_13IndexedSearchEPNS0_7MinimumE
+ptxas info    : Used 40 registers, used 1 barriers, 64 bytes smem, 416 bytes cmem[0]
+ptxas info    : Compile time = 14.779 ms
+ptxas info    : Compiling entry function '_ZN23tensor_inference_engine5boxes14indexed_detail6kernelILj30ELj5EEEvNS0_13IndexedSearchEPNS0_7MinimumE' for 'sm_89'
+ptxas info    : Function properties for _ZN23tensor_inference_engine5boxes14indexed_detail6kernelILj30ELj5EEEvNS0_13IndexedSearchEPNS0_7MinimumE
+ptxas info    : Used 40 registers, used 1 barriers, 64 bytes smem, 416 bytes cmem[0]
+ptxas info    : Compile time = 14.694 ms
+ptxas info    : Compiling entry function '_ZN23tensor_inference_engine5boxes14indexed_detail6kernelILj30ELj3EEEvNS0_13IndexedSearchEPNS0_7MinimumE' for 'sm_89'
+ptxas info    : Function properties for _ZN23tensor_inference_engine5boxes14indexed_detail6kernelILj30ELj3EEEvNS0_13IndexedSearchEPNS0_7MinimumE
+ptxas info    : Used 48 registers, used 1 barriers, 64 bytes smem, 416 bytes cmem[0]
+ptxas info    : Compile time = 19.591 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN23tensor_inference_engine5boxes50_GLOBAL__N__3203adcd_17_pairwise_boxes_cu_f454029b8minimizeEPKlPKNS0_4TileEPNS0_7MinimumE' for 'sm_89'
+ptxas info    : Function properties for _ZN23tensor_inference_engine5boxes50_GLOBAL__N__3203adcd_17_pairwise_boxes_cu_f454029b8minimizeEPKlPKNS0_4TileEPNS0_7MinimumE
+ptxas info    : Used 62 registers, used 1 barriers, 64 bytes smem, 376 bytes cmem[0]
+ptxas info    : Compile time = 15.368 ms
