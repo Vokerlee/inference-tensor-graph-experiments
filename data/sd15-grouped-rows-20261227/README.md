@@ -63,3 +63,15 @@ replace padded calls, with attention by head. Five percent
 is a falsifiable prediction, not a quality threshold.
 Do not infer model quality from equality to specified integer
 arithmetic. Stop at this graph if the practical window closes.
+
+## Pinned tensor directory
+
+[Archived shapes](sd15-shapes.json) · [Reader](../../scripts/sd15_shapes.py) ·
+[Header retrieval](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52044403433)
+
+Python 3.12.16 with the standard library suffices. To refresh the
+directory, run `python -B scripts/sd15_shapes.py` from the repository
+root and compare the emitted JSON to the archive. The script accepts
+only exact ranges for the eight-byte length field and the tensor
+directory. The model revision, configuration and header digests
+are included. The schedule analysis reads only the archive.
