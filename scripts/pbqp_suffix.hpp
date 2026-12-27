@@ -8,7 +8,7 @@ namespace grouped {
 // then the residual column minimum. Transfer both into unary costs.
 struct Suffix {
     Instance& g;
-    std::array<std::vector<unsigned>, MaxGroups> order;
+
     std::array<std::vector<Cost>, MaxGroups + 1> dp;
 
     explicit Suffix(Instance& g)
@@ -36,31 +36,60 @@ struct Suffix {
                     for (unsigned b = 0; b < dst.size(); ++b)
                         table.data[a * dst.size() + b] -= cols[b];
             }
-        // Branch from the highest volume to the lowest. dp[i] uses
-        // groups 0 through i-1, all remaining interactions are nonnegative.
-        for (unsigned i = 0; i <= n; ++i)
-            dp[i].assign(g.budgets, Inf);
+        for (auto& v : dp)
+            v.assign(g.budgets, Inf);
+        index();
+    }
+
+    // For a fixed residual volume, reject infeasible choices by construction.
+    // The final two groups include their exact mutual table in the bound.
+    struct Branch {
+        Cost lower;
+        unsigned option;
+    };
+
+    using List = std::vector<Branch>;
+    std::array<std::vector<List>, MaxGroups> rows;
+
+    static constexpr auto cheaper = [](const Branch& a, const Branch& b) {
+        return a.lower < b.lower || (a.lower == b.lower && a.option < b.option);
+    };
+
+    void index()
+    {
         dp[0][0] = 0;
-        for (unsigned i = 0; i < n; ++i) {
+        unsigned maxVolume = 0;
+        std::vector<std::vector<Cost>> tail;
+        for (unsigned i = 0; i < g.groups.size(); ++i) {
             const auto& group = g.groups[i];
-            auto& indices = order[i];
-            indices.resize(group.options.size());
-            std::iota(indices.begin(), indices.end(), 0);
-            std::stable_sort(indices.begin(), indices.end(), [&](unsigned a, unsigned b) {
-                return group.options[a].unary < group.options[b].unary;
-            });
-            std::vector<Cost> minimum(1 + group.width * (MaxLevels - 1), Inf);
-            for (const auto& opt : group.options) {
-                auto& m = minimum[opt.budget / group.weight];
-                m = std::min(m, opt.unary);
+            unsigned extent = 0;
+            for (const auto& opt : group.options)
+                extent = std::max(extent, opt.budget);
+            rows[i].resize(maxVolume + extent + 1);
+            if (i == 1) {
+                tail.resize(group.options.size(), std::vector<Cost>(maxVolume + 1, Inf));
+                for (unsigned b = 0; b < group.options.size(); ++b)
+                    for (unsigned a = 0; a < g.groups[0].options.size(); ++a) {
+                        auto& opt = g.groups[0].options[a];
+                        auto& best = tail[b][opt.budget];
+                        best = std::min(best, opt.unary + g.edges[0][1].at(a, b));
+                    }
             }
-            for (unsigned k = 0; k < minimum.size(); ++k) {
-                if (minimum[k] == Inf)
+            for (unsigned a = 0; a < group.options.size(); ++a) {
+                const auto& opt = group.options[a];
+                for (unsigned b = 0; b <= maxVolume; ++b) {
+                    const auto previous = i == 1 ? tail[a][b] : dp[i][b];
+                    if (previous != Inf)
+                        rows[i][opt.budget + b].push_back({previous + opt.unary, a});
+                }
+            }
+            maxVolume += extent;
+            for (unsigned b = 0; b <= maxVolume; ++b) {
+                auto& row = rows[i][b];
+                if (row.empty())
                     continue;
-                unsigned delta = k * group.weight;
-                for (unsigned b = delta; b < g.budgets; ++b)
-                    if (dp[i][b - delta] != Inf)
-                        dp[i + 1][b] = std::min(dp[i + 1][b], minimum[k] + dp[i][b - delta]);
+                std::sort(row.begin(), row.end(), cheaper);
+                dp[i + 1][b] = row.front().lower;
             }
         }
     }
@@ -68,28 +97,24 @@ struct Suffix {
     void visit(unsigned i, unsigned target, Cost cost, Plan& plan, Entry& best,
         std::uint64_t& probes) const
     {
-        const auto& options = g.groups[i].options;
-        for (unsigned a : order[i]) {
-            const auto& candidate = options[a];
-            if (candidate.budget > target)
-                continue;
-            const auto rest = target - candidate.budget;
-            const auto suffix = dp[i][rest];
-            if (suffix == Inf)
-                continue;
+        for (const auto& branch : rows[i][target]) {
             ++probes;
-            Cost score = cost + candidate.unary;
-            if (score + suffix > best.value)
-                continue;
+            Cost lower = cost + branch.lower;
+            if (lower > best.value)
+                break;
+            const auto a = branch.option;
+            const auto& chosen = g.groups[i].options[a];
+            Cost added = 0;
             for (unsigned j = i + 1; j < g.groups.size(); ++j)
-                score += g.edges[i][j].at(a, plan[j]);
-            if (score + suffix > best.value)
+                added += g.edges[i][j].at(a, plan[j]);
+            if (lower + added > best.value)
                 continue;
             plan[i] = a;
+            const auto next = cost + chosen.unary + added;
             if (i)
-                visit(i - 1, rest, score, plan, best, probes);
+                visit(i - 1, target - chosen.budget, next, plan, best, probes);
             else
-                best.offer(score, plan);
+                best.offer(next, plan);
         }
     }
 
