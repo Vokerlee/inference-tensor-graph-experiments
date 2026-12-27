@@ -40,7 +40,14 @@ def fetch(partial, start, end, url, size):
 
 
 def subset(*, second=False):
-    url, size = (SECOND_URL, SECOND_SIZE) if second else (URL, SIZE)
+    return fetch_columns(*((SECOND_URL, SECOND_SIZE) if second else (URL, SIZE)))
+
+
+def third_shard():
+    return fetch_columns(URL.replace("00000.parquet", "00002.parquet"), 669717551)
+
+
+def fetch_columns(url, size):
     with TemporaryDirectory() as tmp:
         path = Path(tmp)/"selected.parquet"
         path.write_bytes(b"PAR1")

@@ -34,10 +34,14 @@ def alternatives():
 
 
 def fit_files(net, arch, z, dest, name, *, tap4=False):
-    records = {}
     methods = list(alternatives())
     if tap4:
         methods.append(("tap4", "tap4", fit_dense))
+    return build(methods, net, arch, z, dest, name)
+
+
+def build(methods, net, arch, z, dest, name):
+    records = {}
     for key, domain, method in methods:
         begin = time.perf_counter()
         data, rows, expected = calibrate(net, z, arch.Block, domain, 1, method)
