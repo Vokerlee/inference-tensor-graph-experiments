@@ -50,6 +50,7 @@ bool unpack(const std::uint8_t* src, const std::int8_t* table, Bank& bank)
     return payload == src + packetSize;
 }
 
+template<bool Padded = true>
 float quantize(const float* x, std::uint8_t* padded, int h, int w, int zero)
 {
     __m256 peak = _mm256_setzero_ps();
@@ -62,21 +63,27 @@ float quantize(const float* x, std::uint8_t* padded, int h, int w, int zero)
     auto scale = _mm256_set1_ps(step);
     const auto bytes = _mm256_setr_epi8(0, 4, 8, 12, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
         0, 4, 8, 12, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1);
-    const int pitch = 64 * (w + 2);
-    std::memset(padded, zero, pitch);
-    std::memset(padded + (h + 1) * pitch, zero, pitch);
+    const int pitch = 64 * (w + (Padded ? 2 : 0));
+    if constexpr (Padded) {
+        std::memset(padded, zero, pitch);
+        std::memset(padded + (h + 1) * pitch, zero, pitch);
+    }
     for (int y = 0; y < h; ++y) {
-        auto* row = padded + (y + 1) * pitch;
-        std::memset(row, zero, 64);
-        std::memset(row + pitch - 64, zero, 64);
+        auto* row = padded + y * pitch;
+        if constexpr (Padded) {
+            row += pitch;
+            std::memset(row, zero, 64);
+            std::memset(row + pitch - 64, zero, 64);
+            row += 64;
+        }
         for (int k = 0; k < w * 64; k += 8) {
             auto values = _mm256_div_ps(_mm256_loadu_ps(x), scale);
             auto integers = _mm256_cvtps_epi32(values);
             auto shifted = _mm256_add_epi32(integers, _mm256_set1_epi32(zero));
             auto z = _mm256_shuffle_epi8(shifted, bytes);
             int lo = _mm256_extract_epi32(z, 0), hi = _mm256_extract_epi32(z, 4);
-            std::memcpy(row + 64 + k, &lo, 4);
-            std::memcpy(row + 68 + k, &hi, 4);
+            std::memcpy(row + k, &lo, 4);
+            std::memcpy(row + 4 + k, &hi, 4);
             x += 8;
         }
     }
@@ -128,4 +135,9 @@ extern "C" int execute(const std::uint8_t* src, const std::int8_t* table, const 
         out += 64 * h * w;
     }
     return 0;
+}
+
+extern "C" float quantize_input(const float* x, std::uint8_t* out, int h, int w, int zero)
+{
+    return quantize<false>(x, out, h, w, zero);
 }
