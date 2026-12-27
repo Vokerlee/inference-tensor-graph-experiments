@@ -41,6 +41,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Uniform payload](../2026-12-27-pbqp-uniform/README.md) — held-out error against unary allocation and independent decision checks.
 
+[Local calibration](../2026-12-27-pbqp-replacements/README.md) — testing the gain over measured trials.
+
 [Compiled allocations](../2026-12-27-pbqp-codegen/README.md) — post-solve moves and pressure before allocation.
 
 [Integrated schedule](../2026-12-27-pbqp-deploy/README.md) — a direct LLVM change, assembly and full decoder controls.
