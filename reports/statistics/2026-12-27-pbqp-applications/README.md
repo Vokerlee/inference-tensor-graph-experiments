@@ -25,6 +25,8 @@ The paired inputs below are frozen, including the weak results.
 
 [CUDA work and transfer sizes](../2026-12-27-pbqp-dispatch/README.md) — a host-only exclusion test and compiled device benchmark.
 
+[Linear readout](../2026-12-27-pbqp-channels/README.md) — a held-out reversal remains even for exact convolution error.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).
