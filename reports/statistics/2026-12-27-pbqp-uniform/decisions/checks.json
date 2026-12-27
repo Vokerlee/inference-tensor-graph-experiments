@@ -1,0 +1,194 @@
+{
+  "taesd3": {
+    "2": {
+      "95": {
+        "incumbent": 650375813,
+        "result": "INFEASIBLE",
+        "solve_ns": 394538936,
+        "branches": 19332,
+        "conflicts": 7542
+      },
+      "190": {
+        "incumbent": 683749716,
+        "result": "INFEASIBLE",
+        "solve_ns": 218563332,
+        "branches": 11136,
+        "conflicts": 3577
+      },
+      "285": {
+        "incumbent": 1409924003,
+        "result": "INFEASIBLE",
+        "solve_ns": 62981196,
+        "branches": 3336,
+        "conflicts": 706
+      }
+    },
+    "3": {
+      "190": {
+        "incumbent": 152080240,
+        "result": "INFEASIBLE",
+        "solve_ns": 5247240657,
+        "branches": 117455,
+        "conflicts": 21970
+      },
+      "381": {
+        "incumbent": 233224015,
+        "result": "UNKNOWN",
+        "solve_ns": 8000574719,
+        "branches": 294532,
+        "conflicts": 38620
+      },
+      "571": {
+        "incumbent": 1229589851,
+        "result": "UNKNOWN",
+        "solve_ns": 8000981772,
+        "branches": 112849,
+        "conflicts": 18996
+      }
+    }
+  },
+  "taef1": {
+    "2": {
+      "95": {
+        "incumbent": 1100842077,
+        "result": "INFEASIBLE",
+        "solve_ns": 255232352,
+        "branches": 17157,
+        "conflicts": 7408
+      },
+      "190": {
+        "incumbent": 1366520744,
+        "result": "INFEASIBLE",
+        "solve_ns": 265860431,
+        "branches": 21002,
+        "conflicts": 5904
+      },
+      "285": {
+        "incumbent": 2497970674,
+        "result": "INFEASIBLE",
+        "solve_ns": 74000740,
+        "branches": 5371,
+        "conflicts": 1162
+      }
+    },
+    "3": {
+      "190": {
+        "incumbent": 286262500,
+        "result": "INFEASIBLE",
+        "solve_ns": 5143821005,
+        "branches": 103432,
+        "conflicts": 21413
+      },
+      "381": {
+        "incumbent": 434281954,
+        "result": "UNKNOWN",
+        "solve_ns": 8000738110,
+        "branches": 179220,
+        "conflicts": 31478
+      },
+      "571": {
+        "incumbent": 2296505085,
+        "result": "UNKNOWN",
+        "solve_ns": 8001005550,
+        "branches": 68108,
+        "conflicts": 25805
+      }
+    }
+  },
+  "taeqi2_1": {
+    "2": {
+      "27": {
+        "incumbent": 247906707,
+        "result": "INFEASIBLE",
+        "solve_ns": 33842523,
+        "branches": 2991,
+        "conflicts": 894
+      },
+      "55": {
+        "incumbent": 795557665,
+        "result": "INFEASIBLE",
+        "solve_ns": 189750043,
+        "branches": 17652,
+        "conflicts": 3780
+      },
+      "83": {
+        "incumbent": 3752727640,
+        "result": "INFEASIBLE",
+        "solve_ns": 905357358,
+        "branches": 55682,
+        "conflicts": 8071
+      }
+    },
+    "3": {
+      "55": {
+        "incumbent": 88886433,
+        "result": "INFEASIBLE",
+        "solve_ns": 156132719,
+        "branches": 5355,
+        "conflicts": 1079
+      },
+      "111": {
+        "incumbent": 636980707,
+        "result": "UNKNOWN",
+        "solve_ns": 8000934560,
+        "branches": 221627,
+        "conflicts": 25908
+      },
+      "166": {
+        "incumbent": 3686210182,
+        "result": "UNKNOWN",
+        "solve_ns": 8000807862,
+        "branches": 27549,
+        "conflicts": 13316
+      }
+    }
+  },
+  "taesana": {
+    "2": {
+      "387": {
+        "incumbent": 192220840,
+        "result": "INFEASIBLE",
+        "solve_ns": 29533313,
+        "branches": 0,
+        "conflicts": 0
+      },
+      "775": {
+        "incumbent": 567372252,
+        "result": "INFEASIBLE",
+        "solve_ns": 122591358,
+        "branches": 9203,
+        "conflicts": 1930
+      },
+      "1163": {
+        "incumbent": 1794818390,
+        "result": "INFEASIBLE",
+        "solve_ns": 278894594,
+        "branches": 15315,
+        "conflicts": 4198
+      }
+    },
+    "3": {
+      "775": {
+        "incumbent": 163908211,
+        "result": "UNKNOWN",
+        "solve_ns": 8001047472,
+        "branches": 117481,
+        "conflicts": 26941
+      },
+      "1551": {
+        "incumbent": 532359434,
+        "result": "UNKNOWN",
+        "solve_ns": 8001851107,
+        "branches": 120447,
+        "conflicts": 24128
+      },
+      "2326": {
+        "incumbent": 1231065449,
+        "result": "UNKNOWN",
+        "solve_ns": 8001147107,
+        "branches": 105731,
+        "conflicts": 9504
+      }
+    }
+  }
+}
