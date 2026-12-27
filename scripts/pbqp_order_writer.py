@@ -32,7 +32,7 @@ def kernel():
 
 class Planner:
     def __init__(self, mode):
-        if mode not in METHODS:
+        if mode not in (*METHODS, "pairs"):
             raise ValueError(f"unknown search {mode}")
         self.mode = mode
         self.timers = []
@@ -47,7 +47,7 @@ class Planner:
         else:
             prepared = start
             result = np.empty((ROWS, 31), np.int64)
-            method = {"project":0, "split":2, "descent":4}[self.mode]
+            method = {"project":0, "split":2, "descent":4, "pairs":5}[self.mode]
             error = kernel()(tables.ctypes.data, result.ctypes.data, ROWS, method, 4)
             if error:
                 raise RuntimeError(f"table search returned {error}")

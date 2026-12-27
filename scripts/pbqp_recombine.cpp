@@ -87,6 +87,50 @@ struct Row {
         return {x, score(x)};
     }
 
+    // Start from a coordinate minimum and repeatedly take the best strict
+    // change of at most two sites, checking all 36 unordered pairs.
+    Candidate exchange(Candidate x) const
+    {
+        while (true) {
+            Fields field = unary;
+            for (int i = 0; i < T; ++i) {
+                for (int j = i + 1; j < T; ++j) {
+                    for (int a = 0; a < count; ++a) {
+                        field[i][a] += edge[i][j][a][x.choice[j]];
+                        field[j][a] += edge[i][j][x.choice[i]][a];
+                    }
+                }
+            }
+            Candidate next = x;
+            for (int i = 0; i < T; ++i) {
+                const int u = x.choice[i];
+                for (int j = i + 1; j < T; ++j) {
+                    const int v = x.choice[j];
+                    const auto& e = edge[i][j];
+                    const Cost base = x.cost - field[i][u] - field[j][v] + e[u][v];
+                    Site other;
+                    for (int b = 0; b < count; ++b)
+                        other[b] = field[j][b] - e[u][b];
+                    for (int a = 0; a < count; ++a) {
+                        const Cost first = base + field[i][a] - e[a][v];
+                        for (int b = 0; b < count; ++b) {
+                            const Cost total = first + other[b] + e[a][b];
+                            if (total < next.cost) {
+                                next = x;
+                                next.choice[i] = a;
+                                next.choice[j] = b;
+                                next.cost = total;
+                            }
+                        }
+                    }
+                }
+            }
+            if (next.cost == x.cost)
+                return x;
+            x = next;
+        }
+    }
+
     // Move row and column minima into endpoint costs. Residuals are nonnegative.
     void project()
     {
@@ -302,16 +346,22 @@ struct Row {
 
     void run(Cost* out, int method = 0)
     {
-        Candidate intact, local;
+        Candidate intact, local, pairs;
         for (int a = 0; a < count; ++a) {
             Labels start;
             start.fill(a);
             intact.accept(start, score(start));
             Candidate solution = descend(start);
             local.accept(solution.choice, solution.cost);
+            if (method == 5) {
+                Candidate result = exchange(solution);
+                pairs.accept(result.choice, result.cost);
+            }
         }
         best = local;
-        if (method == 4) {
+        if (method == 5) {
+            best = pairs;
+        } else if (method == 4) {
             // Supply just the common initial upper bound to the embedded search.
         } else if (method >= 2) {
             meet(method == 3);
@@ -485,12 +535,13 @@ extern "C" void combine_orders(const std::int64_t* tables, std::int64_t* out, in
     }
 }
 
+// Mode 5 keeps the best pairwise improvement from all coordinate minima.
 // Mode 4 returns the multi-start solution twice, with zero exact-search visits.
 extern "C" int replay_orders(const std::int64_t* tables, std::int64_t* out, int rows, int method,
     int threads)
 {
     constexpr int stride = T * L + (T * (T - 1) / 2) * L * L;
-    if (rows <= 0 || method < 0 || method > 4 || threads < 1 || threads > 4)
+    if (rows <= 0 || method < 0 || method > 5 || threads < 1 || threads > 4)
         return 1;
     // The sample reader accepts only costs below 10^14 in magnitude.
     for (std::int64_t i = 0; i < static_cast<std::int64_t>(rows) * stride; ++i)
