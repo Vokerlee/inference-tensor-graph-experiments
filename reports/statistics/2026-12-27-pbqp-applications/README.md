@@ -25,6 +25,7 @@ a choice of positions from a joint choice of positions and integers.
 
 - [Complete file](../2026-12-27-pbqp-packet/README.md) — a fresh reader, all 35 convolutions, file bytes and both image error references.
 - [Native photographs](../2026-12-27-pbqp-native-size/README.md) — a second corpus, fixed packets at two sizes and a large individual loss.
+- [Exact scale expansion](../2026-12-27-pbqp-grid/README.md) — a single compact file with a second execution path for standard byte convolutions.
 - [Targets and bias](../2026-12-27-pbqp-target/README.md) — local reconstruction, residual compensation and analytic bias elimination.
 - [Mixed 12-bit codes](../2026-12-27-pbqp-quartet/README.md) — joint integer positions and values on two test decoders.
 - [Conditional timing and arithmetic](../2026-12-27-pbqp-prefix/README.md) — matched parallel search and cross-run drift.
