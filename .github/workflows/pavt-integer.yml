@@ -8,6 +8,11 @@ permissions:
 jobs:
     host:
         runs-on: ubuntu-24.04
+        strategy:
+            fail-fast: false
+            matrix:
+                checkpoint: [taesd3, taef1]
+        name: Test integer products on ${{ matrix.checkpoint }}
         timeout-minutes: 18
         env:
             OPENBLAS_NUM_THREADS: "1"
@@ -71,7 +76,7 @@ jobs:
                   python -m pip install numpy==2.5.4 pillow==13.0.0
                   python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu
                   mkdir inputs
-                  for file in taesd.py taesd3_{encoder,decoder}.pth; do
+                  for file in taesd.py ${{ matrix.checkpoint }}_{encoder,decoder}.pth; do
                       echo "$file"
                       curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/madebyollin/taesd/contents/$file?ref=fdbae2df989db95761f482efb8977e1182fb68d2" > "inputs/$file"
                   done
@@ -81,13 +86,17 @@ jobs:
                   test "$(git rev-parse HEAD:deps/tensor-inference-engine)" = "$(git -C engine rev-parse HEAD)"
                   g++ -std=c++20 -O3 -march=native -ffp-contract=off -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_quartet.cpp -o solve
                   g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fPIC -shared -Iengine/include scripts/pbqp_filter_runtime.cpp -o kernel.so
-                  python -B scripts/pbqp_filter_runtime.py inputs reports/statistics corpus/BSDS500/data/images/test out
+                  g++ -std=c++20 -O3 -mavx2 -mfma -Wall -Wextra -Werror -fPIC -shared -Iengine/include scripts/pbqp_filter_runtime.cpp -o avx2.so
+                  if grep -qw avx512_vnni /proc/cpuinfo; then
+                      g++ -std=c++20 -O3 -march=native -DWIDE_KERNEL -Wall -Wextra -Werror -fPIC -shared -Iengine/include scripts/pbqp_filter_runtime.cpp -o wide.so
+                  fi
+                  python -B scripts/pbqp_filter_runtime.py inputs reports/statistics corpus/BSDS500/data/images/test out ${{ matrix.checkpoint }}
                   g++ --version | head -1 > out/compiler.txt
                   lscpu > out/cpu.txt
                   python -m pip freeze > out/environment.txt
             - uses: actions/upload-artifact@v4
               with:
-                  name: pavt-integer-taesd3
+                  name: pavt-integer-${{ matrix.checkpoint }}
                   path: |
                       out/*.json
                       out/*.txt

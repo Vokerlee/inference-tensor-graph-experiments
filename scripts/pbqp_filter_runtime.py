@@ -19,8 +19,8 @@ from pbqp_quartet_codec import alphabet
 from pbqp_signed import comparison
 
 
-def configure():
-    lib = ctypes.CDLL(str(Path("kernel.so").resolve()))
+def configure(name):
+    lib = ctypes.CDLL(str(Path(name+".so").resolve()))
     p, i = ctypes.c_void_p, ctypes.c_int
     lib.prepare.argtypes = [p, p, p]
     lib.execute.argtypes = [p, p, p, p, i, i, i, i, p, p, p]
@@ -123,11 +123,20 @@ def time_decoders(plans, latents):
         summary[key] = dict(median_ms=float(np.median(times[key])/1e6),
                             ratio=float(np.median(ratios)),
                             interval=np.quantile(np.median(ratios[ix], axis=1), [.025, .975]).tolist())
-    return dict(times_ns=times, summary=summary)
+    ratios = {}
+    for control in ("fp32", "cached", "simulated", "avx2", "wide_cached"):
+        for target in ("packed", "wide"):
+            if target not in times or control not in times:
+                continue
+            ratio = np.array(times[control])/np.array(times[target])
+            ratios[control+"_over_"+target] = dict(
+                median=float(np.median(ratio)),
+                interval=np.quantile(np.median(ratio[ix], axis=1), [.025, .975]).tolist())
+    return dict(times_ns=times, summary=summary, ratios=ratios)
 
 
 @torch.inference_mode()
-def main(models, root, images, dest):
+def main(models, root, images, dest, checkpoint):
     known = json.loads((root/"2026-12-27-pbqp-sat/capture/manifest.json").read_text())
     for path in models.iterdir():
         if path.is_file():
@@ -139,22 +148,29 @@ def main(models, root, images, dest):
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
     dest.mkdir(exist_ok=True)
-    net = TAESD(str(models/"taesd3_encoder.pth"), str(models/"taesd3_decoder.pth")).eval()
+    net = TAESD(str(models/f"{checkpoint}_encoder.pth"), str(models/f"{checkpoint}_decoder.pth")).eval()
     latent = net.encoder(inputs(models, CALIBRATION))
     stream = dest/"filters.bin"
     simulated, rows = make_plan(Path("solve").resolve(), net.decoder, latent,
                                 Block, "hybrid", 6, stream)
     packet = torch.from_numpy(np.frombuffer(stream.read_bytes(), np.uint8).copy()).view(30, 14976)
-    lib = configure()
+    lib = configure("kernel")
     cached = replace(simulated, Block, packet, lib, True)
     packed = replace(simulated, Block, packet, lib, False)
     torch.set_num_threads(1)
     plans = {"fp32": net.decoder, "simulated": simulated, "cached": cached, "packed": packed}
+    for mode in ("avx2", "wide"):
+        if Path(mode+".so").is_file():
+            backend = configure(mode)
+            plans[mode] = replace(simulated, Block, packet, backend, False)
+            plans[mode+"_cached"] = replace(simulated, Block, packet, backend, True)
     for plan in plans.values():
         plan.to(memory_format=torch.channels_last)
     x = latent[:1].contiguous(memory_format=torch.channels_last)
     checks = validate(simulated, packed, Block, x)
-    assert torch.equal(packed(x), cached(x))
+    for key, plan in plans.items():
+        if key not in ("simulated", "fp32"):
+            assert torch.equal(packed(x), plan(x))
     files = sorted(images.glob("*.jpg"))
     ids = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     assert ids == json.loads((root/"2026-12-27-pbqp-prune/test/test.json").read_text())
@@ -170,7 +186,9 @@ def main(models, root, images, dest):
         actual = packed(z).clamp(0, 1)
         target = simulated(z).clamp(0, 1)
         if i == 0:
-            assert torch.equal(actual, cached(z).clamp(0, 1))
+            for key, plan in plans.items():
+                if key not in ("simulated", "fp32"):
+                    assert torch.equal(packed(z), plan(z))
         for key, delta in (("packed", actual-ref), ("simulated", target-ref), ("between", actual-target)):
             assert torch.isfinite(delta).all()
             errors[key].extend(delta.double().square().mean(dim=(1, 2, 3)).tolist())
@@ -180,4 +198,4 @@ def main(models, root, images, dest):
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:]))
+    main(*map(Path, sys.argv[1:5]), sys.argv[5])
