@@ -12,6 +12,9 @@ better final images. Read the [third](../2026-12-27-pbqp-third/README.md)
 and [fourth](../2026-12-27-pbqp-domain/README.md) shards together.
 The sign of the image advantage changed across fits. The primary
 claim is about preparation cost at a fixed mathematical objective.
+For deployment start with [eight unlabeled inputs](../2026-12-27-pbqp-prospective/README.md).
+The selected file beat a photo-calibrated baseline on 120 new images,
+but the added exact candidates were not needed for this decision.
 
 ## Read this before adding cases
 
@@ -22,6 +25,7 @@ of a deployed plan are separate claims.
 
 | Decision | Strongest evidence | Limitation |
 |---|---|---|
+| Does selection help on new images? | [Choose on eight inputs and test on 120](../2026-12-27-pbqp-prospective/README.md) | Pair descent on generator crops gave 5.55% lower MSE than photo-calibrated pairs. Exact candidates did not change the choice. The selected file was 2.81% above the best test MSE. |
 | Can the file be chosen without paired images? | [Replay eight-input selection](../2026-12-27-pbqp-choice/README.md) | Selecting by disagreement with FP32 can miss the best file. On the same 125 images the exact versus pair ranking reverses between two hosts. |
 | Can the fitting backend change the decision? | [Replay the same six files on both samples](../2026-12-27-pbqp-backend/README.md) | Toggling oneDNN only while fitting reversed the two local methods on both samples. Exact won in all four cells on this host. |
 | Does the image gain transfer? | [Fourth shard and two calibration sources](../2026-12-27-pbqp-domain/README.md) | No. Exact selection lost to two-position descent for both sources. Using generator crops helped each of the three methods on this test. |
