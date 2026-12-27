@@ -24,6 +24,7 @@ Start with the matched code comparison. Trace backward to distinguish
 a choice of positions from a joint choice of positions and integers.
 
 - [Complete file](../2026-12-27-pbqp-packet/README.md) — a fresh reader, all 35 convolutions, file bytes and both image error references.
+- [Targets and bias](../2026-12-27-pbqp-target/README.md) — local reconstruction, residual compensation and analytic bias elimination.
 - [Mixed 12-bit codes](../2026-12-27-pbqp-quartet/README.md) — joint integer positions and values on two test decoders.
 - [Conditional timing and arithmetic](../2026-12-27-pbqp-prefix/README.md) — matched parallel search and cross-run drift.
 - [Which choices matter?](../2026-12-27-pbqp-coupling/README.md) — fixed families, independent updates and a one-sweep failure.
