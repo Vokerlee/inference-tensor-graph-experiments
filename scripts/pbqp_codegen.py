@@ -32,7 +32,7 @@ def summarize_assembly(code):
                     mul=len(re.findall(r"\bvmulps\b", text)))
 
     loops = []
-    for m in re.finditer(r"^(\.LBB\d+_\d+):[^\n]*Inner Loop Header", code, re.MULTILINE):
+    for m in re.finditer(r"^(\.LBB\d+_\d+):[^\n]*(?:\n[ \t]*#[^\n]*)?Inner Loop Header", code, re.MULTILINE):
         tail = code[m.end():]
         target = re.search(r"^\s*j\w+\s+" + re.escape(m[1]) + r"\b", tail, re.MULTILINE)
         if target:
