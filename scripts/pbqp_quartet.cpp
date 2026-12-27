@@ -38,6 +38,8 @@ enum class Domain {
     Dense,
     Sparse,
     Union,
+    Frozen,
+    Narrow,
     Wide,
     All,
 };
@@ -84,6 +86,8 @@ Op::Result solve(const Op& op, Domain domain)
         return enumerate(op);
     if (domain == Domain::Dense)
         return op.dense<-4, 3>();
+    if (domain == Domain::Narrow)
+        return op.dense<-3, 3>();
     if (domain == Domain::Wide)
         return op.dense<-7, 7>();
     auto result = op.sparse<7>();
@@ -109,6 +113,18 @@ int refine(const Gram& gram, const Row& cross, const Steps& scales, Codes& x, Do
         if (x[i])
             add(i, scales[i / N] * x[i]);
 
+    // Freeze the family, not the two positions. A representable
+    // alias belongs to the dense family, matching the packet encoder.
+    std::array<Domain, K / 4> domains;
+    domains.fill(domain);
+    if (domain == Domain::Frozen) {
+        for (int i = 0; i < K; i += 4) {
+            bool dense = std::all_of(x.begin() + i, x.begin() + i + 4,
+                [](int value) { return std::abs(value) <= 3; });
+            domains[i / 4] = dense ? Domain::Narrow : Domain::Sparse;
+        }
+    }
+
     int updates = 0;
     for (int pass = 0; pass < passes; ++pass) {
         int start = updates;
@@ -123,7 +139,7 @@ int refine(const Gram& gram, const Row& cross, const Steps& scales, Codes& x, Do
                     local.b[i] -= local.q[i][j] * x[p + j];
                 }
             }
-            const auto best = solve(local, domain);
+            const auto best = solve(local, domains[p / 4]);
             bool changed = false;
             for (int j = 0; j < 4; ++j)
                 if (int delta = best.code[j] - x[p + j]) {
@@ -153,6 +169,8 @@ int main(int argc, char** argv)
         domain = Domain::Sparse;
     else if (mode == "hybrid")
         domain = Domain::Union;
+    else if (mode == "frozen")
+        domain = Domain::Frozen;
     else if (mode == "enumerate")
         domain = Domain::All;
     else if (mode == "wide")
