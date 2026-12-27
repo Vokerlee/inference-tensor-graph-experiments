@@ -1,0 +1,42 @@
+name: Check escape paths from pairwise minima in decoder PBQP
+# Fixed work per problem for controls. A separate bounded diagnostic
+# continues only on known misses to measure the minimum uphill cost.
+on:
+    push:
+        branches: [ci/pavt-escape-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    host:
+        runs-on: ubuntu-24.04
+        name: Compare endpoint distance with uphill cost
+        timeout-minutes: 6
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_PROC_BIND: "close"
+            OMP_PLACES: "threads"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_census.py
+                      /scripts/pbqp_escape.py
+                      /reports/statistics/2026-12-27-pbqp-distance/
+                      /reports/statistics/2026-12-27-pbqp-rotations/
+                      /reports/statistics/2026-12-27-pbqp-squares/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Check all distinct archived problems
+              run: |
+                  python -m pip install numpy==2.5.4
+                  python -B scripts/pbqp_escape.py reports/statistics out
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-escape
+                  path: out/
+                  retention-days: 7
