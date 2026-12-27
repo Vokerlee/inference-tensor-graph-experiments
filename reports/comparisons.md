@@ -24,6 +24,7 @@ and the exact baseline.
 | [Is there room to improve LLVM register choices?](statistics/2026-12-27-pbqp-registers/README.md) | Exact witnesses for 20 rounds. Cross-clique moves hit 19 optima versus 17 natively. |
 | [When can equal-volume exchanges remove most PBQP masks?](statistics/2026-12-27-pbqp-domains/README.md) | Two decoder instances retain 31680 and 24960 assignments under a strict exchange test, with identical exact frontiers. |
 | [Do equal-volume implications help an independent optimizer?](statistics/2026-12-27-pbqp-sat/README.md) | Identical certified costs, fewer CP-SAT branches at all ten nontrivial model-budget pairs. |
+| [Can the exchange solver handle three activation widths and six groups?](statistics/2026-12-27-pbqp-groups/README.md) | A residual-volume index resolves the 48-site ternary timeout. All seven shared curves agree. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |
