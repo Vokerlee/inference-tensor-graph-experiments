@@ -59,12 +59,17 @@ def fit(args):
     from pbqp_decoder import CALIBRATION, inputs
     from pbqp_direct import SelectCodes
 
+    statistics = None
+    if args.statistics != "patch":
+        from pbqp_correlations import batched, correlated
+
+        statistics = correlated if args.statistics == "reuse" else batched
     module = architecture(args.inputs, args.model)
     net = module.TAESD(str(args.inputs/f"{args.model}_encoder.pth"),
                        str(args.inputs/f"{args.model}_decoder.pth")).eval()
     latent = net.encoder(inputs(args.inputs, CALIBRATION))
     expected, info = export(net, module.Block, latent, args.model, args.file,
-                            SelectCodes(args.library, threads=args.threads))
+                            SelectCodes(args.library, threads=args.threads), statistics)
     restored = load_packet(args.file, module, args.model)
     if not torch.equal(restored(latent), expected):
         raise RuntimeError("decoder changed during serialization")
@@ -99,6 +104,8 @@ def options(argv):
     common.add_argument("--threads", type=int, default=4, choices=range(1, 65), metavar="N")
     commands = parser.add_subparsers(dest="command", required=True)
     writer = commands.add_parser("fit", parents=[common])
+    writer.add_argument("--statistics", choices=("patch", "batch", "reuse"), default="patch",
+                        help="per-image patches, batched patches or corrected relative products")
     writer.add_argument("--library", type=Path, required=True)
     reader = commands.add_parser("preview", parents=[common])
     reader.add_argument("--latent", type=Path, required=True)
