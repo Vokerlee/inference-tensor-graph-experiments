@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Can grouping beat independent padding?](statistics/2026-12-27-sd15-grouped/README.md) | Compare a common anchor packet with direct rows, free transposition and split returns. Retain the graph denominator. |
 | [When padding permits earlier work](statistics/2026-12-27-temporal-issue/README.md) | Check three-direction transforms and signed widths. An archived video path excludes both exact count regimes. |
 | [How much of the activation must remain](statistics/2026-12-27-side-record/README.md) | Fix five early products and limit the remaining lanes. Check the smaller-record exclusion and a separated-output escape on the actual BF16 grid. |
 | [Late branches and register reads](statistics/2026-12-27-ordered-join/README.md) | Constrain the available channels. Test a two-read program against arbitrary register masks and exact integer projections. |
