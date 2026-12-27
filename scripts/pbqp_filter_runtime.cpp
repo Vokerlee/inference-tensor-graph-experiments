@@ -129,7 +129,7 @@ extern "C" int execute(const std::uint8_t* src, const std::int8_t* table, const 
     const float* bias, int n, int h, int w, int zero, const float* x, std::uint8_t* scratch,
     float* out)
 {
-    if (n < 1 || w < Samples || w % Samples || w > 512 || h < 1 || h > 512 ||
+    if (n < 1 || w < Samples || w % Samples || w > 768 || h < 1 || h > 768 ||
         (zero != 0 && zero != 128))
         return 2;
     Bank local;

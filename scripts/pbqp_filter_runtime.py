@@ -56,7 +56,8 @@ class Conv(torch.nn.Module):
         packet = None if self.packet is None else self.packet.data_ptr()
         status = self.lib.execute(packet, self.table.data_ptr(), cached, self.bias.data_ptr(),
                                   n, h, w, self.zero, x.data_ptr(), scratch.data_ptr(), out.data_ptr())
-        assert status == 0
+        if status:
+            raise RuntimeError(f"integer convolution returned {status} for {tuple(x.shape)}")
         return out
 
 
