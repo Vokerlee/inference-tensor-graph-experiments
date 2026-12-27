@@ -22,6 +22,7 @@ of a deployed plan are separate claims.
 
 | Decision | Strongest evidence | Limitation |
 |---|---|---|
+| Can the fitting backend change the decision? | [Replay the same six files on both samples](../2026-12-27-pbqp-backend/README.md) | Toggling oneDNN only while fitting reversed the two local methods on both samples. Exact won in all four cells on this host. |
 | Does the image gain transfer? | [Fourth shard and two calibration sources](../2026-12-27-pbqp-domain/README.md) | No. Exact selection lost to two-position descent for both sources. Using generator crops helped each of the three methods on this test. |
 | Why optimize more than two decisions at once? | [Nine real counterexamples](../2026-12-27-pbqp-distance/README.md) | Pairwise descent matched 217 of 226 minima. In one TAEF1 row every better assignment changed eight of nine positions. |
 | Is a stronger local method sufficient? | [Two-site changes and eight refits](../2026-12-27-pbqp-challengers/README.md) | Pair moves recover much of the gain. Exact search improved MSE by another 3.65% on a reused shard. The interval over new calibration sets versus single moves includes zero. |
