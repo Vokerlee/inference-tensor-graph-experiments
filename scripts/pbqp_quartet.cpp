@@ -46,6 +46,7 @@ enum class Domain {
     Count,
     Pair12,
     Ball,
+    Int4,
 };
 
 // Exhaustive control: same factorization and prefix sums, all last-coordinate
@@ -92,6 +93,8 @@ Op::Result solve(const Op& op, Domain domain)
         return op.dense<-4, 3>();
     if (domain == Domain::Narrow)
         return op.dense<-3, 3>();
+    if (domain == Domain::Int4)
+        return op.dense<-8, 7>();
     if (domain == Domain::Wide)
         return op.dense<-7, 7>();
     auto result = op.sparse<7>();
@@ -294,6 +297,8 @@ int main(int argc, char** argv)
         domain = Domain::Frozen;
     else if (mode == "enumerate")
         domain = Domain::All;
+    else if (triangular && mode == "int4")
+        domain = Domain::Int4;
     else if (mode == "wide")
         domain = Domain::Wide;
     else
@@ -323,7 +328,9 @@ int main(int argc, char** argv)
                 !std::isfinite(gram[i][j]))
                 throw std::invalid_argument("invalid patch gram");
     }
-    const int limit = domain == Domain::Ball ? 8 : domain == Domain::Pair12 ? 12 : 7;
+    const int limit = (domain == Domain::Ball || domain == Domain::Int4) ? 8
+        : domain == Domain::Pair12                                       ? 12
+                                                                         : 7;
     for (int i = 0; i < N; ++i) {
         for (double s : scales[i])
             if (!(s > 0) || !std::isfinite(s))

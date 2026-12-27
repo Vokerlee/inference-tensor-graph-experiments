@@ -42,6 +42,9 @@ def alphabet(domain):
 
 
 def encode(code, scale, domain):
+    if domain == "int4":
+        from pbqp_int4 import pack
+        return pack(code, scale)
     _, inverse = alphabet(domain)
     assert int(code.abs().max()) <= LIMIT[domain]
     z = code.numpy().reshape(-1, 4).T
@@ -53,6 +56,9 @@ def encode(code, scale, domain):
 
 
 def decode(data, domain):
+    if domain == "int4":
+        from pbqp_int4 import unpack
+        return unpack(data)
     assert len(data) == 14976
     n = 64*9
     scale = np.frombuffer(data, dtype="<f2", count=n).astype(np.float32)

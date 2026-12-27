@@ -25,7 +25,11 @@ from pbqp_quartet_codec import alphabet
 
 def check_moves(upper, rhs, scale, code, domain, width):
     """Independently enumerate four moves in the first row."""
-    options = np.arange(-4, 4)[:, None] if width == 1 else alphabet(domain)[0]
+    if domain == "int4":
+        assert width == 4
+        options = np.indices((16,)*4, dtype=np.int16).reshape(4, -1).T-8
+    else:
+        options = np.arange(-4, 4)[:, None] if width == 1 else alphabet(domain)[0]
     w = code[0].flatten().numpy()*scale[0].double().flatten().numpy().repeat(64)
     for p in (0, 256, 512, 576-width):
         take = slice(p, p+width)
