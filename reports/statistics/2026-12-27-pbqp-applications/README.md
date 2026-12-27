@@ -33,6 +33,7 @@ a choice of positions from a joint choice of positions and integers.
 - [Complete file](../2026-12-27-pbqp-packet/README.md) — a fresh reader, all 35 convolutions, file bytes and both image error references.
 - [Native photographs](../2026-12-27-pbqp-native-size/README.md) — a second corpus, fixed packets at two sizes and a large individual loss.
 - [Batched patches](../2026-12-27-pbqp-batching/README.md) — a stronger control and complete one-, two- and four-thread fits.
+- [Recombine feedback orders](../2026-12-27-pbqp-rotations/README.md) — the same decoder format gives lower TAEF1 error than all nine intact starts, with costly exact search. TAESD3 does not show the same benefit.
 - [Binary component search](../2026-12-27-pbqp-components/README.md) — marginal exclusions and the count check agree with all 38,016 archived decisions after rounding.
 - [Physical position and order](../2026-12-27-pbqp-order/README.md) — the peak moved with the last tap in all 18 order and model combinations. The archived quadratics are available for replay.
 - [Transfer and INT4](../2026-12-27-pbqp-portability/README.md) — a larger dense file, sequential marginal updates and two different reconstruction targets.
