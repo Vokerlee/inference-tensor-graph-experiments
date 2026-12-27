@@ -1,0 +1,940 @@
+{
+  "taesd": {
+    "stats": {
+      "hybrid": {
+        "sizes": {
+          "boxes": 111,
+          "states": 65449,
+          "blocks": 131,
+          "upload_B": 383296,
+          "download_B": 2096
+        },
+        "times_ns": [
+          2162318,
+          2598066,
+          2060164,
+          1634761,
+          1643233,
+          2164151,
+          2164041,
+          1644295,
+          2162939,
+          1652447,
+          1636623,
+          2194747,
+          1607199,
+          2015026,
+          2066614,
+          2624617,
+          2151431,
+          1650024,
+          2599839,
+          2164020,
+          1628622,
+          2586069,
+          1699929,
+          2557626,
+          2147206,
+          1959622,
+          2158882,
+          2634221,
+          2196680,
+          2011470,
+          1995336
+        ],
+        "median_ns": 2147206,
+        "cpu1_headroom_ns": [
+          -931848.0,
+          -1069858.0,
+          -828152.0
+        ],
+        "cpu4_headroom_ns": [
+          -1711326.0,
+          -1729655.0,
+          -1555692.0
+        ]
+      },
+      "cpu1": {
+        "sizes": {
+          "boxes": 0,
+          "states": 0,
+          "blocks": 0,
+          "upload_B": 0,
+          "download_B": 0
+        },
+        "times_ns": [
+          1299174,
+          1250379,
+          1030758,
+          1266163,
+          1258562,
+          1055004,
+          1232193,
+          1207135,
+          1078530,
+          998079,
+          1093592,
+          1111961,
+          1229799,
+          1233605,
+          1238462,
+          1253545,
+          1231562,
+          1237430,
+          1058901,
+          1249899,
+          1053893,
+          1218531,
+          1066592,
+          1233043,
+          1077348,
+          1009275,
+          1248677,
+          1244250,
+          1057257,
+          1009936,
+          1049376
+        ],
+        "median_ns": 1218531
+      },
+      "star": {
+        "sizes": {
+          "boxes": 413,
+          "states": 72049,
+          "blocks": 433,
+          "upload_B": 551176,
+          "download_B": 6928
+        },
+        "times_ns": [
+          2144681,
+          2770037,
+          2258213,
+          2489943,
+          2640661,
+          2359096,
+          2886382,
+          2702554,
+          2244893,
+          2276431,
+          2285615,
+          2208458,
+          2350562,
+          2244472,
+          2540670,
+          2602793,
+          2302140,
+          2651317,
+          2514780,
+          2898110,
+          1734672,
+          2363022,
+          2879191,
+          2544415,
+          2862577,
+          1948035,
+          2948907,
+          2523384,
+          2225163,
+          2629044,
+          2364003
+        ],
+        "median_ns": 2489943,
+        "cpu1_headroom_ns": [
+          -1302208.0,
+          -1382099.0,
+          -1192023.0
+        ],
+        "cpu4_headroom_ns": [
+          -2056588.0,
+          -2178644.0,
+          -1862035.0
+        ]
+      },
+      "unary": {
+        "sizes": {
+          "boxes": 551,
+          "states": 2227248,
+          "blocks": 2585,
+          "upload_B": 4179536,
+          "download_B": 41360
+        },
+        "times_ns": [
+          4478459,
+          5759324,
+          5568566,
+          5657701,
+          5222053,
+          4264726,
+          4768537,
+          5112768,
+          4995249,
+          5161251,
+          5211878,
+          5071105,
+          4701526,
+          4798822,
+          4987468,
+          5199328,
+          5393772,
+          5094960,
+          4144674,
+          5186158,
+          4134970,
+          5256064,
+          5193139,
+          4090653,
+          5114630,
+          4117474,
+          5094690,
+          4244766,
+          4986126,
+          5289134,
+          4190523
+        ],
+        "median_ns": 5094690,
+        "cpu1_headroom_ns": [
+          -3916719.0,
+          -3963491.0,
+          -3565217.0
+        ],
+        "cpu4_headroom_ns": [
+          -4655516.0,
+          -4748407.0,
+          -4365557.0
+        ]
+      },
+      "cpu4": {
+        "sizes": {
+          "boxes": 0,
+          "states": 0,
+          "blocks": 0,
+          "upload_B": 0,
+          "download_B": 0
+        },
+        "times_ns": [
+          440246,
+          417772,
+          428117,
+          433355,
+          445924,
+          439324,
+          434386,
+          430430,
+          435659,
+          448318,
+          433755,
+          416920,
+          452423,
+          433265,
+          455008,
+          415007,
+          440105,
+          439444,
+          426976,
+          428638,
+          435038,
+          431452,
+          444732,
+          436850,
+          424631,
+          445693,
+          424341,
+          455788,
+          410160,
+          450400,
+          439644
+        ],
+        "median_ns": 435038
+      }
+    },
+    "orders": {
+      "0": [
+        "hybrid",
+        "cpu1",
+        "star",
+        "unary",
+        "cpu4"
+      ],
+      "1": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star"
+      ],
+      "2": [
+        "cpu1",
+        "cpu4",
+        "star",
+        "unary",
+        "hybrid"
+      ],
+      "3": [
+        "cpu4",
+        "unary",
+        "cpu1",
+        "star",
+        "hybrid"
+      ],
+      "4": [
+        "hybrid",
+        "cpu4",
+        "unary",
+        "cpu1",
+        "star"
+      ],
+      "5": [
+        "unary",
+        "cpu1",
+        "star",
+        "cpu4",
+        "hybrid"
+      ],
+      "6": [
+        "cpu1",
+        "hybrid",
+        "unary",
+        "cpu4",
+        "star"
+      ],
+      "7": [
+        "cpu4",
+        "cpu1",
+        "unary",
+        "star",
+        "hybrid"
+      ],
+      "8": [
+        "cpu4",
+        "star",
+        "hybrid",
+        "unary",
+        "cpu1"
+      ],
+      "9": [
+        "cpu1",
+        "star",
+        "hybrid",
+        "cpu4",
+        "unary"
+      ],
+      "10": [
+        "unary",
+        "cpu1",
+        "star",
+        "hybrid",
+        "cpu4"
+      ],
+      "11": [
+        "star",
+        "cpu4",
+        "hybrid",
+        "unary",
+        "cpu1"
+      ],
+      "12": [
+        "unary",
+        "star",
+        "hybrid",
+        "cpu4",
+        "cpu1"
+      ],
+      "13": [
+        "star",
+        "cpu1",
+        "unary",
+        "hybrid",
+        "cpu4"
+      ],
+      "14": [
+        "star",
+        "cpu1",
+        "unary",
+        "hybrid",
+        "cpu4"
+      ],
+      "15": [
+        "cpu1",
+        "star",
+        "cpu4",
+        "unary",
+        "hybrid"
+      ],
+      "16": [
+        "cpu4",
+        "hybrid",
+        "cpu1",
+        "unary",
+        "star"
+      ],
+      "17": [
+        "cpu4",
+        "unary",
+        "cpu1",
+        "star",
+        "hybrid"
+      ],
+      "18": [
+        "unary",
+        "cpu1",
+        "cpu4",
+        "hybrid",
+        "star"
+      ],
+      "19": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star"
+      ],
+      "20": [
+        "star",
+        "hybrid",
+        "cpu1",
+        "unary",
+        "cpu4"
+      ],
+      "21": [
+        "cpu4",
+        "cpu1",
+        "hybrid",
+        "unary",
+        "star"
+      ],
+      "22": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star"
+      ],
+      "23": [
+        "unary",
+        "cpu4",
+        "hybrid",
+        "cpu1",
+        "star"
+      ],
+      "24": [
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star",
+        "cpu1"
+      ],
+      "25": [
+        "cpu1",
+        "unary",
+        "hybrid",
+        "star",
+        "cpu4"
+      ],
+      "26": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star"
+      ],
+      "27": [
+        "unary",
+        "cpu4",
+        "hybrid",
+        "star",
+        "cpu1"
+      ],
+      "28": [
+        "cpu4",
+        "star",
+        "hybrid",
+        "unary",
+        "cpu1"
+      ],
+      "29": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "star",
+        "unary"
+      ],
+      "30": [
+        "star",
+        "unary",
+        "hybrid",
+        "cpu1",
+        "cpu4"
+      ]
+    }
+  },
+  "taesdxl": {
+    "stats": {
+      "hybrid": {
+        "sizes": {
+          "boxes": 77,
+          "states": 56317,
+          "blocks": 103,
+          "upload_B": 237232,
+          "download_B": 1648
+        },
+        "times_ns": [
+          1618997,
+          1835564,
+          1816335,
+          1279794,
+          1202518,
+          1618546,
+          1617324,
+          1327607,
+          1597935,
+          1214205,
+          1220024,
+          1618426,
+          1219744,
+          1419585,
+          1542191,
+          1850467,
+          1629693,
+          1456422,
+          1821953,
+          1608811,
+          1210420,
+          1814562,
+          1206604,
+          1841944,
+          1600178,
+          1389841,
+          1629022,
+          1814392,
+          1616283,
+          1392395,
+          1432285
+        ],
+        "median_ns": 1600178,
+        "cpu1_headroom_ns": [
+          -638095.0,
+          -668480.0,
+          -542380.0
+        ],
+        "cpu4_headroom_ns": [
+          -1254316.0,
+          -1275727.0,
+          -1060693.0
+        ]
+      },
+      "cpu1": {
+        "sizes": {
+          "boxes": 0,
+          "states": 0,
+          "blocks": 0,
+          "upload_B": 0,
+          "download_B": 0
+        },
+        "times_ns": [
+          970287,
+          958990,
+          983566,
+          993762,
+          987172,
+          844486,
+          978989,
+          947111,
+          853751,
+          801882,
+          861682,
+          980331,
+          957327,
+          966030,
+          985329,
+          959189,
+          968063,
+          987994,
+          842854,
+          965068,
+          844507,
+          929565,
+          844577,
+          964988,
+          976356,
+          847461,
+          960542,
+          961323,
+          901763,
+          802333,
+          834241
+        ],
+        "median_ns": 959189
+      },
+      "star": {
+        "sizes": {
+          "boxes": 413,
+          "states": 62998,
+          "blocks": 439,
+          "upload_B": 403472,
+          "download_B": 7024
+        },
+        "times_ns": [
+          1658757,
+          2053664,
+          1651566,
+          2067395,
+          2070699,
+          1591365,
+          2068837,
+          2064780,
+          1661851,
+          1604015,
+          1636984,
+          1643354,
+          1617144,
+          1661521,
+          1862815,
+          1893031,
+          1745078,
+          2075526,
+          1834853,
+          2051090,
+          1563724,
+          1750606,
+          2057870,
+          1848223,
+          2089247,
+          1432255,
+          2055387,
+          1826320,
+          1638346,
+          1871108,
+          1987243
+        ],
+        "median_ns": 1834853,
+        "cpu1_headroom_ns": [
+          -877486.0,
+          -1073633.0,
+          -777015.0
+        ],
+        "cpu4_headroom_ns": [
+          -1477603.0,
+          -1634340.0,
+          -1311372.0
+        ]
+      },
+      "unary": {
+        "sizes": {
+          "boxes": 519,
+          "states": 1944706,
+          "blocks": 2289,
+          "upload_B": 3230624,
+          "download_B": 36624
+        },
+        "times_ns": [
+          4047627,
+          4756408,
+          4465249,
+          4626793,
+          4477978,
+          3808156,
+          4481303,
+          4480482,
+          4580263,
+          4460992,
+          4508514,
+          4423466,
+          4046135,
+          4432219,
+          4500622,
+          4456475,
+          4674054,
+          4476266,
+          3741765,
+          4528524,
+          3609556,
+          4610128,
+          4450717,
+          3866944,
+          4482655,
+          3621183,
+          4566822,
+          3923740,
+          4485639,
+          4453120,
+          3644859
+        ],
+        "median_ns": 4465249,
+        "cpu1_headroom_ns": [
+          -3502314.0,
+          -3583876.0,
+          -3466189.0
+        ],
+        "cpu4_headroom_ns": [
+          -4114530.0,
+          -4141630.0,
+          -4090703.0
+        ]
+      },
+      "cpu4": {
+        "sizes": {
+          "boxes": 0,
+          "states": 0,
+          "blocks": 0,
+          "upload_B": 0,
+          "download_B": 0
+        },
+        "times_ns": [
+          360075,
+          332032,
+          350570,
+          347365,
+          352152,
+          364230,
+          354116,
+          336899,
+          350039,
+          349348,
+          364912,
+          331982,
+          357140,
+          358892,
+          349839,
+          346514,
+          346574,
+          361736,
+          357250,
+          333084,
+          350159,
+          339803,
+          360014,
+          354786,
+          343079,
+          352894,
+          335276,
+          360806,
+          344009,
+          348877,
+          352903
+        ],
+        "median_ns": 350159
+      }
+    },
+    "orders": {
+      "0": [
+        "hybrid",
+        "cpu1",
+        "star",
+        "unary",
+        "cpu4"
+      ],
+      "1": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star"
+      ],
+      "2": [
+        "cpu1",
+        "cpu4",
+        "star",
+        "unary",
+        "hybrid"
+      ],
+      "3": [
+        "cpu4",
+        "unary",
+        "cpu1",
+        "star",
+        "hybrid"
+      ],
+      "4": [
+        "hybrid",
+        "cpu4",
+        "unary",
+        "cpu1",
+        "star"
+      ],
+      "5": [
+        "unary",
+        "cpu1",
+        "star",
+        "cpu4",
+        "hybrid"
+      ],
+      "6": [
+        "cpu1",
+        "hybrid",
+        "unary",
+        "cpu4",
+        "star"
+      ],
+      "7": [
+        "cpu4",
+        "cpu1",
+        "unary",
+        "star",
+        "hybrid"
+      ],
+      "8": [
+        "cpu4",
+        "star",
+        "hybrid",
+        "unary",
+        "cpu1"
+      ],
+      "9": [
+        "cpu1",
+        "star",
+        "hybrid",
+        "cpu4",
+        "unary"
+      ],
+      "10": [
+        "unary",
+        "cpu1",
+        "star",
+        "hybrid",
+        "cpu4"
+      ],
+      "11": [
+        "star",
+        "cpu4",
+        "hybrid",
+        "unary",
+        "cpu1"
+      ],
+      "12": [
+        "unary",
+        "star",
+        "hybrid",
+        "cpu4",
+        "cpu1"
+      ],
+      "13": [
+        "star",
+        "cpu1",
+        "unary",
+        "hybrid",
+        "cpu4"
+      ],
+      "14": [
+        "star",
+        "cpu1",
+        "unary",
+        "hybrid",
+        "cpu4"
+      ],
+      "15": [
+        "cpu1",
+        "star",
+        "cpu4",
+        "unary",
+        "hybrid"
+      ],
+      "16": [
+        "cpu4",
+        "hybrid",
+        "cpu1",
+        "unary",
+        "star"
+      ],
+      "17": [
+        "cpu4",
+        "unary",
+        "cpu1",
+        "star",
+        "hybrid"
+      ],
+      "18": [
+        "unary",
+        "cpu1",
+        "cpu4",
+        "hybrid",
+        "star"
+      ],
+      "19": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star"
+      ],
+      "20": [
+        "star",
+        "hybrid",
+        "cpu1",
+        "unary",
+        "cpu4"
+      ],
+      "21": [
+        "cpu4",
+        "cpu1",
+        "hybrid",
+        "unary",
+        "star"
+      ],
+      "22": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star"
+      ],
+      "23": [
+        "unary",
+        "cpu4",
+        "hybrid",
+        "cpu1",
+        "star"
+      ],
+      "24": [
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star",
+        "cpu1"
+      ],
+      "25": [
+        "cpu1",
+        "unary",
+        "hybrid",
+        "star",
+        "cpu4"
+      ],
+      "26": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "unary",
+        "star"
+      ],
+      "27": [
+        "unary",
+        "cpu4",
+        "hybrid",
+        "star",
+        "cpu1"
+      ],
+      "28": [
+        "cpu4",
+        "star",
+        "hybrid",
+        "unary",
+        "cpu1"
+      ],
+      "29": [
+        "cpu1",
+        "hybrid",
+        "cpu4",
+        "star",
+        "unary"
+      ],
+      "30": [
+        "star",
+        "unary",
+        "hybrid",
+        "cpu1",
+        "cpu4"
+      ]
+    }
+  },
+  "host": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 9V74 80-Core Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                5192.29\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                2 MiB (2 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+}

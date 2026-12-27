@@ -1,0 +1,940 @@
+{
+  "taesd": {
+    "stats": {
+      "id6": {
+        "sizes": {
+          "boxes": 553,
+          "states": 2367689,
+          "blocks": 2722,
+          "upload_B": 368376,
+          "download_B": 43552
+        },
+        "times_ns": [
+          47411,
+          48203,
+          40391,
+          41012,
+          39370,
+          45959,
+          47682,
+          39820,
+          39980,
+          39860,
+          40331,
+          45489,
+          40041,
+          40160,
+          40431,
+          40681,
+          45148,
+          42003,
+          47242,
+          48844,
+          42485,
+          51177,
+          49485,
+          46120,
+          41733,
+          40691,
+          48714,
+          47181,
+          40732,
+          49435,
+          39069
+        ],
+        "median_ns": 42003,
+        "cpu1_headroom_ns": [
+          1158932.0,
+          1155366.0,
+          1162497.0
+        ],
+        "cpu4_headroom_ns": [
+          369298.0,
+          364690.0,
+          372052.0
+        ]
+      },
+      "cpu1": {
+        "sizes": {
+          "boxes": 0,
+          "states": 0,
+          "blocks": 0,
+          "upload_B": 0,
+          "download_B": 0
+        },
+        "times_ns": [
+          1223940,
+          1218071,
+          1195067,
+          1196869,
+          1200104,
+          1196649,
+          1192292,
+          1213093,
+          1208617,
+          1193914,
+          1196919,
+          1192402,
+          1197310,
+          1186223,
+          1186603,
+          1205002,
+          1197049,
+          1200935,
+          1197851,
+          1218401,
+          1205102,
+          1210600,
+          1313926,
+          1212854,
+          1199022,
+          1205882,
+          1209458,
+          1206864,
+          1196098,
+          1190138,
+          1201566
+        ],
+        "median_ns": 1200104
+      },
+      "id5": {
+        "sizes": {
+          "boxes": 553,
+          "states": 2367689,
+          "blocks": 2722,
+          "upload_B": 162552,
+          "download_B": 43552
+        },
+        "times_ns": [
+          41513,
+          33571,
+          39390,
+          48984,
+          38458,
+          38338,
+          38739,
+          33901,
+          37566,
+          40010,
+          42164,
+          37937,
+          32399,
+          38748,
+          37497,
+          38949,
+          32399,
+          38748,
+          33460,
+          32630,
+          31698,
+          31858,
+          33171,
+          38918,
+          32158,
+          32248,
+          33140,
+          32949,
+          38819,
+          40051,
+          31377
+        ],
+        "median_ns": 37566,
+        "cpu1_headroom_ns": [
+          1164911.0,
+          1158311.0,
+          1173404.0
+        ],
+        "cpu4_headroom_ns": [
+          376750.0,
+          374456.0,
+          378682.0
+        ]
+      },
+      "id3": {
+        "sizes": {
+          "boxes": 553,
+          "states": 2367689,
+          "blocks": 2722,
+          "upload_B": 61816,
+          "download_B": 43552
+        },
+        "times_ns": [
+          28032,
+          33261,
+          26801,
+          31547,
+          31548,
+          28193,
+          27051,
+          33080,
+          26219,
+          32339,
+          25639,
+          27392,
+          33481,
+          31638,
+          34802,
+          31998,
+          34472,
+          31057,
+          25989,
+          32018,
+          41463,
+          27041,
+          32259,
+          25389,
+          32058,
+          32158,
+          33540,
+          36305,
+          26681,
+          26991,
+          26991
+        ],
+        "median_ns": 31548,
+        "cpu1_headroom_ns": [
+          1169878.0,
+          1166964.0,
+          1173724.0
+        ],
+        "cpu4_headroom_ns": [
+          382027.0,
+          379052.0,
+          385563.0
+        ]
+      },
+      "cpu4": {
+        "sizes": {
+          "boxes": 0,
+          "states": 0,
+          "blocks": 0,
+          "upload_B": 0,
+          "download_B": 0
+        },
+        "times_ns": [
+          413565,
+          412313,
+          420986,
+          413064,
+          410690,
+          407025,
+          419565,
+          406013,
+          416129,
+          417902,
+          415167,
+          404601,
+          415147,
+          422869,
+          430671,
+          406925,
+          416930,
+          407666,
+          409379,
+          409288,
+          407175,
+          406314,
+          410250,
+          407416,
+          417831,
+          420956,
+          408858,
+          409699,
+          420456,
+          418733,
+          409619
+        ],
+        "median_ns": 412313
+      }
+    },
+    "orders": {
+      "0": [
+        "id6",
+        "cpu1",
+        "id5",
+        "id3",
+        "cpu4"
+      ],
+      "1": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id3",
+        "id5"
+      ],
+      "2": [
+        "cpu1",
+        "cpu4",
+        "id5",
+        "id3",
+        "id6"
+      ],
+      "3": [
+        "cpu4",
+        "id3",
+        "cpu1",
+        "id5",
+        "id6"
+      ],
+      "4": [
+        "id6",
+        "cpu4",
+        "id3",
+        "cpu1",
+        "id5"
+      ],
+      "5": [
+        "id3",
+        "cpu1",
+        "id5",
+        "cpu4",
+        "id6"
+      ],
+      "6": [
+        "cpu1",
+        "id6",
+        "id3",
+        "cpu4",
+        "id5"
+      ],
+      "7": [
+        "cpu4",
+        "cpu1",
+        "id3",
+        "id5",
+        "id6"
+      ],
+      "8": [
+        "cpu4",
+        "id5",
+        "id6",
+        "id3",
+        "cpu1"
+      ],
+      "9": [
+        "cpu1",
+        "id5",
+        "id6",
+        "cpu4",
+        "id3"
+      ],
+      "10": [
+        "id3",
+        "cpu1",
+        "id5",
+        "id6",
+        "cpu4"
+      ],
+      "11": [
+        "id5",
+        "cpu4",
+        "id6",
+        "id3",
+        "cpu1"
+      ],
+      "12": [
+        "id3",
+        "id5",
+        "id6",
+        "cpu4",
+        "cpu1"
+      ],
+      "13": [
+        "id5",
+        "cpu1",
+        "id3",
+        "id6",
+        "cpu4"
+      ],
+      "14": [
+        "id5",
+        "cpu1",
+        "id3",
+        "id6",
+        "cpu4"
+      ],
+      "15": [
+        "cpu1",
+        "id5",
+        "cpu4",
+        "id3",
+        "id6"
+      ],
+      "16": [
+        "cpu4",
+        "id6",
+        "cpu1",
+        "id3",
+        "id5"
+      ],
+      "17": [
+        "cpu4",
+        "id3",
+        "cpu1",
+        "id5",
+        "id6"
+      ],
+      "18": [
+        "id3",
+        "cpu1",
+        "cpu4",
+        "id6",
+        "id5"
+      ],
+      "19": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id3",
+        "id5"
+      ],
+      "20": [
+        "id5",
+        "id6",
+        "cpu1",
+        "id3",
+        "cpu4"
+      ],
+      "21": [
+        "cpu4",
+        "cpu1",
+        "id6",
+        "id3",
+        "id5"
+      ],
+      "22": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id3",
+        "id5"
+      ],
+      "23": [
+        "id3",
+        "cpu4",
+        "id6",
+        "cpu1",
+        "id5"
+      ],
+      "24": [
+        "id6",
+        "cpu4",
+        "id3",
+        "id5",
+        "cpu1"
+      ],
+      "25": [
+        "cpu1",
+        "id3",
+        "id6",
+        "id5",
+        "cpu4"
+      ],
+      "26": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id3",
+        "id5"
+      ],
+      "27": [
+        "id3",
+        "cpu4",
+        "id6",
+        "id5",
+        "cpu1"
+      ],
+      "28": [
+        "cpu4",
+        "id5",
+        "id6",
+        "id3",
+        "cpu1"
+      ],
+      "29": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id5",
+        "id3"
+      ],
+      "30": [
+        "id5",
+        "id3",
+        "id6",
+        "cpu1",
+        "cpu4"
+      ]
+    }
+  },
+  "taesdxl": {
+    "stats": {
+      "id6": {
+        "sizes": {
+          "boxes": 520,
+          "states": 2047154,
+          "blocks": 2389,
+          "upload_B": 364920,
+          "download_B": 38224
+        },
+        "times_ns": [
+          42925,
+          46961,
+          38759,
+          38789,
+          38959,
+          43727,
+          47752,
+          38208,
+          38228,
+          42134,
+          38728,
+          43276,
+          37868,
+          40141,
+          38468,
+          38638,
+          42895,
+          40211,
+          44468,
+          45258,
+          39800,
+          46941,
+          46490,
+          43005,
+          39730,
+          39950,
+          47292,
+          43316,
+          38829,
+          47011,
+          37757
+        ],
+        "median_ns": 40211,
+        "cpu1_headroom_ns": [
+          885738.0,
+          884497.0,
+          889074.0
+        ],
+        "cpu4_headroom_ns": [
+          285091.0,
+          283309.0,
+          286543.0
+        ]
+      },
+      "cpu1": {
+        "sizes": {
+          "boxes": 0,
+          "states": 0,
+          "blocks": 0,
+          "upload_B": 0,
+          "download_B": 0
+        },
+        "times_ns": [
+          949936,
+          951287,
+          932019,
+          927902,
+          925699,
+          916476,
+          933742,
+          923506,
+          922684,
+          931208,
+          934292,
+          922665,
+          921513,
+          912349,
+          926731,
+          924227,
+          924197,
+          925949,
+          927552,
+          933621,
+          929085,
+          917166,
+          942374,
+          928614,
+          924417,
+          918688,
+          928874,
+          934793,
+          934622,
+          931508,
+          933702
+        ],
+        "median_ns": 927902
+      },
+      "id5": {
+        "sizes": {
+          "boxes": 520,
+          "states": 2047154,
+          "blocks": 2389,
+          "upload_B": 159096,
+          "download_B": 38224
+        },
+        "times_ns": [
+          39189,
+          31418,
+          37797,
+          36785,
+          37367,
+          36425,
+          35604,
+          30806,
+          36825,
+          37256,
+          35654,
+          35574,
+          30166,
+          36135,
+          35674,
+          37597,
+          31938,
+          34953,
+          31348,
+          31217,
+          29936,
+          30195,
+          30656,
+          35835,
+          30416,
+          30136,
+          30656,
+          31208,
+          36385,
+          35955,
+          29975
+        ],
+        "median_ns": 35574,
+        "cpu1_headroom_ns": [
+          893952.0,
+          891117.0,
+          898138.0
+        ],
+        "cpu4_headroom_ns": [
+          293123.0,
+          290098.0,
+          296128.0
+        ]
+      },
+      "id3": {
+        "sizes": {
+          "boxes": 520,
+          "states": 2047154,
+          "blocks": 2389,
+          "upload_B": 58360,
+          "download_B": 38224
+        },
+        "times_ns": [
+          26120,
+          30556,
+          25438,
+          29484,
+          29515,
+          24467,
+          25309,
+          32749,
+          24658,
+          30186,
+          24266,
+          25108,
+          31317,
+          29685,
+          31258,
+          29494,
+          30466,
+          28903,
+          24086,
+          30005,
+          31588,
+          27191,
+          29645,
+          24136,
+          29524,
+          30005,
+          30796,
+          24096,
+          24707,
+          25048,
+          25549
+        ],
+        "median_ns": 29484,
+        "cpu1_headroom_ns": [
+          898078.0,
+          896184.0,
+          904478.0
+        ],
+        "cpu4_headroom_ns": [
+          298721.0,
+          295596.0,
+          301967.0
+        ]
+      },
+      "cpu4": {
+        "sizes": {
+          "boxes": 0,
+          "states": 0,
+          "blocks": 0,
+          "upload_B": 0,
+          "download_B": 0
+        },
+        "times_ns": [
+          330550,
+          330559,
+          336288,
+          325332,
+          324681,
+          332553,
+          324630,
+          323109,
+          334596,
+          323649,
+          333484,
+          322287,
+          323699,
+          331652,
+          322577,
+          322657,
+          332993,
+          321886,
+          321446,
+          331591,
+          320955,
+          332032,
+          325241,
+          323479,
+          332312,
+          323259,
+          321496,
+          330460,
+          321817,
+          336338,
+          324270
+        ],
+        "median_ns": 324681
+      }
+    },
+    "orders": {
+      "0": [
+        "id6",
+        "cpu1",
+        "id5",
+        "id3",
+        "cpu4"
+      ],
+      "1": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id3",
+        "id5"
+      ],
+      "2": [
+        "cpu1",
+        "cpu4",
+        "id5",
+        "id3",
+        "id6"
+      ],
+      "3": [
+        "cpu4",
+        "id3",
+        "cpu1",
+        "id5",
+        "id6"
+      ],
+      "4": [
+        "id6",
+        "cpu4",
+        "id3",
+        "cpu1",
+        "id5"
+      ],
+      "5": [
+        "id3",
+        "cpu1",
+        "id5",
+        "cpu4",
+        "id6"
+      ],
+      "6": [
+        "cpu1",
+        "id6",
+        "id3",
+        "cpu4",
+        "id5"
+      ],
+      "7": [
+        "cpu4",
+        "cpu1",
+        "id3",
+        "id5",
+        "id6"
+      ],
+      "8": [
+        "cpu4",
+        "id5",
+        "id6",
+        "id3",
+        "cpu1"
+      ],
+      "9": [
+        "cpu1",
+        "id5",
+        "id6",
+        "cpu4",
+        "id3"
+      ],
+      "10": [
+        "id3",
+        "cpu1",
+        "id5",
+        "id6",
+        "cpu4"
+      ],
+      "11": [
+        "id5",
+        "cpu4",
+        "id6",
+        "id3",
+        "cpu1"
+      ],
+      "12": [
+        "id3",
+        "id5",
+        "id6",
+        "cpu4",
+        "cpu1"
+      ],
+      "13": [
+        "id5",
+        "cpu1",
+        "id3",
+        "id6",
+        "cpu4"
+      ],
+      "14": [
+        "id5",
+        "cpu1",
+        "id3",
+        "id6",
+        "cpu4"
+      ],
+      "15": [
+        "cpu1",
+        "id5",
+        "cpu4",
+        "id3",
+        "id6"
+      ],
+      "16": [
+        "cpu4",
+        "id6",
+        "cpu1",
+        "id3",
+        "id5"
+      ],
+      "17": [
+        "cpu4",
+        "id3",
+        "cpu1",
+        "id5",
+        "id6"
+      ],
+      "18": [
+        "id3",
+        "cpu1",
+        "cpu4",
+        "id6",
+        "id5"
+      ],
+      "19": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id3",
+        "id5"
+      ],
+      "20": [
+        "id5",
+        "id6",
+        "cpu1",
+        "id3",
+        "cpu4"
+      ],
+      "21": [
+        "cpu4",
+        "cpu1",
+        "id6",
+        "id3",
+        "id5"
+      ],
+      "22": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id3",
+        "id5"
+      ],
+      "23": [
+        "id3",
+        "cpu4",
+        "id6",
+        "cpu1",
+        "id5"
+      ],
+      "24": [
+        "id6",
+        "cpu4",
+        "id3",
+        "id5",
+        "cpu1"
+      ],
+      "25": [
+        "cpu1",
+        "id3",
+        "id6",
+        "id5",
+        "cpu4"
+      ],
+      "26": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id3",
+        "id5"
+      ],
+      "27": [
+        "id3",
+        "cpu4",
+        "id6",
+        "id5",
+        "cpu1"
+      ],
+      "28": [
+        "cpu4",
+        "id5",
+        "id6",
+        "id3",
+        "cpu1"
+      ],
+      "29": [
+        "cpu1",
+        "id6",
+        "cpu4",
+        "id5",
+        "id3"
+      ],
+      "30": [
+        "id5",
+        "id3",
+        "id6",
+        "cpu1",
+        "cpu4"
+      ]
+    }
+  },
+  "host": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 9V74 80-Core Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                5192.29\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                2 MiB (2 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+}
