@@ -1,0 +1,46 @@
+name: Check exact PBQP search at the decoder resolutions
+on:
+    push:
+        branches: [ci/pavt-exact-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    host:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_PROC_BIND: "close"
+            OMP_PLACES: "threads"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_stage_costs.py
+                      /scripts/pbqp_stage_timing.py
+                      /scripts/pbqp_stage_timing.cpp
+                      /reports/statistics/2026-12-27-pbqp-anchor/*.json
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  repository: Vokerlee/tensor-inference-engine
+                  ref: 3a5c2b0f19f9611a9619b474e2348d8d5e3d4eef
+                  persist-credentials: false
+                  path: engine
+                  sparse-checkout: include
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  test "$(git rev-parse HEAD:deps/tensor-inference-engine)" = "$(git -C engine rev-parse HEAD)"
+                  python -m pip install numpy==2.5.4
+                  g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_stage_timing.cpp -o timing
+                  python -B scripts/pbqp_stage_timing.py ./timing reports/statistics/2026-12-27-pbqp-anchor out
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-exact
+                  path: out/
+                  retention-days: 7
