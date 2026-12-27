@@ -54,6 +54,33 @@ def choose(unary):
     return hot.reshape(unary.shape)
 
 
+def sequential(single, pair):
+    """Update all remaining marginal costs after each accepted change."""
+    gain = single.copy()
+    selected = np.zeros_like(gain, dtype=bool)
+    for _ in range(BUDGET):
+        row, tap = np.unravel_index(gain.argmin(), gain.shape)
+        if gain[row, tap] >= 0:
+            break
+        selected[row, tap] = True
+        gain[row] += pair[row, :, tap]+pair[row, tap, :]
+        gain[row, tap] = np.inf
+    return selected
+
+
+def guarded(single, scores):
+    """Retain the additive row, its best single change or the anchor."""
+    proposal = choose(single)
+    rows = np.arange(ROWS)
+    codes = 1 << np.arange(TAPS-1, -1, -1)
+    unions = proposal.astype(int)@codes
+    # A row with no initial upgrade has no space for a singleton.
+    best = np.where(unions != 0, codes[single.argmin(axis=1)], 0)
+    options = np.stack((np.zeros(ROWS, int), best, unions), axis=1)
+    trial = np.take_along_axis(scores, options, axis=1)
+    return MASKS[options[rows, trial.argmin(axis=1)]].astype(bool)
+
+
 def allocate(scores):
     """Eliminate rows by exact cost at each possible number of four-bit taps."""
     candidates = []
@@ -99,7 +126,9 @@ def optimize(gram, field, delta, original, cold):
               np.einsum("ki,rij,kj->rk", MASKS, pair, MASKS, optimize=True))
     single = linear+np.diagonal(pair, axis1=1, axis2=2)
     naive = (delta*(2*(cold-original)+delta)).sum(axis=2)
-    plans = {"weight":choose(naive), "additive":choose(single), "joint":allocate(scores)}
+    plans = {"weight":choose(naive), "additive":choose(single),
+             "guarded":guarded(single, scores), "greedy":sequential(single, pair),
+             "joint":allocate(scores)}
     losses = {}
     for key, mask in plans.items():
         assert mask.sum() <= BUDGET
@@ -108,6 +137,8 @@ def optimize(gram, field, delta, original, cold):
         change = (delta*mask[:, :, None]).reshape(ROWS, -1)
         direct = ((2*field.reshape(ROWS, -1)+change@gram)*change).sum()
         np.testing.assert_allclose(losses[key], direct, rtol=1e-9, atol=1e-11)
+    assert losses["greedy"] <= 1e-11
+    assert losses["guarded"] <= min(0., losses["additive"])+1e-11
     assert losses["joint"] <= min(0., *losses.values())+1e-11
     return plans, losses
 
@@ -155,6 +186,7 @@ def fit_budget(mode, program, layer, dense, current, skip, pos, domain, sweeps, 
     np.testing.assert_allclose(after, (before.sum()+losses[mode])/ROWS, atol=1e-9, rtol=1e-8)
     report.update(before=float(before.mean()), after=after, extra_costs=losses,
                   upgrades=int(hot.sum()), changed=int((plans["joint"] != plans["additive"]).sum()),
+                  vs_greedy=int((plans["joint"] != plans["greedy"]).sum()),
                   counts=np.bincount(hot.sum(1), minlength=10).tolist(),
                   offsets=hot.sum(0).tolist(), preparation_ns=preparation, planning_ns=elapsed,
                   total_ns=time.perf_counter_ns()-started)

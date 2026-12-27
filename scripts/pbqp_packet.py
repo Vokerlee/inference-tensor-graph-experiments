@@ -12,12 +12,20 @@ from pbqp_quartet_codec import decode
 
 
 DOMAINS = ("dense", "sparse", "hybrid")
-FILE_TAGS = DOMAINS+("pair12", "ball", "adaptive", "budget")
+FILE_TAGS = DOMAINS+("pair12", "ball", "adaptive", "budget", "int4")
 MODELS = ("taesd3", "taef1")
 MAGIC = b"PBQPD001"
 HEADER = struct.Struct("<8sBBI18x32s")
 FILTER = 14976
 SIZE = HEADER.size + 33*FILTER + (16+3)*64*9*2 + (31*64+3)*4
+
+
+def filter_bytes(domain):
+    return 64*2+64*576//2 if domain == "int4" else FILTER
+
+
+def file_bytes(domain):
+    return SIZE+33*(filter_bytes(domain)-FILTER)
 
 
 class RoundedConv(torch.nn.Module):
@@ -54,12 +62,12 @@ def write_packet(path, model, domain, decoder, block, filters):
             payload.extend(layer.weight.detach().numpy().astype("<f2").tobytes())
         else:
             packet = next(iterator)
-            if len(packet) != FILTER:
+            if len(packet) != filter_bytes(domain):
                 raise ValueError("unexpected layer length")
             payload.extend(packet)
         if layer.bias is not None:
             payload.extend(layer.bias.detach().numpy().astype("<f4").tobytes())
-    if next(iterator, None) is not None or len(payload)+HEADER.size != SIZE:
+    if next(iterator, None) is not None or len(payload)+HEADER.size != file_bytes(domain):
         raise ValueError("wrong number of filters")
     prefix = HEADER.pack(MAGIC, MODELS.index(model), FILE_TAGS.index(domain), len(payload), b"")
     digest = hashlib.sha256(prefix[:32]+payload).digest()
@@ -70,16 +78,18 @@ def write_packet(path, model, domain, decoder, block, filters):
 def load_packet(path, architecture, expected=None, factory=None):
     """Load from the file and architecture definitions, without a pretrained state."""
     raw = Path(path).read_bytes()
-    if len(raw) != SIZE:
+    if len(raw) < HEADER.size:
         raise ValueError("wrong decoder file length")
     magic, model, domain, size, digest = HEADER.unpack_from(raw)
-    if magic != MAGIC or size+HEADER.size != SIZE or model >= len(MODELS) or domain >= len(FILE_TAGS):
+    if magic != MAGIC or size+HEADER.size != len(raw) or model >= len(MODELS) or domain >= len(FILE_TAGS):
         raise ValueError("unknown decoder layout")
     if hashlib.sha256(raw[:32]+raw[HEADER.size:]).digest() != digest:
         raise ValueError("decoder checksum mismatch")
     if expected is not None and MODELS[model] != expected:
         raise ValueError("wrong checkpoint family")
     tag = FILE_TAGS[domain]
+    if len(raw) != file_bytes(tag):
+        raise ValueError("file length disagrees with decoder format")
     decoder = architecture.Decoder(latent_channels=16)
     cursor = HEADER.size
 
@@ -94,8 +104,8 @@ def load_packet(path, architecture, expected=None, factory=None):
         if mode is None:
             tensor(layer.weight, "<f2")
         else:
-            packet = raw[cursor:cursor+FILTER]
-            cursor += FILTER
+            packet = raw[cursor:cursor+filter_bytes(tag)]
+            cursor += filter_bytes(tag)
         if layer.bias is not None:
             tensor(layer.bias, "<f4")
         if mode is not None:
