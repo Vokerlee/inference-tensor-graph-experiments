@@ -53,6 +53,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Rounded weights and activations](../2026-12-27-pbqp-joint/README.md) — 2:4 mask selection at fixed packed size.
 
+[Mixed 12-bit codes](../2026-12-27-pbqp-quartet/README.md) — joint integer positions and values on two test decoders.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).
