@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Final code equality always identifies a row | [Rounding test](statistics/2026-12-27-tied-receiver/README.md) | Fractional bias and half-away rounding allow nonidentity rescaling. | Check attainable active thresholds and the output tolerance. |
 | Enough individually legal points guarantee a basis | [Dense operands](statistics/2026-12-27-dense-operands/README.md) | All ten layers have more rays than required but every critical span is deficient. | Change the word budget, transform class or numerical target. |
 | Persistent carry state is needed on these five layers | [Paired spatial return](statistics/2026-12-27-paired-spatial/README.md) | One fixed sign choice works over every bounded patch. | Reconsider for different weight ranges or unavailable early pair arithmetic. |
 | A narrower inverse solves all precision loss | [Binary Winograd return](statistics/2026-12-27-winograd-carry/README.md) | Direct convolution wins after joint optimization. Odd arithmetic gives the same return range. | Price the transformed operands and full execution. |

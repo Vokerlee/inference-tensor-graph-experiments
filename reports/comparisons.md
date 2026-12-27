@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |
 | [Can early pair arithmetic remove carry state?](statistics/2026-12-27-paired-spatial/README.md) | A fixed signed row suffices across five layers. Port collisions and cold drain restrict the steady interval. |
 | [Can low Winograd words recover a spatial answer?](statistics/2026-12-27-winograd-carry/README.md) | Separate independent prefixes, shared carry fields, odd reduction and operand range on five trained filters. |
