@@ -485,11 +485,12 @@ extern "C" void combine_orders(const std::int64_t* tables, std::int64_t* out, in
     }
 }
 
+// Mode 4 returns the multi-start solution twice, with zero exact-search visits.
 extern "C" int replay_orders(const std::int64_t* tables, std::int64_t* out, int rows, int method,
     int threads)
 {
     constexpr int stride = T * L + (T * (T - 1) / 2) * L * L;
-    if (rows <= 0 || method < 0 || method > 3 || threads < 1 || threads > 4)
+    if (rows <= 0 || method < 0 || method > 4 || threads < 1 || threads > 4)
         return 1;
     // The sample reader accepts only costs below 10^14 in magnitude.
     for (std::int64_t i = 0; i < static_cast<std::int64_t>(rows) * stride; ++i)

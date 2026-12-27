@@ -109,7 +109,8 @@ def check(tables, result, probe):
     assert small[probe, 20] == direct.min()
 
 
-def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver, *, probes, planner=None):
+def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver, *, probes, planner=None,
+        audit=True):
     started = time.perf_counter_ns()
     assert domain == "ball" and sweeps == 1
     x = activation(current, pos != 0)
@@ -129,7 +130,8 @@ def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver,
     result = (planner(codes, steps, gram, cross, tables, probe)
               if planner is not None else optimize(tables, 9, 4))
     solved = time.perf_counter_ns()
-    check(tables, result, probe)
+    if audit:
+        check(tables, result, probe)
     probes.append(np.concatenate((tables[probe], result[probe])))
     decisions = result[:, 21:30]
     ranks = (np.arange(TAPS)-decisions) % TAPS
