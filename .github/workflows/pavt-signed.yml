@@ -11,7 +11,7 @@ jobs:
         timeout-minutes: 12
         env:
             OPENBLAS_NUM_THREADS: "1"
-            OMP_PROC_BIND: "close"
+            OMP_PROC_BIND: "false"
             OMP_PLACES: "threads"
         steps:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
