@@ -242,9 +242,9 @@ extern "C" int select_quartets(const double* upper, const double* rhs, const dou
         const double* operator[](int i) const noexcept { return data + K * i; }
     };
 
-    constexpr Domain methods[] = {Domain::All, Domain::Union, Domain::Tree};
+    constexpr Domain methods[] = {Domain::All, Domain::Union, Domain::Tree, Domain::Ball};
     if (!upper || !rhs || !steps || !codes || workers < 1 || workers > N || strategy < 0 ||
-        strategy > 2)
+        strategy > 3)
         return -1;
     const Factor matrix{upper};
     for (int i = 0; i < K; ++i)

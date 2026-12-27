@@ -60,11 +60,11 @@ class Planner:
         return result
 
 
-def write(mode, net, arch, z, dest, name, *, verify=False):
+def write(mode, net, arch, z, dest, name, *, verify=False, fit_method=fit):
     """Include scale selection, candidate creation, binding and file writing."""
     plan = Planner(mode)
     path = dest/(mode+".bin")
-    selector = partial(fit, "descent" if mode == "descent" else "exact",
+    selector = partial(fit_method, "descent" if mode == "descent" else "exact",
                        probes=[], planner=plan, audit=verify)
     start = time.perf_counter_ns()
     data, rows, expected = calibrate(net, z, arch.Block, "ball", 1, selector)

@@ -39,17 +39,21 @@ def kernel(library):
     return solve
 
 
-def propose(solver, program, original, steps, initial, gram, cross):
+def propose(solver, program, original, steps, initial, gram, cross, *, pool=None):
     """Move whole taps before factorization and restore the physical kernel."""
-    codes = []
-    for shift in range(TAPS):
+    @torch.inference_mode()
+    def rotation(shift):
+        if pool is not None and torch.get_num_threads() != 1:
+            raise RuntimeError("concurrent proposals require one thread per rotation")
         order = np.roll(np.arange(TAPS), -shift)
         index = (order[:, None]*CHANNELS+np.arange(CHANNELS)).ravel()
         z, _ = causal(solver, original[:, index], "block", program, "ball",
                       steps[:, order], initial[:, order], gram[np.ix_(index, index)],
                       cross[:, index], 1)
-        codes.append(z[:, np.argsort(order)].numpy().reshape(ROWS, TAPS, CHANNELS))
-    return np.stack(codes, axis=2)
+        return z[:, np.argsort(order)].numpy().reshape(ROWS, TAPS, CHANNELS)
+
+    schedule = map if pool is None else pool.map
+    return np.stack(list(schedule(rotation, range(TAPS))), axis=2)
 
 
 def costs(codes, steps, gram, cross, energy):
@@ -110,7 +114,7 @@ def check(tables, result, probe, *, library="orders.so"):
 
 
 def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver, *, probes, planner=None,
-        audit=True, library="orders.so"):
+        audit=True, library="orders.so", pool=None):
     started = time.perf_counter_ns()
     assert domain == "ball" and sweeps == 1
     x = activation(current, pos != 0)
@@ -122,7 +126,7 @@ def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver,
     original = grouped(layer.weight).double().flatten(1).numpy()
     initial, steps = aligned(layer.weight, domain, 63)
     start = time.perf_counter_ns()
-    codes = propose(solver, program, original, steps, initial, gram, cross)
+    codes = propose(solver, program, original, steps, initial, gram, cross, pool=pool)
     proposed = time.perf_counter_ns()
     base, tables = costs(codes, steps, gram, cross, energy)
     built = time.perf_counter_ns()
