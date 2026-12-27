@@ -101,3 +101,49 @@ test used the integer reader on one CPU thread in batches of four. See
 each host's compiler, CPU, packages, per-layer records and packet hashes
 alongside its test file. Compare within a host because calibration can
 vary under different arithmetic.
+
+## Follow-up control with measured bias after fitting
+
+Can cheap bias correction replace the discrete optimization? On the
+same calibration and test split, compare three treatments with identical
+file length, the same skip target and all three alphabets.
+
+* Offset only keeps the weight-only initializer and corrects each
+  existing bias using the mean error measured at the current layer.
+* Post fits the discrete codes first with the original bias and then
+  applies the same mean correction to that layer.
+* Center eliminates the bias before fitting the codes, then restores
+  the conditional minimizer. Transitions without bias use ordinary
+  code fitting in both fitted treatments.
+
+All plans pass their own actual output to the next layer. Values are
+source MSE × 10⁶ after clipping. No external weights are changed.
+These jobs are separate from the preceding host captures.
+
+| Decoder | Code | Offset only | Post | Center |
+|---|---|---:|---:|---:|
+| TAESD3 | Dense | 9421.83 | 3628.82 | 3546.57 |
+| | Two slots | 6340.07 | 2812.76 | 2717.26 |
+| | Mixed | 4138.99 | 2690.55 | 2645.39 |
+| TAEF1 | Dense | 10981.39 | 4874.57 | 4874.07 |
+| | Two slots | 7881.16 | 4453.57 | 4168.34 |
+| | Mixed | 7299.44 | 3778.63 | 3671.40 |
+
+For mixed codes the source MSE reduction of post versus offset only
+was 35.00% [32.92, 37.19] on TAESD3 and 48.23% [46.84, 49.58] on
+TAEF1. The wins were 199 and 200 out of 200. This is the effect of
+introducing the reconstruction search throughout the decoder while
+retaining bias correction. It is not a comparison of solver speed.
+
+Center versus post yielded a further 1.68% [1.30, 2.05] and 2.84%
+[2.23, 3.45] with 157 and 150 wins. Against the FP32 outputs the
+corresponding additional reductions were 10.40% [9.91, 10.92] and
+3.82% [3.20, 4.45]. Thus the main gain comes from fitting the discrete
+codes. The order of correction has a smaller effect on this split.
+
+[TAESD3](bias/taesd3/test.json) · [TAEF1](bias/taef1/test.json) ·
+[Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52135000925) ·
+[Workflow](https://github.com/Vokerlee/tensor-inference-experiments/blob/e0329a74c1534c6b350d4c11e1631208ed94605f/.github/workflows/pavt-target.yml).
+Use the bias suite of the driver, four fit threads and one execution
+thread. Runs are paired within the same machine and split. Per-image
+values and layer statistics are retained beside the file hashes.
