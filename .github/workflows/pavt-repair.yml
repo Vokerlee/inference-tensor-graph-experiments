@@ -1,4 +1,4 @@
-name: Test register assignment subgraphs in LLVM PBQP
+name: Validate assignment subgraphs and PBQP optimality bounds
 on:
     push:
         branches: [ci/pavt-repair-*, ci/pavt-matching-*]
@@ -37,6 +37,7 @@ jobs:
                       /scripts/pbqp_registers.py
                       /scripts/pbqp_trace.py
                       /scripts/pbqp_matching.py
+                      /scripts/pbqp_bounds.py
                       /requirements-pbqp.txt
                       /scripts/pbqp_repair.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -72,6 +73,7 @@ jobs:
                   python -B scripts/pbqp_repair.py --llc "$PWD/backend/bin/llc"
                   python -m pip install -r requirements-pbqp.txt
                   python -B scripts/pbqp_matching.py
+                  python -B scripts/pbqp_bounds.py
                   tar -czf out/graphs.tar.gz work/*/*/*.pbqpgraph
                   cp backend/{revision,config,version}.txt out/
             - uses: actions/upload-artifact@v4
