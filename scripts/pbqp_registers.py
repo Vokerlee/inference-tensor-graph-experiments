@@ -22,26 +22,31 @@ def run(*args, cwd=None):
     return subprocess.check_output(args, cwd=cwd, text=True)
 
 
-def compile_kernel(source, root, work, llc, dump, m, n):
+def prepare_kernel(source, root, work, m, n, isa, cpu):
     driver = work / "driver.c"
     driver.write_text(f"""
 #include <stddef.h>
-extern void xnn_f32_gemm_minmax_ukernel_{m}x{n}__fma3_broadcast(
+extern void xnn_f32_gemm_minmax_ukernel_{m}x{n}__{isa}_broadcast(
     size_t, size_t, size_t, const void *, size_t, const void *, void *,
     size_t, size_t, const void *);
 void measure(size_t count, size_t mr, size_t nc, size_t kc, const void *a,
              size_t sa, const void *w, void *c, size_t sc, size_t sn, const void *p) {{
     for (size_t i = 0; i < count; ++i)
-        xnn_f32_gemm_minmax_ukernel_{m}x{n}__fma3_broadcast(
+        xnn_f32_gemm_minmax_ukernel_{m}x{n}__{isa}_broadcast(
             mr, nc, kc, a, sa, w, c, sc, sn, p);
 }}
 """)
     ir = work / "kernel.ll"
-    run("clang-18", "-S", "-emit-llvm", "-O3", "-march=haswell", "-DNDEBUG",
+    run("clang-18", "-S", "-emit-llvm", "-O3", f"-march={cpu}", "-DNDEBUG",
         "-I", root, "-I", root / "include", source, "-o", ir)
+    return driver, ir
+
+
+def compile_kernel(source, root, work, llc, dump, m, n, isa='fma3', cpu='haswell'):
+    driver, ir = prepare_kernel(source, root, work, m, n, isa, cpu)
     result = {"ir": hashlib.sha256(ir.read_bytes()).hexdigest()}
     for allocator in ALLOCATORS:
-        command = [llc, "-O3", "-mcpu=haswell", "-relocation-model=pic",
+        command = [llc, "-O3", f"-mcpu={cpu}", "-relocation-model=pic",
                    "-regalloc=" + allocator, "-verify-machineinstrs"]
         if dump:
             command.append("-enable-new-pm=false")
@@ -84,8 +89,7 @@ def graph_shape(path):
                                for i in range(4)]}
 
 
-def benchmark(work, m, n, result, allocators=ALLOCATORS, rounds=21):
-    k = 128
+def benchmark(work, m, n, result, allocators=ALLOCATORS, rounds=21, k=128, calls=1000):
     # Small integers keep the reference and FMA dot products exactly representable.
     rng = np.random.default_rng(m * 100 + n)
     a = rng.integers(-4, 5, size=(m, k)).astype(np.float32)
@@ -117,7 +121,7 @@ def benchmark(work, m, n, result, allocators=ALLOCATORS, rounds=21):
         for key in order:
             f = functions[key]
             start = time.perf_counter_ns()
-            f(1000, *args)
+            f(calls, *args)
             elapsed = time.perf_counter_ns() - start
             if r >= 3:
                 result[key]["times_ns"].append(elapsed)

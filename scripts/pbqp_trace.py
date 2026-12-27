@@ -102,7 +102,7 @@ class Graph:
         return dict(spilled=histogram(True), allocated=histogram(False))
 
 
-def inspect(path, trace):
+def inspect(path, trace, *, allow_exchanges=False):
     left, assignments = trace.split(" before")
     before, after = [list(map(int, x.split())) for x in assignments.split(" after")]
     names = ("round", "snapshot_ns", "solve_ns", "repair_ns", "supported",
@@ -111,8 +111,13 @@ def inspect(path, trace):
     g = Graph.read(path)
     c0, c1 = g.verify(before), g.verify(after)
     assert c1 <= c0 + 1e-6*max(1.0, abs(c0))
-    assert before.count(0) - after.count(0) == result["accepted"]
-    assert all(x == 0 or y != 0 for x, y in zip(before, after))
+    if allow_exchanges:
+        assert 0 <= before.count(0) - after.count(0) <= result["accepted"]
+        assert sum(x != y for x, y in zip(before, after)) <= result["moved"]
+        assert (before == after) == (result["accepted"] == 0)
+    else:
+        assert before.count(0) - after.count(0) == result["accepted"]
+        assert all(x == 0 or y != 0 for x, y in zip(before, after))
     features = g.structural_counts()
     assert features["hard"] and result["supported"]
     return dict(**result, **features, hash=hashlib.sha256(path.read_bytes()).hexdigest(),
