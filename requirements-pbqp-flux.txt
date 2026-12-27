@@ -1,0 +1,2 @@
+# Parquet column access for the generated-latent transfer study, CPython 3.12.
+pyarrow==22.0.0
