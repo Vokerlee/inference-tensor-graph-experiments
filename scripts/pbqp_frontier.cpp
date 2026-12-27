@@ -217,6 +217,16 @@ struct Solver {
         }
     }
 
+    Cost incident(const Plan& p, unsigned i, unsigned a) const
+    {
+        Cost cost = g.unary[i][a];
+        for (unsigned j = 0; j < i; j++)
+            cost += g.edges[j][i].at(p[j], a);
+        for (unsigned j = i + 1; j < Groups; j++)
+            cost += g.edges[i][j].at(a, p[j]);
+        return cost;
+    }
+
     Entry local(const Histogram& h) const
     {
         Plan p = h.start;
@@ -224,13 +234,12 @@ struct Solver {
         for (;;) {
             const auto before = best;
             for (unsigned i = 0; i < Groups; i++) {
-                auto changed = p;
+                const auto fixed = best - incident(p, i, p[i]);
                 for (auto a : index.order[i][h.k[i]]) {
-                    changed[i] = a;
-                    auto score = g.value(changed);
+                    auto score = fixed + incident(p, i, a);
                     if (score < best) {
                         best = score;
-                        p = changed;
+                        p[i] = a;
                     }
                 }
             }
@@ -239,12 +248,13 @@ struct Solver {
         }
     }
 
-    Entry run(unsigned b, Stats& stats, Entry& seed) const
+    Entry run(unsigned b, Stats& stats, Entry& seed, bool refine = true) const
     {
         const auto& list = index.lists[b];
         if (list.empty())
             throw std::logic_error("unreachable budget");
-        seed = local(list.front());
+        const auto& first = list.front();
+        seed = refine ? local(first) : Entry{g.value(first.start), first.start};
         Entry best = seed;
         for (const auto& h : list) {
             if (h.lower > best.cost)
@@ -314,17 +324,22 @@ int main()
     const auto exact = enumerate(raw);
     std::cout << "reference " << elapsed(begin, Clock::now()) << '\n';
     std::mt19937 rng(9907);
-    std::vector<std::pair<int, int>> jobs = {
-        {1, 1},
-        {1, 4},
-        {0, 1},
-        {0, 4},
-        {2, 1},
-        {2, 4}
+
+    enum Mode {
+        Separate,
+        Shared,
+        Descent,
+        ScreenedDescent,
+        Unrefined,
     };
-    for (int round = -1; round < 9; round++) {
+
+    std::vector<std::pair<Mode, int>> jobs;
+    for (auto mode : {Separate, Shared, Descent, ScreenedDescent, Unrefined})
+        for (int threads : {1, 4})
+            jobs.emplace_back(mode, threads);
+    for (int round = -1; round < 31; round++) {
         std::shuffle(jobs.begin(), jobs.end(), rng);
-        for (auto [share, threads] : jobs) {
+        for (auto [mode, threads] : jobs) {
             Frontier result, seeds;
             std::array<Stats, Buckets> stats{};
             auto start = Clock::now();
@@ -341,15 +356,17 @@ int main()
                 team = omp_get_num_threads();
 #pragma omp for schedule(dynamic, 1)
                 for (unsigned b = 0; b < Buckets; b++) {
-                    if (share == 1) {
-                        result[b] = solver.run(b, stats[b], seeds[b]);
+                    if (mode == Shared || mode == Unrefined) {
+                        result[b] = solver.run(b, stats[b], seeds[b], mode == Shared);
                     } else {
                         Entry best;
                         for (const auto& h : index.lists[b]) {
+                            if (mode == ScreenedDescent && h.lower > best.cost)
+                                break;
                             auto current = solver.local(h);
                             ++stats[b].groups;
                             Plan p{};
-                            if (share == 0)
+                            if (mode == Separate)
                                 solver.explore<0>(h, current, p, h.lower, stats[b]);
                             best.offer(current.cost, current.plan);
                         }
@@ -358,18 +375,18 @@ int main()
                 }
             }
             auto done = Clock::now();
-            if (team != threads || (share != 2 && result != exact))
+            if (team != threads || (mode != Descent && mode != ScreenedDescent && result != exact))
                 throw std::logic_error("wrong team or minimum");
             if (round >= 0)
-                std::cout << "run " << round << ' ' << share << ' ' << team << ' '
+                std::cout << "run " << round << ' ' << mode << ' ' << team << ' '
                           << elapsed(start, folded) << ' ' << elapsed(folded, indexed) << ' '
                           << elapsed(indexed, done) << '\n';
             if (round == -1 && threads == 1)
                 for (unsigned b = 0; b < Buckets; b++) {
-                    std::cout << "bucket " << share << ' ' << b << ' ' << stats[b].groups << ' '
+                    std::cout << "bucket " << mode << ' ' << b << ' ' << stats[b].groups << ' '
                               << stats[b].probes << ' ' << stats[b].leaves;
                     print(result[b]);
-                    if (share == 1)
+                    if (mode == Shared)
                         print(seeds[b]);
                     std::cout << '\n';
                 }
