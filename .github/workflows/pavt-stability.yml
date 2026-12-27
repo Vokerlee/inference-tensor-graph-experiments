@@ -1,0 +1,123 @@
+name: Test PBQP dictionary choice across eight independent calibration sets
+# Does the improvement over fixed alternatives persist when refitting?
+# Use eight disjoint sets of eight BSDS500 training photos and 32 fixed
+# development latents from shard zero. Evaluate all seven variants on
+# the same host. Do not select training sets, images or solver settings
+# from the resulting scores. Intervals describe sensitivity to both axes.
+on:
+    push:
+        branches: [ci/pavt-stability-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    host:
+        runs-on: ubuntu-24.04
+        name: Refit all rules on each disjoint set
+        timeout-minutes: 90
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_PROC_BIND: "false"
+            OMP_PLACES: "threads"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_stage_costs.py
+                      /scripts/pbqp_frontier.py
+                      /scripts/pbqp_decoder.py
+                      /scripts/pbqp_capture.py
+                      /scripts/pbqp_groups.py
+                      /scripts/pbqp_uniform.py
+                      /scripts/pbqp_prune.py
+                      /scripts/pbqp_prune_eval.py
+                      /scripts/pbqp_quartet.cpp
+                      /scripts/pbqp_quartet.py
+                      /scripts/pbqp_filter_runtime.py
+                      /scripts/pbqp_packet.py
+                      /scripts/pbqp_packet_eval.py
+                      /scripts/pbqp_lattice.py
+                      /scripts/pbqp_expand.py
+                      /requirements-pbqp-flux.txt
+                      /scripts/pbqp_feedback.py
+                      /scripts/pbqp_flux_columns.py
+                      /scripts/pbqp_generated.py
+                      /scripts/pbqp_portability.py
+                      /scripts/pbqp_int4.py
+                      /scripts/pbqp_preview.py
+                      /scripts/pbqp_stability.py
+                      /scripts/pbqp_tap_search.py
+                      /scripts/pbqp_budget_codec.py
+                      /scripts/pbqp_budget_search.py
+                      /scripts/pbqp_budget_check.py
+                      /scripts/pbqp_correlations.py
+                      /scripts/pbqp_native_runtime.py
+                      /scripts/pbqp_filter_runtime.cpp
+                      /scripts/pbqp_quartet_quality.py
+                      /reports/statistics/2026-12-27-pbqp-prune/test/test.json
+                      /scripts/pbqp_quartet_codec.py
+                      /scripts/pbqp_signed.py
+                      /scripts/pbqp_mask_flow.py
+                      /scripts/pbqp_joint.py
+                      /scripts/pbqp_codecs.py
+                      /reports/statistics/2026-12-27-pbqp-sat/capture/*.json
+                      /reports/statistics/2026-12-27-pbqp-uniform/*.json
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  repository: BIDS/BSDS500
+                  ref: a04b7c6c3a9f0ace74bf205c72a43d32e1c72722
+                  path: corpus
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /BSDS500/data/images/train/*.jpg
+            - name: Read the engine revision from the experiment tree
+              id: pin
+              run: echo "sha=$(git rev-parse HEAD:deps/tensor-inference-engine)" >> "$GITHUB_OUTPUT"
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  repository: Vokerlee/tensor-inference-engine
+                  ref: ${{ steps.pin.outputs.sha }}
+                  persist-credentials: false
+                  path: engine
+                  sparse-checkout: |
+                      include
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Fit codes and evaluate with four CPU threads
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  python -m pip install numpy==2.5.4 pillow==13.0.0 -r requirements-pbqp-flux.txt
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu
+                  mkdir inputs
+                  for file in taesd.py taef1_{encoder,decoder}.pth; do
+                      echo "$file"
+                      curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/madebyollin/taesd/contents/$file?ref=fdbae2df989db95761f482efb8977e1182fb68d2" > "inputs/$file"
+                  done
+                  for file in aloeL.jpg apple.jpg basketball1.png box.png building.jpg butterfly.jpg fruits.jpg graf1.png; do
+                      curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/opencv/opencv/contents/samples/data/$file?ref=49486f61fb25722cbcf586b7f4320921d46fb38e" > "inputs/$file"
+                  done
+                  test "$(git rev-parse HEAD:deps/tensor-inference-engine)" = "$(git -C engine rev-parse HEAD)"
+                  g++ -std=c++20 -O3 -march=native -ffp-contract=off -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_quartet.cpp -o solve
+                  flags=(-DFULL_PACKET_TABLE)
+                  if grep -qw avx512_vnni /proc/cpuinfo; then
+                      flags+=(-DWIDE_KERNEL)
+                  fi
+                  g++ -std=c++20 -O3 -march=native "${flags[@]}" -Wall -Wextra -Werror -fPIC -shared -Iengine/include scripts/pbqp_filter_runtime.cpp -o packet.so
+                  lscpu
+                  python -B scripts/pbqp_stability.py inputs corpus/BSDS500/data/images/train out
+                  g++ --version | head -1 > out/compiler.txt
+                  lscpu > out/cpu.txt
+                  python -m pip freeze > out/environment.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-stability-taef1
+                  path: |
+                      out/*.json
+                      out/*.txt
+                  retention-days: 7

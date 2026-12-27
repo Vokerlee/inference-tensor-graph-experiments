@@ -31,7 +31,22 @@ def packet(choices, codes, steps):
     return signed.astype("<f2").tobytes()+stream.tobytes()
 
 
-def best_switch(gram, cross, energy, anchor, alternate, valid, verify):
+def descend(scores):
+    """Start at each anchor and take the best strict single-bit move until stable."""
+    row = np.arange(len(scores))
+    current = np.zeros(len(scores), dtype=int)
+    bits = 1 << np.arange(8, -1, -1)
+    while True:
+        candidates = current[:, None] ^ bits
+        neighbor_cost = scores[row[:, None], candidates]
+        best = candidates[row, neighbor_cost.argmin(axis=1)]
+        improve = scores[row, best] < scores[row, current]
+        if not improve.any():
+            return current
+        current[improve] = best[improve]
+
+
+def best_switch(gram, cross, energy, anchor, alternate, valid, verify, *, local=False):
     """Return all 64 small binary quadratic optima and a separable control."""
     base = anchor.reshape(64, 576)
     delta = (alternate-anchor).reshape(64, 9, 64)
@@ -59,9 +74,11 @@ def best_switch(gram, cross, energy, anchor, alternate, valid, verify):
         feasible = np.all((PATTERNS == 0) | valid[0], axis=1)
         np.testing.assert_array_equal(feasible, np.isfinite(scores[0]))
         np.testing.assert_allclose(direct[feasible], scores[0, feasible], atol=1e-10, rtol=1e-9)
+    patterns = dict(row=np.zeros(64, int), separate=greedy, joint=winner)
+    if local:
+        patterns["descent"] = descend(scores)
     return {key:(scores[row, index], PATTERNS[index].astype(bool))
-            for key, index in (("row", np.zeros(64, int)), ("separate", greedy),
-                               ("joint", winner))}
+            for key, index in patterns.items()}
 
 
 def fit_switches(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver):
@@ -102,7 +119,7 @@ def fit_switches(mode, program, layer, dense, current, skip, pos, domain, sweeps
         assert (peak[i]*mult <= 63).all()
         valid = peak[1-i]*mult <= 63
         options = best_switch(gram, cross, energy, weights[i], weights[1-i], valid,
-                              verify=mode == "joint")
+                              verify=mode == "joint", local=mode == "descent")
         loss, switches = options[mode]
         tags = switches ^ bool(i)
         data = packet(tags, codes, steps)
@@ -121,7 +138,10 @@ def fit_switches(mode, program, layer, dense, current, skip, pos, domain, sweeps
     assert byte_grid(bank, 63)[0] == 64
     tags = np.where(take[:, None], alternatives[1][4], alternatives[0][4])
     losses = {key:np.minimum(*(entry[3][key][0] for entry in alternatives))
-              for key in ("row", "separate", "joint")}
+              for key in alternatives[0][3]}
+    if mode == "descent":
+        assert np.all(losses["joint"] <= losses["descent"]+1e-10)
+        assert np.all(losses["descent"] <= losses["row"]+1e-10)
     assert np.all(losses["joint"] <= losses["separate"]+1e-10)
     assert np.all(losses["separate"] <= losses["row"]+1e-10)
     value = F.conv2d(x.double(), bank.double(), padding=1)
