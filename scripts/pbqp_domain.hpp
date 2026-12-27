@@ -14,7 +14,7 @@ struct Domain {
         return q.sums[std::min(i, j)][std::max(i, j)];
     }
 
-    explicit Domain(const Source& q, bool condition)
+    explicit Domain(const Source& q, bool condition, bool implications = false)
     {
         for (unsigned g = 0; g < Groups; ++g) {
             const unsigned start = start_site(g);
@@ -27,6 +27,7 @@ struct Domain {
             };
 
             std::vector<Exchange> candidates;
+            std::array<unsigned, 9> requires_mask{};
             for (unsigned i = start; i < end; ++i)
                 for (unsigned j = start; j < end; ++j) {
                     if (i == j)
@@ -41,6 +42,13 @@ struct Domain {
                             move.local[t - start] = delta;
                         else
                             move.upper += std::max(Cost{0}, delta);
+                    }
+                    if (implications) {
+                        auto upper = move.upper;
+                        for (auto v : move.local)
+                            upper += std::max(Cost{0}, v);
+                        if (upper < 0)
+                            requires_mask[i - start] |= move.to;
                     }
                     if (condition || move.upper < 0)
                         candidates.push_back(move);
@@ -59,9 +67,16 @@ struct Domain {
                 }
                 return false;
             };
-            for (unsigned a = 0; a < (1u << Width[g]); ++a)
-                if (!dominated(a))
+            std::array<unsigned, 512> required{};
+            for (unsigned a = 0; a < (1u << Width[g]); ++a) {
+                if (implications && a) {
+                    required[a] = required[a & (a - 1)] | requires_mask[std::countr_zero(a)];
+                    if (required[a] & ~a)
+                        continue;
+                }
+                if ((implications && !condition) || !dominated(a))
                     masks[g].push_back(a);
+            }
         }
     }
 

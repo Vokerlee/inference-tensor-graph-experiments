@@ -11,7 +11,8 @@ import numpy as np
 from pbqp_frontier import site_model, verify
 
 
-METHODS = ("full", "screened", "exchange", "conditional", "scan")
+METHODS = ("full", "screened", "exchange", "conditional", "scan",
+           "direct", "direct_local", "heuristic")
 
 
 def run(program, record):
@@ -46,7 +47,8 @@ def run(program, record):
     for mode in METHODS[2:]:
         for workers in ("1", "4"):
             key = mode + workers
-            for ref in ("full" + workers, "screened" + workers, mode + "1"):
+            for ref in ("full" + workers, "screened" + workers, mode + "1",
+                        "scan" + workers, "heuristic" + workers):
                 paired = np.sum(timing[ref], axis=1)/np.sum(timing[key], axis=1)
                 rng = np.random.default_rng(814)
                 samples = np.median(rng.choice(paired, (5000, len(paired))), axis=1)
