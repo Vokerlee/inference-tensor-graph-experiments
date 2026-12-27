@@ -29,4 +29,5 @@
 | P1 | application | [2026-12-27-pbqp-direct](../../../statistics/2026-12-27-pbqp-direct/README.md) | Whole export gained 1.018–1.027× versus enumeration. A new process reproduced all pixels without original weights. | reviewed |
 | P1 | application | [2026-12-27-pbqp-moments](../../../statistics/2026-12-27-pbqp-moments/README.md) | Thirteen relative products plus corrected borders yielded identical files at 1.20–1.46× export speed. | reviewed |
 | P1 | application | [2026-12-27-pbqp-alphabet](../../../statistics/2026-12-27-pbqp-alphabet/README.md) | Mixed reduced generated-image MSE by 9.90% against 3,750 two-slot labels. A magnitude budget matched it. | reviewed |
+| P1 | application | [2026-12-27-pbqp-batching](../../../statistics/2026-12-27-pbqp-batching/README.md) | Across two decoder and CPU pairs, export accelerated 1.09–1.45× at four threads and identical file bytes. | reviewed |
 | P1 | application | [2026-12-27-pbqp-runtime](../../../statistics/2026-12-27-pbqp-runtime/README.md) | Wide byte dot products beat FP32 on two hosts. Prepacked oneDNN wins on latency and output fidelity at higher filter storage. | reviewed |
