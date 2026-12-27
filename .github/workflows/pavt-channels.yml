@@ -24,6 +24,7 @@ jobs:
                       /scripts/pbqp_channel_search.py
                       /scripts/pbqp_channels.py
                       /scripts/pbqp_frontier.cpp
+                      /scripts/pbqp_enumerate.hpp
                       /scripts/pbqp_frontier.hpp
                       /scripts/pbqp_frontier.py
                       /scripts/pbqp_stage_costs.py

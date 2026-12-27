@@ -166,12 +166,12 @@ struct Index {
     std::array<std::array<std::vector<unsigned>, 10>, Groups> order;
     std::array<std::vector<Histogram>, Buckets> lists;
 
-    explicit Index(const Costs& g)
+    explicit Index(const Costs& g, const std::array<std::vector<unsigned>, Groups>* masks = nullptr)
     {
         for (unsigned i = 0; i < Groups; i++) {
             const auto& u = g.unary[i];
             for (unsigned a = 0; a < u.size(); a++)
-                order[i][std::popcount(a)].push_back(a);
+                order[i][std::popcount(masks ? (*masks)[i][a] : a)].push_back(a);
             for (auto& options : order[i])
                 std::stable_sort(options.begin(), options.end(),
                     [&](auto a, auto b) { return u[a] < u[b]; });
