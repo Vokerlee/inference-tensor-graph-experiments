@@ -18,14 +18,20 @@ from pbqp_signed import comparison
 
 
 class OneDNN(torch.nn.Module):
-    def __init__(self, layer, signed, shape, lib, limit):
+    def __init__(self, layer, signed, shape, lib, limit, exact=None):
         super().__init__()
         self.zero = 128 if signed else 0
         self.lib = lib
-        self.bias = layer.bias.clone()
-        self.scale = (layer.weight.abs().amax(dim=(1, 2, 3))/limit).clamp_min(2**-24)
+        self.bias = layer.bias.clone() if layer.bias is not None else None
         self.zp = torch.zeros(64, dtype=torch.int32)
-        w = (layer.weight/self.scale[:, None, None, None]).round().clamp(-limit, limit).to(torch.int8)
+        if exact is None:
+            self.scale = (layer.weight.abs().amax(dim=(1, 2, 3))/limit).clamp_min(2**-24)
+            raw = layer.weight/self.scale[:, None, None, None]
+            w = raw.round().clamp(-limit, limit).to(torch.int8)
+        else:
+            self.scale, w = exact
+            assert w.dtype == torch.int8 and int(w.int().abs().max()) <= limit
+            assert torch.equal(self.scale[:, None, None, None]*w, layer.weight)
         self.weight = torch.ops.onednn.qconv_prepack(w, self.scale, 1., self.zero,
                                                       [1, 1], [1, 1], [1, 1], 1, shape)
 

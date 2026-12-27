@@ -36,9 +36,9 @@ def search(program, domain, steps, initial, gram, cross, passes, workers=4):
     return code.view_as(initial), row
 
 
-def fit(program, layer, dense, current, skip_delta, pos, domain, passes, solver):
+def fit(program, layer, dense, current, skip_delta, pos, domain, passes, solver, initializer=initialize):
     started = time.perf_counter_ns()
-    initial, steps = initialize(layer.weight, domain)
+    initial, steps = initializer(layer.weight, domain)
     code = initial
     row = {}
     if passes:
