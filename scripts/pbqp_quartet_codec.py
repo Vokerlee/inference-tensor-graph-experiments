@@ -54,14 +54,27 @@ def encode(code, scale, domain):
 
 def decode(data, domain):
     assert len(data) == 14976
-    table, _ = alphabet(domain)
     n = 64*9
     scale = np.frombuffer(data, dtype="<f2", count=n).astype(np.float32)
     bulk = np.frombuffer(data, dtype=np.uint8, offset=n*2).astype(np.int32)
     a, b, c = bulk.reshape(-1, 3).T
     index = np.stack((a | ((b & 15) << 8), (b >> 4) | (c << 4)), axis=1)
-    assert index.max() < len(table)
-    w = table[index].reshape(n, 64)*scale[:, None]
+    if domain == "adaptive":
+        # The sign selects the tap dictionary, never the sign of a weight.
+        if not (np.isfinite(scale).all() and (scale != 0).all()):
+            raise ValueError("invalid tagged scale")
+        code = np.empty((n, 64), np.int16)
+        for mask, family in ((scale > 0, "hybrid"), (scale < 0, "ball")):
+            table, _ = alphabet(family)
+            chosen = index.reshape(n, 16)[mask]
+            if (chosen >= len(table)).any():
+                raise ValueError("index outside tap dictionary")
+            code[mask] = table[chosen].reshape(len(chosen), 64)
+        w = code*np.abs(scale[:, None])
+    else:
+        table, _ = alphabet(domain)
+        assert index.max() < len(table)
+        w = table[index].reshape(n, 64)*scale[:, None]
     return kernels(torch.from_numpy(w))
 
 
