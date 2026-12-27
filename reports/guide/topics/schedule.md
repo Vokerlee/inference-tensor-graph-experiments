@@ -15,6 +15,7 @@ Choose the role first. The most useful entry points are marked P1. Historical la
 | Role | Collection | Reading priorities |
 |---|---|---|
 | foundation | [Scheduling, ports and data movement](schedule/foundation-all.md) | P1, P3 |
+| application | [Stable Diffusion 1.5](schedule/application-sd15.md) | P1 |
 | application | [MobileNetV2](schedule/application-mobile.md) | P1 |
 | application | [sdxl](schedule/application-sdxl.md) | P1, P2 |
 | application | [wan](schedule/application-wan.md) | P1, P2, P3 |
