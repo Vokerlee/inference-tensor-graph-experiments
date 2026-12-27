@@ -32,8 +32,8 @@ UNITS = 10**12
 
 
 @lru_cache(maxsize=1)
-def kernel():
-    solve = ctypes.CDLL(str(Path("orders.so").resolve())).combine_orders
+def kernel(library):
+    solve = ctypes.CDLL(str(Path(library).resolve())).combine_orders
     solve.restype = None
     solve.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
     return solve
@@ -73,11 +73,11 @@ def costs(codes, steps, gram, cross, energy):
     return base, np.ascontiguousarray(scaled, dtype=np.int64)
 
 
-def optimize(tables, labels, threads):
+def optimize(tables, labels, threads, *, library="orders.so"):
     assert tables.shape == (ROWS, 2997) and tables.dtype == np.int64
     assert tables.flags.c_contiguous and labels in (3, 9)
     out = np.empty((ROWS, 31), np.int64)
-    kernel()(tables.ctypes.data, out.ctypes.data, labels, threads)
+    kernel(library)(tables.ctypes.data, out.ctypes.data, labels, threads)
     assert (out[:, -1] >= 1).all()
     assert (out[:, 20] <= out[:, 10]).all() and (out[:, 10] <= out[:, 0]).all()
     assert (out[:, 0] <= 0).all()
@@ -98,19 +98,19 @@ def small_domain():
     return np.array(list(product(range(3), repeat=TAPS)), dtype=np.int64)
 
 
-def check(tables, result, probe):
+def check(tables, result, probe, *, library="orders.so"):
     for offset in (0, 10, 20):
         choices = result[:, offset+1:offset+10]
         assert choices.min() >= 0 and choices.max() < TAPS
         np.testing.assert_array_equal(evaluate(tables, choices), result[:, offset])
     # Positive control: exact enumeration with three available orders at every tap.
-    small = optimize(tables, 3, 1)
+    small = optimize(tables, 3, 1, library=library)
     direct = evaluate(tables[probe:probe+1], small_domain())
     assert small[probe, 20] == direct.min()
 
 
 def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver, *, probes, planner=None,
-        audit=True):
+        audit=True, library="orders.so"):
     started = time.perf_counter_ns()
     assert domain == "ball" and sweeps == 1
     x = activation(current, pos != 0)
@@ -128,10 +128,10 @@ def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver,
     built = time.perf_counter_ns()
     probe = (len(probes)*23) % ROWS
     result = (planner(codes, steps, gram, cross, tables, probe)
-              if planner is not None else optimize(tables, 9, 4))
+              if planner is not None else optimize(tables, 9, 4, library=library))
     solved = time.perf_counter_ns()
     if audit:
-        check(tables, result, probe)
+        check(tables, result, probe, library=library)
     probes.append(np.concatenate((tables[probe], result[probe])))
     decisions = result[:, 21:30]
     ranks = (np.arange(TAPS)-decisions) % TAPS

@@ -1,4 +1,4 @@
-"""Fit and reload a portable mixed decoder. The reader needs no original weights."""
+"""Fit and reload a portable decoder. The reader needs no original weights."""
 
 import argparse
 import hashlib
@@ -55,6 +55,87 @@ def export(net, block, latent, name, path, select, statistics=None):
                           selection_ns=sum(r["search_ns"] for r in rows))
 
 
+def fit_application(args, net, block, latent):
+    """Run one of the tested one-pass exports using explicit local executables."""
+    from functools import partial
+
+    from pbqp_packet import write_packet
+    from pbqp_packet_eval import calibrate
+
+    if args.policy == "switches":
+        from pbqp_tap_search import fit_switches
+        domain, method = "adaptive", partial(fit_switches, "joint")
+    elif args.policy == "upgrades":
+        from pbqp_budget_search import fit_budget
+        domain, method = "budget", partial(fit_budget, "joint")
+    else:
+        from pbqp_recombine import fit as combine
+        from pbqp_squares import embed, guided
+
+        def plan(codes, steps, gram, cross, tables, probe):
+            guide = embed(codes, steps, gram, cross, tables)
+            return guided(tables, guide, args.threads, library=args.guide_library)
+
+        domain, method = "ball", partial(combine, "exact", probes=[], planner=plan,
+                                         library=args.guide_library)
+
+    def choose(program, layer, dense, current, skip, pos, domain, sweeps, solver):
+        request = partial(solver, workers=args.threads)
+        return method(args.solver.resolve(), layer, dense, current, skip, pos,
+                      domain, sweeps, request)
+
+    start = time.perf_counter_ns()
+    filters, _, expected = calibrate(net, latent, block, domain, 1, choose)
+    write_packet(args.file, args.model, domain, net.decoder, block, filters)
+    elapsed = time.perf_counter_ns()-start
+    return expected, dict(bytes=args.file.stat().st_size, export_ns=elapsed,
+                          sha256=hashlib.sha256(args.file.read_bytes()).hexdigest())
+
+
+class PackOnce(torch.nn.Module):
+    """The first actual input supplies oneDNN's shape. Keep only the packed operator."""
+
+    def __init__(self, layer, signed, library):
+        super().__init__()
+        self.layer = layer
+        self.signed = signed
+        self.library = library
+        self.operator = None
+
+    def forward(self, x):
+        if self.operator is None:
+            from pbqp_lattice import byte_grid
+            from pbqp_native_runtime import OneDNN
+
+            count, quantized = byte_grid(self.layer.weight, 63)
+            if count != 64:
+                raise ValueError("the file needs a different grid for native execution")
+            self.operator = OneDNN(self.layer, self.signed, list(x.shape), self.library,
+                                   63, quantized)
+            self.layer = None
+        return self.operator(x)
+
+
+def read_native(path, module, model, library):
+    """Use the verified row grid without an auxiliary floating-point forward pass."""
+    import ctypes
+    from pbqp_packet import RoundedConv
+
+    lib = ctypes.CDLL(str(library.resolve()))
+    lib.quantize_input.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
+                                   ctypes.c_int, ctypes.c_int]
+    lib.quantize_input.restype = ctypes.c_float
+    decoder = load_packet(path, module, model)
+    sites = [(parent, i, child) for parent in decoder.modules()
+             if isinstance(parent, torch.nn.Sequential)
+             for i, child in enumerate(parent) if isinstance(child, RoundedConv)]
+    if len(sites) != 33:
+        raise ValueError("expected 33 inner convolutions")
+    for parent, i, child in sites:
+        parent[i] = PackOnce(child.layer, not child.unsigned, lib)
+    return decoder.to(memory_format=torch.channels_last).eval()
+
+
 def fit(args):
     from pbqp_decoder import CALIBRATION, inputs
     from pbqp_direct import SelectCodes
@@ -68,8 +149,12 @@ def fit(args):
     net = module.TAESD(str(args.inputs/f"{args.model}_encoder.pth"),
                        str(args.inputs/f"{args.model}_decoder.pth")).eval()
     latent = net.encoder(inputs(args.inputs, CALIBRATION))
-    expected, info = export(net, module.Block, latent, args.model, args.file,
-                            SelectCodes(args.library, threads=args.threads), statistics)
+    if args.policy == "mixed":
+        expected, info = export(net, module.Block, latent, args.model, args.file,
+                                SelectCodes(args.library, threads=args.threads), statistics)
+    else:
+        expected, info = fit_application(args, net, module.Block, latent)
+    info["policy"] = args.policy
     restored = load_packet(args.file, module, args.model)
     if not torch.equal(restored(latent), expected):
         raise RuntimeError("decoder changed during serialization")
@@ -85,8 +170,13 @@ def preview(args):
         raise ValueError("expected one 16 by 64 by 64 floating-point latent")
     if not np.isfinite(z).all():
         raise ValueError("latent contains non-finite elements")
-    decoder = load_packet(args.file, module, args.model)
-    x = decoder(torch.from_numpy(z.astype(np.float32))).clamp(0, 1)
+    latent = torch.from_numpy(z.astype(np.float32))
+    if args.native_library:
+        decoder = read_native(args.file, module, args.model, args.native_library)
+        latent = latent.contiguous(memory_format=torch.channels_last)
+    else:
+        decoder = load_packet(args.file, module, args.model)
+    x = decoder(latent).clamp(0, 1)
     if not torch.isfinite(x).all():
         raise ValueError("decoder returned non-finite pixels")
     rgb = x[0].permute(1, 2, 0).mul(255).round().byte().numpy()
@@ -104,13 +194,33 @@ def options(argv):
     common.add_argument("--threads", type=int, default=4, choices=range(1, 65), metavar="N")
     commands = parser.add_subparsers(dest="command", required=True)
     writer = commands.add_parser("fit", parents=[common])
-    writer.add_argument("--statistics", choices=("patch", "batch", "reuse"), default="patch",
+    writer.add_argument("--policy", choices=("mixed", "switches", "upgrades", "orders"),
+                        default="mixed", help="use one mixed pass or a joint PBQP rule")
+    writer.add_argument("--statistics", choices=("patch", "batch", "reuse"),
                         help="per-image patches, batched patches or corrected relative products")
-    writer.add_argument("--library", type=Path, required=True)
+    writer.add_argument("--library", type=Path, help="mixed policy code selection library")
+    writer.add_argument("--solver", type=Path, help="code selection executable for joint policies")
+    writer.add_argument("--guide-library", type=Path, help="orders policy residual search library")
     reader = commands.add_parser("preview", parents=[common])
     reader.add_argument("--latent", type=Path, required=True)
     reader.add_argument("--image", type=Path, required=True)
+    reader.add_argument("--native-library", type=Path, help="enable oneDNN with this input quantizer")
     args = parser.parse_args(argv)
+    if args.command == "fit":
+        if args.policy == "mixed":
+            if args.library is None or args.solver or args.guide_library:
+                parser.error("mixed requires --library only")
+            args.statistics = args.statistics or "patch"
+        else:
+            if args.solver is None or args.library:
+                parser.error("joint policies require --solver instead of --library")
+            if args.statistics not in (None, "reuse"):
+                parser.error("joint policies use --statistics reuse")
+            if (args.policy == "orders") != bool(args.guide_library):
+                parser.error("--guide-library is required only for orders")
+            if args.policy == "orders" and args.threads > 4:
+                parser.error("orders supports up to four workers")
+            args.statistics = "reuse"
     dest = args.file if args.command == "fit" else args.image
     if dest.exists():
         parser.error(f"output already exists: {dest}")

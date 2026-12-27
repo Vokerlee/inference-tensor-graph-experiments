@@ -54,20 +54,20 @@ def embed(codes, steps, gram, cross, tables):
 
 
 @lru_cache(maxsize=1)
-def kernel():
-    method = ctypes.CDLL(str(Path("orders.so").resolve())).solve_squares
+def kernel(library):
+    method = ctypes.CDLL(str(Path(library).resolve())).solve_squares
     method.restype = ctypes.c_int
     method.argtypes = [ctypes.c_void_p]*3+[ctypes.c_int]*3
     return method
 
 
-def guided(tables, guide, threads, aliases=True):
+def guided(tables, guide, threads, aliases=True, *, library="orders.so"):
     size = len(tables)
     assert tables.flags.c_contiguous and guide.flags.c_contiguous
     assert tables.dtype == guide.dtype == np.int64
     assert tables.shape == (size, 2997) and guide.shape == (size, 5257)
     output = np.empty((size, 31), np.int64)
-    if kernel()(tables.ctypes.data, guide.ctypes.data, output.ctypes.data, size,
+    if kernel(library)(tables.ctypes.data, guide.ctypes.data, output.ctypes.data, size,
                 threads, int(aliases)):
         raise ValueError("invalid input range, nontriangular basis or inconsistent objective")
     return output
