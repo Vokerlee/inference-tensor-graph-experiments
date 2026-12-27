@@ -32,7 +32,8 @@ class Conv(torch.nn.Module):
     def __init__(self, src, table, lib, part, cached):
         super().__init__()
         self.lib = lib
-        self.bias = part.layer.bias.contiguous().clone()
+        bias = part.layer.bias
+        self.bias = torch.zeros(64) if bias is None else bias.contiguous().clone()
         self.zero = 0 if part.unsigned else 128
         self.table = table
         assert src.numel() == 14976 and src.is_contiguous()
