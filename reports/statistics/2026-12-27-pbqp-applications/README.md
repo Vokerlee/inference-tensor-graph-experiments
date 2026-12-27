@@ -43,6 +43,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Compiled allocations](../2026-12-27-pbqp-codegen/README.md) — post-solve moves and pressure before allocation.
 
+[Integrated schedule](../2026-12-27-pbqp-deploy/README.md) — a direct LLVM change, assembly and full decoder controls.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).

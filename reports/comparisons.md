@@ -29,6 +29,7 @@ and the exact baseline.
 | [Does a lower fitted PBQP cost improve the decoder?](statistics/2026-12-27-pbqp-uniform/README.md) | Volume matching beats uniform A6, but the unary plan gives lower measured error on all four checkpoints. |
 | [Are all multi-level budget minima independently checked?](statistics/2026-12-27-pbqp-envelope/README.md) | A second implementation excludes improvements at 7,280 volumes and finds eight injected errors. |
 | [Can the verifier inspire a faster exact solver?](statistics/2026-12-27-pbqp-profiles/README.md) | Two levels reduce four-thread planning time by a factor of 65.14 on the largest graph. One small graph is slower. |
+| [Does the integrated LLVM scheduling policy matter to inference?](statistics/2026-12-27-pbqp-deploy/README.md) | A single FMA3 schedule change carries through 30 convolutions, approaching hand assembly on a streamed panel path. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |

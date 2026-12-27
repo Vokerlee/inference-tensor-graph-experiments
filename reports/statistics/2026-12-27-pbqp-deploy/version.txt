@@ -1,0 +1,13 @@
+LLVM (http://llvm.org/):
+  LLVM version 24.0.0git
+  Optimized build with assertions.
+  Default target: x86_64-unknown-linux-gnu
+  Host CPU: znver5
+
+  Registered Targets:
+    amdgcn  - legacy name for amdgpu
+    amdgpu  - AMDGPU gfx6+
+    nvptx   - NVIDIA PTX 32-bit
+    nvptx64 - NVIDIA PTX 64-bit
+    x86     - 32-bit X86: Pentium-Pro and above
+    x86-64  - 64-bit X86: EM64T and AMD64
