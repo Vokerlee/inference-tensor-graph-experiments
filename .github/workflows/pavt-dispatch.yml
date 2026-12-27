@@ -1,4 +1,4 @@
-name: Check host scheduling and transfer demand for residual PBQP boxes
+name: Compare dense dispatch and shared PBQP tables
 on:
     push:
         branches: [ci/pavt-dispatch-*]
@@ -24,6 +24,8 @@ jobs:
                       /scripts/pbqp_dispatch.py
                       /scripts/pbqp_dispatch.cpp
                       /scripts/pbqp_dispatch.hpp
+                      /scripts/pbqp_packet.cpp
+                      /scripts/pbqp_packet.hpp
                       /scripts/pbqp_frontier.hpp
                       /scripts/pbqp_frontier.py
                       /scripts/pbqp_residual.hpp
@@ -45,6 +47,8 @@ jobs:
                   python -m pip install numpy==2.5.4
                   g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_dispatch.cpp -o timing
                   python -B scripts/pbqp_dispatch.py ./timing reports/statistics/2026-12-27-pbqp-anchor out
+                  g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_packet.cpp -o packet
+                  python -B scripts/pbqp_dispatch.py ./packet reports/statistics/2026-12-27-pbqp-anchor out/shared
                   g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp scripts/pbqp_residual.cpp -o check
                   python -B scripts/pbqp_residual.py ./check reports/statistics/2026-12-27-pbqp-anchor out
             - uses: actions/upload-artifact@v4
