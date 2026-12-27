@@ -11,6 +11,7 @@ of a deployed plan are separate claims.
 
 | Decision | Strongest evidence | Limitation |
 |---|---|---|
+| What changes the cost of exact search? | [Integer residual bound](../2026-12-27-pbqp-squares/README.md) | 19.28× and 30.32× relative to projection on 4,224 matching row decisions, including guide construction. Excludes proposals and inference. |
 | Does the preferred file transfer? | [Two complete decoders](../2026-12-27-pbqp-portability/README.md) | Joint switches beat per-channel INT4 on source MSE with 18.41% fewer bytes. TAESD3 favored two slots on photos and INT4 on FP32 fidelity. |
 | Where should reclaimed scale bytes go? | [Bit allocation](../2026-12-27-pbqp-metadata/README.md) | Joint upgrades reduced image error by 8.36% against unary ranking on 82 unused FLUX inputs. Only 3 of 33 layers spent the full allowance. |
 | Does selecting a dictionary help? | [Nine-tap decisions](../2026-12-27-pbqp-taps/README.md) | 5.92% lower image error than the best fixed code on 96 unused FLUX inputs. The interval against channel selection crosses zero. |
