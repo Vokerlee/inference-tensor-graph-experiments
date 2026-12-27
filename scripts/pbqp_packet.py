@@ -12,7 +12,7 @@ from pbqp_quartet_codec import decode
 
 
 DOMAINS = ("dense", "sparse", "hybrid")
-FILE_TAGS = DOMAINS+("pair12", "ball", "adaptive")
+FILE_TAGS = DOMAINS+("pair12", "ball", "adaptive", "budget")
 MODELS = ("taesd3", "taef1")
 MAGIC = b"PBQPD001"
 HEADER = struct.Struct("<8sBBI18x32s")
@@ -100,7 +100,11 @@ def load_packet(path, architecture, expected=None, factory=None):
             tensor(layer.bias, "<f4")
         if mode is not None:
             if factory is None:
-                layer.weight.copy_(decode(packet, tag))
+                if tag == "budget":
+                    from pbqp_budget_codec import decode as decode_budget
+                    layer.weight.copy_(decode_budget(packet))
+                else:
+                    layer.weight.copy_(decode(packet, tag))
                 parent[key] = RoundedConv(layer, mode)
             else:
                 parent[key] = factory(packet, tag, layer, mode)

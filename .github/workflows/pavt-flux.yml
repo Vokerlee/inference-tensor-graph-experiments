@@ -13,9 +13,15 @@ name: Transfer photo-calibrated codes to generated FLUX.1 latents
 # published-image error over the better fixed family AND over selecting
 # one family per row. Use 96 unused items, retain the separate-switch
 # control, and stop if local gains do not reach the output.
+# The remaining 82 records test a separate compression hypothesis:
+# spend redundancy in binary16 scale metadata on 92 selectable 4-bit
+# taps at the same 524108-byte length. Compare image MSE against the
+# magnitude budget and against independent upgrades with equal bytes.
+# Report local and deployed differences separately. No refitting or
+# searching further on this shard after seeing these scores.
 on:
     push:
-        branches: [ci/pavt-flux-*, ci/pavt-alphabet-*, ci/pavt-taps-*]
+        branches: [ci/pavt-flux-*, ci/pavt-alphabet-*, ci/pavt-taps-*, ci/pavt-metadata-*]
     workflow_dispatch:
         inputs:
             controls:
@@ -26,6 +32,10 @@ on:
                 description: Test per-tap selection on 96 previously unused records
                 type: boolean
                 default: false
+            budget:
+                description: Reallocate scale bytes on the 82 remaining records
+                type: boolean
+                default: false
 permissions:
     contents: read
 jobs:
@@ -34,6 +44,7 @@ jobs:
         name: Evaluate frozen TAEF1 files on generated samples
         timeout-minutes: 27
         env:
+            CHECK_BUDGET: ${{ inputs.budget || startsWith(github.ref_name, 'ci/pavt-metadata-') }}
             CHECK_TAPS: ${{ inputs.transfer || startsWith(github.ref_name, 'ci/pavt-taps-') }}
             CHECK_ALPHABETS: ${{ inputs.controls || startsWith(github.ref_name, 'ci/pavt-alphabet-') }}
             OPENBLAS_NUM_THREADS: "1"
@@ -66,6 +77,9 @@ jobs:
                       /scripts/pbqp_flux_columns.py
                       /scripts/pbqp_generated.py
                       /scripts/pbqp_tap_search.py
+                      /scripts/pbqp_budget_codec.py
+                      /scripts/pbqp_budget_search.py
+                      /scripts/pbqp_budget_check.py
                       /scripts/pbqp_correlations.py
                       /scripts/pbqp_native_runtime.py
                       /scripts/pbqp_filter_runtime.cpp
@@ -120,6 +134,10 @@ jobs:
                   fi
                   if test "$CHECK_TAPS" = "true"; then
                       options+=(--transfer)
+                  fi
+                  if test "$CHECK_BUDGET" = "true"; then
+                      python -B scripts/pbqp_budget_check.py
+                      options+=(--budget)
                   fi
                   python -B scripts/pbqp_generated.py inputs reports/statistics out "${options[@]}"
                   g++ --version | head -1 > out/compiler.txt
