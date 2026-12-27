@@ -124,7 +124,7 @@ def time_decoders(plans, latents):
                             ratio=float(np.median(ratios)),
                             interval=np.quantile(np.median(ratios[ix], axis=1), [.025, .975]).tolist())
     ratios = {}
-    for control in ("fp32", "cached", "simulated", "avx2", "wide_cached"):
+    for control in ("fp32", "cached", "simulated", "avx2", "wide_cached", "int8"):
         for target in ("packed", "wide"):
             if target not in times or control not in times:
                 continue
