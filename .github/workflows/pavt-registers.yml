@@ -1,0 +1,49 @@
+name: Compare X86 register allocation on XNNPACK
+on:
+    push:
+        branches: [ci/pavt-registers-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_registers.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  repository: google/XNNPACK
+                  ref: 6323538cd8ac1e27dc3436eb1e4aa829ffe32525
+                  path: xnnpack
+                  persist-credentials: false
+                  sparse-checkout: |
+                      src/f32-gemm/gen
+                      src/xnnpack
+                      include
+            - run: |
+                  curl -fsSL --retry 3 https://raw.githubusercontent.com/google/pthreadpool/29d52fac2d329118e0223a9348c5ca761bceda5e/include/pthreadpool.h -o xnnpack/include/pthreadpool.h
+                  if ! command -v llc-18; then
+                      sudo apt-get -qq update
+                      sudo apt-get install -y --no-install-recommends llvm-18
+                  fi
+                  python -m pip install numpy==2.5.4
+                  python -B scripts/pbqp_registers.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-registers
+                  path: out/
+                  retention-days: 7
