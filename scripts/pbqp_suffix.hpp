@@ -94,8 +94,9 @@ struct Suffix {
         }
     }
 
+    template <class Finish>
     void visit(unsigned i, unsigned target, Cost cost, Plan& plan, Entry& best,
-        std::uint64_t& probes) const
+        std::uint64_t& probes, const Finish& finish) const
     {
         for (const auto& branch : rows[i][target]) {
             ++probes;
@@ -112,13 +113,21 @@ struct Suffix {
             plan[i] = a;
             const auto next = cost + chosen.unary + added;
             if (i)
-                visit(i - 1, target - chosen.budget, next, plan, best, probes);
+                visit(i - 1, target - chosen.budget, next, plan, best, probes, finish);
             else
-                best.offer(next, plan);
+                finish(next, plan, best, probes);
         }
     }
 
-    Curve solve(int threads, std::uint64_t& probes) const
+    struct Accept {
+        void operator()(Cost value, const Plan& plan, Entry& best, std::uint64_t&) const
+        {
+            best.offer(value, plan);
+        }
+    };
+
+    template <class Finish = Accept>
+    Curve solve(int threads, std::uint64_t& probes, const Finish& finish = {}) const
     {
         Curve result(g.budgets);
         std::uint64_t visits = 0;
@@ -130,7 +139,7 @@ struct Suffix {
 #pragma omp for schedule(dynamic, 4)
             for (unsigned b = 0; b < g.budgets; ++b) {
                 Plan plan{};
-                visit(g.groups.size() - 1, b, 0, plan, result[b], visits);
+                visit(g.groups.size() - 1, b, 0, plan, result[b], visits, finish);
             }
         }
         if (workers != threads)
