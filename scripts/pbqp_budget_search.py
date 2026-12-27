@@ -143,7 +143,7 @@ def optimize(gram, field, delta, original, cold):
     return plans, losses
 
 
-def fit_budget(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver):
+def fit_budget(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver, *, observe=None):
     assert domain == "budget" and sweeps == 1
     started = time.perf_counter_ns()
     x = activation(current, pos != 0)
@@ -177,6 +177,8 @@ def fit_budget(mode, program, layer, dense, current, skip, pos, domain, sweeps, 
     plans, losses = optimize(gram, field, delta, source, cold)
     elapsed = time.perf_counter_ns()-start
     hot = plans[mode]
+    if observe is not None:
+        observe(program, gram, cross, original, initial, steps, cold, field, delta, hot)
     data = encode(base, np.where(hot, factor, mult), hot, code, wide)
     bank = decode(data)
     expected = kernels(torch.from_numpy(cold+hot[:, :, None]*delta).float())
