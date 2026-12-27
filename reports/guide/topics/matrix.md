@@ -15,7 +15,8 @@ Choose the role first. The most useful entry points are marked P1. Historical la
 | Role | Collection | Reading priorities |
 |---|---|---|
 | foundation | [Matrix execution, accumulation and reduction order](matrix/foundation-all.md) | P3 |
-| application | [Parallel PBQP search and decoder deployment](matrix/application-pbqp.md) | P1 |
+| application | [PBQP solvers and compiler controls](matrix/application-pbqp.md) | P1 |
+| application | [PBQP decoder files and precision choices](matrix/application-decoder-files.md) | P1 |
 | application | [Matrix execution, accumulation and reduction order](matrix/application-all.md) | P2, P3 |
 | case | [additional studies](matrix/case-other.md) | P1, P3 |
 | case | [accumulation](matrix/case-accumulation.md) | P2, P3 |

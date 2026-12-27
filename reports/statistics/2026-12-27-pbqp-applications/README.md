@@ -33,6 +33,7 @@ a choice of positions from a joint choice of positions and integers.
 - [Complete file](../2026-12-27-pbqp-packet/README.md) — a fresh reader, all 35 convolutions, file bytes and both image error references.
 - [Native photographs](../2026-12-27-pbqp-native-size/README.md) — a second corpus, fixed packets at two sizes and a large individual loss.
 - [Batched patches](../2026-12-27-pbqp-batching/README.md) — a stronger control and complete one-, two- and four-thread fits.
+- [Physical position and order](../2026-12-27-pbqp-order/README.md) — the peak moved with the last tap in all 18 order and model combinations. The archived quadratics are available for replay.
 - [Transfer and INT4](../2026-12-27-pbqp-portability/README.md) — a larger dense file, sequential marginal updates and two different reconstruction targets.
 - [Reclaiming scale bytes](../2026-12-27-pbqp-metadata/README.md) — a fixed-size decoder can spend up to 92 four-bit upgrades per convolution.
 - [Tap selection](../2026-12-27-pbqp-taps/README.md) — a sign bit selects one of two codebooks. Compare fixed, row, separate and joint decisions.
