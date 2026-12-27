@@ -1,0 +1,29 @@
+{
+  "groups": 64,
+  "patches": 16384,
+  "service": {
+    "peak_records": 2200,
+    "port_ticks": 131072,
+    "words": 8388608,
+    "first": 5428,
+    "end": 136500,
+    "max_staging_registers": 4
+  },
+  "smaller": {
+    "rejected": "overwrite",
+    "tick": 5419
+  },
+  "no_advance": {
+    "rejected": "port",
+    "tick": 5427
+  },
+  "bytes": {
+    "argument": 1815552,
+    "result": 2097152,
+    "global_bytes": 42205440
+  },
+  "fixed_ticks": 5428,
+  "first_strict_groups": 43,
+  "ordinary_lower": 139264,
+  "proven_slack_ticks": 2764
+}
