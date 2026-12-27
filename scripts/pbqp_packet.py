@@ -12,7 +12,7 @@ from pbqp_quartet_codec import decode
 
 
 DOMAINS = ("dense", "sparse", "hybrid")
-FILE_TAGS = DOMAINS+("pair12", "ball")
+FILE_TAGS = DOMAINS+("pair12", "ball", "adaptive")
 MODELS = ("taesd3", "taef1")
 MAGIC = b"PBQPD001"
 HEADER = struct.Struct("<8sBBI18x32s")

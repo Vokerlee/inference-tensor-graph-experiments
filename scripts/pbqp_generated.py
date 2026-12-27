@@ -61,11 +61,16 @@ def convention(decoder, table):
     return options[best], dict(pilot=pilot, scores=errors, convention=best)
 
 
-def compare(table, transform, plans):
+def compare(table, transform, plans, *, transfer=False):
     rows = {key:dict(source=[], ssim=[], deviation=[], ms=[]) for key in plans}
     rng = np.random.default_rng(108)
     records = []
-    for index in np.linspace(8, table.num_rows-1, 64, dtype=int):
+    indices = np.linspace(8, table.num_rows-1, 64, dtype=int)
+    if transfer:
+        # Keep all old pilot and comparison items outside this score.
+        fresh = np.setdiff1d(np.arange(8, table.num_rows), indices)
+        indices = fresh[np.linspace(0, len(fresh)-1, 96, dtype=int)]
+    for index in indices:
         z, source, sample = pair(table, index)
         z = transform(z)
         records.append(sample)
@@ -80,7 +85,7 @@ def compare(table, transform, plans):
             rows[key]["source"].append(mse(value, source))
             rows[key]["deviation"].append(mse(value, outputs["fp32"]))
             rows[key]["ssim"].append(float(structure(value, source).item()))
-    assert len({item["latent"] for item in records}) == 64
+    assert len({item["latent"] for item in records}) == len(indices)
     for key, row in rows.items():
         row["median_ms"] = float(np.median(row["ms"]))
         for metric in ("source", "ssim", "deviation"):
@@ -93,7 +98,7 @@ def compare(table, transform, plans):
 
 
 @torch.inference_mode()
-def main(models, root, dest, controls=False):
+def main(models, root, dest, controls=False, transfer=False):
     name = 'taef1'
     known = json.loads((root/"2026-12-27-pbqp-sat/capture/manifest.json").read_text())
     for path in models.iterdir():
@@ -127,9 +132,17 @@ def main(models, root, dest, controls=False):
             best = (x[:, None, :]-options).square().sum(dim=-1).amin(dim=1)
             assert torch.allclose((x-z0).square().sum(dim=1), best)
         trials = [(d, "block", 1) for d in ("dense", "sparse", "hybrid", "pair12", "ball")]
+    if transfer:
+        from pbqp_correlations import correlated
+        from pbqp_tap_search import fit_switches
+        trials = [(d, "block", 1) for d in ("dense", "sparse", "hybrid", "ball")]
+        trials += [("adaptive", mode, 1) for mode in ("row", "separate", "joint")]
     for domain, mode, sweeps in trials:
         key = domain+"_"+mode if sweeps else "hybrid_initial"
         method = partial(fit_layer, mode)
+        if transfer:
+            method = (partial(fit_switches, mode) if domain == "adaptive" else
+                      partial(fit_layer, mode, statistics=correlated))
         data, rows, expected = calibrate(net, z, taesd.Block, domain, sweeps, method)
         path = dest/(key+".bin")
         write_packet(path, name, domain, net.decoder, taesd.Block, data)
@@ -151,12 +164,12 @@ def main(models, root, dest, controls=False):
     for plan in plans.values():
         for _ in range(3):
             plan(sample)
-    info["samples"], scores = compare(table, transform, plans)
+    info["samples"], scores = compare(table, transform, plans, transfer=transfer)
     for name, result in (("inputs", info), ("fits", recipes), ("test", scores)):
         (dest/(name+".json")).write_text(json.dumps(result, allow_nan=False)+"\n")
 
 
 if __name__ == "__main__":
-    if sys.argv[4:] not in ([], ["--controls"]):
-        raise SystemExit("expected inputs reports dest [--controls]")
-    main(*map(Path, sys.argv[1:4]), controls=bool(sys.argv[4:]))
+    if sys.argv[4:] not in ([], ["--controls"], ["--transfer"]):
+        raise SystemExit("expected inputs reports dest [--controls | --transfer]")
+    main(*map(Path, sys.argv[1:4]), controls="--controls" in sys.argv, transfer="--transfer" in sys.argv)

@@ -8,13 +8,22 @@ name: Transfer photo-calibrated codes to generated FLUX.1 latents
 # more than two survivors matters. Test a magnitude budget as a
 # competing explanation. Retain all comparisons on the same latent
 # sample. This is a stress test after the first result, not a holdout.
+# A sign tag selects one of two dictionaries without more bytes.
+# Test whether jointly minimizing the nine-tap switching cost improves
+# published-image error over the better fixed family AND over selecting
+# one family per row. Use 96 unused items, retain the separate-switch
+# control, and stop if local gains do not reach the output.
 on:
     push:
-        branches: [ci/pavt-flux-*, ci/pavt-alphabet-*]
+        branches: [ci/pavt-flux-*, ci/pavt-alphabet-*, ci/pavt-taps-*]
     workflow_dispatch:
         inputs:
             controls:
                 description: Include alternative codebooks in a five-way matched test
+                type: boolean
+                default: false
+            transfer:
+                description: Test per-tap selection on 96 previously unused records
                 type: boolean
                 default: false
 permissions:
@@ -23,8 +32,9 @@ jobs:
     host:
         runs-on: ubuntu-24.04
         name: Evaluate frozen TAEF1 files on generated samples
-        timeout-minutes: 18
+        timeout-minutes: 27
         env:
+            CHECK_TAPS: ${{ inputs.transfer || startsWith(github.ref_name, 'ci/pavt-taps-') }}
             CHECK_ALPHABETS: ${{ inputs.controls || startsWith(github.ref_name, 'ci/pavt-alphabet-') }}
             OPENBLAS_NUM_THREADS: "1"
             OMP_PROC_BIND: "false"
@@ -55,6 +65,8 @@ jobs:
                       /scripts/pbqp_feedback.py
                       /scripts/pbqp_flux_columns.py
                       /scripts/pbqp_generated.py
+                      /scripts/pbqp_tap_search.py
+                      /scripts/pbqp_correlations.py
                       /scripts/pbqp_native_runtime.py
                       /scripts/pbqp_filter_runtime.cpp
                       /scripts/pbqp_quartet_quality.py
@@ -105,6 +117,9 @@ jobs:
                   options=()
                   if test "$CHECK_ALPHABETS" = "true"; then
                       options+=(--controls)
+                  fi
+                  if test "$CHECK_TAPS" = "true"; then
+                      options+=(--transfer)
                   fi
                   python -B scripts/pbqp_generated.py inputs reports/statistics out "${options[@]}"
                   g++ --version | head -1 > out/compiler.txt
