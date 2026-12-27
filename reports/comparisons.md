@@ -54,6 +54,7 @@ and the exact baseline.
 | [Can a decoder use fewer scale bits for better coefficients?](statistics/2026-12-27-pbqp-metadata/README.md) | Joint allocation at the same file length cut published-image MSE 8.36% over unary ranking on 82 additional FLUX inputs. |
 | [Do two decoders prefer the same weight format?](statistics/2026-12-27-pbqp-portability/README.md) | Against per-channel INT4, joint switches reduced photo MSE by 4.09% and 5.12% at 18.41% fewer bytes. The FP32 comparison reversed on TAESD3. |
 | [Does the last spatial corner always receive the most upgrades?](statistics/2026-12-27-pbqp-order/README.md) | The peak followed the last processing rank for all nine cyclic orders on both decoders. |
+| [Which layer choices need cross-channel allocation?](statistics/2026-12-27-pbqp-components/README.md) | Only 14 and 4 of 33 layers required the shared capacity recurrence. Independent checks agreed on all 66 objectives. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |
