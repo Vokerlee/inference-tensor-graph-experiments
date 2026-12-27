@@ -2,6 +2,8 @@
 
 [Experiment map](../../comparisons.md) · [Limits](../../limitations-and-negative-results.md)
 
+[Fit a file and run the standalone reader](../2026-12-27-pbqp-reader/README.md)
+
 ## Read this before adding cases
 
 Start with the decision and the evidence boundary. The reports below
