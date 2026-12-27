@@ -34,8 +34,8 @@ def audit(root, dest):
         (dest / f"{family}.json").write_text(json.dumps(hot)+"\n")
 
 
-def compile_variant(work, llc, driver, source, cpu, key, flags):
-    gen = [*options(llc, "pbqp", cpu), *flags, "-verify-machineinstrs"]
+def compile_variant(work, llc, driver, source, cpu, key, flags, allocator='pbqp'):
+    gen = [*options(llc, allocator, cpu), *flags, "-verify-machineinstrs"]
     asm, obj = work / f"{key}.s", work / f"{key}.o"
     run(*gen, source, "-o", asm, cwd=work)
     run(*gen, "-filetype=obj", source, "-o", obj, cwd=work)
