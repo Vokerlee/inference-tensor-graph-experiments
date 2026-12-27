@@ -40,6 +40,7 @@ approximates end-to-end output error. Use the independent check for
 optimality and decoder replay for actual fidelity.
 
 - [Profile search](../2026-12-27-pbqp-profiles/README.md) — solving from scratch with a relaxed graph and exact mask recovery.
+- [One requested budget](../2026-12-27-pbqp-single/README.md) — construction cost and an external optimizer on the same domains.
 - [Complete checks](../2026-12-27-pbqp-envelope/README.md) — independent fixed-volume bounds and injected errors.
 - [Uniform payload](../2026-12-27-pbqp-uniform/README.md) — held-out error against unary allocation and independent decision checks.
 - [Local calibration](../2026-12-27-pbqp-replacements/README.md) — testing the gain over measured trials.
