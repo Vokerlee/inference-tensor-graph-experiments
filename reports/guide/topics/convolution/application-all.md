@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-27-winograd-carry](../../../statistics/2026-12-27-winograd-carry/README.md) | Four shared bits recover the trained integer response. Odd reduction ties and direct convolution can select better precision. | reviewed |
 | P1 | application | [2026-12-24-folded-volume](../../../statistics/2026-12-24-folded-volume/README.md) | On 32 retained tiles 1810 of 2048 positions fit one issue. Two temporary banks sustain even the all-short stream. | reviewed |
 | P1 | application | [2026-12-24-ltx-static-return](../../../statistics/2026-12-24-ltx-static-return/README.md) | The norm-only compiler control excludes dynamic high-digit protection on the 1024-output LTX upsampler. | reviewed |
 | P1 | application | [2026-12-04-winograd-reduction-and-output-cost.md](../../../2026-12-04-winograd-reduction-and-output-cost.md) | Changing reduction width changes the useful transform axes. Include partial sums and inverse transforms. | reviewed |

@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Can low Winograd words recover a spatial answer?](statistics/2026-12-27-winograd-carry/README.md) | Separate independent prefixes, shared carry fields, odd reduction and operand range on five trained filters. |
 | [What does a shared value sum buy?](statistics/2026-12-27-shared-value-sum/README.md) | Compare a single integer product with mean restoration. Distinguish worst error, observed quality and partial overflow. |
 | [Which maximum should determine integer weights?](statistics/2026-12-27-score-phase/README.md) | Separate exact transmission, approximation of the exponential and error at the value receiver. |
 | [Can grouping beat independent padding?](statistics/2026-12-27-sd15-grouped/README.md) | Compare a common anchor packet with direct rows, free transposition and split returns. Retain the graph denominator. |
