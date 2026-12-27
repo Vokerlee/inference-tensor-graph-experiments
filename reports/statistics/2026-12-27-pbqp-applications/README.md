@@ -14,6 +14,7 @@ of a deployed plan are separate claims.
 | Can a complete weight file fit in 512 KiB? | [Standalone decoder](../2026-12-27-pbqp-packet/README.md) | 524,108 bytes with lower source error than both same-size formats on two models. The runtime requires additional memory. |
 | Can the remaining codes compensate for a decision? | [Forward feedback](../2026-12-27-pbqp-feedback/README.md) | Better FP32 fidelity against scalar and sparse feedback. Sparse wins on TAESD3 source error. |
 | Which four-weight representation to store? | [Fixed 12-bit comparison](../2026-12-27-pbqp-quartet/README.md) | Lower deviation from floating-point decoders at equal bytes. Not a general gain over dense four-bit weights. |
+| How fast can a mixed feedback pass run? | [Irreversible residuals](../2026-12-27-pbqp-tree/README.md) | Same files, 8.18–10.12× versus exhaustive search. Calibration and inference are separate. |
 | Which search work can be removed? | [Conditional integer updates](../2026-12-27-pbqp-prefix/README.md) and [storage profiles](../2026-12-27-pbqp-profiles/README.md) | One method preserves a local minimum. The other solves a fitted integer problem exactly. Neither result times inference. |
 | Which choices matter for the final output? | [Fixed-family and independent controls](../2026-12-27-pbqp-coupling/README.md) and [activation replay](../2026-12-27-pbqp-uniform/README.md) | Single sweeps can fail. The additive activation predictor beat the fitted joint objective at a matched volume. |
 | Does packing translate into lower latency? | [Full decoder timings](../2026-12-27-pbqp-runtime/README.md) | The answer depends on the CPU path and the control. Compare plans on the same host only. |
@@ -26,6 +27,7 @@ a choice of positions from a joint choice of positions and integers.
 
 - [Complete file](../2026-12-27-pbqp-packet/README.md) — a fresh reader, all 35 convolutions, file bytes and both image error references.
 - [Native photographs](../2026-12-27-pbqp-native-size/README.md) — a second corpus, fixed packets at two sizes and a large individual loss.
+- [Triangular search](../2026-12-27-pbqp-tree/README.md) — matched four-coordinate decisions, two CPU families and separate process overhead.
 - [Continuous suffix and discrete refinement](../2026-12-27-pbqp-feedback/README.md) — a single forward pass is a strong alternative to six sweeps. Reference choice changes the ranking.
 - [Exact scale expansion](../2026-12-27-pbqp-grid/README.md) — a single compact file with a second execution path for standard byte convolutions.
 - [Targets and bias](../2026-12-27-pbqp-target/README.md) — local reconstruction, residual compensation and analytic bias elimination.
