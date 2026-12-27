@@ -1,0 +1,40 @@
+name: Check a shared value sum
+on:
+    push:
+        branches: [ci/shared-value-sum-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/normalized_rows.py
+                      /scripts/verify_row_bounds.py
+                      /scripts/shared_value_replay.py
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-*.npz
+                      /requirements.txt
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  grep -E '^numpy==' requirements.txt > "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --only-binary=:all: -r "$RUNNER_TEMP/trace.txt"
+            - run: python -B scripts/shared_value_replay.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: shared-value-sum
+                  retention-days: 2
+                  path: shared-value-sum.json
+                  if-no-files-found: error
