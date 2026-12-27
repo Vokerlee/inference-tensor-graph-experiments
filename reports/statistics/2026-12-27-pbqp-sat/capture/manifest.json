@@ -1,0 +1,19 @@
+{
+  "building.jpg": "742a1baad62ac82e91e718e77eedf7e85c2eddc4badfb8c87c6cbc86c45a8b07",
+  "taesd3_decoder.pth": "178fbb90c8c3bab4fe5e30dcba3b85d8bd2c9a203f71239c3a3223720c310b58",
+  "taesd.py": "5943493eb291f768e0a87dd9b54c60461d3be0a9141003db7f62bd6b8e9efa6f",
+  "aloeL.jpg": "cce5736808efe80d9f04b118dbb978c344d4345672b332718c3e039a3eeb8eee",
+  "butterfly.jpg": "34a99716b78ded10eae87b4880de739d3e68cc7dd1a96812bb28f469d5eeaea8",
+  "taesana_encoder.pth": "858f4e4cc293f88efaf58107f4154b960b9ced0cb5d9c050dad11f926b618c1f",
+  "graf1.png": "1504b769303c7bde00fa578eeaad3c68e02aceabeb1242e556f1f8d19e4bdea5",
+  "apple.jpg": "e86879de3d9a807dedc742a8f464f39e6b74bbb531a1fba3583155d94997d1cd",
+  "taef1_decoder.pth": "beae86f2eeaf0cea884dc8ffe639fb297dac8c984441bb53420f07d767785104",
+  "basketball1.png": "ba06f6701f7260998b430c39b6557f775497e6ce7b1a74f0b7ea6af371bf54a6",
+  "fruits.jpg": "9c031d80a1c52da5eca790db896baffec6a7e52bf786cdb7bbfca5c7f880e6a1",
+  "taesana_decoder.pth": "3eb733ab918dd5840fa6e6309642edb49359bd1c7624d9e5884f92438aa07c36",
+  "taeqi2_1_decoder.pth": "53c2212f4ea6c8ad06a30d4969d891f80339ff87bb3f77fe793848613d3a9042",
+  "taef1_encoder.pth": "1d1ad34546aea0edd99dc2db9411d870319f428ced5065c6464582c17c070536",
+  "box.png": "1094629c1e2ebbc8a9ae2c9c63e18c1dff0f5f1481146e02f3b11a3d30feb20a",
+  "taesd3_encoder.pth": "b8fefa64b92a867df673c7f22fb2cbc6ae144070e22e7a0b3af0f21de2f43f92",
+  "taeqi2_1_encoder.pth": "48d6812fa94711807075e882e5a8789eaeb24feb52a93398ff9729718ffac6bd"
+}
