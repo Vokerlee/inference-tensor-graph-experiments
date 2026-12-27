@@ -1,63 +1,81 @@
-# PBQP application pilots
+# Parallel PBQP search in image decoders and compilers
 
-[Experiment map](../../comparisons.md) · [Activation evidence](../2026-12-27-pbqp-decoder/README.md)
+[Experiment map](../../comparisons.md) · [Limits](../../limitations-and-negative-results.md)
 
 ## Read this before adding cases
 
-The three questions are separate. Can a solver lower a graph cost?
-Does this predict application performance? Is the search itself cheaper?
-No CUDA execution or historical register-allocation data enter this release.
-The paired inputs below are frozen, including the weak results.
+Start with the decision and the evidence boundary. The reports below
+retain the input selection, scripts, negative controls and raw results.
+The solver's objective, the time to find its minimum and the behavior
+of a deployed plan are separate claims.
+
+| Decision | Strongest evidence | Limitation |
+|---|---|---|
+| Which four-weight representation to store? | [Fixed 12-bit comparison](../2026-12-27-pbqp-quartet/README.md) | Lower deviation from floating-point decoders at equal bytes. Not a general gain over dense four-bit weights. |
+| Which search work can be removed? | [Conditional integer updates](../2026-12-27-pbqp-prefix/README.md) and [storage profiles](../2026-12-27-pbqp-profiles/README.md) | One method preserves a local minimum. The other solves a fitted integer problem exactly. Neither result times inference. |
+| Which choices matter for the final output? | [Fixed-family and independent controls](../2026-12-27-pbqp-coupling/README.md) and [activation replay](../2026-12-27-pbqp-uniform/README.md) | Single sweeps can fail. The additive activation predictor beat the fitted joint objective at a matched volume. |
+| Does packing translate into lower latency? | [Full decoder timings](../2026-12-27-pbqp-runtime/README.md) | The answer depends on the CPU path and the control. Compare plans on the same host only. |
+| Which changes reach machine code? | [Compiled schedule](../2026-12-27-pbqp-deploy/README.md) | A change before register allocation affected one of 13 FMA3 shapes. The effect also appeared with Greedy. |
+
+## Filter compression
+
+Start with the matched code comparison. Trace backward to distinguish
+a choice of positions from a joint choice of positions and integers.
+
+- [Mixed 12-bit codes](../2026-12-27-pbqp-quartet/README.md) — joint integer positions and values on two test decoders.
+- [Conditional timing and arithmetic](../2026-12-27-pbqp-prefix/README.md) — matched parallel search and cross-run drift.
+- [Which choices matter?](../2026-12-27-pbqp-coupling/README.md) — fixed families, independent updates and a one-sweep failure.
+- [Executing 12-bit plans](../2026-12-27-pbqp-runtime/README.md) — byte products, unpacking, CPU latency and the oneDNN control.
+
+### How the filter formulation developed
+
+- [Two-of-four masks](../2026-12-27-pbqp-prune/README.md) — explicit and signed graphs, test images and worker placement.
+- [Residual branches](../2026-12-27-pbqp-mask-flow/README.md) — joint moves and correction across 30 convolutions.
+- [Rounded weights and activations](../2026-12-27-pbqp-joint/README.md) — 2:4 mask selection at fixed packed size.
+
+## Activation precision
+
+Each input is represented once in the encoded volume. The objective
+approximates end-to-end output error. Use the independent check for
+optimality and decoder replay for actual fidelity.
+
+- [Profile search](../2026-12-27-pbqp-profiles/README.md) — solving from scratch with a relaxed graph and exact mask recovery.
+- [Complete checks](../2026-12-27-pbqp-envelope/README.md) — independent fixed-volume bounds and injected errors.
+- [Uniform payload](../2026-12-27-pbqp-uniform/README.md) — held-out error against unary allocation and independent decision checks.
+- [Local calibration](../2026-12-27-pbqp-replacements/README.md) — testing the gain over measured trials.
+
+### From local edits to a complete budget curve
+
+- [New activation reference](../2026-12-27-pbqp-anchor/README.md) — a second input sample rules out a consistent gain over independent selection.
+- [Resolution budgets](../2026-12-27-pbqp-stages/README.md) — a larger choice set helps, but the strongest simple control still matters.
+- [Shared volume frontier](../2026-12-27-pbqp-frontier/README.md) — certification across all budgets with matched heuristic screening.
+- [Kodak transfer](../2026-12-27-pbqp-kodak/README.md) — a global budget helps at two-thirds A4. The additive control survives.
+- [Safe precision exchanges](../2026-12-27-pbqp-domains/README.md) — a budget-preserving filter changes the preferred parallel algorithm.
+- [Independent CP-SAT test](../2026-12-27-pbqp-sat/README.md) — the same implications also reduce branching without grouping.
+- [Multi-level allocations](../2026-12-27-pbqp-groups/README.md) — a third width and a six-group graph require a stronger bound.
+
+### Device costs and a different output boundary
+
+- [CUDA work and transfer sizes](../2026-12-27-pbqp-dispatch/README.md) — a host-only exclusion test and compiled device benchmark.
+- [Linear readout](../2026-12-27-pbqp-channels/README.md) — a held-out reversal remains even for exact convolution error.
+
+## Compiler decisions
+
+These three reports distinguish the fixed graph from the compiler
+pass that creates it. No CUDA execution or historical register dataset
+enters these comparisons.
+
+- [Register allocation](../2026-12-27-pbqp-registers/README.md) — checked optima for all 20 LLVM rounds and the limits of local moves.
+- [Compiled allocations](../2026-12-27-pbqp-codegen/README.md) — post-solve moves and pressure before allocation.
+- [Integrated schedule](../2026-12-27-pbqp-deploy/README.md) — a direct LLVM change, assembly and full decoder controls.
+
+## Initial controls
 
 | Question | Evidence | What changes the decision |
 |---|---|---|
 | Should a compiler always select PBQP? | [Kernel timings](registers.json) | Different full tiles favor different allocators. Inspect actual hot instructions before inferring cost from spill sites. |
 | Should layout vary across stages? | [Layout profiles and samples](layout.json) | A fixed channels-last decoder matches the timing of the optimized chain within 1% in this run. |
 | Does minimizing predicted RGB distortion suffice? | [Single changes and measured outputs](../2026-12-27-pbqp-decoder/README.md) | No. Require a check on the actual decoder before accepting a new plan. |
-
-[New activation reference](../2026-12-27-pbqp-anchor/README.md) — a second input sample rules out a consistent gain over independent selection.
-
-[Resolution budgets](../2026-12-27-pbqp-stages/README.md) — a larger choice set helps, but the strongest simple control still matters.
-
-[Shared volume frontier](../2026-12-27-pbqp-frontier/README.md) — certification across all budgets with matched heuristic screening.
-
-[Kodak transfer](../2026-12-27-pbqp-kodak/README.md) — a global budget helps at two-thirds A4. The additive control survives.
-
-[CUDA work and transfer sizes](../2026-12-27-pbqp-dispatch/README.md) — a host-only exclusion test and compiled device benchmark.
-
-[Linear readout](../2026-12-27-pbqp-channels/README.md) — a held-out reversal remains even for exact convolution error.
-
-[Register allocation](../2026-12-27-pbqp-registers/README.md) — checked optima for all 20 LLVM rounds and the limits of local moves.
-
-[Safe precision exchanges](../2026-12-27-pbqp-domains/README.md) — a budget-preserving filter changes the preferred parallel algorithm.
-
-[Independent CP-SAT test](../2026-12-27-pbqp-sat/README.md) — the same implications also reduce branching without grouping.
-
-[Multi-level allocations](../2026-12-27-pbqp-groups/README.md) — a third width and a six-group graph require a stronger bound.
-
-[Complete checks](../2026-12-27-pbqp-envelope/README.md) — independent fixed-volume bounds and injected errors.
-
-[Profile search](../2026-12-27-pbqp-profiles/README.md) — solving from scratch with a relaxed graph and exact mask recovery.
-
-[Uniform payload](../2026-12-27-pbqp-uniform/README.md) — held-out error against unary allocation and independent decision checks.
-
-[Local calibration](../2026-12-27-pbqp-replacements/README.md) — testing the gain over measured trials.
-
-[Compiled allocations](../2026-12-27-pbqp-codegen/README.md) — post-solve moves and pressure before allocation.
-
-[Integrated schedule](../2026-12-27-pbqp-deploy/README.md) — a direct LLVM change, assembly and full decoder controls.
-
-[Two-of-four masks](../2026-12-27-pbqp-prune/README.md) — explicit and signed graphs, test images and worker placement.
-
-[Residual branches](../2026-12-27-pbqp-mask-flow/README.md) — joint moves and correction across 30 convolutions.
-
-[Rounded weights and activations](../2026-12-27-pbqp-joint/README.md) — 2:4 mask selection at fixed packed size.
-
-[Mixed 12-bit codes](../2026-12-27-pbqp-quartet/README.md) — joint integer positions and values on two test decoders.
-
-[Conditional timing and arithmetic](../2026-12-27-pbqp-prefix/README.md) — matched parallel search and cross-run drift.
-
-[Which choices matter?](../2026-12-27-pbqp-coupling/README.md) — fixed families, independent updates and a one-sweep failure.
 
 ## X86 register allocation
 
