@@ -27,6 +27,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Linear readout](../2026-12-27-pbqp-channels/README.md) — a held-out reversal remains even for exact convolution error.
 
+[Register allocation](../2026-12-27-pbqp-registers/README.md) — checked optima for all 20 LLVM rounds and the limits of local moves.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).
