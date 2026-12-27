@@ -32,7 +32,7 @@ def kernel():
 
 class Planner:
     def __init__(self, mode):
-        if mode not in (*METHODS, "pairs"):
+        if mode not in (*METHODS, "pairs", "reduced"):
             raise ValueError(f"unknown search {mode}")
         self.mode = mode
         self.timers = []
@@ -47,7 +47,7 @@ class Planner:
         else:
             prepared = start
             result = np.empty((ROWS, 31), np.int64)
-            method = {"project":0, "split":2, "descent":4, "pairs":5}[self.mode]
+            method = {"project":0, "split":2, "descent":4, "pairs":5, "reduced":6}[self.mode]
             error = kernel()(tables.ctypes.data, result.ctypes.data, ROWS, method, 4)
             if error:
                 raise RuntimeError(f"table search returned {error}")
@@ -80,15 +80,15 @@ def write(mode, net, arch, z, dest, name, *, verify=False, fit_method=fit):
                 assignments=plan.assignment.hexdigest())
 
 
-def summarize(trials):
-    times = {key:np.array([[r[m][key] for m in METHODS] for r in trials])
+def summarize(trials, methods=METHODS):
+    times = {key:np.array([[r[m][key] for m in methods] for r in trials])
              for key in ("total", "setup", "solve", "allocation", "proposals", "tables")}
     summary = {}
     for layer, values in times.items():
-        report = {"medians_s":dict(zip(METHODS, (np.median(values, axis=0)*1e-9).tolist()))}
+        report = {"medians_s":dict(zip(methods, (np.median(values, axis=0)*1e-9).tolist()))}
         if layer in ("allocation", "total"):
-            for i, method in enumerate(METHODS):
-                ratios = values[:, i]/values[:, METHODS.index("guided4")]
+            for i, method in enumerate(methods):
+                ratios = values[:, i]/values[:, methods.index("guided4")]
                 report[method+"_over_guided4"] = dict(median=float(np.median(ratios)),
                                                        low=float(ratios.min()), high=float(ratios.max()))
         summary[layer] = report
@@ -96,7 +96,8 @@ def summarize(trials):
 
 
 @torch.inference_mode()
-def main(models, dest, name):
+def main(models, dest, name, suite="standard"):
+    methods = {"standard":METHODS, "reductions":("split", "reduced", "guided4")}[suite]
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -109,7 +110,7 @@ def main(models, dest, name):
     hashes = {}
     for iteration in range(6):
         result = {}
-        for mode in rng.permutation(METHODS):
+        for mode in rng.permutation(methods):
             record = write(mode, net, arch, z, dest, name, verify=(iteration == 0))
             group = "descent" if mode == "descent" else "exact"
             pair = (record["hash"], record["assignments"])
@@ -118,9 +119,9 @@ def main(models, dest, name):
             print(iteration, mode, record["total"]*1e-9, record["allocation"]*1e-9, flush=True)
         if iteration:
             trials.append(result)
-    report = dict(name=name, records=trials, summary=summarize(trials))
+    report = dict(name=name, records=trials, summary=summarize(trials, methods))
     (dest/"export.json").write_text(json.dumps(report, allow_nan=False)+"\n")
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:3]), sys.argv[3])
+    main(*map(Path, sys.argv[1:3]), *sys.argv[3:])

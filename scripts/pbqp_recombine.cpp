@@ -262,20 +262,110 @@ struct Row {
         return terms[0][z[0]] + terms[1][z[1]] + terms[2][z[2]];
     }
 
-    void fill(int start, Block& side, const Tail& share) const
+    // Replacement of a by b at site i is safe if every possible
+    // environment makes b strictly cheaper. Exact duplicates keep the
+    // smaller label to preserve depth-first tie handling.
+    struct Domain {
+        std::array<int, L> label{};
+        int size = 0;
+
+        const int* begin() const { return label.data(); }
+
+        const int* end() const { return begin() + size; }
+    };
+
+    using Allowed = std::array<Domain, T>;
+
+    Cost interaction(int i, int j, int a, int b) const
     {
-        for (int s = 0; s < N; ++s) {
+        return i < j ? edge[i][j][a][b] : edge[j][i][b][a];
+    }
+
+    bool discard(const Allowed& allowed, int i, int a, int b) const
+    {
+        Cost gap = unary[i][a] - unary[i][b];
+        bool same = (b < a && gap == 0);
+        for (int j = 0; j < T; ++j) {
+            if (i == j)
+                continue;
+            Cost low = Infinity;
+            for (int c : allowed[j]) {
+                Cost change = interaction(i, j, a, c) - interaction(i, j, b, c);
+                low = std::min(low, change);
+                same = same && change == 0;
+            }
+            gap += low;
+        }
+        return same || gap > 0;
+    }
+
+    Allowed domains(bool reduce) const
+    {
+        Allowed result{};
+        for (auto& d : result)
+            for (int a = 0; a < L; ++a)
+                d.label[d.size++] = a;
+        if (!reduce)
+            return result;
+        bool changed;
+        do {
+            changed = false;
+            for (int i = 0; i < T; ++i) {
+                auto& d = result[i];
+                for (int p = 0; p < d.size;) {
+                    const int a = d.label[p];
+                    bool drop = false;
+                    for (int b : d)
+                        if (b != a && discard(result, i, a, b)) {
+                            drop = true;
+                            break;
+                        }
+                    if (!drop) {
+                        ++p;
+                        continue;
+                    }
+                    for (int k = p + 1; k < d.size; ++k)
+                        d.label[k - 1] = d.label[k];
+                    --d.size;
+                    changed = true;
+                }
+            }
+        } while (changed);
+        return result;
+    }
+
+    struct Triples {
+        std::array<int, N> choices;
+        int n = 0;
+
+        Triples(const Allowed& allowed, int first)
+        {
+            for (int a : allowed[first])
+                for (int b : allowed[first + 1])
+                    for (int c : allowed[first + 2])
+                        choices[n++] = (a * L + b) * L + c;
+        }
+
+        const int* begin() const { return choices.data(); }
+
+        const int* end() const { return begin() + n; }
+    };
+
+    void fill(int start, Block& side, const Tail& share, const Allowed& allowed,
+        const Triples& ids) const
+    {
+        for (int s : ids) {
             auto a = triple(s);
             auto& p = side[s];
             p.internal = within(start, a);
             p.link = link(start, 6, a);
             auto& b = p.minimum;
             b.root = Infinity;
-            for (int i = 0; i < L; ++i) {
+            for (int i : allowed[6]) {
                 b.first[i] = Infinity;
-                for (int j = 0; j < L; ++j) {
+                for (int j : allowed[7]) {
                     Cost m = Infinity;
-                    for (int k = 0; k < L; ++k)
+                    for (int k : allowed[8])
                         m = std::min(m, share[i][j][k] + p.link[2][k]);
                     m += p.link[0][i] + p.link[1][j];
                     b.second[i][j] = m;
@@ -286,8 +376,10 @@ struct Row {
         }
     }
 
-    void meet(bool centered)
+    void meet(bool centered, bool reduce)
     {
+        const Allowed allowed = domains(reduce);
+        const Triples A(allowed, 0), B(allowed, 3), C(allowed, 6);
         // A transfer between the two shares of C cancels for every leaf.
         // At the best intact/descent prefix, balanced shares differ by at
         // most one unit after adding the links from A and B respectively.
@@ -295,7 +387,7 @@ struct Row {
         auto left0 = link(0, 6, {x[0], x[1], x[2]});
         auto right0 = link(3, 6, {x[3], x[4], x[5]});
         Tail total, first, second;
-        for (int t = 0; t < N; ++t) {
+        for (int t : C) {
             auto c = triple(t);
             auto [i, j, k] = c;
             Cost all = within(6, c);
@@ -305,17 +397,17 @@ struct Row {
             second[i][j][k] = all - first[i][j][k];
         }
         Block left, right;
-        fill(0, left, first);
-        fill(3, right, second);
+        fill(0, left, first, allowed, A);
+        fill(3, right, second, allowed, B);
         std::array<Cost, N> bias;
-        for (int b = 0; b < N; ++b)
+        for (int b : B)
             bias[b] = right[b].internal + right[b].minimum.root;
         nodes = 0;
-        for (int a = 0; a < N; ++a) {
+        for (int a : A) {
             auto u = triple(a);
             auto cross = link(0, 3, u);
             auto& p = left[a];
-            for (int b = 0; b < N; ++b) {
+            for (int b : B) {
                 auto v = triple(b);
                 Cost partial = p.internal + eval(cross, v);
                 if (partial + p.minimum.root + bias[b] >= best.cost)
@@ -323,15 +415,15 @@ struct Row {
                 auto& q = right[b];
                 Cost base = partial + q.internal;
                 ++nodes;
-                for (int i = 0; i < L; ++i) {
+                for (int i : allowed[6]) {
                     if (base + p.minimum.first[i] + q.minimum.first[i] >= best.cost)
                         continue;
-                    for (int j = 0; j < L; ++j) {
+                    for (int j : allowed[7]) {
                         if (base + p.minimum.second[i][j] + q.minimum.second[i][j] >= best.cost)
                             continue;
                         Cost start =
                             base + p.link[0][i] + q.link[0][i] + p.link[1][j] + q.link[1][j];
-                        for (int k = 0; k < L; ++k) {
+                        for (int k : allowed[8]) {
                             Cost candidate = start + total[i][j][k] + p.link[2][k] + q.link[2][k];
                             if (candidate < best.cost)
                                 best.accept({u[0], u[1], u[2], v[0], v[1], v[2], i, j, k},
@@ -364,7 +456,7 @@ struct Row {
         } else if (method == 4) {
             // Supply just the common initial upper bound to the embedded search.
         } else if (method >= 2) {
-            meet(method == 3);
+            meet(method == 3, method == 6);
         } else {
             if (method == 1)
                 balance();
@@ -535,13 +627,14 @@ extern "C" void combine_orders(const std::int64_t* tables, std::int64_t* out, in
     }
 }
 
+// Mode 6 first removes identical or strictly dominated labels before splitting.
 // Mode 5 keeps the best pairwise improvement from all coordinate minima.
 // Mode 4 returns the multi-start solution twice, with zero exact-search visits.
 extern "C" int replay_orders(const std::int64_t* tables, std::int64_t* out, int rows, int method,
     int threads)
 {
     constexpr int stride = T * L + (T * (T - 1) / 2) * L * L;
-    if (rows <= 0 || method < 0 || method > 5 || threads < 1 || threads > 4)
+    if (rows <= 0 || method < 0 || method > 6 || threads < 1 || threads > 4)
         return 1;
     // The sample reader accepts only costs below 10^14 in magnitude.
     for (std::int64_t i = 0; i < static_cast<std::int64_t>(rows) * stride; ++i)
