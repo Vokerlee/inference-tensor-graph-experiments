@@ -167,6 +167,8 @@ compiler, a whole model or other processors follows.
 
 ## Layout selection
 
+[MobileNetV2 with dynamic precision](../2026-12-27-pbqp-mobile/README.md) adds real matrix kernels and residual copies. All joint plans tied the channels-last restricted optimizer, despite beating independent selection.
+
 [Replay program](../../../scripts/pbqp_layout.py) · [Environment and inputs](../../../.github/workflows/pavt-layout.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52100903576).
 
 The decoder checkpoints and image transform come from the linked
