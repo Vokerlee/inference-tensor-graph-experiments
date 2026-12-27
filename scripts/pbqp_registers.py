@@ -51,7 +51,13 @@ void measure(size_t count, size_t mr, size_t nc, size_t kc, const void *a,
         run(*command, ir, "-o", asm, cwd=work)
         code = asm.read_text()
         shared = work / (allocator + ".so")
-        run("clang-18", "-O3", "-shared", "-fPIC", driver, asm, "-o", shared)
+        link_input = asm
+        if dump:
+            # Older assemblers cannot read every directive of a newer backend.
+            link_input = work / (allocator + ".o")
+            obj_options = [s for s in command if s != "-pbqp-dump-graphs"]
+            run(*obj_options, "-filetype=obj", ir, "-o", link_input, cwd=work)
+        run("clang-18", "-O3", "-shared", "-fPIC", driver, link_input, "-o", shared)
         result[allocator] = {
             "spill_sites": len(re.findall(r"\b(?:Folded )?Spill\b", code)),
             "reload_sites": len(re.findall(r"\b(?:Folded )?Reload\b", code)),

@@ -1,16 +1,23 @@
 name: Compare X86 register allocation on XNNPACK
 on:
     push:
-        branches: [ci/pavt-registers-*]
+        branches: [ci/pavt-registers-*, ci/pavt-llvm24-*]
     workflow_dispatch:
+        inputs:
+            dump:
+                description: Use the LLVM 24 snapshot and retain PBQP graph rounds
+                type: boolean
+                default: false
 permissions:
     contents: read
+    actions: read
 
 jobs:
     check:
         runs-on: ubuntu-24.04
         timeout-minutes: 8
         env:
+            DUMP: ${{ startsWith(github.ref_name, 'ci/pavt-llvm24-') || inputs.dump }}
             OPENBLAS_NUM_THREADS: "1"
             OMP_NUM_THREADS: "1"
         steps:
@@ -34,6 +41,17 @@ jobs:
                       src/f32-gemm/gen
                       src/xnnpack
                       include
+            - name: Fetch the assertion-enabled backend
+              if: env.DUMP == 'true'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  gh api repos/Vokerlee/llvm-project-experiments/actions/artifacts/17972529245/zip > tools.zip
+                  echo "7296b8503d195d3b9eef268e8b5fce9659a84c6cffdee425327ea942b34f7cfe  tools.zip" | sha256sum --check
+                  mkdir backend
+                  unzip -p tools.zip llvm-pavt-linux-x86_64.tar.gz | tar -xzC backend
+                  grep -Fx f495181384c262735bd8693a5f696576cd112433 backend/revision.txt
+                  cat backend/config.txt backend/version.txt
             - run: |
                   curl -fsSL --retry 3 https://raw.githubusercontent.com/google/pthreadpool/29d52fac2d329118e0223a9348c5ca761bceda5e/include/pthreadpool.h -o xnnpack/include/pthreadpool.h
                   if ! command -v llc-18; then
@@ -41,7 +59,13 @@ jobs:
                       sudo apt-get install -y --no-install-recommends llvm-18
                   fi
                   python -m pip install numpy==2.5.4
-                  python -B scripts/pbqp_registers.py
+                  if [[ "$DUMP" == true ]]; then
+                      python -B scripts/pbqp_registers.py --dump --llc "$PWD/backend/bin/llc"
+                      tar -czf out/graphs.tar.gz work/*/*.pbqpgraph
+                      cp backend/{revision,config,version}.txt out/
+                  else
+                      python -B scripts/pbqp_registers.py
+                  fi
             - uses: actions/upload-artifact@v4
               with:
                   name: pavt-registers
