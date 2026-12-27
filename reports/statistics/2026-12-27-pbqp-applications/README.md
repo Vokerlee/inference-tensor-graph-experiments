@@ -11,6 +11,7 @@ of a deployed plan are separate claims.
 
 | Decision | Strongest evidence | Limitation |
 |---|---|---|
+| Does the gain survive a second complete shard? | [250 new previews](../2026-12-27-pbqp-confirmation/README.md) | Joint switching reduced published-image MSE by 2.77% against independent switches. Channel selection remains competitive. Exact upgrades did not establish a gain over greedy. |
 | What changes the cost of exact search? | [Integer residual bound](../2026-12-27-pbqp-squares/README.md) | 19.28× and 30.32× relative to projection on 4,224 matching row decisions, including guide construction. Excludes proposals and inference. |
 | Does the preferred file transfer? | [Two complete decoders](../2026-12-27-pbqp-portability/README.md) | Joint switches beat per-channel INT4 on source MSE with 18.41% fewer bytes. TAESD3 favored two slots on photos and INT4 on FP32 fidelity. |
 | Where should reclaimed scale bytes go? | [Bit allocation](../2026-12-27-pbqp-metadata/README.md) | Joint upgrades reduced image error by 8.36% against unary ranking on 82 unused FLUX inputs. Only 3 of 33 layers spent the full allowance. |
