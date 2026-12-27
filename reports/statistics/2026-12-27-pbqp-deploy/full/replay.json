@@ -1,0 +1,864 @@
+{
+  "records": {
+    "torch": {
+      "times_ns": [
+        63379566,
+        66811011,
+        63427790,
+        65038206,
+        65020104,
+        63790078,
+        63760270,
+        65551156,
+        63727126,
+        63503623,
+        63313176,
+        66084327,
+        63822601,
+        66506184,
+        63642719,
+        64035696,
+        64693099,
+        63667295,
+        67055093,
+        63844149,
+        63636839,
+        64079964,
+        63765295,
+        64496549
+      ],
+      "maximum": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_ms": 63.833375,
+      "ratios": {
+        "torch": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "c5_greedy": [
+          5.988262375171413,
+          5.9556713558385805,
+          6.039502809001398
+        ],
+        "c6_greedy": [
+          6.713734916397071,
+          6.6430415223937755,
+          6.9279736346708924
+        ],
+        "c6_pbqp": [
+          6.469620826759437,
+          6.3802610053370366,
+          6.561784885132182
+        ],
+        "order_greedy": [
+          5.880894398624108,
+          5.809178193787496,
+          6.030238504714617
+        ],
+        "order_pbqp": [
+          5.937360396598743,
+          5.87298593293728,
+          6.040588190881621
+        ],
+        "assembly": [
+          6.050814700574723,
+          5.932399824989086,
+          6.1167402631182455
+        ]
+      }
+    },
+    "c5_greedy": {
+      "times_ns": [
+        391911965,
+        401778312,
+        381994622,
+        381397165,
+        379699879,
+        380622605,
+        370666292,
+        380473274,
+        392550379,
+        363408452,
+        395656349,
+        392841138,
+        380400477,
+        397812903,
+        380261424,
+        394276489,
+        385808987,
+        381681109,
+        395329040,
+        387768525,
+        387316419,
+        393920430,
+        382931765,
+        387127044
+      ],
+      "maximum": [
+        2.9206275939941406e-06,
+        7.450580596923828e-07,
+        1.430511474609375e-06,
+        4.351139068603516e-06,
+        1.6987323760986328e-06,
+        4.276633262634277e-06,
+        1.6689300537109375e-06,
+        2.086162567138672e-06
+      ],
+      "mse": [
+        5.722667755251806e-14,
+        7.636262058612325e-15,
+        8.546661540650719e-15,
+        6.004813752355856e-14,
+        2.870998523554075e-14,
+        4.68327803024738e-14,
+        2.3359950651895452e-14,
+        3.9475665574925656e-14
+      ],
+      "median_ms": 386.4680155,
+      "ratios": {
+        "torch": [
+          0.16699355804593097,
+          0.16558184412735802,
+          0.16790776917225356
+        ],
+        "c5_greedy": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "c6_greedy": [
+          1.130957002069278,
+          1.1177524761096256,
+          1.1451848240941989
+        ],
+        "c6_pbqp": [
+          1.0790020266265732,
+          1.0590978896375796,
+          1.086874164366979
+        ],
+        "order_greedy": [
+          0.9776721583388591,
+          0.9679824507532861,
+          1.0086230219230679
+        ],
+        "order_pbqp": [
+          0.9903729660626956,
+          0.9838518364347836,
+          1.0114470707726415
+        ],
+        "assembly": [
+          1.0005775309322271,
+          0.9880624494726384,
+          1.0146571099945183
+        ]
+      }
+    },
+    "c6_greedy": {
+      "times_ns": [
+        442984092,
+        437114510,
+        437454444,
+        432051503,
+        429451616,
+        416938731,
+        426887879,
+        439922618,
+        468228996,
+        411796647,
+        447046747,
+        438500323,
+        430062909,
+        442508161,
+        416686154,
+        430085214,
+        443589688,
+        441201369,
+        436995713,
+        442310581,
+        471587595,
+        445478664,
+        457866147,
+        432712212
+      ],
+      "maximum": [
+        2.9206275939941406e-06,
+        7.450580596923828e-07,
+        1.430511474609375e-06,
+        4.351139068603516e-06,
+        1.6987323760986328e-06,
+        4.276633262634277e-06,
+        1.6689300537109375e-06,
+        2.086162567138672e-06
+      ],
+      "mse": [
+        5.722667755251806e-14,
+        7.636262058612325e-15,
+        8.546661540650719e-15,
+        6.004813752355856e-14,
+        2.870998523554075e-14,
+        4.68327803024738e-14,
+        2.3359950651895452e-14,
+        3.9475665574925656e-14
+      ],
+      "median_ms": 437.9773835,
+      "ratios": {
+        "torch": [
+          0.1489484113517915,
+          0.1443423506976877,
+          0.1505334561930687
+        ],
+        "c5_greedy": [
+          0.8842069170051484,
+          0.8732214913788828,
+          0.8946524578326437
+        ],
+        "c6_greedy": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "c6_pbqp": [
+          0.9528624634766478,
+          0.9274564707675256,
+          0.9672629392951861
+        ],
+        "order_greedy": [
+          0.8698050192837928,
+          0.8619146546517163,
+          0.8836694089712668
+        ],
+        "order_pbqp": [
+          0.8890178637130484,
+          0.8753793271727677,
+          0.894836216827398
+        ],
+        "assembly": [
+          0.8843147502042508,
+          0.8793359951656519,
+          0.900314462520172
+        ]
+      }
+    },
+    "c6_pbqp": {
+      "times_ns": [
+        409153878,
+        417158760,
+        417773350,
+        411049512,
+        452049948,
+        426052102,
+        426585991,
+        402961589,
+        406595697,
+        392991892,
+        411051523,
+        406689962,
+        420926548,
+        424012358,
+        412635829,
+        407037734,
+        414187621,
+        426757733,
+        429672920,
+        415785824,
+        420625806,
+        409260369,
+        413664879,
+        426411557
+      ],
+      "maximum": [
+        2.9206275939941406e-06,
+        7.450580596923828e-07,
+        1.430511474609375e-06,
+        4.351139068603516e-06,
+        1.6987323760986328e-06,
+        4.276633262634277e-06,
+        1.6689300537109375e-06,
+        2.086162567138672e-06
+      ],
+      "mse": [
+        5.722667755251806e-14,
+        7.636262058612325e-15,
+        8.546661540650719e-15,
+        6.004813752355856e-14,
+        2.870998523554075e-14,
+        4.68327803024738e-14,
+        2.3359950651895452e-14,
+        3.9475665574925656e-14
+      ],
+      "median_ms": 414.9867225,
+      "ratios": {
+        "torch": [
+          0.1545692886062246,
+          0.15240578072813712,
+          0.15673339996020666
+        ],
+        "c5_greedy": [
+          0.9267835731478095,
+          0.9200697125618249,
+          0.9442043902731111
+        ],
+        "c6_greedy": [
+          1.0494719081296293,
+          1.0338450480989878,
+          1.0782177185873105
+        ],
+        "c6_pbqp": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "order_greedy": [
+          0.9236534813188264,
+          0.908740968782912,
+          0.9371400418287187
+        ],
+        "order_pbqp": [
+          0.929680098031453,
+          0.9052122763519749,
+          0.9414512679055476
+        ],
+        "assembly": [
+          0.9300630070387305,
+          0.9183209675772761,
+          0.9460690190500896
+        ]
+      }
+    },
+    "order_greedy": {
+      "times_ns": [
+        378536789,
+        387300793,
+        385288570,
+        372391522,
+        392486726,
+        368436002,
+        400791109,
+        368746781,
+        384289769,
+        372292323,
+        389133380,
+        381125448,
+        370756862,
+        384303473,
+        374979083,
+        374438323,
+        389479434,
+        396307575,
+        397474911,
+        374755500,
+        394483240,
+        375400417,
+        389280558,
+        373512335
+      ],
+      "maximum": [
+        2.9206275939941406e-06,
+        7.450580596923828e-07,
+        1.430511474609375e-06,
+        4.351139068603516e-06,
+        1.6987323760986328e-06,
+        4.276633262634277e-06,
+        1.6689300537109375e-06,
+        2.086162567138672e-06
+      ],
+      "mse": [
+        5.722667755251806e-14,
+        7.636262058612325e-15,
+        8.546661540650719e-15,
+        6.004813752355856e-14,
+        2.870998523554075e-14,
+        4.68327803024738e-14,
+        2.3359950651895452e-14,
+        3.9475665574925656e-14
+      ],
+      "median_ms": 382.7076085,
+      "ratios": {
+        "torch": [
+          0.17004276219638287,
+          0.16583092015650305,
+          0.17214138844448415
+        ],
+        "c5_greedy": [
+          1.0228395248595605,
+          0.9914506988878492,
+          1.0330765802848985
+        ],
+        "c6_greedy": [
+          1.1496835883589829,
+          1.1316449226913499,
+          1.1602076778751156
+        ],
+        "c6_pbqp": [
+          1.082659625053327,
+          1.0670763763851319,
+          1.1004235908273317
+        ],
+        "order_greedy": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "order_pbqp": [
+          1.011434384728891,
+          0.9937962513398376,
+          1.019245675801574
+        ],
+        "assembly": [
+          1.0163666711783979,
+          0.9981090244943597,
+          1.0229781880958144
+        ]
+      }
+    },
+    "order_pbqp": {
+      "times_ns": [
+        396398209,
+        390288652,
+        388456138,
+        370809072,
+        388187849,
+        376813641,
+        371705419,
+        375843562,
+        364761811,
+        369982715,
+        392661897,
+        388274977,
+        402615056,
+        394134377,
+        381558726,
+        385936115,
+        402607642,
+        390083955,
+        388945202,
+        394774863,
+        379071442,
+        380581371,
+        378482574,
+        378787325
+      ],
+      "maximum": [
+        2.9206275939941406e-06,
+        7.450580596923828e-07,
+        1.430511474609375e-06,
+        4.351139068603516e-06,
+        1.6987323760986328e-06,
+        4.276633262634277e-06,
+        1.6689300537109375e-06,
+        2.086162567138672e-06
+      ],
+      "mse": [
+        5.722667755251806e-14,
+        7.636262058612325e-15,
+        8.546661540650719e-15,
+        6.004813752355856e-14,
+        2.870998523554075e-14,
+        4.68327803024738e-14,
+        2.3359950651895452e-14,
+        3.9475665574925656e-14
+      ],
+      "median_ms": 387.061982,
+      "ratios": {
+        "torch": [
+          0.16842502819594807,
+          0.16557865576093247,
+          0.1702711382964042
+        ],
+        "c5_greedy": [
+          1.0097207634009848,
+          0.9886824816607584,
+          1.0164132067118288
+        ],
+        "c6_greedy": [
+          1.1248382870910807,
+          1.1175229401704991,
+          1.1423619098131121
+        ],
+        "c6_pbqp": [
+          1.0756388422607168,
+          1.0621898701402848,
+          1.1047132546964804
+        ],
+        "order_greedy": [
+          0.988700296061308,
+          0.9811177263161421,
+          1.0062424754086148
+        ],
+        "order_pbqp": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "assembly": [
+          1.0086676197412574,
+          0.9979944064202648,
+          1.013785557094683
+        ]
+      }
+    },
+    "assembly": {
+      "times_ns": [
+        387087808,
+        397933841,
+        383650027,
+        374988216,
+        391530889,
+        368520380,
+        389139882,
+        376072791,
+        364245900,
+        400933525,
+        398074960,
+        386610967,
+        396146598,
+        391351750,
+        382453151,
+        391689720,
+        391588520,
+        394913335,
+        388165136,
+        398218613,
+        389684755,
+        392668346,
+        388544438,
+        382619316
+      ],
+      "maximum": [
+        2.9206275939941406e-06,
+        7.450580596923828e-07,
+        1.430511474609375e-06,
+        4.351139068603516e-06,
+        1.6987323760986328e-06,
+        4.276633262634277e-06,
+        1.6689300537109375e-06,
+        2.086162567138672e-06
+      ],
+      "mse": [
+        5.722667755251806e-14,
+        7.636262058612325e-15,
+        8.546661540650719e-15,
+        6.004813752355856e-14,
+        2.870998523554075e-14,
+        4.68327803024738e-14,
+        2.3359950651895452e-14,
+        3.9475665574925656e-14
+      ],
+      "median_ms": 389.4123185,
+      "ratios": {
+        "torch": [
+          0.16526702305863086,
+          0.16348577133962056,
+          0.16856584679065184
+        ],
+        "c5_greedy": [
+          0.9994368861198901,
+          0.9855546175647482,
+          1.0120819206127334
+        ],
+        "c6_greedy": [
+          1.130819097935843,
+          1.1107230213772052,
+          1.1372297148854118
+        ],
+        "c6_pbqp": [
+          1.075208773534802,
+          1.0570053345622294,
+          1.0889438827017208
+        ],
+        "order_greedy": [
+          0.9839005936544756,
+          0.9775379491340023,
+          1.0018945580685419
+        ],
+        "order_pbqp": [
+          0.9914068653325576,
+          0.986401900285313,
+          1.0020096240688654
+        ],
+        "assembly": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "schedule": [
+    [
+      "c6_greedy",
+      "c5_greedy",
+      "assembly",
+      "order_pbqp",
+      "order_greedy",
+      "torch",
+      "c6_pbqp"
+    ],
+    [
+      "c6_greedy",
+      "c5_greedy",
+      "c6_pbqp",
+      "torch",
+      "order_greedy",
+      "order_pbqp",
+      "assembly"
+    ],
+    [
+      "c5_greedy",
+      "assembly",
+      "torch",
+      "c6_pbqp",
+      "order_greedy",
+      "c6_greedy",
+      "order_pbqp"
+    ],
+    [
+      "c5_greedy",
+      "c6_pbqp",
+      "order_pbqp",
+      "torch",
+      "order_greedy",
+      "c6_greedy",
+      "assembly"
+    ],
+    [
+      "c6_greedy",
+      "order_pbqp",
+      "assembly",
+      "c6_pbqp",
+      "torch",
+      "c5_greedy",
+      "order_greedy"
+    ],
+    [
+      "c6_pbqp",
+      "assembly",
+      "order_pbqp",
+      "torch",
+      "c6_greedy",
+      "c5_greedy",
+      "order_greedy"
+    ],
+    [
+      "c5_greedy",
+      "c6_greedy",
+      "assembly",
+      "order_greedy",
+      "torch",
+      "order_pbqp",
+      "c6_pbqp"
+    ],
+    [
+      "c6_greedy",
+      "order_pbqp",
+      "assembly",
+      "order_greedy",
+      "torch",
+      "c5_greedy",
+      "c6_pbqp"
+    ],
+    [
+      "assembly",
+      "c6_pbqp",
+      "torch",
+      "c5_greedy",
+      "order_greedy",
+      "order_pbqp",
+      "c6_greedy"
+    ],
+    [
+      "order_greedy",
+      "order_pbqp",
+      "c6_pbqp",
+      "c5_greedy",
+      "c6_greedy",
+      "assembly",
+      "torch"
+    ],
+    [
+      "c6_pbqp",
+      "order_greedy",
+      "assembly",
+      "c6_greedy",
+      "c5_greedy",
+      "torch",
+      "order_pbqp"
+    ],
+    [
+      "c6_greedy",
+      "order_pbqp",
+      "c5_greedy",
+      "order_greedy",
+      "assembly",
+      "torch",
+      "c6_pbqp"
+    ],
+    [
+      "order_greedy",
+      "c6_greedy",
+      "c5_greedy",
+      "torch",
+      "c6_pbqp",
+      "order_pbqp",
+      "assembly"
+    ],
+    [
+      "c6_greedy",
+      "assembly",
+      "c6_pbqp",
+      "torch",
+      "c5_greedy",
+      "order_pbqp",
+      "order_greedy"
+    ],
+    [
+      "order_pbqp",
+      "c5_greedy",
+      "c6_pbqp",
+      "c6_greedy",
+      "torch",
+      "assembly",
+      "order_greedy"
+    ],
+    [
+      "c6_greedy",
+      "torch",
+      "order_greedy",
+      "c6_pbqp",
+      "order_pbqp",
+      "assembly",
+      "c5_greedy"
+    ],
+    [
+      "assembly",
+      "c5_greedy",
+      "c6_pbqp",
+      "torch",
+      "order_greedy",
+      "order_pbqp",
+      "c6_greedy"
+    ],
+    [
+      "c5_greedy",
+      "order_pbqp",
+      "c6_greedy",
+      "assembly",
+      "c6_pbqp",
+      "order_greedy",
+      "torch"
+    ],
+    [
+      "order_greedy",
+      "c6_greedy",
+      "assembly",
+      "c6_pbqp",
+      "torch",
+      "order_pbqp",
+      "c5_greedy"
+    ],
+    [
+      "order_greedy",
+      "order_pbqp",
+      "c6_pbqp",
+      "c5_greedy",
+      "assembly",
+      "c6_greedy",
+      "torch"
+    ],
+    [
+      "c6_pbqp",
+      "c5_greedy",
+      "assembly",
+      "c6_greedy",
+      "order_greedy",
+      "order_pbqp",
+      "torch"
+    ],
+    [
+      "order_pbqp",
+      "c6_greedy",
+      "order_greedy",
+      "c6_pbqp",
+      "c5_greedy",
+      "torch",
+      "assembly"
+    ],
+    [
+      "c6_greedy",
+      "assembly",
+      "order_greedy",
+      "c5_greedy",
+      "c6_pbqp",
+      "torch",
+      "order_pbqp"
+    ],
+    [
+      "order_pbqp",
+      "c6_pbqp",
+      "torch",
+      "c5_greedy",
+      "c6_greedy",
+      "order_greedy",
+      "assembly"
+    ]
+  ],
+  "host": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               GenuineIntel\nModel name:                              INTEL(R) XEON(R) PLATINUM 8573C\nCPU family:                              6\nModel:                                   207\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                2\nCPU(s) scaling MHz:                      154%\nCPU max MHz:                             2300.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                4599.99\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 vnmi avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm serialize tsxldtrk ibt amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               96 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                4 MiB (2 instances)\nL3 cache:                                260 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Retpoline\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "torch": "2.11.0+cpu",
+  "backend": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  Optimized build with assertions.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: emeraldrapids\n\n  Registered Targets:\n    amdgcn  - legacy name for amdgpu\n    amdgpu  - AMDGPU gfx6+\n    nvptx   - NVIDIA PTX 32-bit\n    nvptx64 - NVIDIA PTX 64-bit\n    x86     - 32-bit X86: Pentium-Pro and above\n    x86-64  - 64-bit X86: EM64T and AMD64\n",
+  "hashes": {
+    "c5_greedy": {
+      "object": "793b3cf6e27dd656ae3c9207995c7bb9531357009828f85bb37d8c0fb4e4f14d",
+      "source": "fb0997250b68fe4657a96cd8c87bcb390f9d151cf01744ac4d45b19d1c81f56f"
+    },
+    "c6_greedy": {
+      "object": "4e6043f8b5f3fe82c83158b6328cb8070f389a988aaae283533d486d18dfec78",
+      "source": "47b98848046d27088f43a58c4becef9f261d859d88b3722e0c4a36b2f711dee2"
+    },
+    "c6_pbqp": {
+      "object": "8fb9c1d626bd2e81f1e2b2108951b68b94b8b9b7ac843190056a80a24dc0fc86",
+      "source": "47b98848046d27088f43a58c4becef9f261d859d88b3722e0c4a36b2f711dee2"
+    },
+    "order_greedy": {
+      "object": "1dfd0b656409fc925de8ea650de9655b25391cb72d78eab4260cc5c04cdcf1ec",
+      "source": "47b98848046d27088f43a58c4becef9f261d859d88b3722e0c4a36b2f711dee2"
+    },
+    "order_pbqp": {
+      "object": "12384893650234ef662811e4193ee24add43de34ec6f1fccef92952632cfdd9f",
+      "source": "47b98848046d27088f43a58c4becef9f261d859d88b3722e0c4a36b2f711dee2"
+    },
+    "assembly": {
+      "object": "e0b54cc1a2d5c569af810461b17913c5641b7a12e3be4b38b5b56356c8708060",
+      "source": "b605550de16fc476344eff07b9bfb77493fcab2d4f24338e50c4150a867dcaef"
+    }
+  },
+  "inputs": [
+    "aloeL.jpg",
+    "apple.jpg",
+    "basketball1.png",
+    "box.png",
+    "building.jpg",
+    "butterfly.jpg",
+    "fruits.jpg",
+    "graf1.png"
+  ],
+  "threads": 1
+}

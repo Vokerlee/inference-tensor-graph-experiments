@@ -1,0 +1,1344 @@
+{
+  "records": {
+    "torch": {
+      "times_ns": [
+        124857097,
+        121467848,
+        127321123,
+        121582681,
+        124747484,
+        131096921,
+        116611619,
+        124143312,
+        121025985,
+        120992392,
+        123977241,
+        121532925,
+        122111062,
+        123046253,
+        126517975,
+        123011488,
+        119942565,
+        121138699,
+        123991290,
+        122717406,
+        125882113,
+        120720081,
+        122417898,
+        118839605
+      ],
+      "maximum": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_ms": 122.567652,
+      "ratios": {
+        "torch": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "torch_nhwc": [
+          0.860812349738191,
+          0.8506818521634951,
+          0.8700851143661421
+        ],
+        "stream_c5_greedy": [
+          0.9193080044725764,
+          0.8847110278963499,
+          0.9245140821133178
+        ],
+        "stream_c6_greedy": [
+          1.7029118505996377,
+          1.6812988289534085,
+          1.7135838638289125
+        ],
+        "c6_pbqp": [
+          4.1702766037377685,
+          4.115861904493452,
+          4.212515598611719
+        ],
+        "stream_c6_pbqp": [
+          1.311352175586903,
+          1.2893474452878664,
+          1.3198851222831884
+        ],
+        "stream_order_greedy": [
+          0.8884977693699352,
+          0.8831329711437861,
+          0.9042901624469383
+        ],
+        "order_pbqp": [
+          3.8197106320574563,
+          3.7429824572426424,
+          3.8409817339622165
+        ],
+        "stream_order_pbqp": [
+          0.894127389766068,
+          0.8769144390806817,
+          0.9008865352590157
+        ],
+        "stream_assembly": [
+          0.8866952571594398,
+          0.8713214929448998,
+          0.8922517799492814
+        ]
+      }
+    },
+    "torch_nhwc": {
+      "times_ns": [
+        106294374,
+        104479549,
+        105489546,
+        106147278,
+        101064035,
+        103245082,
+        105932538,
+        106064726,
+        105302908,
+        104232901,
+        105465189,
+        106426807,
+        106766504,
+        107428467,
+        104402990,
+        103772893,
+        104059430,
+        105039391,
+        104335978,
+        104871492,
+        106633164,
+        105625488,
+        106342373,
+        104715125
+      ],
+      "maximum": [
+        3.5762786865234375e-06,
+        2.5033950805664062e-06,
+        2.0265579223632812e-06,
+        6.020069122314453e-06,
+        3.546476364135742e-06,
+        6.4373016357421875e-06,
+        3.3080577850341797e-06,
+        4.231929779052734e-06
+      ],
+      "mse": [
+        1.816079974121046e-13,
+        3.2335658944285944e-14,
+        3.495055807267722e-14,
+        1.8401384203284993e-13,
+        1.1809857833420395e-13,
+        1.9330256796276646e-13,
+        7.468040807067852e-14,
+        1.427711437572074e-13
+      ],
+      "median_ms": 105.3840485,
+      "ratios": {
+        "torch": [
+          1.161694075912894,
+          1.149312847086806,
+          1.1755276046582537
+        ],
+        "torch_nhwc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "stream_c5_greedy": [
+          1.0643761379262195,
+          1.0528865724760677,
+          1.0698861538399507
+        ],
+        "stream_c6_greedy": [
+          1.9723638041021636,
+          1.9584954451881404,
+          1.9994122530054756
+        ],
+        "c6_pbqp": [
+          4.853309434284385,
+          4.8139083870314385,
+          4.8840089640376245
+        ],
+        "stream_c6_pbqp": [
+          1.5190182272041095,
+          1.5076224060492893,
+          1.5327334600425253
+        ],
+        "stream_order_greedy": [
+          1.032944585787427,
+          1.0301353327534049,
+          1.050615925297563
+        ],
+        "order_pbqp": [
+          4.414076224569294,
+          4.384888006250777,
+          4.453549199820272
+        ],
+        "stream_order_pbqp": [
+          1.0352713411038654,
+          1.0278111559184127,
+          1.0464378923152968
+        ],
+        "stream_assembly": [
+          1.0308940322246216,
+          1.0212986583475434,
+          1.0419186636726028
+        ]
+      }
+    },
+    "stream_c5_greedy": {
+      "times_ns": [
+        114752646,
+        112298736,
+        112312155,
+        113565503,
+        113998572,
+        110298870,
+        110356227,
+        105789099,
+        112050359,
+        106555841,
+        114435675,
+        107521519,
+        112864586,
+        113856353,
+        116338862,
+        105849383,
+        110312937,
+        106348451,
+        113340027,
+        114220477,
+        114008220,
+        112127708,
+        106830497,
+        111778667
+      ],
+      "maximum": [
+        3.7550926208496094e-06,
+        2.0265579223632812e-06,
+        2.1457672119140625e-06,
+        8.344650268554688e-06,
+        4.857778549194336e-06,
+        5.900859832763672e-06,
+        3.3974647521972656e-06,
+        4.172325134277344e-06
+      ],
+      "mse": [
+        1.9085540168672227e-13,
+        3.277084753192626e-14,
+        3.571795637036246e-14,
+        1.8670519774319216e-13,
+        1.2084057983852842e-13,
+        1.989959439634495e-13,
+        8.01033162869079e-14,
+        1.3656506210168312e-13
+      ],
+      "median_ms": 112.213222,
+      "ratios": {
+        "torch": [
+          1.0877747839796759,
+          1.0816492894452525,
+          1.1303125749181426
+        ],
+        "torch_nhwc": [
+          0.9395175667436603,
+          0.9346788874787091,
+          0.9498760763175454
+        ],
+        "stream_c5_greedy": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "stream_c6_greedy": [
+          1.8579326761500314,
+          1.831802706857453,
+          1.9010110118894659
+        ],
+        "c6_pbqp": [
+          4.53306576076581,
+          4.513071541049414,
+          4.580241807903274
+        ],
+        "stream_c6_pbqp": [
+          1.4301197858967112,
+          1.416924073081665,
+          1.4468895556228274
+        ],
+        "stream_order_greedy": [
+          0.9741096331938581,
+          0.9644197822860991,
+          0.9988031881015644
+        ],
+        "order_pbqp": [
+          4.148615072609136,
+          4.096089985686191,
+          4.249154548797087
+        ],
+        "stream_order_pbqp": [
+          0.9724569665905751,
+          0.9643797118379778,
+          0.9905842395234083
+        ],
+        "stream_assembly": [
+          0.9700655974737412,
+          0.9587595871791186,
+          0.9931737743506911
+        ]
+      }
+    },
+    "stream_c6_greedy": {
+      "times_ns": [
+        209961540,
+        203888042,
+        209342964,
+        217780430,
+        210743114,
+        210213582,
+        202033274,
+        207348413,
+        207388175,
+        214014332,
+        204850733,
+        207404394,
+        208585696,
+        208260437,
+        210237570,
+        209554780,
+        205709238,
+        209151043,
+        211068564,
+        206324631,
+        208840566,
+        207840554,
+        208635030,
+        209368704
+      ],
+      "maximum": [
+        3.7550926208496094e-06,
+        2.0265579223632812e-06,
+        2.1457672119140625e-06,
+        8.344650268554688e-06,
+        4.857778549194336e-06,
+        5.900859832763672e-06,
+        3.3974647521972656e-06,
+        4.172325134277344e-06
+      ],
+      "mse": [
+        1.9085540168672227e-13,
+        3.277084753192626e-14,
+        3.571795637036246e-14,
+        1.8670519774319216e-13,
+        1.2084057983852842e-13,
+        1.989959439634495e-13,
+        8.01033162869079e-14,
+        1.3656506210168312e-13
+      ],
+      "median_ms": 208.737798,
+      "ratios": {
+        "torch": [
+          0.5872295356755315,
+          0.5835722552647951,
+          0.5947782647433888
+        ],
+        "torch_nhwc": [
+          0.5070069677106736,
+          0.5001469799421407,
+          0.5105960304666096
+        ],
+        "stream_c5_greedy": [
+          0.5382355544085121,
+          0.5261495851006526,
+          0.545910318975098
+        ],
+        "stream_c6_greedy": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "c6_pbqp": [
+          2.4455679218319353,
+          2.4172069794800235,
+          2.453675500648782
+        ],
+        "stream_c6_pbqp": [
+          0.7670335876884925,
+          0.7617489576659677,
+          0.7726683022602028
+        ],
+        "stream_order_greedy": [
+          0.5224375359290714,
+          0.5202718544525684,
+          0.5282219208358372
+        ],
+        "order_pbqp": [
+          2.229496352264478,
+          2.2010827037241727,
+          2.2492691350686065
+        ],
+        "stream_order_pbqp": [
+          0.5225792043169517,
+          0.5184172410288037,
+          0.5280931730686803
+        ],
+        "stream_assembly": [
+          0.5207205632779677,
+          0.5156030226074376,
+          0.5241555792951688
+        ]
+      }
+    },
+    "c6_pbqp": {
+      "times_ns": [
+        505527274,
+        522395602,
+        513659702,
+        517907765,
+        516279017,
+        498309160,
+        488356240,
+        505983731,
+        506918552,
+        514657513,
+        516587216,
+        521563719,
+        510446663,
+        510693044,
+        505274978,
+        510642568,
+        505259926,
+        511758636,
+        510331027,
+        512193307,
+        517290806,
+        511083149,
+        502473283,
+        503394807
+      ],
+      "maximum": [
+        3.7550926208496094e-06,
+        8.940696716308594e-07,
+        2.3245811462402344e-06,
+        4.857778549194336e-06,
+        2.3245811462402344e-06,
+        3.2186508178710938e-06,
+        1.862645149230957e-06,
+        3.591179847717285e-06
+      ],
+      "mse": [
+        1.0750244010954146e-13,
+        1.5033359282369714e-14,
+        1.8094881943189235e-14,
+        9.266711204804212e-14,
+        5.295172937277992e-14,
+        8.376949849932258e-14,
+        3.6588404696410656e-14,
+        6.787648378471858e-14
+      ],
+      "median_ms": 510.667806,
+      "ratios": {
+        "torch": [
+          0.23979241516424749,
+          0.2373878450039594,
+          0.24296247619684702
+        ],
+        "torch_nhwc": [
+          0.20604501240358275,
+          0.20474982895471533,
+          0.20773141480921772
+        ],
+        "stream_c5_greedy": [
+          0.22060144944248244,
+          0.21832908434539097,
+          0.22157958110208092
+        ],
+        "stream_c6_greedy": [
+          0.4089030857068452,
+          0.40755185424298673,
+          0.41370060921101365
+        ],
+        "c6_pbqp": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "stream_c6_pbqp": [
+          0.3143300692490262,
+          0.31151834912023557,
+          0.31661007014180487
+        ],
+        "stream_order_greedy": [
+          0.21450444230460103,
+          0.21265515128148121,
+          0.21632549344904387
+        ],
+        "order_pbqp": [
+          0.9127658884226173,
+          0.9056256009298059,
+          0.9144071689055089
+        ],
+        "stream_order_pbqp": [
+          0.21485903375961457,
+          0.212268214881299,
+          0.215705874514926
+        ],
+        "stream_assembly": [
+          0.21243528272453993,
+          0.21053569953628387,
+          0.2139615704311196
+        ]
+      }
+    },
+    "stream_c6_pbqp": {
+      "times_ns": [
+        156274091,
+        159877787,
+        160095963,
+        157162864,
+        164255896,
+        159590283,
+        157086241,
+        159515773,
+        162316271,
+        159761255,
+        164368557,
+        158255562,
+        161172574,
+        160583130,
+        160657960,
+        159147640,
+        158938974,
+        159320589,
+        159078812,
+        160743320,
+        159438289,
+        160591808,
+        160714949,
+        158840384
+      ],
+      "maximum": [
+        3.7550926208496094e-06,
+        2.0265579223632812e-06,
+        2.1457672119140625e-06,
+        8.344650268554688e-06,
+        4.857778549194336e-06,
+        5.900859832763672e-06,
+        3.3974647521972656e-06,
+        4.172325134277344e-06
+      ],
+      "mse": [
+        1.9085540168672227e-13,
+        3.277084753192626e-14,
+        3.571795637036246e-14,
+        1.8670519774319216e-13,
+        1.2084057983852842e-13,
+        1.989959439634495e-13,
+        8.01033162869079e-14,
+        1.3656506210168312e-13
+      ],
+      "median_ms": 159.675769,
+      "ratios": {
+        "torch": [
+          0.76257263575232,
+          0.7576416940514954,
+          0.7755952275499096
+        ],
+        "torch_nhwc": [
+          0.6583204837057757,
+          0.6524291574950385,
+          0.6632999999698665
+        ],
+        "stream_c5_greedy": [
+          0.6992436377230944,
+          0.6911377555486884,
+          0.7057690757489059
+        ],
+        "stream_c6_greedy": [
+          1.3037353841565884,
+          1.2942164148248458,
+          1.3127684520423157
+        ],
+        "c6_pbqp": [
+          3.1813695974170146,
+          3.1585167769124327,
+          3.210085085224704
+        ],
+        "stream_c6_pbqp": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "stream_order_greedy": [
+          0.6837145529364268,
+          0.6769564043479241,
+          0.6876783151628258
+        ],
+        "order_pbqp": [
+          2.9075409061463486,
+          2.8803445468870637,
+          2.917079602321863
+        ],
+        "stream_order_pbqp": [
+          0.6813151557746127,
+          0.6784026200755942,
+          0.6848846139691013
+        ],
+        "stream_assembly": [
+          0.6794099033577526,
+          0.6724510698235308,
+          0.6846067585150593
+        ]
+      }
+    },
+    "stream_order_greedy": {
+      "times_ns": [
+        109358437,
+        109842180,
+        112899646,
+        110252233,
+        110808325,
+        110166863,
+        106789104,
+        109471569,
+        107396901,
+        110332342,
+        108820411,
+        109975437,
+        110179537,
+        108666203,
+        109860630,
+        109025454,
+        107446126,
+        108204788,
+        104596266,
+        111274417,
+        107631864,
+        110012730,
+        108797014,
+        108466623
+      ],
+      "maximum": [
+        3.7550926208496094e-06,
+        2.0265579223632812e-06,
+        2.1457672119140625e-06,
+        8.344650268554688e-06,
+        4.857778549194336e-06,
+        5.900859832763672e-06,
+        3.3974647521972656e-06,
+        4.172325134277344e-06
+      ],
+      "mse": [
+        1.9085540168672227e-13,
+        3.277084753192626e-14,
+        3.571795637036246e-14,
+        1.8670519774319216e-13,
+        1.2084057983852842e-13,
+        1.989959439634495e-13,
+        8.01033162869079e-14,
+        1.3656506210168312e-13
+      ],
+      "median_ms": 109.415003,
+      "ratios": {
+        "torch": [
+          1.125495308470689,
+          1.1058397420735824,
+          1.1323323131111889
+        ],
+        "torch_nhwc": [
+          0.9681062883885971,
+          0.9518226174962775,
+          0.9707462390666114
+        ],
+        "stream_c5_greedy": [
+          1.0265785040683113,
+          1.0011982459734738,
+          1.0369323407396158
+        ],
+        "stream_c6_greedy": [
+          1.9141045225910442,
+          1.8931436969098898,
+          1.9220720695187383
+        ],
+        "c6_pbqp": [
+          4.66190967954291,
+          4.622663672488296,
+          4.702448983595742
+        ],
+        "stream_c6_pbqp": [
+          1.4625987089467083,
+          1.4541895971384693,
+          1.4771999992573326
+        ],
+        "stream_order_greedy": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "order_pbqp": [
+          4.263436358139257,
+          4.218735681329052,
+          4.287732884285437
+        ],
+        "stream_order_pbqp": [
+          0.9986536005232914,
+          0.9914387931690963,
+          1.0082886461824958
+        ],
+        "stream_assembly": [
+          0.9930791914996033,
+          0.981485330990321,
+          1.0050577586434124
+        ]
+      }
+    },
+    "order_pbqp": {
+      "times_ns": [
+        461813066,
+        474224553,
+        462563416,
+        472732125,
+        474283062,
+        470461123,
+        446301867,
+        464666239,
+        463529958,
+        465462988,
+        464833831,
+        466805745,
+        479579069,
+        468433773,
+        462750279,
+        458121618,
+        461180529,
+        463590986,
+        462168843,
+        467857352,
+        458127646,
+        462218451,
+        479399183,
+        456998658
+      ],
+      "maximum": [
+        3.7550926208496094e-06,
+        8.940696716308594e-07,
+        2.3245811462402344e-06,
+        4.857778549194336e-06,
+        2.3245811462402344e-06,
+        3.2186508178710938e-06,
+        1.862645149230957e-06,
+        3.591179847717285e-06
+      ],
+      "mse": [
+        1.0750244010954146e-13,
+        1.5033359282369714e-14,
+        1.8094881943189235e-14,
+        9.266711204804212e-14,
+        5.295172937277992e-14,
+        8.376949849932258e-14,
+        3.6588404696410656e-14,
+        6.787648378471858e-14
+      ],
+      "median_ms": 464.1286125,
+      "ratios": {
+        "torch": [
+          0.26180087503113747,
+          0.2603501055883535,
+          0.2671666275285388
+        ],
+        "torch_nhwc": [
+          0.22654797207217287,
+          0.22454001407245172,
+          0.22805599816719632
+        ],
+        "stream_c5_greedy": [
+          0.24104625110144418,
+          0.23534093394722364,
+          0.2441352615529701
+        ],
+        "stream_c6_greedy": [
+          0.44853461181280724,
+          0.44458885973620865,
+          0.4543218654655852
+        ],
+        "c6_pbqp": [
+          1.0955711784821478,
+          1.0936047244652956,
+          1.1042090671611977
+        ],
+        "stream_c6_pbqp": [
+          0.3439334598409991,
+          0.3428086087208746,
+          0.34718068749127645
+        ],
+        "stream_order_greedy": [
+          0.23455321378165178,
+          0.23322348359549291,
+          0.23703784155658794
+        ],
+        "order_pbqp": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "stream_order_pbqp": [
+          0.23535828691627314,
+          0.2345752814700845,
+          0.23575094599107108
+        ],
+        "stream_assembly": [
+          0.23339100802931775,
+          0.22984495490683715,
+          0.23756405379378018
+        ]
+      }
+    },
+    "stream_order_pbqp": {
+      "times_ns": [
+        110039189,
+        111241358,
+        109033628,
+        113478040,
+        111726776,
+        108039566,
+        106654551,
+        106265983,
+        105395883,
+        109387764,
+        109189384,
+        109817863,
+        109941973,
+        109980915,
+        108990781,
+        107870550,
+        108674126,
+        102343732,
+        109533616,
+        110382554,
+        108630123,
+        111668169,
+        109495111,
+        107061000
+      ],
+      "maximum": [
+        3.7550926208496094e-06,
+        2.0265579223632812e-06,
+        2.1457672119140625e-06,
+        8.344650268554688e-06,
+        4.857778549194336e-06,
+        5.900859832763672e-06,
+        3.3974647521972656e-06,
+        4.172325134277344e-06
+      ],
+      "mse": [
+        1.9085540168672227e-13,
+        3.277084753192626e-14,
+        3.571795637036246e-14,
+        1.8670519774319216e-13,
+        1.2084057983852842e-13,
+        1.989959439634495e-13,
+        8.01033162869079e-14,
+        1.3656506210168312e-13
+      ],
+      "median_ms": 109.288574,
+      "ratios": {
+        "torch": [
+          1.1184090001436886,
+          1.1100177001896114,
+          1.1403621099549415
+        ],
+        "torch_nhwc": [
+          0.9659303429399497,
+          0.9556228872670591,
+          0.9729564949147316
+        ],
+        "stream_c5_greedy": [
+          1.0283260924506736,
+          1.0095052597254341,
+          1.036940580765684
+        ],
+        "stream_c6_greedy": [
+          1.9136015620143119,
+          1.8936052405092283,
+          1.9289481924163843
+        ],
+        "c6_pbqp": [
+          4.654219533085394,
+          4.635942355528217,
+          4.711020915492237
+        ],
+        "stream_c6_pbqp": [
+          1.4677495312008997,
+          1.4600999637073395,
+          1.4740509107829955
+        ],
+        "stream_order_greedy": [
+          1.0013482222094598,
+          0.9917794907104452,
+          1.0086351339990824
+        ],
+        "order_pbqp": [
+          4.248842094699324,
+          4.241767031158936,
+          4.263023766754088
+        ],
+        "stream_order_pbqp": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "stream_assembly": [
+          0.9924031278218566,
+          0.9865239395122526,
+          1.0065986393111237
+        ]
+      }
+    },
+    "stream_assembly": {
+      "times_ns": [
+        103164986,
+        108998121,
+        107937865,
+        114276075,
+        108695164,
+        104261657,
+        108725712,
+        106702030,
+        106735623,
+        106559648,
+        110529812,
+        108254573,
+        104556077,
+        109160870,
+        108101005,
+        108122914,
+        109559916,
+        109071952,
+        109885715,
+        109214208,
+        109346934,
+        110163322,
+        108647893,
+        109015221
+      ],
+      "maximum": [
+        3.7550926208496094e-06,
+        2.0265579223632812e-06,
+        2.1457672119140625e-06,
+        8.344650268554688e-06,
+        4.857778549194336e-06,
+        5.900859832763672e-06,
+        3.3974647521972656e-06,
+        4.172325134277344e-06
+      ],
+      "mse": [
+        1.9085540168672227e-13,
+        3.277084753192626e-14,
+        3.571795637036246e-14,
+        1.8670519774319216e-13,
+        1.2084057983852842e-13,
+        1.989959439634495e-13,
+        8.01033162869079e-14,
+        1.3656506210168312e-13
+      ],
+      "median_ms": 108.710438,
+      "ratios": {
+        "torch": [
+          1.1277834843366565,
+          1.1207963527150135,
+          1.1476820072694311
+        ],
+        "torch_nhwc": [
+          0.9700505087021292,
+          0.9597678157286808,
+          0.979161701768131
+        ],
+        "stream_c5_greedy": [
+          1.030858444990967,
+          1.0068731432762326,
+          1.0430143420439943
+        ],
+        "stream_c6_greedy": [
+          1.9204158143340915,
+          1.9078304982362269,
+          1.9394766053599448
+        ],
+        "c6_pbqp": [
+          4.707366554546299,
+          4.673736493824851,
+          4.749788288649162
+        ],
+        "stream_c6_pbqp": [
+          1.471865505856138,
+          1.4606925619154592,
+          1.4870970467225622
+        ],
+        "stream_order_greedy": [
+          1.0069696350648898,
+          0.9949676935480414,
+          1.0188639284002317
+        ],
+        "order_pbqp": [
+          4.284655367492009,
+          4.20939104224943,
+          4.350758973175327
+        ],
+        "stream_order_pbqp": [
+          1.0076550466682188,
+          0.9934446172948938,
+          1.0136601454338858
+        ],
+        "stream_assembly": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "schedule": [
+    [
+      "stream_assembly",
+      "stream_order_greedy",
+      "c6_pbqp",
+      "stream_c6_greedy",
+      "stream_c6_pbqp",
+      "stream_c5_greedy",
+      "torch_nhwc",
+      "stream_order_pbqp",
+      "torch",
+      "order_pbqp"
+    ],
+    [
+      "order_pbqp",
+      "stream_order_pbqp",
+      "stream_c6_greedy",
+      "stream_assembly",
+      "torch_nhwc",
+      "c6_pbqp",
+      "stream_c6_pbqp",
+      "stream_order_greedy",
+      "stream_c5_greedy",
+      "torch"
+    ],
+    [
+      "torch",
+      "order_pbqp",
+      "stream_c6_greedy",
+      "torch_nhwc",
+      "stream_c5_greedy",
+      "stream_order_greedy",
+      "stream_assembly",
+      "stream_order_pbqp",
+      "stream_c6_pbqp",
+      "c6_pbqp"
+    ],
+    [
+      "stream_order_pbqp",
+      "stream_c5_greedy",
+      "order_pbqp",
+      "stream_c6_pbqp",
+      "torch_nhwc",
+      "stream_c6_greedy",
+      "c6_pbqp",
+      "stream_order_greedy",
+      "stream_assembly",
+      "torch"
+    ],
+    [
+      "order_pbqp",
+      "c6_pbqp",
+      "stream_c6_pbqp",
+      "stream_c6_greedy",
+      "torch",
+      "stream_c5_greedy",
+      "torch_nhwc",
+      "stream_order_greedy",
+      "stream_assembly",
+      "stream_order_pbqp"
+    ],
+    [
+      "torch",
+      "stream_order_greedy",
+      "stream_assembly",
+      "stream_c6_greedy",
+      "stream_c6_pbqp",
+      "order_pbqp",
+      "torch_nhwc",
+      "stream_order_pbqp",
+      "c6_pbqp",
+      "stream_c5_greedy"
+    ],
+    [
+      "order_pbqp",
+      "stream_order_greedy",
+      "c6_pbqp",
+      "stream_c6_pbqp",
+      "torch",
+      "torch_nhwc",
+      "stream_c6_greedy",
+      "stream_order_pbqp",
+      "stream_c5_greedy",
+      "stream_assembly"
+    ],
+    [
+      "stream_order_pbqp",
+      "order_pbqp",
+      "stream_assembly",
+      "torch_nhwc",
+      "stream_c6_greedy",
+      "stream_order_greedy",
+      "torch",
+      "stream_c6_pbqp",
+      "stream_c5_greedy",
+      "c6_pbqp"
+    ],
+    [
+      "stream_assembly",
+      "stream_c6_pbqp",
+      "torch_nhwc",
+      "c6_pbqp",
+      "stream_order_pbqp",
+      "stream_order_greedy",
+      "stream_c5_greedy",
+      "torch",
+      "stream_c6_greedy",
+      "order_pbqp"
+    ],
+    [
+      "torch",
+      "stream_order_pbqp",
+      "stream_c5_greedy",
+      "torch_nhwc",
+      "stream_assembly",
+      "stream_order_greedy",
+      "stream_c6_pbqp",
+      "c6_pbqp",
+      "order_pbqp",
+      "stream_c6_greedy"
+    ],
+    [
+      "torch_nhwc",
+      "stream_c6_pbqp",
+      "torch",
+      "stream_c5_greedy",
+      "stream_c6_greedy",
+      "c6_pbqp",
+      "stream_order_greedy",
+      "stream_assembly",
+      "order_pbqp",
+      "stream_order_pbqp"
+    ],
+    [
+      "stream_c5_greedy",
+      "torch",
+      "stream_c6_greedy",
+      "stream_order_pbqp",
+      "stream_assembly",
+      "stream_order_greedy",
+      "stream_c6_pbqp",
+      "torch_nhwc",
+      "c6_pbqp",
+      "order_pbqp"
+    ],
+    [
+      "order_pbqp",
+      "torch_nhwc",
+      "c6_pbqp",
+      "stream_order_greedy",
+      "stream_assembly",
+      "stream_c6_pbqp",
+      "stream_c6_greedy",
+      "stream_order_pbqp",
+      "stream_c5_greedy",
+      "torch"
+    ],
+    [
+      "stream_assembly",
+      "order_pbqp",
+      "stream_c6_greedy",
+      "stream_order_pbqp",
+      "stream_order_greedy",
+      "stream_c6_pbqp",
+      "torch_nhwc",
+      "c6_pbqp",
+      "torch",
+      "stream_c5_greedy"
+    ],
+    [
+      "c6_pbqp",
+      "torch",
+      "stream_c6_greedy",
+      "stream_order_greedy",
+      "stream_order_pbqp",
+      "stream_c6_pbqp",
+      "stream_c5_greedy",
+      "order_pbqp",
+      "torch_nhwc",
+      "stream_assembly"
+    ],
+    [
+      "torch",
+      "stream_c6_greedy",
+      "stream_c5_greedy",
+      "order_pbqp",
+      "torch_nhwc",
+      "stream_assembly",
+      "stream_c6_pbqp",
+      "c6_pbqp",
+      "stream_order_pbqp",
+      "stream_order_greedy"
+    ],
+    [
+      "stream_order_pbqp",
+      "order_pbqp",
+      "torch_nhwc",
+      "stream_c5_greedy",
+      "stream_order_greedy",
+      "torch",
+      "stream_c6_greedy",
+      "stream_assembly",
+      "c6_pbqp",
+      "stream_c6_pbqp"
+    ],
+    [
+      "c6_pbqp",
+      "torch_nhwc",
+      "stream_c5_greedy",
+      "stream_c6_greedy",
+      "order_pbqp",
+      "stream_assembly",
+      "stream_order_pbqp",
+      "torch",
+      "stream_c6_pbqp",
+      "stream_order_greedy"
+    ],
+    [
+      "torch",
+      "order_pbqp",
+      "c6_pbqp",
+      "stream_order_pbqp",
+      "stream_order_greedy",
+      "stream_c6_greedy",
+      "stream_c6_pbqp",
+      "stream_c5_greedy",
+      "torch_nhwc",
+      "stream_assembly"
+    ],
+    [
+      "torch_nhwc",
+      "stream_order_pbqp",
+      "torch",
+      "stream_order_greedy",
+      "stream_c6_greedy",
+      "stream_c5_greedy",
+      "stream_assembly",
+      "order_pbqp",
+      "c6_pbqp",
+      "stream_c6_pbqp"
+    ],
+    [
+      "c6_pbqp",
+      "stream_c5_greedy",
+      "order_pbqp",
+      "torch",
+      "stream_c6_greedy",
+      "torch_nhwc",
+      "stream_order_greedy",
+      "stream_order_pbqp",
+      "stream_c6_pbqp",
+      "stream_assembly"
+    ],
+    [
+      "stream_c6_greedy",
+      "torch_nhwc",
+      "stream_order_pbqp",
+      "stream_assembly",
+      "c6_pbqp",
+      "order_pbqp",
+      "stream_c5_greedy",
+      "torch",
+      "stream_c6_pbqp",
+      "stream_order_greedy"
+    ],
+    [
+      "stream_order_greedy",
+      "stream_order_pbqp",
+      "stream_c6_greedy",
+      "stream_c6_pbqp",
+      "torch",
+      "c6_pbqp",
+      "order_pbqp",
+      "torch_nhwc",
+      "stream_c5_greedy",
+      "stream_assembly"
+    ],
+    [
+      "stream_c5_greedy",
+      "stream_assembly",
+      "stream_c6_pbqp",
+      "stream_c6_greedy",
+      "order_pbqp",
+      "c6_pbqp",
+      "torch_nhwc",
+      "torch",
+      "stream_order_pbqp",
+      "stream_order_greedy"
+    ]
+  ],
+  "host": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 7763 64-Core Processor\nCPU family:                              25\nModel:                                   1\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4890.85\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                1 MiB (2 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "torch": "2.11.0+cpu",
+  "backend": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  Optimized build with assertions.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver3\n\n  Registered Targets:\n    amdgcn  - legacy name for amdgpu\n    amdgpu  - AMDGPU gfx6+\n    nvptx   - NVIDIA PTX 32-bit\n    nvptx64 - NVIDIA PTX 64-bit\n    x86     - 32-bit X86: Pentium-Pro and above\n    x86-64  - 64-bit X86: EM64T and AMD64\n",
+  "hashes": {
+    "c5_greedy": {
+      "object": "793b3cf6e27dd656ae3c9207995c7bb9531357009828f85bb37d8c0fb4e4f14d",
+      "source": "fb0997250b68fe4657a96cd8c87bcb390f9d151cf01744ac4d45b19d1c81f56f"
+    },
+    "c6_greedy": {
+      "object": "4e6043f8b5f3fe82c83158b6328cb8070f389a988aaae283533d486d18dfec78",
+      "source": "47b98848046d27088f43a58c4becef9f261d859d88b3722e0c4a36b2f711dee2"
+    },
+    "c6_pbqp": {
+      "object": "8fb9c1d626bd2e81f1e2b2108951b68b94b8b9b7ac843190056a80a24dc0fc86",
+      "source": "47b98848046d27088f43a58c4becef9f261d859d88b3722e0c4a36b2f711dee2"
+    },
+    "order_greedy": {
+      "object": "1dfd0b656409fc925de8ea650de9655b25391cb72d78eab4260cc5c04cdcf1ec",
+      "source": "47b98848046d27088f43a58c4becef9f261d859d88b3722e0c4a36b2f711dee2"
+    },
+    "order_pbqp": {
+      "object": "12384893650234ef662811e4193ee24add43de34ec6f1fccef92952632cfdd9f",
+      "source": "47b98848046d27088f43a58c4becef9f261d859d88b3722e0c4a36b2f711dee2"
+    },
+    "assembly": {
+      "object": "e0b54cc1a2d5c569af810461b17913c5641b7a12e3be4b38b5b56356c8708060",
+      "source": "b605550de16fc476344eff07b9bfb77493fcab2d4f24338e50c4150a867dcaef"
+    }
+  },
+  "inputs": [
+    "aloeL.jpg",
+    "apple.jpg",
+    "basketball1.png",
+    "box.png",
+    "building.jpg",
+    "butterfly.jpg",
+    "fruits.jpg",
+    "graf1.png"
+  ],
+  "threads": 1
+}
