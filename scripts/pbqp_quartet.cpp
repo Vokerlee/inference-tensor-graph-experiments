@@ -107,8 +107,8 @@ struct Visits {
     unsigned leaves = 0;
 };
 
-template<bool Count>
-Op::Code bounded(const Gram& upper, const Row& residual, double scale, int p, Visits& visits)
+template<bool Count, class Matrix>
+Op::Code bounded(const Matrix& upper, const Row& residual, double scale, int p, Visits& visits)
 {
     tensor_inference_engine::TriangularQuartet local{};
     for (int i = 0; i < 4; ++i) {
@@ -124,7 +124,8 @@ Op::Code bounded(const Gram& upper, const Row& residual, double scale, int p, Vi
     return result.best.code;
 }
 
-int feedback(const Gram& upper, Row residual, const Steps& scales, Codes& x, Domain domain,
+template<class Matrix>
+int feedback(const Matrix& upper, Row residual, const Steps& scales, Codes& x, Domain domain,
     int block, Visits& visits)
 {
     int updates = 0;
@@ -220,6 +221,44 @@ int refine(const Gram& gram, const Row& cross, const Steps& scales, Codes& x, Do
 }
 
 } // namespace
+
+// Fixed-shape in-process entry for the two image decoders. Keep the
+// caller's upper factor in place. Copy only a worker's current row.
+extern "C" int select_quartets(const double* upper, const double* rhs, const double* steps,
+    int* codes, int workers, int strategy)
+{
+    struct Factor {
+        const double* data;
+
+        const double* operator[](int i) const noexcept { return data + K * i; }
+    };
+
+    constexpr Domain methods[] = {Domain::All, Domain::Union, Domain::Tree};
+    if (!upper || !rhs || !steps || !codes || workers < 1 || workers > N || strategy < 0 ||
+        strategy > 2)
+        return -1;
+    const Factor matrix{upper};
+    for (int i = 0; i < K; ++i)
+        if (!(matrix[i][i] > 0) || !std::isfinite(matrix[i][i]))
+            return -2;
+    for (int i = 0; i < N * Taps; ++i)
+        if (!(steps[i] > 0) || !std::isfinite(steps[i]))
+            return -3;
+    int updates = 0;
+#pragma omp parallel for schedule(static) num_threads(workers) reduction(+ : updates)
+    for (int i = 0; i < N; ++i) {
+        Row target;
+        Steps scales;
+        Codes row;
+        std::copy_n(rhs + i * K, K, target.begin());
+        std::copy_n(steps + i * Taps, Taps, scales.begin());
+        std::copy_n(codes + i * K, K, row.begin());
+        Visits visits;
+        updates += feedback(matrix, target, scales, row, methods[strategy], 4, visits);
+        std::copy_n(row.begin(), K, codes + i * K);
+    }
+    return updates;
+}
 
 int main(int argc, char** argv)
 {
