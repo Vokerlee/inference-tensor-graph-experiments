@@ -63,6 +63,37 @@ execution path with different activation arithmetic. For `switches`
 or `upgrades` use `--solver ./solve` instead of `--library` and omit `--guide-library`. For
 `mixed` use the shared quartet library built in the workflow.
 
+## Fit to the intended generator
+
+For the orders policy, put the pinned `taesd.py` and
+`taef1_decoder.pth` in `decoder/`. An encoder and calibration photos
+are unnecessary when the generator can supply the input tensors.
+Save eight representative decoder inputs as a finite FP16 or FP32
+NumPy array of shape (8,16,64,64), or supply the central crops
+(8,16,16,16). Keep the evaluation inputs separate.
+
+```bash
+python -B scripts/pbqp_preview.py fit --policy orders --model taef1 \
+    --search pairs --calibration-latents calibration.npy --inputs decoder \
+    --library ./libquartet.so --guide-library ./orders.so \
+    --file pairs.bin --threads 4
+```
+
+Use `--search descent` for one-position moves, `pairs` for up to
+two positions or `exact` for the minimum of each integer row objective.
+Pass the resulting file to the preview command above. Compare
+decoded images on held-out generator inputs before choosing the file.
+The [fourth shard](../2026-12-27-pbqp-domain/README.md) shows why.
+
+In the [standalone test](https://github.com/Vokerlee/tensor-inference-experiments/blob/e202e313daae8be4d9a027d409959471f11d9ce3/.github/workflows/pavt-latent-cli.yml)
+each mode produced the same bytes as its own diagnostic writer.
+The eight pilot inputs came from FLUX.1-schnell. Full FP16 inputs
+for exact and single moves and cropped FP32 inputs for pairs yielded
+the same fitting input digest. A new process produced a 512 × 512
+RGB PNG from each file on a ninth input. The three policies wrote
+different files. This checks usability, not their quality ordering.
+[Records](latents/cli.json) · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52163936510).
+
 ## What was checked
 
 The [test](../../../scripts/pbqp_cli_check.py) creates a latent by
