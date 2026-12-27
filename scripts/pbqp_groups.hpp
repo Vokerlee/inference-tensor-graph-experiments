@@ -236,6 +236,15 @@ struct Instance {
     std::array<std::array<Table, MaxGroups>, MaxGroups> edges;
     unsigned budgets;
 
+    // Allocate just the domains when constructing a smaller relaxation.
+    explicit Instance(unsigned budgets, const std::vector<Group>& domains)
+        : groups(domains)
+        , budgets(budgets)
+    {
+        if (groups.size() < 2 || groups.size() > MaxGroups)
+            throw std::invalid_argument("unsupported number of groups");
+    }
+
     explicit Instance(const Problem& q)
         : budgets(q.budgets)
     {
