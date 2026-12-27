@@ -12,6 +12,7 @@ from pbqp_quartet_codec import decode
 
 
 DOMAINS = ("dense", "sparse", "hybrid")
+FILE_TAGS = DOMAINS+("pair12", "ball")
 MODELS = ("taesd3", "taef1")
 MAGIC = b"PBQPD001"
 HEADER = struct.Struct("<8sBBI18x32s")
@@ -60,7 +61,7 @@ def write_packet(path, model, domain, decoder, block, filters):
             payload.extend(layer.bias.detach().numpy().astype("<f4").tobytes())
     if next(iterator, None) is not None or len(payload)+HEADER.size != SIZE:
         raise ValueError("wrong number of filters")
-    prefix = HEADER.pack(MAGIC, MODELS.index(model), DOMAINS.index(domain), len(payload), b"")
+    prefix = HEADER.pack(MAGIC, MODELS.index(model), FILE_TAGS.index(domain), len(payload), b"")
     digest = hashlib.sha256(prefix[:32]+payload).digest()
     Path(path).write_bytes(prefix[:32]+digest+payload)
 
@@ -72,13 +73,13 @@ def load_packet(path, architecture, expected=None, factory=None):
     if len(raw) != SIZE:
         raise ValueError("wrong decoder file length")
     magic, model, domain, size, digest = HEADER.unpack_from(raw)
-    if magic != MAGIC or size+HEADER.size != SIZE or model >= len(MODELS) or domain >= len(DOMAINS):
+    if magic != MAGIC or size+HEADER.size != SIZE or model >= len(MODELS) or domain >= len(FILE_TAGS):
         raise ValueError("unknown decoder layout")
     if hashlib.sha256(raw[:32]+raw[HEADER.size:]).digest() != digest:
         raise ValueError("decoder checksum mismatch")
     if expected is not None and MODELS[model] != expected:
         raise ValueError("wrong checkpoint family")
-    tag = DOMAINS[domain]
+    tag = FILE_TAGS[domain]
     decoder = architecture.Decoder(latent_channels=16)
     cursor = HEADER.size
 

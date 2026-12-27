@@ -4,13 +4,13 @@ import numpy as np
 import torch
 
 from pbqp_codecs import grouped
-from pbqp_quartet_codec import initialize, nearest
+from pbqp_quartet_codec import LIMIT, initialize, nearest
 
 
 def aligned(weight, domain, limit):
     """Minimize the scale-only discrepancy, then reselect codes on that grid."""
     initial, steps = initialize(weight, domain)
-    max_coeff = 4 if domain == "dense" else 7
+    max_coeff = LIMIT[domain]
     cap = limit//max_coeff
     assert limit in (63, 127) and cap <= 31
     desired = steps.reshape(64, 9).double()

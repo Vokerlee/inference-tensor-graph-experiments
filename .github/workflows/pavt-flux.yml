@@ -3,10 +3,20 @@ name: Transfer photo-calibrated codes to generated FLUX.1 latents
 # image against equal-byte dense and two-slot files. A lower deviation
 # from TAEF1 alone is insufficient. Report either outcome and stop at
 # 64 rows from the pinned first shard. No model-specific refitting.
+# A wider two-slot code has 3750 labels, almost the mixed set's 3751.
+# Prediction: mixed should beat the wider two-slot code if supporting
+# more than two survivors matters. Test a magnitude budget as a
+# competing explanation. Retain all comparisons on the same latent
+# sample. This is a stress test after the first result, not a holdout.
 on:
     push:
-        branches: [ci/pavt-flux-*]
+        branches: [ci/pavt-flux-*, ci/pavt-alphabet-*]
     workflow_dispatch:
+        inputs:
+            controls:
+                description: Include alternative codebooks in a five-way matched test
+                type: boolean
+                default: false
 permissions:
     contents: read
 jobs:
@@ -15,6 +25,7 @@ jobs:
         name: Evaluate frozen TAEF1 files on generated samples
         timeout-minutes: 18
         env:
+            CHECK_ALPHABETS: ${{ inputs.controls || startsWith(github.ref_name, 'ci/pavt-alphabet-') }}
             OPENBLAS_NUM_THREADS: "1"
             OMP_PROC_BIND: "false"
             OMP_PLACES: "threads"
@@ -91,7 +102,11 @@ jobs:
                   fi
                   g++ -std=c++20 -O3 -march=native "${flags[@]}" -Wall -Wextra -Werror -fPIC -shared -Iengine/include scripts/pbqp_filter_runtime.cpp -o packet.so
                   lscpu
-                  python -B scripts/pbqp_generated.py inputs reports/statistics out
+                  options=()
+                  if test "$CHECK_ALPHABETS" = "true"; then
+                      options+=(--controls)
+                  fi
+                  python -B scripts/pbqp_generated.py inputs reports/statistics out "${options[@]}"
                   g++ --version | head -1 > out/compiler.txt
                   lscpu > out/cpu.txt
                   python -m pip freeze > out/environment.txt
