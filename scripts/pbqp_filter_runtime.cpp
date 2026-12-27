@@ -24,6 +24,14 @@ static_assert(sizeof(Bank) == 41472);
 constexpr int packetSize = 64 * 9 * (2 + 16 * 12 / 8);
 static_assert(std::endian::native == std::endian::little);
 
+// The standard runtime exposes 3,751 labels. The equal-size format
+// comparison supplies a full 4,096-row table for every alphabet.
+#if defined(FULL_PACKET_TABLE)
+constexpr unsigned LabelCount = 4096;
+#else
+constexpr unsigned LabelCount = 3751;
+#endif
+
 // Unpack a layer into 36 KiB of int8 coefficients and 4.5 KiB of
 // per-group scales and sums. A quartet is an entire lookup result.
 bool unpack(const std::uint8_t* src, const std::int8_t* table, Bank& bank)
@@ -39,7 +47,7 @@ bool unpack(const std::uint8_t* src, const std::int8_t* table, Bank& bank)
             for (int i = 0; i < 64; i += 8) {
                 unsigned a = payload[0] | ((payload[1] & 15) << 8);
                 unsigned b = (payload[1] >> 4) | (payload[2] << 4);
-                if (a >= 3751 || b >= 3751)
+                if (a >= LabelCount || b >= LabelCount)
                     return false;
                 std::memcpy(codes + i, table + 4 * a, 4);
                 std::memcpy(codes + i + 4, table + 4 * b, 4);
