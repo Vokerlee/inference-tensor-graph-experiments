@@ -143,7 +143,164 @@ struct Row {
         }
     }
 
-    void run(Cost* out)
+    // Integer message averaging is a competing factor reparameterization.
+    void balance()
+    {
+        for (int iter = 0; iter < 6; ++iter)
+            for (int i = 0; i < T; ++i)
+                for (int j = i + 1; j < T; ++j) {
+                    auto& e = edge[i][j];
+                    for (int a = 0; a < count; ++a) {
+                        auto m = *std::min_element(e[a].begin(), e[a].begin() + count);
+                        auto move = (m - unary[i][a]) / 2;
+                        unary[i][a] += move;
+                        for (int b = 0; b < count; ++b)
+                            e[a][b] -= move;
+                    }
+                    for (int b = 0; b < count; ++b) {
+                        Cost m = Infinity;
+                        for (int a = 0; a < count; ++a)
+                            m = std::min(m, e[a][b]);
+                        auto move = (m - unary[j][b]) / 2;
+                        unary[j][b] += move;
+                        for (int a = 0; a < count; ++a)
+                            e[a][b] -= move;
+                    }
+                }
+    }
+
+    // A, B and C are consecutive triples of taps. For fixed A,B we need
+    // min_C(F(A,C)+G(B,C)). First allow F and G to choose different C.
+    // Agree on one more digit of C only if lower bounds cannot settle it.
+    static constexpr int N = L * L * L;
+    using Triple = std::array<int, 3>;
+
+    struct Bound {
+        Cost root;
+        Site first;
+        std::array<Site, L> second;
+    };
+
+    struct Side {
+        Cost internal;
+        std::array<Site, 3> link;
+        Bound minimum;
+    };
+
+    using Block = std::array<Side, N>;
+    using Tail = std::array<std::array<Site, L>, L>;
+
+    static Triple triple(int id) { return {id / (L * L), id / L % L, id % L}; }
+
+    Cost within(int start, Triple a) const
+    {
+        Cost value = 0;
+        for (int i = 0; i < 3; ++i) {
+            value += unary[start + i][a[i]];
+            for (int j = i + 1; j < 3; ++j)
+                value += edge[start + i][start + j][a[i]][a[j]];
+        }
+        return value;
+    }
+
+    std::array<Site, 3> link(int u, int v, Triple a) const
+    {
+        std::array<Site, 3> costs{};
+        for (int i = 0; i < 3; ++i)
+            for (int j = 0; j < 3; ++j)
+                for (int b = 0; b < L; ++b)
+                    costs[j][b] += edge[u + i][v + j][a[i]][b];
+        return costs;
+    }
+
+    static Cost eval(const std::array<Site, 3>& terms, Triple z)
+    {
+        return terms[0][z[0]] + terms[1][z[1]] + terms[2][z[2]];
+    }
+
+    void fill(int start, Block& side, const Tail& share) const
+    {
+        for (int s = 0; s < N; ++s) {
+            auto a = triple(s);
+            auto& p = side[s];
+            p.internal = within(start, a);
+            p.link = link(start, 6, a);
+            auto& b = p.minimum;
+            b.root = Infinity;
+            for (int i = 0; i < L; ++i) {
+                b.first[i] = Infinity;
+                for (int j = 0; j < L; ++j) {
+                    Cost m = Infinity;
+                    for (int k = 0; k < L; ++k)
+                        m = std::min(m, share[i][j][k] + p.link[2][k]);
+                    m += p.link[0][i] + p.link[1][j];
+                    b.second[i][j] = m;
+                    b.first[i] = std::min(b.first[i], m);
+                }
+                b.root = std::min(b.root, b.first[i]);
+            }
+        }
+    }
+
+    void meet(bool centered)
+    {
+        // A transfer between the two shares of C cancels for every leaf.
+        // At the best intact/descent prefix, balanced shares differ by at
+        // most one unit after adding the links from A and B respectively.
+        auto& x = best.choice;
+        auto left0 = link(0, 6, {x[0], x[1], x[2]});
+        auto right0 = link(3, 6, {x[3], x[4], x[5]});
+        Tail total, first, second;
+        for (int t = 0; t < N; ++t) {
+            auto c = triple(t);
+            auto [i, j, k] = c;
+            Cost all = within(6, c);
+            Cost shift = centered ? eval(right0, c) - eval(left0, c) : 0;
+            total[i][j][k] = all;
+            first[i][j][k] = (all + shift) / 2;
+            second[i][j][k] = all - first[i][j][k];
+        }
+        Block left, right;
+        fill(0, left, first);
+        fill(3, right, second);
+        std::array<Cost, N> bias;
+        for (int b = 0; b < N; ++b)
+            bias[b] = right[b].internal + right[b].minimum.root;
+        nodes = 0;
+        for (int a = 0; a < N; ++a) {
+            auto u = triple(a);
+            auto cross = link(0, 3, u);
+            auto& p = left[a];
+            for (int b = 0; b < N; ++b) {
+                auto v = triple(b);
+                Cost partial = p.internal + eval(cross, v);
+                if (partial + p.minimum.root + bias[b] >= best.cost)
+                    continue;
+                auto& q = right[b];
+                Cost base = partial + q.internal;
+                ++nodes;
+                for (int i = 0; i < L; ++i) {
+                    if (base + p.minimum.first[i] + q.minimum.first[i] >= best.cost)
+                        continue;
+                    for (int j = 0; j < L; ++j) {
+                        if (base + p.minimum.second[i][j] + q.minimum.second[i][j] >= best.cost)
+                            continue;
+                        Cost start =
+                            base + p.link[0][i] + q.link[0][i] + p.link[1][j] + q.link[1][j];
+                        for (int k = 0; k < L; ++k) {
+                            Cost candidate = start + total[i][j][k] + p.link[2][k] + q.link[2][k];
+                            if (candidate < best.cost)
+                                best.accept({u[0], u[1], u[2], v[0], v[1], v[2], i, j, k},
+                                    candidate);
+                        }
+                    }
+                }
+            }
+        }
+        ++nodes;
+    }
+
+    void run(Cost* out, int method = 0)
     {
         Candidate intact, local;
         for (int a = 0; a < count; ++a) {
@@ -154,9 +311,15 @@ struct Row {
             local.accept(solution.choice, solution.cost);
         }
         best = local;
-        project();
-        Labels x{};
-        visit(0, 0, unary, x);
+        if (method >= 2) {
+            meet(method == 3);
+        } else {
+            if (method == 1)
+                balance();
+            project();
+            Labels x{};
+            visit(0, 0, unary, x);
+        }
         for (auto& s : {intact, local, best}) {
             *out++ = s.cost;
             for (int k : s.choice)
@@ -177,4 +340,22 @@ extern "C" void combine_orders(const std::int64_t* tables, std::int64_t* out, in
         Row row(tables + r * stride, labels);
         row.run(out + r * (3 * (1 + T) + 1));
     }
+}
+
+extern "C" int replay_orders(const std::int64_t* tables, std::int64_t* out, int rows, int method,
+    int threads)
+{
+    constexpr int stride = T * L + (T * (T - 1) / 2) * L * L;
+    if (rows <= 0 || method < 0 || method > 3 || threads < 1 || threads > 4)
+        return 1;
+    // The sample reader accepts only costs below 10^14 in magnitude.
+    for (std::int64_t i = 0; i < static_cast<std::int64_t>(rows) * stride; ++i)
+        if (tables[i] <= -100000000000000LL || tables[i] >= 100000000000000LL)
+            return 2;
+#pragma omp parallel for num_threads(threads) schedule(dynamic, 1)
+    for (int r = 0; r < rows; ++r) {
+        Row row(tables + r * stride, L);
+        row.run(out + r * (3 * (1 + T) + 1), method);
+    }
+    return 0;
 }
