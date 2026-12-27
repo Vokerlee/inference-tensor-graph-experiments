@@ -11,11 +11,18 @@
 
 namespace {
 
+#if defined(WIDE_KERNEL)
+using Dot = tensor_inference_engine::ScaledDot64Wide<9>;
+constexpr int Samples = 8;
+#else
 using Dot = tensor_inference_engine::ScaledDot64<9>;
-using Bank = std::array<Dot::Block, 8>;
+constexpr int Samples = 4;
+#endif
+constexpr int Lanes = Dot::lanes;
+using Bank = std::array<Dot::Block, 64 / Lanes>;
 static_assert(sizeof(Bank) == 41472);
+constexpr int packetSize = 64 * 9 * (2 + 16 * 12 / 8);
 static_assert(std::endian::native == std::endian::little);
-constexpr int packetSize = 14976;
 
 // Unpack a layer into 36 KiB of int8 coefficients and 4.5 KiB of
 // per-group scales and sums. A quartet is an entire lookup result.
@@ -38,7 +45,7 @@ bool unpack(const std::uint8_t* src, const std::int8_t* table, Bank& bank)
                 std::memcpy(codes + i + 4, table + 4 * b, 4);
                 payload += 3;
             }
-            Dot::prepare(bank[row / 8][tap], row % 8, codes, float(step));
+            Dot::prepare(bank[row / Lanes][tap], row % Lanes, codes, float(step));
         }
     return payload == src + packetSize;
 }
@@ -83,11 +90,12 @@ void compute(const Bank& bank, const float* bias, int h, int w, float step, int 
     for (int tap = 0; tap < 9; ++tap)
         offsets[tap] = 64 * ((tap / 3) * (w + 2) + tap % 3);
     for (int row = 0; row < h; ++row)
-        for (int col = 0; col < w; col += 4) {
+        for (int col = 0; col < w; col += Samples) {
             const auto* start = padded + 64 * (row * (w + 2) + col);
-            for (int i = 0; i < 8; ++i)
-                Dot::run<4>(start, offsets, bank[i], bias + 8 * i, step, zero, dst + 8 * i, 64);
-            dst += 4 * 64;
+            for (int i = 0; i < 64 / Lanes; ++i)
+                Dot::run<Samples>(start, offsets, bank[i], bias + Lanes * i, step, zero,
+                    dst + Lanes * i, 64);
+            dst += Samples * 64;
         }
 }
 
@@ -106,7 +114,8 @@ extern "C" int execute(const std::uint8_t* src, const std::int8_t* table, const 
     const float* bias, int n, int h, int w, int zero, const float* x, std::uint8_t* scratch,
     float* out)
 {
-    if (n < 1 || w < 4 || w % 4 || w > 512 || h < 1 || h > 512 || (zero != 0 && zero != 128))
+    if (n < 1 || w < Samples || w % Samples || w > 512 || h < 1 || h > 512 ||
+        (zero != 0 && zero != 128))
         return 2;
     Bank local;
     if (!cached && !unpack(src, table, local))
