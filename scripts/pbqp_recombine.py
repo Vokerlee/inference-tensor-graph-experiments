@@ -109,7 +109,7 @@ def check(tables, result, probe):
     assert small[probe, 20] == direct.min()
 
 
-def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver, *, probes):
+def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver, *, probes, planner=None):
     started = time.perf_counter_ns()
     assert domain == "ball" and sweeps == 1
     x = activation(current, pos != 0)
@@ -125,9 +125,10 @@ def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver,
     proposed = time.perf_counter_ns()
     base, tables = costs(codes, steps, gram, cross, energy)
     built = time.perf_counter_ns()
-    result = optimize(tables, 9, 4)
-    solved = time.perf_counter_ns()
     probe = (len(probes)*23) % ROWS
+    result = (planner(codes, steps, gram, cross, tables, probe)
+              if planner is not None else optimize(tables, 9, 4))
+    solved = time.perf_counter_ns()
     check(tables, result, probe)
     probes.append(np.concatenate((tables[probe], result[probe])))
     decisions = result[:, 21:30]
