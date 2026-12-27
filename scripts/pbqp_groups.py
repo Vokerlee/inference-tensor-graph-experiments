@@ -116,9 +116,10 @@ def main(program, root, dest):
             data = coefficients(source, levels)
             checks = induced_check(program, data)
             try:
-                run = solve(program, data, 3 if name == "taesana" else 15, 75)
-            except subprocess.TimeoutExpired:
-                output[levels] = dict(status="timeout", checks=checks)
+                run = solve(program, data, 3 if name == "taesana" else 15, 120)
+            except subprocess.TimeoutExpired as e:
+                sizes = (e.stderr or b"").decode()
+                output[levels] = dict(status="timeout", checks=checks, detail=sizes)
                 continue
             except subprocess.CalledProcessError as e:
                 if "table memory budget exhausted" not in e.stderr:

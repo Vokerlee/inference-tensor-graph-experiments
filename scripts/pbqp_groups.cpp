@@ -21,6 +21,10 @@ int main(int argc, char** argv)
         for (auto threads : jobs) {
             auto start = Clock::now();
             Instance g(q);
+            if (reference.empty()) {
+                for (const auto& group : g.groups)
+                    std::cerr << "survivors " << group.options.size() << "\n";
+            }
             auto built = Clock::now();
             Suffix solver(g);
             auto indexed = Clock::now();
