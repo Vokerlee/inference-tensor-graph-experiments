@@ -189,6 +189,11 @@ def evaluate(model, graph, choices, samples, rows, final):
                            extra_ns=total_cost(rows, final, path, "duplicate")-total_cost(rows, final, path),
                            mse=float(delta.square().mean()), max_abs=float(delta.abs().max()),
                            agreement=int((reference.argmax(1) == y.argmax(1)).sum()), ns=[]))
+    return paired_timings(graph, choices, samples, unique, scores,
+                          ("separate", "independent", "duplicate", "nhwc"))
+
+
+def paired_timings(graph, choices, samples, unique, scores, controls):
     rng = random.Random(72041)
     indices = list(range(len(unique)))
     for r in range(-4, 50):
@@ -207,7 +212,7 @@ def evaluate(model, graph, choices, samples, rows, final):
     ix = np.random.default_rng(59123).integers(0, 50, (10000, 50))
     for p in (0, 25, 50, 100):
         joint = np.array(scores[names[f"shared_{p}"]]["ns"])
-        for control in ("separate", "independent", "duplicate", "nhwc"):
+        for control in controls:
             key = f"{control}_{p}"
             ratio = np.array(scores[names[key]]["ns"])/joint
             ratios[key] = dict(paired=float(np.median(ratio)),
