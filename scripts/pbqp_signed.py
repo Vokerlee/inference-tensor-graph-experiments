@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -67,9 +68,17 @@ def profile(net, batch):
 
 def benchmark(program, stream, rows):
     data = encode([len(rows)])+stream
-    result = subprocess.run([program], input=data, capture_output=True, timeout=160)
+    cpus = os.sched_getaffinity(0)
+    if len(cpus) < 4:
+        raise RuntimeError("Need four available CPUs. Disable OpenMP binding in the capture parent.")
+    env = dict(os.environ, OMP_PROC_BIND="close", OMP_PLACES="threads")
+    result = subprocess.run([program], input=data, capture_output=True, env=env, timeout=160)
     if result.returncode:
         raise RuntimeError(result.stderr.decode()[-1500:])
+    label, places, *workers = result.stderr.decode().split()
+    bindings = list(map(int, workers))
+    assert label == "places" and int(places) >= 4
+    assert len(set(bindings)) == 4 and set(bindings).issubset(cpus)
     times, counts, order = {}, {0: 0, 1: 0, 3: 0}, []
     for line in result.stdout.decode().splitlines():
         tag, *items = line.split()
@@ -96,7 +105,7 @@ def benchmark(program, stream, rows):
         ix = np.random.default_rng(108).integers(0, len(values), size=(5000, len(values)))
         ratios[a+"_over_"+b] = [float(np.median(values)),
                                 *np.quantile(np.median(values[ix], axis=1), [.025, .975])]
-    return dict(order=order, samples=times, ratios=ratios, sha256=hashlib.sha256(data).hexdigest(),
+    return dict(bindings=bindings, order=order, samples=times, ratios=ratios, sha256=hashlib.sha256(data).hexdigest(),
                 medians_ms={key: float(np.median(v)/1e6) for key, v in times.items()})
 
 
