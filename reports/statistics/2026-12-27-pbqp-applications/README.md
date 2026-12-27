@@ -37,6 +37,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Complete checks](../2026-12-27-pbqp-envelope/README.md) — independent fixed-volume bounds and injected errors.
 
+[Profile search](../2026-12-27-pbqp-profiles/README.md) — solving from scratch with a relaxed graph and exact mask recovery.
+
 [Uniform payload](../2026-12-27-pbqp-uniform/README.md) — held-out error against unary allocation and independent decision checks.
 
 [Compiled allocations](../2026-12-27-pbqp-codegen/README.md) — post-solve moves and pressure before allocation.
