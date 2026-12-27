@@ -1,0 +1,31 @@
+name: Verify ordered projection registers
+on:
+    push:
+        branches: [ci/ordered-join-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/ordered_join.py
+                      /scripts/ordered_join_audit.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B scripts/ordered_join_audit.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: ordered-join
+                  retention-days: 2
+                  path: ordered-join.json
+                  if-no-files-found: error
