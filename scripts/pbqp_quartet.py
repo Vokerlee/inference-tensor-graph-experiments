@@ -30,9 +30,13 @@ def search(program, domain, steps, initial, gram, cross, passes, workers=4):
     if result.returncode:
         raise RuntimeError(result.stderr.decode()[-1500:])
     ns, updates, *cores = map(int, result.stderr.decode().split())
-    assert len(set(cores)) == workers and min(cores) >= 0
+    visited = {}
+    if domain == "block-count":
+        visited = dict(prefixes=cores[-2], leaves=cores[-1])
+        cores = cores[:-2]
+    assert len(cores) == workers and len(set(cores)) == workers and min(cores) >= 0
     code = torch.from_numpy(np.frombuffer(result.stdout, dtype="<i4").copy())
-    row = dict(input_sha256=hashlib.sha256(body).hexdigest(), search_ns=ns, updates=updates)
+    row = dict(input_sha256=hashlib.sha256(body).hexdigest(), search_ns=ns, updates=updates, **visited)
     return code.view_as(initial), row
 
 
