@@ -1,7 +1,7 @@
 name: Compare packed filters against dynamic oneDNN INT8
 on:
     push:
-        branches: [ci/pavt-native-*]
+        branches: [ci/pavt-native-*, '!ci/pavt-native-size-*']
     workflow_dispatch:
 permissions:
     contents: read
