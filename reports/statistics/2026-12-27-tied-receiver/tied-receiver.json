@@ -1,0 +1,126 @@
+{
+  "small": {
+    "points": 441,
+    "active": 55,
+    "signed_normals": [
+      [
+        -10,
+        8,
+        1
+      ],
+      [
+        -9,
+        3,
+        1
+      ],
+      [
+        10,
+        -4,
+        -1
+      ],
+      [
+        9,
+        -7,
+        -1
+      ]
+    ],
+    "changed": 29,
+    "away_changes": 0,
+    "fractional_changes": 0,
+    "max_difference": 1
+  },
+  "development": {
+    "decoder.up_blocks.3.resnets.0.conv2.weight": {
+      "peak": 13,
+      "minimum_slacks": [
+        959,
+        1051
+      ],
+      "certified": 128,
+      "excluded": []
+    },
+    "decoder.up_blocks.3.resnets.1.conv1.weight": {
+      "peak": 15,
+      "minimum_slacks": [
+        1085,
+        969
+      ],
+      "certified": 128,
+      "excluded": []
+    },
+    "decoder.up_blocks.3.resnets.1.conv2.weight": {
+      "peak": 16,
+      "minimum_slacks": [
+        433,
+        561
+      ],
+      "certified": 128,
+      "excluded": []
+    },
+    "decoder.up_blocks.3.resnets.2.conv1.weight": {
+      "peak": 16,
+      "minimum_slacks": [
+        1673,
+        2001
+      ],
+      "certified": 128,
+      "excluded": []
+    },
+    "decoder.up_blocks.3.resnets.2.conv2.weight": {
+      "peak": 14,
+      "minimum_slacks": [
+        385,
+        276
+      ],
+      "certified": 128,
+      "excluded": []
+    }
+  },
+  "transfer": {
+    "decoder.up_blocks.3.resnets.0.conv2.weight": {
+      "peak": 11,
+      "minimum_slacks": [
+        1438,
+        2857
+      ],
+      "certified": 128,
+      "excluded": []
+    },
+    "decoder.up_blocks.3.resnets.1.conv1.weight": {
+      "peak": 15,
+      "minimum_slacks": [
+        2324,
+        3125
+      ],
+      "certified": 128,
+      "excluded": []
+    },
+    "decoder.up_blocks.3.resnets.1.conv2.weight": {
+      "peak": 14,
+      "minimum_slacks": [
+        1379,
+        1445
+      ],
+      "certified": 128,
+      "excluded": []
+    },
+    "decoder.up_blocks.3.resnets.2.conv1.weight": {
+      "peak": 15,
+      "minimum_slacks": [
+        2443,
+        3041
+      ],
+      "certified": 128,
+      "excluded": []
+    },
+    "decoder.up_blocks.3.resnets.2.conv2.weight": {
+      "peak": 14,
+      "minimum_slacks": [
+        2359,
+        4364
+      ],
+      "certified": 128,
+      "excluded": []
+    }
+  }
+}
