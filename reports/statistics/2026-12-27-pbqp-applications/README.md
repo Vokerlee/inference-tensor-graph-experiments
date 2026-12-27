@@ -47,6 +47,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Integrated schedule](../2026-12-27-pbqp-deploy/README.md) — a direct LLVM change, assembly and full decoder controls.
 
+[Two-of-four masks](../2026-12-27-pbqp-prune/README.md) — explicit and signed graphs, test images and worker placement.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).

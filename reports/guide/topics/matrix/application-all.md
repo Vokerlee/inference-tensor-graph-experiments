@@ -12,6 +12,7 @@
 | P1 | application | [2026-12-27-pbqp-profiles](../../../statistics/2026-12-27-pbqp-profiles/README.md) | Two levels reduce four-thread planning time by a factor of 65.14 on the largest graph. One small graph is slower. | reviewed |
 | P1 | application | [2026-12-27-pbqp-deploy](../../../statistics/2026-12-27-pbqp-deploy/README.md) | A single FMA3 schedule change carries through 30 convolutions, approaching hand assembly on a streamed panel path. | reviewed |
 | P1 | application | [2026-12-27-pbqp-replacements](../../../statistics/2026-12-27-pbqp-replacements/README.md) | All fitted winners are among the 33 measured probes. Model fitting adds no gain beyond the best trial. | reviewed |
+| P1 | application | [2026-12-27-pbqp-prune](../../../statistics/2026-12-27-pbqp-prune/README.md) | Nine coefficients reproduce all 36 entries. Joint search improves on Wanda but slightly trails restarted descent on the test split. | reviewed |
 | P2 | application | [2026-12-20-ltx-skip-prefix-interval](../../../statistics/2026-12-20-ltx-skip-prefix-interval/README.md) | Does an already available GEMM prefix certify a narrower LTX skip? | comparison |
 | P2 | application | [2026-12-20-sana-early-projection-omission](../../../statistics/2026-12-20-sana-early-projection-omission/README.md) | Early modulation and whole-panel projection omission in SANA | comparison |
 | P2 | application | [2026-12-20-sana-projection-bias](../../../statistics/2026-12-20-sana-projection-bias/README.md) | A dynamic attention center as output projection bias | comparison |
