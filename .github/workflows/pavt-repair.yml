@@ -1,0 +1,77 @@
+name: Validate PBQP repairs in LLVM-generated XNNPACK kernels
+on:
+    push:
+        branches: [ci/pavt-repair-*]
+    workflow_dispatch:
+        inputs:
+            artifact:
+                description: Replacement artifact ID from the same LLVM fork
+                required: false
+                type: string
+            digest:
+                description: SHA256 of the replacement ZIP
+                required: false
+                type: string
+            revision:
+                description: Expected LLVM commit of replacement build
+                required: false
+                type: string
+permissions:
+    contents: read
+    actions: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 12
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_registers.py
+                      /scripts/pbqp_trace.py
+                      /scripts/pbqp_repair.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  repository: google/XNNPACK
+                  ref: 6323538cd8ac1e27dc3436eb1e4aa829ffe32525
+                  path: xnnpack
+                  persist-credentials: false
+                  sparse-checkout: |
+                      src/f32-gemm/gen
+                      src/xnnpack
+                      include
+            - name: Fetch the assertion-enabled backend
+              env:
+                  ARCHIVE: ${{ inputs.artifact || '17976027008' }}
+                  DIGEST: ${{ inputs.digest || 'f452acaada9e69c7bfc385bd413f27a9c02696f7c096d5fd2db4c8793be8513a' }}
+                  COMMIT: ${{ inputs.revision || '442b394a3dca8eb2c7c71592cb76206b5d609b55' }}
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  [[ "$ARCHIVE" =~ ^[0-9]+$ && "$DIGEST" =~ ^[a-f0-9]{64}$ && "$COMMIT" =~ ^[a-f0-9]{40}$ ]]
+                  gh api "repos/Vokerlee/llvm-project-experiments/actions/artifacts/$ARCHIVE/zip" > tools.zip
+                  echo "$DIGEST  tools.zip" | sha256sum --check
+                  mkdir backend
+                  unzip -p tools.zip llvm-pavt-linux-x86_64.tar.gz | tar -xzC backend
+                  grep -Fx "$COMMIT" backend/revision.txt
+                  cat backend/config.txt backend/version.txt
+            - run: |
+                  curl -fsSL --retry 3 https://raw.githubusercontent.com/google/pthreadpool/29d52fac2d329118e0223a9348c5ca761bceda5e/include/pthreadpool.h -o xnnpack/include/pthreadpool.h
+                  python -m pip install numpy==2.5.4
+                  python -B scripts/pbqp_repair.py --llc "$PWD/backend/bin/llc"
+                  tar -czf out/graphs.tar.gz work/*/*/*.pbqpgraph
+                  cp backend/{revision,config,version}.txt out/
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-repair
+                  path: out/
+                  retention-days: 7
