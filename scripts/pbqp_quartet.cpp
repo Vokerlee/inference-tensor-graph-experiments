@@ -98,6 +98,43 @@ Op::Result solve(const Op& op, Domain domain)
     return result;
 }
 
+// The continuous suffix can match its remaining triangular residual
+// exactly. Select one scalar or quartet, then update the suffix target.
+int feedback(const Gram& upper, Row residual, const Steps& scales, Codes& x, Domain domain,
+    int block)
+{
+    int updates = 0;
+    for (int p = 0; p < K; p += block) {
+        const double scale = scales[p / N];
+        Op::Code code{};
+        if (block == 1) {
+            double ideal = residual[p] / (scale * upper[p][p]);
+            code[0] = static_cast<int>(std::nearbyint(std::clamp(ideal, -4., 3.)));
+        } else {
+            Op local{};
+            for (int i = 0; i < 4; ++i) {
+                for (int k = 0; k < 4; ++k) {
+                    const double a = upper[p + i][p + k];
+                    local.b[i] -= a * residual[p + k] / scale;
+                    for (int j = 0; j < 4; ++j)
+                        local.q[i][j] += a * upper[p + j][p + k];
+                }
+            }
+            code = solve(local, domain).code;
+        }
+        bool changed = false;
+        for (int j = 0; j < block; ++j) {
+            changed |= x[p + j] != code[j];
+            x[p + j] = code[j];
+            double value = scale * code[j];
+            for (int k = p + j; k < K; ++k)
+                residual[k] -= value * upper[p + j][k];
+        }
+        updates += changed;
+    }
+    return updates;
+}
+
 int refine(const Gram& gram, const Row& cross, const Steps& scales, Codes& x, Domain domain,
     int passes)
 {
@@ -161,7 +198,11 @@ int main(int argc, char** argv)
 {
     if (argc != 4)
         throw std::invalid_argument("expected domain, pass count and threads");
-    const std::string mode(argv[1]);
+    std::string mode(argv[1]);
+    const bool scalar = mode == "scalar-dense";
+    const bool triangular = scalar || mode.starts_with("block-");
+    if (triangular)
+        mode = mode.substr(mode.find('-') + 1);
     Domain domain;
     if (mode == "dense")
         domain = Domain::Dense;
@@ -195,10 +236,11 @@ int main(int argc, char** argv)
     if (std::cin.peek() != std::char_traits<char>::eof())
         throw std::invalid_argument("trailing bytes in quartet instance");
     for (int i = 0; i < K; ++i) {
-        if (gram[i][i] < 0)
+        if (gram[i][i] < 0 || (triangular && gram[i][i] == 0))
             throw std::invalid_argument("negative diagonal");
         for (int j = 0; j < K; ++j)
-            if (gram[i][j] != gram[j][i] || !std::isfinite(gram[i][j]))
+            if ((triangular ? i > j && gram[i][j] != 0 : gram[i][j] != gram[j][i]) ||
+                !std::isfinite(gram[i][j]))
                 throw std::invalid_argument("invalid patch gram");
     }
     for (int i = 0; i < N; ++i) {
@@ -218,7 +260,9 @@ int main(int argc, char** argv)
         cpus[omp_get_thread_num()] = sched_getcpu();
 #pragma omp for schedule(static)
         for (int i = 0; i < N; ++i)
-            updates += refine(gram, cross[i], scales[i], codes[i], domain, passes);
+            updates += triangular
+                ? feedback(gram, cross[i], scales[i], codes[i], domain, scalar ? 1 : 4)
+                : refine(gram, cross[i], scales[i], codes[i], domain, passes);
     }
     auto elapsed =
         std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - start).count();
