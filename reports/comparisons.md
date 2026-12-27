@@ -27,6 +27,7 @@ and the exact baseline.
 | [Can the exchange solver handle three activation widths and six groups?](statistics/2026-12-27-pbqp-groups/README.md) | A residual-volume index resolves the 48-site ternary timeout. All seven shared curves agree. |
 | [Which PBQP graph changes affect a hot loop?](statistics/2026-12-27-pbqp-codegen/README.md) | Native solver changes have mixed effects. A schedule change removes nine hot spill and reload sites in a triggered case. |
 | [Does a lower fitted PBQP cost improve the decoder?](statistics/2026-12-27-pbqp-uniform/README.md) | Volume matching beats uniform A6, but the unary plan gives lower measured error on all four checkpoints. |
+| [Are all multi-level budget minima independently checked?](statistics/2026-12-27-pbqp-envelope/README.md) | A second implementation excludes improvements at 7,280 volumes and finds eight injected errors. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |

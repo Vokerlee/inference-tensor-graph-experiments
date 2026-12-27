@@ -35,6 +35,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Multi-level allocations](../2026-12-27-pbqp-groups/README.md) — a third width and a six-group graph require a stronger bound.
 
+[Complete checks](../2026-12-27-pbqp-envelope/README.md) — independent fixed-volume bounds and injected errors.
+
 [Uniform payload](../2026-12-27-pbqp-uniform/README.md) — held-out error against unary allocation and independent decision checks.
 
 [Compiled allocations](../2026-12-27-pbqp-codegen/README.md) — post-solve moves and pressure before allocation.
