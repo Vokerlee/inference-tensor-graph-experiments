@@ -8,4 +8,5 @@
 | P1 | application | [2026-12-27-pbqp-anchor](../../../statistics/2026-12-27-pbqp-anchor/README.md) | Enumeration loses or ties independent selection on two decoders with new inputs. | reviewed |
 | P1 | application | [2026-12-27-pbqp-stages](../../../statistics/2026-12-27-pbqp-stages/README.md) | Relaxing the block constraint helps both decoders. Independent site choices beat exact predicted distortion. | reviewed |
 | P1 | application | [2026-12-27-pbqp-frontier](../../../statistics/2026-12-27-pbqp-frontier/README.md) | A shared incumbent excludes most count tuples. Screened descent is faster and misses six TAESD minima. | reviewed |
+| P1 | application | [2026-12-27-pbqp-kodak](../../../statistics/2026-12-27-pbqp-kodak/README.md) | Exchanging volume across resolutions helps at two-thirds A4. Independent knapsack matches or beats the pairwise predictor. | reviewed |
 | P1 | application | [2026-11-22-activation-representations.md](../../../2026-11-22-activation-representations.md) | Compare activation representations and inspect 2:4 sparsity accuracy losses under the recorded inputs. | reviewed |

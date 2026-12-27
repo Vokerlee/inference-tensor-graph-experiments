@@ -21,6 +21,8 @@ The paired inputs below are frozen, including the weak results.
 
 [Shared volume frontier](../2026-12-27-pbqp-frontier/README.md) — certification across all budgets with matched heuristic screening.
 
+[Kodak transfer](../2026-12-27-pbqp-kodak/README.md) — a global budget helps at two-thirds A4. The additive control survives.
+
 ## X86 register allocation
 
 [Replay program](../../../scripts/pbqp_registers.py) · [Environment and inputs](../../../.github/workflows/pavt-registers.yml) · [Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52101208481).

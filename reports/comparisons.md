@@ -18,6 +18,7 @@ and the exact baseline.
 | [Can a higher precision reference rescue joint selection?](statistics/2026-12-27-pbqp-anchor/README.md) | Enumeration loses or ties independent selection on two decoders with new inputs. |
 | [Does a per-resolution budget improve activation choices?](statistics/2026-12-27-pbqp-stages/README.md) | Relaxing the block constraint helps both decoders. Independent site choices beat exact predicted distortion. |
 | [Can equal volumes share an exact search?](statistics/2026-12-27-pbqp-frontier/README.md) | A shared incumbent excludes most count tuples. Screened descent is faster and misses six TAESD minima. |
+| [Do global A4 decisions transfer to Kodak?](statistics/2026-12-27-pbqp-kodak/README.md) | Exchanging volume across resolutions helps at two-thirds A4. Independent knapsack matches or beats the pairwise predictor. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |
