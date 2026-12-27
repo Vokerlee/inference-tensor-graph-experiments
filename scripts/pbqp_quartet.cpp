@@ -42,6 +42,8 @@ enum class Domain {
     Narrow,
     Wide,
     All,
+    Tree,
+    Count,
 };
 
 // Exhaustive control: same factorization and prefix sums, all last-coordinate
@@ -100,8 +102,30 @@ Op::Result solve(const Op& op, Domain domain)
 
 // The continuous suffix can match its remaining triangular residual
 // exactly. Select one scalar or quartet, then update the suffix target.
+struct Visits {
+    unsigned prefixes = 0;
+    unsigned leaves = 0;
+};
+
+template<bool Count>
+Op::Code bounded(const Gram& upper, const Row& residual, double scale, int p, Visits& visits)
+{
+    tensor_inference_engine::TriangularQuartet local{};
+    for (int i = 0; i < 4; ++i) {
+        local.target[i] = residual[p + i];
+        for (int j = i; j < 4; ++j)
+            local.upper[i][j] = scale * upper[p + i][p + j];
+    }
+    const auto result = local.minimum<3, 7, Count>();
+    if constexpr (Count) {
+        visits.prefixes += result.prefixes;
+        visits.leaves += result.leaves;
+    }
+    return result.best.code;
+}
+
 int feedback(const Gram& upper, Row residual, const Steps& scales, Codes& x, Domain domain,
-    int block)
+    int block, Visits& visits)
 {
     int updates = 0;
     for (int p = 0; p < K; p += block) {
@@ -110,6 +134,9 @@ int feedback(const Gram& upper, Row residual, const Steps& scales, Codes& x, Dom
         if (block == 1) {
             double ideal = residual[p] / (scale * upper[p][p]);
             code[0] = static_cast<int>(std::nearbyint(std::clamp(ideal, -4., 3.)));
+        } else if (domain == Domain::Tree || domain == Domain::Count) {
+            code = domain == Domain::Count ? bounded<true>(upper, residual, scale, p, visits)
+                                           : bounded<false>(upper, residual, scale, p, visits);
         } else {
             Op local{};
             for (int i = 0; i < 4; ++i) {
@@ -204,7 +231,11 @@ int main(int argc, char** argv)
     if (triangular)
         mode = mode.substr(mode.find('-') + 1);
     Domain domain;
-    if (mode == "dense")
+    if (triangular && mode == "tree")
+        domain = Domain::Tree;
+    else if (triangular && mode == "count")
+        domain = Domain::Count;
+    else if (mode == "dense")
         domain = Domain::Dense;
     else if (mode == "sparse")
         domain = Domain::Sparse;
@@ -252,6 +283,7 @@ int main(int argc, char** argv)
                 throw std::invalid_argument("invalid initial field or code");
     }
     std::vector<int> cpus(threads, -1);
+    std::array<Visits, N> visits{};
     omp_set_dynamic(0);
     int updates = 0;
     auto start = Clock::now();
@@ -261,7 +293,7 @@ int main(int argc, char** argv)
 #pragma omp for schedule(static)
         for (int i = 0; i < N; ++i)
             updates += triangular
-                ? feedback(gram, cross[i], scales[i], codes[i], domain, scalar ? 1 : 4)
+                ? feedback(gram, cross[i], scales[i], codes[i], domain, scalar ? 1 : 4, visits[i])
                 : refine(gram, cross[i], scales[i], codes[i], domain, passes);
     }
     auto elapsed =
@@ -269,6 +301,14 @@ int main(int argc, char** argv)
     std::cerr << elapsed << ' ' << updates;
     for (int cpu : cpus)
         std::cerr << ' ' << cpu;
+    if (domain == Domain::Count) {
+        std::uint64_t nodes = 0, leaves = 0;
+        for (const auto& row : visits) {
+            nodes += row.prefixes;
+            leaves += row.leaves;
+        }
+        std::cerr << ' ' << nodes << ' ' << leaves;
+    }
     std::cerr << '\n';
     for (const auto& row : codes)
         std::cout.write(reinterpret_cast<const char*>(row.data()), sizeof(row));
