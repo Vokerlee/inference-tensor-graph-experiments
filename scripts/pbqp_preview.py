@@ -35,14 +35,15 @@ def architecture(inputs, name=None):
     return module
 
 
-def export(net, block, latent, name, path, select):
+def export(net, block, latent, name, path, select, statistics=None):
     from pbqp_feedback import fit_layer
+    from pbqp_mask_flow import moments
     from pbqp_packet import write_packet
     from pbqp_packet_eval import calibrate
 
     def choose(program, layer, dense, current, skip, pos, domain, sweeps, solver):
         return fit_layer("block", program, layer, dense, current, skip, pos, domain,
-                         sweeps, select)
+                         sweeps, select, statistics=statistics or moments)
 
     start = time.perf_counter_ns()
     filters, rows, expected = calibrate(net, latent, block, "hybrid", 1, choose)
