@@ -47,12 +47,14 @@ struct Work {
             throw std::logic_error("wrong packed length");
     }
 
-    Work(const Costs& g, const Index& index, bool propagate, unsigned threshold, unsigned tile)
+    Work(const Costs& g, const Index& index, bool propagate, unsigned threshold, unsigned tile,
+        bool refine = true)
     {
         const Solver solver{g, index};
         for (unsigned b = 0; b < Buckets; b++) {
             const auto& list = index.lists[b];
-            answers[b] = solver.local(list.front());
+            const auto& first = list.front().start;
+            answers[b] = refine ? solver.local(list.front()) : Entry{g.value(first), first};
             // Use one upper bound for the whole budget, independent of routing.
             const auto cap = answers[b].cost;
             for (const auto& h : list) {

@@ -35,7 +35,7 @@ void measure(int round, const Source& model, const Costs& g, const Index& index,
                 auto value = lookup(m);
                 if (value != g.value(plan))
                     throw std::logic_error("lookup score mismatch");
-                result[p.volume].offer(value, plan);
+                result[p.tag].offer(value, plan);
             }
         }
         if (result != truth)
