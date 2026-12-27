@@ -23,6 +23,9 @@ jobs:
                       /scripts/pbqp_stage_costs.py
                       /scripts/pbqp_stage_timing.py
                       /scripts/pbqp_stage_timing.cpp
+                      /scripts/pbqp_stage_instance.hpp
+                      /scripts/pbqp_stage_stream.cpp
+                      /scripts/pbqp_stage_stream.py
                       /reports/statistics/2026-12-27-pbqp-anchor/*.json
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
               with:
@@ -39,6 +42,8 @@ jobs:
                   python -m pip install numpy==2.5.4
                   g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_stage_timing.cpp -o timing
                   python -B scripts/pbqp_stage_timing.py ./timing reports/statistics/2026-12-27-pbqp-anchor out
+                  g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_stage_stream.cpp -o stream
+                  python -B scripts/pbqp_stage_stream.py ./stream reports/statistics/2026-12-27-pbqp-anchor out
             - uses: actions/upload-artifact@v4
               with:
                   name: pavt-exact
