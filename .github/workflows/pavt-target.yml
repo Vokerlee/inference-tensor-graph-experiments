@@ -1,7 +1,7 @@
 name: Check residual and centered targets at fixed decoder size
 on:
     push:
-        branches: [ci/pavt-target-*]
+        branches: [ci/pavt-target-*, ci/pavt-offset-*]
     workflow_dispatch:
 permissions:
     contents: read
@@ -15,6 +15,7 @@ jobs:
         name: Test reconstruction objectives on ${{ matrix.checkpoint }}
         timeout-minutes: 18
         env:
+            SUITE: ${{ startsWith(github.ref_name, 'ci/pavt-offset-') && 'bias' || 'target' }}
             OPENBLAS_NUM_THREADS: "1"
             OMP_PROC_BIND: "false"
             OMP_PLACES: "threads"
@@ -93,13 +94,13 @@ jobs:
                       flags+=(-DWIDE_KERNEL)
                   fi
                   g++ -std=c++20 -O3 -march=native "${flags[@]}" -Wall -Wextra -Werror -fPIC -shared -Iengine/include scripts/pbqp_filter_runtime.cpp -o packet.so
-                  python -B scripts/pbqp_target.py inputs reports/statistics corpus/BSDS500/data/images/test out ${{ matrix.checkpoint }}
+                  python -B scripts/pbqp_target.py inputs reports/statistics corpus/BSDS500/data/images/test out ${{ matrix.checkpoint }} "$SUITE"
                   g++ --version | head -1 > out/compiler.txt
                   lscpu > out/cpu.txt
                   python -m pip freeze > out/environment.txt
             - uses: actions/upload-artifact@v4
               with:
-                  name: pavt-target-${{ matrix.checkpoint }}
+                  name: pavt-${{ env.SUITE }}-${{ matrix.checkpoint }}
                   path: |
                       out/*.json
                       out/*.txt
