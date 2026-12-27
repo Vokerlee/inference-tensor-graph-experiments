@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| A narrower inverse solves all precision loss | [Binary Winograd return](statistics/2026-12-27-winograd-carry/README.md) | Direct convolution wins after joint optimization. Odd arithmetic gives the same return range. | Price the transformed operands and full execution. |
 | A better worst-case bound suffices to narrow accumulation | [Shared sum](statistics/2026-12-27-shared-value-sum/README.md) | Narrow fixed units lose to peak units, while the peak path overflows. | Change the representation or the resource argument. |
 | A tight wire bound identifies a useful rounding rule | [Delayed score maximum](statistics/2026-12-27-score-phase/README.md) | Local references outperform the exact final-maximum target on the archived P/V rows. | Compare the alignment work and the contract of the final consumer. |
 | A large repeated padding loss justifies a new unit | [Latent denoiser](statistics/2026-12-27-sd15-grouped/README.md) | Ten sites qualify but the total margin is only 1.15% of matrix slots. | Show an exposed benefit after moving real outputs, or change the graph boundary. |
