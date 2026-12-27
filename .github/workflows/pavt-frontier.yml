@@ -23,6 +23,7 @@ jobs:
                       /scripts/pbqp_stage_costs.py
                       /scripts/pbqp_frontier.py
                       /scripts/pbqp_frontier.cpp
+                      /scripts/pbqp_frontier.hpp
                       /reports/statistics/2026-12-27-pbqp-anchor/*.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
