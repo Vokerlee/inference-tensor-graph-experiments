@@ -77,6 +77,26 @@ def costs(codes, steps, gram, cross, energy):
     return base, np.ascontiguousarray(scaled, dtype=np.int64)
 
 
+@lru_cache(maxsize=1)
+def replay(library):
+    run = ctypes.CDLL(str(Path(library).resolve())).replay_orders
+    run.restype = ctypes.c_int
+    run.argtypes = [ctypes.c_void_p]*2+[ctypes.c_int]*3
+    return run
+
+
+def improve(tables, mode, workers, library):
+    """The last result slot holds the selected local solution, without a proof."""
+    if tables.shape != (ROWS, 2997) or tables.dtype != np.int64 or not tables.flags.c_contiguous:
+        raise ValueError("expected contiguous signed integer row costs")
+    output = np.empty((ROWS, 31), np.int64)
+    method = {"descent":4, "pairs":5}[mode]
+    if replay(library)(tables.ctypes.data, output.ctypes.data, ROWS, method, workers):
+        raise ValueError("invalid row costs or worker count")
+    np.testing.assert_array_equal(evaluate(tables, output[:, 21:30]), output[:, 20])
+    return output
+
+
 def optimize(tables, labels, threads, *, library="orders.so"):
     assert tables.shape == (ROWS, 2997) and tables.dtype == np.int64
     assert tables.flags.c_contiguous and labels in (3, 9)
@@ -139,7 +159,8 @@ def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver,
     probes.append(np.concatenate((tables[probe], result[probe])))
     decisions = result[:, 21:30]
     ranks = (np.arange(TAPS)-decisions) % TAPS
-    start_col = 10*MODES.index(mode)
+    selection = 2 if mode == 'pairs' else MODES.index(mode)
+    start_col = 10*selection
     labels = result[:, start_col+1:start_col+10]
     selected = codes[np.arange(ROWS)[:, None], np.arange(TAPS), labels]
     z = torch.from_numpy(selected.reshape(initial.shape))
@@ -148,7 +169,7 @@ def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver,
     assert torch.equal(bank, kernels(z.float()*steps)) and byte_grid(bank, 63)[0] == ROWS
     after = (F.conv2d(x.double(), bank.double(), padding=1)-target).square().mean((0,2,3))
     predicted = base[:, None]+result[:, [0, 10, 20]]/UNITS
-    np.testing.assert_allclose(after.numpy(), predicted[:, MODES.index(mode)], atol=1e-9, rtol=1e-8)
+    np.testing.assert_allclose(after.numpy(), predicted[:, selection], atol=1e-9, rtol=1e-8)
     report = dict(original=float(base.mean()), proposals_ns=proposed-start, tables_ns=built-proposed,
                   search_ns=solved-built, total_ns=time.perf_counter_ns()-started,
                   local=predicted.mean(0).tolist(), actual=float(after.mean()),

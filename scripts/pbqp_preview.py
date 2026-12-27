@@ -15,7 +15,7 @@ import torch
 from pbqp_packet import MODELS, load_packet
 
 
-def architecture(inputs, name=None):
+def architecture(inputs, name=None, *, decoder_only=False):
     from pbqp_decoder import CALIBRATION
 
     root = Path(__file__).resolve().parents[1]
@@ -24,8 +24,10 @@ def architecture(inputs, name=None):
     source = inputs/"taesd.py"
     paths = [source]
     if name:
-        paths.extend(inputs/p for p in CALIBRATION.split())
-        paths.extend(inputs/f"{name}_{side}.pth" for side in ("encoder", "decoder"))
+        paths.append(inputs/f"{name}_decoder.pth")
+        if not decoder_only:
+            paths.extend(inputs/p for p in CALIBRATION.split())
+            paths.append(inputs/f"{name}_encoder.pth")
     for path in paths:
         if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[path.name]:
             raise ValueError(f"unexpected contents in {path}")
@@ -82,14 +84,16 @@ def write_joint(args, net, block, latent, direct=None, pool=None):
         from pbqp_budget_search import fit_budget
         domain, method = "budget", partial(fit_budget, "joint")
     else:
-        from pbqp_recombine import fit as combine
+        from pbqp_recombine import fit as combine, improve
         from pbqp_squares import embed, guided
 
         def plan(codes, steps, gram, cross, tables, probe):
+            if args.search != "exact":
+                return improve(tables, args.search, args.threads, args.guide_library)
             guide = embed(codes, steps, gram, cross, tables)
             return guided(tables, guide, args.threads, library=args.guide_library)
 
-        domain, method = "ball", partial(combine, "exact", probes=[], planner=plan,
+        domain, method = "ball", partial(combine, args.search, probes=[], planner=plan,
                                          library=args.guide_library, pool=pool,
                                          audit=direct is None)
 
@@ -160,16 +164,31 @@ def fit(args):
         from pbqp_correlations import batched, correlated
 
         statistics = correlated if args.statistics == "reuse" else batched
-    module = architecture(args.inputs, args.model)
-    net = module.TAESD(str(args.inputs/f"{args.model}_encoder.pth"),
-                       str(args.inputs/f"{args.model}_decoder.pth")).eval()
-    latent = net.encoder(inputs(args.inputs, CALIBRATION))
+    supplied = args.calibration_latents is not None
+    module = architecture(args.inputs, args.model, decoder_only=supplied)
+    encoder = None if supplied else str(args.inputs/f"{args.model}_encoder.pth")
+    net = module.TAESD(encoder, str(args.inputs/f"{args.model}_decoder.pth")).eval()
+    if supplied:
+        samples = np.load(args.calibration_latents, allow_pickle=False)
+        if samples.shape not in ((8, 16, 16, 16), (8, 16, 64, 64)):
+            raise ValueError("use eight 16-channel latent tensors of size 16x16 or 64x64")
+        if samples.dtype not in (np.float16, np.float32) or not np.isfinite(samples).all():
+            raise ValueError("use finite FP16 or FP32 latent tensors")
+        if samples.shape[-1] == 64:
+            samples = samples[:, :, 24:40, 24:40]
+        latent = torch.from_numpy(np.ascontiguousarray(samples, dtype=np.float32))
+    else:
+        latent = net.encoder(inputs(args.inputs, CALIBRATION))
     if args.policy == "mixed":
         expected, info = export(net, module.Block, latent, args.model, args.file,
                                 SelectCodes(args.library, threads=args.threads), statistics)
     else:
         expected, info = fit_application(args, net, module.Block, latent)
     info["policy"] = args.policy
+    if args.policy == "orders":
+        info["search"] = args.search
+        info["calibration"] = "latents" if supplied else "photos"
+        info["input_sha256"] = hashlib.sha256(latent.contiguous().numpy().tobytes()).hexdigest()
     restored = load_packet(args.file, module, args.model)
     if not torch.equal(restored(latent), expected):
         raise RuntimeError("decoder changed during serialization")
@@ -215,6 +234,10 @@ def options(argv):
                         help="per-image patches, batched patches or corrected relative products")
     writer.add_argument("--library", type=Path, help="code selection library for mixed or concurrent orders")
     writer.add_argument("--solver", type=Path, help="code selection executable for joint policies")
+    writer.add_argument("--search", choices=("exact", "pairs", "descent"),
+                        help="orders policy search method (default: exact)")
+    writer.add_argument("--calibration-latents", type=Path,
+                        help="orders policy input batch in .npy format instead of encoded photos")
     writer.add_argument("--guide-library", type=Path, help="orders policy residual search library")
     reader = commands.add_parser("preview", parents=[common])
     reader.add_argument("--latent", type=Path, required=True)
@@ -222,6 +245,10 @@ def options(argv):
     reader.add_argument("--native-library", type=Path, help="enable oneDNN with this input quantizer")
     args = parser.parse_args(argv)
     if args.command == "fit":
+        if args.policy == "orders":
+            args.search = args.search or "exact"
+        elif args.calibration_latents is not None or args.search is not None:
+            parser.error("--search and --calibration-latents require --policy orders")
         if args.policy == "mixed":
             if args.library is None or args.solver or args.guide_library:
                 parser.error("mixed requires --library only")
