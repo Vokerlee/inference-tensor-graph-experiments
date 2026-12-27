@@ -1,0 +1,49 @@
+name: Isolate physical information and integer correction in guided PBQP
+# All guide variants must preserve the archived assignment after
+# compensation. Compare visited prefixes on the same row of every
+# layer. An uncorrected objective is a separate negative control.
+on:
+    push:
+        branches: [ci/pavt-guide-test-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    host:
+        runs-on: ubuntu-24.04
+        strategy:
+            fail-fast: false
+            matrix:
+                checkpoint: [taesd3, taef1]
+        name: Check guides on ${{ matrix.checkpoint }}
+        timeout-minutes: 22
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_PROC_BIND: "close"
+            OMP_PLACES: "threads"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_guide_controls.py
+                      /scripts/pbqp_recombine.cpp
+                      /reports/statistics/2026-12-27-pbqp-squares/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Check the sampled row from each layer
+              run: |
+                  python -m pip install numpy==2.5.4
+                  g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -fPIC -shared scripts/pbqp_recombine.cpp -o orders.so
+                  python -B scripts/pbqp_guide_controls.py reports/statistics/2026-12-27-pbqp-squares/${{ matrix.checkpoint }}/sample.npz out
+                  g++ --version | head -1 > out/compiler.txt
+                  lscpu > out/cpu.txt
+                  python -m pip freeze > out/environment.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pavt-guide-test-${{ matrix.checkpoint }}
+                  path: out/
+                  retention-days: 7
