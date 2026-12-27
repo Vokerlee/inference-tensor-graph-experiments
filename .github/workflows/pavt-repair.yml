@@ -1,7 +1,7 @@
-name: Validate PBQP repairs in LLVM-generated XNNPACK kernels
+name: Test register assignment subgraphs in LLVM PBQP
 on:
     push:
-        branches: [ci/pavt-repair-*]
+        branches: [ci/pavt-repair-*, ci/pavt-matching-*]
     workflow_dispatch:
         inputs:
             artifact:
@@ -36,6 +36,8 @@ jobs:
                   sparse-checkout: |
                       /scripts/pbqp_registers.py
                       /scripts/pbqp_trace.py
+                      /scripts/pbqp_matching.py
+                      /requirements-pbqp.txt
                       /scripts/pbqp_repair.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
@@ -68,6 +70,8 @@ jobs:
                   curl -fsSL --retry 3 https://raw.githubusercontent.com/google/pthreadpool/29d52fac2d329118e0223a9348c5ca761bceda5e/include/pthreadpool.h -o xnnpack/include/pthreadpool.h
                   python -m pip install numpy==2.5.4
                   python -B scripts/pbqp_repair.py --llc "$PWD/backend/bin/llc"
+                  python -m pip install -r requirements-pbqp.txt
+                  python -B scripts/pbqp_matching.py
                   tar -czf out/graphs.tar.gz work/*/*/*.pbqpgraph
                   cp backend/{revision,config,version}.txt out/
             - uses: actions/upload-artifact@v4
