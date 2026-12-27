@@ -50,6 +50,7 @@ and the exact baseline.
 | [Can the cost graph exploit overlap of convolution windows?](statistics/2026-12-27-pbqp-moments/README.md) | Thirteen relative products plus corrected borders yielded identical files at 1.20–1.46× export speed. |
 | [Does mixed support still help with equal numbers of labels?](statistics/2026-12-27-pbqp-alphabet/README.md) | Mixed reduced generated-image MSE by 9.90% against 3,750 two-slot labels. A magnitude budget matched it. |
 | [Does reuse still help against batched patches?](statistics/2026-12-27-pbqp-batching/README.md) | Across two decoder and CPU pairs, export accelerated 1.09–1.45× at four threads and identical file bytes. |
+| [Can the decoder switch dictionaries without more metadata?](statistics/2026-12-27-pbqp-taps/README.md) | On 96 unused generated outputs, joint switches reduced MSE 5.92% against the best fixed code and 2.42% against independent switches. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |
