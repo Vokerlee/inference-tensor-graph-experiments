@@ -4,4 +4,5 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-27-pbqp-decoder](../../../statistics/2026-12-27-pbqp-decoder/README.md) | Exact optimization of an additive response approximation ties or loses to direct calibration on two decoders. | reviewed |
 | P1 | application | [2026-11-22-activation-representations.md](../../../2026-11-22-activation-representations.md) | Compare activation representations and inspect 2:4 sparsity accuracy losses under the recorded inputs. | reviewed |
