@@ -36,7 +36,7 @@ def search(program, domain, steps, initial, gram, cross, passes, workers=4):
     return code.view_as(initial), row
 
 
-def fit(program, layer, dense, current, skip_delta, pos, domain, passes):
+def fit(program, layer, dense, current, skip_delta, pos, domain, passes, solver):
     started = time.perf_counter_ns()
     initial, steps = initialize(layer.weight, domain)
     code = initial
@@ -48,7 +48,7 @@ def fit(program, layer, dense, current, skip_delta, pos, domain, passes):
             target -= skip_delta
         gram, cross, energy = moments(x, target)
         gram = (gram+gram.T)*.5
-        code, row = search(program, domain, steps, initial, gram, cross, passes)
+        code, row = solver(program, domain, steps, initial, gram, cross, passes)
 
         def score(z):
             w = (z.double()*steps.double()).flatten(1).numpy()
@@ -78,7 +78,7 @@ def fit(program, layer, dense, current, skip_delta, pos, domain, passes):
     return bank, row, data
 
 
-def make_plan(program, decoder, latent, block_type, domain, passes, dest):
+def make_plan(program, decoder, latent, block_type, domain, passes, dest, solver=search):
     dense, current = latent, latent
     rows = []
     stream = bytearray()
@@ -95,7 +95,7 @@ def make_plan(program, decoder, latent, block_type, domain, passes, dest):
                 dense, current = part(dense), part(current)
                 continue
             assert isinstance(part, torch.nn.Conv2d) and pos in (0, 2, 4)
-            bank, row, data = fit(program, part, dense, current, skip_delta, pos, domain, passes)
+            bank, row, data = fit(program, part, dense, current, skip_delta, pos, domain, passes, solver)
             rows.append(row)
             stream.extend(data)
             new.conv[pos] = Compressed(new.conv[pos], bank, pos != 0)
