@@ -1,0 +1,68 @@
+{
+  "model": "taesd3",
+  "levels": 2,
+  "sizes": [
+    4,
+    10,
+    16,
+    20
+  ],
+  "budgets": 382,
+  "build_ns": 10063670,
+  "verification": {
+    "improved": false,
+    "profiles": 4000,
+    "opened": 323,
+    "visits": 1927,
+    "elapsed_ns": 1349321,
+    "sha256": "13da9dc64752467146387fc09acfada9138140c51a1a05edf36c1ed664e44d70"
+  },
+  "negative_control": {
+    "improved": true,
+    "profiles": 2334,
+    "opened": 163,
+    "visits": 937,
+    "cost": 883792164,
+    "assignment": [
+      2,
+      3,
+      7,
+      7
+    ],
+    "choices": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "volume": 191,
+    "elapsed_ns": 995088,
+    "sha256": "7374167485983030f907e6fb1e0bb3cce2739ddc01ecbc5e42d2530d70f0182c"
+  }
+}

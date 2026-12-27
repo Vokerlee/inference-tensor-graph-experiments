@@ -8,6 +8,7 @@
 | P1 | application | [2026-12-27-pbqp-registers](../../../statistics/2026-12-27-pbqp-registers/README.md) | Exact witnesses for 20 rounds. Cross-clique moves hit 19 optima versus 17 natively. | reviewed |
 | P1 | application | [2026-12-27-pbqp-codegen](../../../statistics/2026-12-27-pbqp-codegen/README.md) | Native solver changes have mixed effects. A schedule change removes nine hot spill and reload sites in a triggered case. | reviewed |
 | P1 | application | [2026-12-27-pbqp-uniform](../../../statistics/2026-12-27-pbqp-uniform/README.md) | Volume matching beats uniform A6, but the unary plan gives lower measured error on all four checkpoints. | reviewed |
+| P1 | application | [2026-12-27-pbqp-envelope](../../../statistics/2026-12-27-pbqp-envelope/README.md) | A second implementation excludes improvements at 7,280 volumes and finds eight injected errors. | reviewed |
 | P2 | application | [2026-12-20-ltx-skip-prefix-interval](../../../statistics/2026-12-20-ltx-skip-prefix-interval/README.md) | Does an already available GEMM prefix certify a narrower LTX skip? | comparison |
 | P2 | application | [2026-12-20-sana-early-projection-omission](../../../statistics/2026-12-20-sana-early-projection-omission/README.md) | Early modulation and whole-panel projection omission in SANA | comparison |
 | P2 | application | [2026-12-20-sana-projection-bias](../../../statistics/2026-12-20-sana-projection-bias/README.md) | A dynamic attention center as output projection bias | comparison |

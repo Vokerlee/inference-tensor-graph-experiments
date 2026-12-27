@@ -1,0 +1,68 @@
+{
+  "model": "taeqi2_1",
+  "levels": 2,
+  "sizes": [
+    4,
+    13,
+    17,
+    28
+  ],
+  "budgets": 112,
+  "build_ns": 5003201,
+  "verification": {
+    "improved": false,
+    "profiles": 4000,
+    "opened": 74,
+    "visits": 512,
+    "elapsed_ns": 1056981,
+    "sha256": "fef0c7be7b09332c33ae204cac12db325203303d32e73d375fc00bef17ebdb90"
+  },
+  "negative_control": {
+    "improved": true,
+    "profiles": 2601,
+    "opened": 40,
+    "visits": 279,
+    "cost": 743407562,
+    "assignment": [
+      2,
+      8,
+      0,
+      0
+    ],
+    "choices": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "volume": 56,
+    "elapsed_ns": 981637,
+    "sha256": "5899b7d995cb84a8ecdae7b26dca8d57e722dc2b4949d8a152621297a9bd9ba2"
+  }
+}

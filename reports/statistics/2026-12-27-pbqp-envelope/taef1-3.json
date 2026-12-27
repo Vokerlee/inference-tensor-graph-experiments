@@ -1,0 +1,68 @@
+{
+  "model": "taef1",
+  "levels": 3,
+  "sizes": [
+    10,
+    72,
+    37,
+    170
+  ],
+  "budgets": 763,
+  "build_ns": 162635490,
+  "verification": {
+    "improved": false,
+    "profiles": 48013,
+    "opened": 724,
+    "visits": 9247,
+    "elapsed_ns": 2492583,
+    "sha256": "3c5b850782675d07512977691729411b885185a65e2f306ab3caa52d9fc6799e"
+  },
+  "negative_control": {
+    "improved": true,
+    "profiles": 35437,
+    "opened": 355,
+    "visits": 4057,
+    "cost": 434281954,
+    "assignment": [
+      8,
+      4,
+      4,
+      35
+    ],
+    "choices": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      2,
+      2
+    ],
+    "volume": 381,
+    "elapsed_ns": 1848653,
+    "sha256": "c3ae09bfbd0b0e437f5813f4899d4f2619a543ed39552a6c9f272d7c2e4e8959"
+  }
+}
