@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-27-ordered-join](../../../statistics/2026-12-27-ordered-join/README.md) | The compiler meets an unrestricted read-mask bound on every feasible case. Two ordered projection panels verify bounded corrections. | reviewed |
 | P1 | foundation | [2026-12-24-result-credit-information](../../../statistics/2026-12-24-result-credit-information/README.md) | One result slot replaces future eligibility information on a constructed family. A causal stop rule suffices with unrestricted storage. | reviewed |
 | P1 | foundation | [2026-12-20-graph-deadline-screen](../../../statistics/2026-12-20-graph-deadline-screen/README.md) | Rules out 52 of 56 infeasible schedules in a fork fixture. Four misses require a joint operand check. | reviewed |
 | P3 | foundation | [2026-12-04-partial-bank-layout](../../../statistics/2026-12-04-partial-bank-layout/README.md) | Bank layout and finite store-service evidence | title |
