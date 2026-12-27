@@ -24,6 +24,40 @@ def gain(candidate, control):
     return 100 * (1 - fsum(candidate) / fsum(control))
 
 
+def balance(candidate, control):
+    """Report the size of gains and losses and the effect of deleting one image."""
+    differences = [b-a for a, b in zip(candidate, control, strict=True)]
+    saved = fsum(max(0, d) for d in differences)
+    lost = fsum(max(0, -d) for d in differences)
+    baseline = fsum(control)
+    wins = sum(d > 0 for d in differences)
+    losses = sum(d < 0 for d in differences)
+    net = 100 * (saved-lost) / baseline
+    assert abs(net-gain(candidate, control)) < 1e-10
+    # Compare sums after dropping the same item from both lists.
+    omitted = [100 * ((saved-lost)-d) / (baseline-b)
+               for d, b in zip(differences, control, strict=True)]
+    return (f"{wins}/{losses}/{len(candidate)-wins-losses} wins/losses/ties, "
+            f"saved {saved:.6f}, lost {lost:.6f}, net {net:.2f}%, "
+            f"omit one [{min(omitted):.2f}, {max(omitted):.2f}]%")
+
+
+def exposure():
+    studies = [
+        ("confirmation", "adaptive_joint", ["dense", "sparse", "adaptive_separate"]),
+        ("third", "exact", ["descent"]),
+        ("domain", "photos_guided4", ["photos_descent", "photos_pairs"]),
+        ("domain", "latents_guided4", ["latents_descent", "latents_pairs"]),
+        ("prospective", load("prospective", "picked")["picked"],
+         ["photos_pairs", "latents_guided4", "latents_descent"]),
+    ]
+    for archive, candidate, controls in studies:
+        data = load(archive, "test")
+        for control in controls:
+            line = balance(data[candidate]["source"], data[control]["source"])
+            print(f"{archive} {candidate} vs {control}: {line}")
+
+
 def channels():
     seen = {}
     archived = 0
@@ -114,3 +148,4 @@ if __name__ == "__main__":
     timing()
     switches()
     selection()
+    exposure()
