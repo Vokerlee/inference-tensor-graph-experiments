@@ -83,7 +83,7 @@ def optimize(net, batch):
     return dict(shape=list(x.shape), channels=len(rows), gram_ns=elapsed, rows=rows)
 
 
-def evaluate(net, data, images, files):
+def evaluate(net, data, images, files, compare=contrast):
     layer = net.decoder[readout(net)]
     plans = masks(layer, data["rows"])
     results = {key: dict(raw=[], visible=[], rgb=[]) for key in plans}
@@ -103,7 +103,7 @@ def evaluate(net, data, images, files):
     for row in results.values():
         for metric in ("raw", "visible", "rgb"):
             row[metric+"_mse"] = float(np.mean(row[metric]))
-            row[metric+"_pair_gain"] = contrast(results["pair"][metric], row[metric])
+            row[metric+"_pair_gain"] = compare(results["pair"][metric], row[metric])
     data["results"] = results
 
 
