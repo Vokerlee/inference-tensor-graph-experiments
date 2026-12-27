@@ -1,0 +1,201 @@
+{
+  "local_misses": 0,
+  "mismatches": 0,
+  "all": {
+    "scan1": {
+      "total_ns": 9548034.96875,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "scan4": {
+      "total_ns": 3618646.84375,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "project2": {
+      "total_ns": 504922.09375,
+      "speedup": 13.341921807615494,
+      "wins": 16,
+      "won_ns": 6231709.0,
+      "lost_ns": 0
+    },
+    "project4": {
+      "total_ns": 423858.125,
+      "speedup": 8.537401149854093,
+      "wins": 16,
+      "won_ns": 3194788.71875,
+      "lost_ns": 0
+    },
+    "scan2": {
+      "total_ns": 6736631.09375,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "project1": {
+      "total_ns": 731043.1875,
+      "speedup": 13.060835709860164,
+      "wins": 16,
+      "won_ns": 8816991.78125,
+      "lost_ns": 0
+    },
+    "row2": {
+      "total_ns": 466689.28125,
+      "speedup": 14.434938543491564,
+      "wins": 16,
+      "won_ns": 6269941.8125,
+      "lost_ns": 0
+    },
+    "row1": {
+      "total_ns": 690626.5,
+      "speedup": 13.825178976986837,
+      "wins": 16,
+      "won_ns": 8857408.46875,
+      "lost_ns": 0
+    },
+    "row4": {
+      "total_ns": 377397.96875,
+      "speedup": 9.588411023343644,
+      "wins": 16,
+      "won_ns": 3241248.875,
+      "lost_ns": 0
+    }
+  },
+  "large": {
+    "scan1": {
+      "total_ns": 9299427.5,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "scan4": {
+      "total_ns": 3511518.25,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "project2": {
+      "total_ns": 462877.0,
+      "speedup": 14.21535175651415,
+      "wins": 8,
+      "won_ns": 6117082.375,
+      "lost_ns": 0
+    },
+    "project4": {
+      "total_ns": 375109.25,
+      "speedup": 9.361321401698305,
+      "wins": 8,
+      "won_ns": 3136409.0,
+      "lost_ns": 0
+    },
+    "scan2": {
+      "total_ns": 6579959.375,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "project1": {
+      "total_ns": 681871.25,
+      "speedup": 13.638098834640704,
+      "wins": 8,
+      "won_ns": 8617556.25,
+      "lost_ns": 0
+    },
+    "row2": {
+      "total_ns": 426841.125,
+      "speedup": 15.41547660151069,
+      "wins": 8,
+      "won_ns": 6153118.25,
+      "lost_ns": 0
+    },
+    "row1": {
+      "total_ns": 643786.5,
+      "speedup": 14.44489360991571,
+      "wins": 8,
+      "won_ns": 8655641.0,
+      "lost_ns": 0
+    },
+    "row4": {
+      "total_ns": 330721.375,
+      "speedup": 10.617754144255114,
+      "wins": 8,
+      "won_ns": 3180796.875,
+      "lost_ns": 0
+    }
+  },
+  "small": {
+    "scan1": {
+      "total_ns": 248607.46875,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "scan4": {
+      "total_ns": 107128.59375,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "project2": {
+      "total_ns": 42045.09375,
+      "speedup": 3.7262782592796575,
+      "wins": 8,
+      "won_ns": 114626.625,
+      "lost_ns": 0
+    },
+    "project4": {
+      "total_ns": 48748.875,
+      "speedup": 2.197560328315269,
+      "wins": 8,
+      "won_ns": 58379.71875,
+      "lost_ns": 0
+    },
+    "scan2": {
+      "total_ns": 156671.71875,
+      "speedup": 1.0,
+      "wins": 0,
+      "won_ns": 0,
+      "lost_ns": 0
+    },
+    "project1": {
+      "total_ns": 49171.9375,
+      "speedup": 5.055881085629379,
+      "wins": 8,
+      "won_ns": 199435.53125,
+      "lost_ns": 0
+    },
+    "row2": {
+      "total_ns": 39848.15625,
+      "speedup": 3.93171813940576,
+      "wins": 8,
+      "won_ns": 116823.5625,
+      "lost_ns": 0
+    },
+    "row1": {
+      "total_ns": 46840.0,
+      "speedup": 5.307588999786507,
+      "wins": 8,
+      "won_ns": 201767.46875,
+      "lost_ns": 0
+    },
+    "row4": {
+      "total_ns": 46676.59375,
+      "speedup": 2.2951244969541076,
+      "wins": 8,
+      "won_ns": 60452.0,
+      "lost_ns": 0
+    }
+  },
+  "host": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 7763 64-Core Processor\nCPU family:                              25\nModel:                                   1\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4890.85\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                1 MiB (2 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+}
