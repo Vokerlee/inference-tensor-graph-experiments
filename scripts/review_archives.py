@@ -174,7 +174,10 @@ Check 32 verifies the exact sender lookahead over all five-byte calendars.
 Check 33 separates future kernel prices from unread precision requests.
 Check 34 verifies price lookahead under independent changes at each block.
 Check 35 verifies the largest precision repertoire at delay two. See
-reports/statistics/2026-12-28-layout-dispatch/alphabets.md for the restrictions.""",
+reports/statistics/2026-12-28-layout-dispatch/alphabets.md for the restrictions.
+Checks 36 to 40 optimize masks when every choice must be immediate.
+See reports/statistics/2026-12-28-layout-dispatch/immediate/README.md
+for the independent path bound, live executions and changing prices.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -217,6 +220,11 @@ reports/statistics/2026-12-28-layout-dispatch/alphabets.md for the restrictions.
         ("Blockwise prices", "layout_mixture_check", f"{DISPATCH}/backlog/enumeration.json",
          f"{DISPATCH}/backlog/mixtures.json"),
         ("Precision repertoires", "layout_alphabet_check"),
+        ("Fixed flags", "layout_feedback", f"{DISPATCH}/feedback.json"),
+        ("Immediate synthesis", "layout_synthesis", f"{DISPATCH}/synthesis.json"),
+        ("Upper bound from eight profiles", "layout_conflict_bound"),
+        ("Input-dependent execution", "layout_immediate_check"),
+        ("Arbitrary price sequences", "layout_switching", f"{DISPATCH}/immediate/switching.json"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -236,6 +244,8 @@ reports/statistics/2026-12-28-layout-dispatch/alphabets.md for the restrictions.
         f"{DISPATCH}/backlog/prices.md", f"{DISPATCH}/backlog/mixtures.md",
         "scripts/layout_price_mixtures.py", "scripts/layout_alphabets.py",
         f"{DISPATCH}/alphabets.json", f"{DISPATCH}/alphabets.md",
+        "scripts/layout_immediate.py", f"{DISPATCH}/immediate/*",
+        f"{DISPATCH}/feedback.json", f"{DISPATCH}/synthesis.json",
         f"{DISPATCH}/advice/source/README.md", f"{DISPATCH}/advice/source/calendar.md",
         f"{DISPATCH}/advice/source/clustered/*.csv",
         f"{DISPATCH}/advice/source/clustered/environment.txt",
