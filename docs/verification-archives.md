@@ -9,7 +9,7 @@ for the standard checks.
 |---|---|---|
 | [How much parallel search is necessary?](pbqp-paper.md) | `python3 -B scripts/review_archives.py pbqp out` | `python verify.py 1` checks the three simultaneous minima. Check 11 proves the price of reducing storage. Open `docs/pbqp-portfolio.html` to change the order set. In `docs/pbqp-stopping.html`, retain an order and inspect the first proof for any graph. |
 | [Which precision flags must arrive early?](../reports/statistics/2026-12-28-layout-dispatch/advance/README.md) | `python3 -B scripts/review_archives.py layout out` | Open `docs/layout-flag.html` to choose a layout. Run `python verify.py` to audit the scheduled decisions. |
-| [Minimum initial message](../reports/statistics/2026-12-28-layout-dispatch/advice/README.md) | Use the same layout archive. | Checks 10 to 13 verify message counts, deadlines, table bytes and recorded inference. Check 14 tests the cost of shorter messages. Checks 15 to 17 cover joint coding of requests and routes. Change any of the 36 flags in `docs/layout-stream.html` and inspect each packet. |
+| [Minimum initial message](../reports/statistics/2026-12-28-layout-dispatch/advice/README.md) | Use the same layout archive. | Checks 10 to 13 verify message counts, deadlines, table bytes and recorded inference. Check 14 tests the cost of shorter messages. Checks 15 to 17 cover joint coding of requests and routes. Change any of the 36 flags in `docs/layout-stream.html` and inspect each packet. Check 18 verifies the family requiring the largest initial read. |
 
 Unzip the selected `out/*-verification.zip` and follow its README.
 The manifest records the checkout revision, individual file digests
