@@ -1,5 +1,7 @@
 # Which vertex order reduces exact search on residual graphs?
 
+[Which schedule survives a calibration change?](latent/README.md)
+
 [Fixed order races and channel-specific scheduling](races/README.md) ·
 [Recover the bound with 324 extra entries](compact/README.md) ·
 [Input problems](../2026-12-27-pbqp-squares/README.md) ·

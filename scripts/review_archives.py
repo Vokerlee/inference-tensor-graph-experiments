@@ -46,7 +46,9 @@ and independently reprices 594 recorded assignments. All 30 output
 fields for the three solutions must match. Differences in work counts
 are listed separately because factorization can vary across platforms.
 These 66 graphs are distinct from the 4,224 used for scheduling.
-The scheduling checks use the larger recorded matrices directly.""",
+The scheduling checks use the larger recorded matrices directly.
+Check 8 freezes the schedules and chooses static orders on these same
+matrices before replaying another 2,112 generated-calibration graphs.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -55,6 +57,7 @@ The scheduling checks use the larger recorded matrices directly.""",
         ("Complete export", "pbqp_export_check", EXPORT),
         ("Exact arithmetic", "pbqp_separation"),
         ("Equal spectra", "pbqp_cube"),
+        ("Calibration transfer", "pbqp_schedule_transfer", DATA+"pbqp-geometry/latent/latent.json"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
