@@ -1,0 +1,97 @@
+{
+  "axis-1-0": {
+    "h": 0,
+    "dense_bytes": 192,
+    "checked": 192,
+    "packed_bytes": 384,
+    "nodes": 0,
+    "reads": {
+      "0": 49152
+    },
+    "compile_ns": 626594
+  },
+  "axis-1-1": {
+    "h": 1,
+    "dense_bytes": 1424,
+    "checked": 1424,
+    "packed_bytes": 400,
+    "nodes": 1,
+    "reads": {
+      "0": 48604,
+      "1": 548
+    },
+    "compile_ns": 5923274
+  },
+  "axis-2-0": {
+    "h": 3,
+    "dense_bytes": 74896,
+    "checked": 74896,
+    "packed_bytes": 544,
+    "nodes": 10,
+    "reads": {
+      "0": 44921,
+      "1": 3989,
+      "2": 230,
+      "3": 12
+    },
+    "compile_ns": 475469995
+  },
+  "axis-2-1": {
+    "h": 3,
+    "dense_bytes": 74896,
+    "checked": 74896,
+    "packed_bytes": 496,
+    "nodes": 7,
+    "reads": {
+      "0": 45022,
+      "1": 3954,
+      "2": 165,
+      "3": 11
+    },
+    "compile_ns": 481850588
+  },
+  "mobile-1-0": {
+    "h": 0,
+    "dense_bytes": 128,
+    "checked": 128,
+    "packed_bytes": 256,
+    "nodes": 0,
+    "reads": {
+      "0": 65536
+    },
+    "compile_ns": 373683
+  },
+  "mobile-1-1": {
+    "h": 0,
+    "dense_bytes": 128,
+    "checked": 128,
+    "packed_bytes": 256,
+    "nodes": 0,
+    "reads": {
+      "0": 65536
+    },
+    "compile_ns": 373973
+  },
+  "mobile-2-0": {
+    "h": 0,
+    "dense_bytes": 128,
+    "checked": 128,
+    "packed_bytes": 256,
+    "nodes": 0,
+    "reads": {
+      "0": 65536
+    },
+    "compile_ns": 375806
+  },
+  "mobile-2-1": {
+    "h": 0,
+    "dense_bytes": 128,
+    "checked": 128,
+    "packed_bytes": 256,
+    "nodes": 0,
+    "reads": {
+      "0": 65536
+    },
+    "compile_ns": 389747
+  }
+}
