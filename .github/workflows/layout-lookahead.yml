@@ -1,0 +1,34 @@
+name: Check kernel dispatch with bounded lookahead
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_lookahead.py'
+            - '.github/workflows/layout-lookahead.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    dispatch:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_lookahead.py
+                      /scripts/pbqp_kernel_plan.py
+                      /reports/statistics/2026-12-27-pbqp-mobile/plans.json
+                      /reports/statistics/2026-12-27-pbqp-axis/plans.json
+            - run: |
+                  python3 -VV > environment.txt
+                  lscpu >> environment.txt
+                  python3 -B scripts/layout_lookahead.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: dispatch
+                  path: |
+                      environment.txt
+                      lookahead.json
+                  retention-days: 7
