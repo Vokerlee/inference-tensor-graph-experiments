@@ -2,6 +2,7 @@ name: Compile and verify profile-blind kernel dispatch
 on:
     pull_request:
         paths:
+            - 'reports/statistics/2026-12-28-layout-dispatch/controllers/**'
             - 'scripts/layout_controllers.py'
             - 'scripts/layout_table.py'
             - 'scripts/layout_budgets.py'
@@ -24,6 +25,7 @@ jobs:
                       /scripts/layout_compatibility.py
                       /scripts/layout_hidden.py
                       /scripts/layout_table.py
+                      /reports/statistics/2026-12-28-layout-dispatch/controllers/controllers.json
                       /scripts/layout_controllers.py
                       /reports/statistics/2026-12-28-layout-dispatch/hidden/hidden.json
                       /scripts/layout_budgets.py
@@ -35,6 +37,7 @@ jobs:
                   python3 -VV > environment.txt
                   lscpu >> environment.txt
                   python3 -B scripts/layout_controllers.py
+                  cmp dispatch/controllers.json reports/statistics/2026-12-28-layout-dispatch/controllers/controllers.json
             - uses: actions/upload-artifact@v4
               with:
                   name: controllers
