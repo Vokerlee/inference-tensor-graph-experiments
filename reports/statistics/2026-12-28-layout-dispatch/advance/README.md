@@ -34,6 +34,9 @@ Without this option supply one line of binary digits for each
 nonempty request. Orders and durations refer to the profile.
 This command selects implementations without running the network.
 
+[Physical replay](execution/README.md) matched the full-word route and
+output on 460 paired executions over the eight original profiles.
+
 The [audit](../../../../scripts/layout_release_test.py) propagates the
 maximum excess over a rival path through the product of two layouts
 and the known pending bits. It prices every possible reply on all
