@@ -1,0 +1,43 @@
+name: Preserve static PBQP completion times under a preserve bound
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_preserve.py'
+            - '.github/workflows/pbqp-preserve.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    preserve:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /requirements.txt
+                      /scripts/pbqp_preserve.py
+                      /scripts/pbqp_minimax.py
+                      /scripts/pbqp_tape_check.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/schedule.txt"
+                  echo ortools==9.14.6206 >> "$RUNNER_TEMP/schedule.txt"
+                  python3 -m pip install -r "$RUNNER_TEMP/schedule.txt"
+                  python3 -VV > environment.txt
+                  python3 -m pip freeze >> environment.txt
+                  python3 -B scripts/pbqp_preserve.py
+              shell: bash
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: preserve
+                  if-no-files-found: error
+                  path: |
+                      environment.txt
+                      preserve.json
+                  retention-days: 7
