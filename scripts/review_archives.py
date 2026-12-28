@@ -72,7 +72,11 @@ how much of the remaining integer cost gap these calls could remove.
 Check 21 verifies discovery times and the frontier bounds at five limits.
 Check 22 verifies mandatory prefix counts. The native sample replay
 recomputes the perfect child order and its matching threshold count.
-Check 23 retains the volume order inside every measured race.""",
+Check 23 retains the volume order inside every measured race.
+Check 24 verifies the RGB reference and distinguishes FP32 error. To
+regenerate all eight paired intervals with NumPy 2.5.4 run
+    python -B scripts/pbqp_reference_check.py --bootstrap
+""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -100,9 +104,12 @@ Check 23 retains the volume order inside every measured race.""",
         ("Discovery and proof", "pbqp_discovery_check"),
         ("Perfect child order", "pbqp_child_check"),
         ("Matched races", "pbqp_matched_check"),
+        ("RGB and FP32 references", "pbqp_reference_check"),
     ),
     (
         f"{RACES}/schedules/switches.json",
+        *(f"reports/statistics/2026-12-27-pbqp-{shard}/{file}.json"
+          for shard in ("third", "domain") for file in ("test", "primary", "inputs")),
         f"{RACES}/matched/*/matched.json", f"{RACES}/matched/README.md",
         f"{RACES}/children/work.json", "scripts/pbqp_child_orders.cpp", "scripts/pbqp_child_orders.py",
         f"{EXPORT}/consensus/README.md", f"{EXPORT}/consensus/*/*.txt",

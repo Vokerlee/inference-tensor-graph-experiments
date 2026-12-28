@@ -52,6 +52,9 @@ on:
             - 'scripts/pbqp_discovery_check.py'
             - 'scripts/pbqp_child*'
             - 'scripts/pbqp_matched_check.py'
+            - 'scripts/pbqp_reference_check.py'
+            - 'reports/statistics/2026-12-27-pbqp-third/*.json'
+            - 'reports/statistics/2026-12-27-pbqp-domain/*.json'
             - 'reports/statistics/2026-12-28-pbqp-geometry/races/matched/**'
             - 'scripts/pbqp_loss_bound.py'
             - 'scripts/pbqp_individual_check.py'
@@ -86,6 +89,8 @@ jobs:
                       /scripts/layout_joint_view.html
                       /scripts/pbqp_*.py
                       /scripts/pbqp_*.cpp
+                      /reports/statistics/2026-12-27-pbqp-third/*.json
+                      /reports/statistics/2026-12-27-pbqp-domain/*.json
                       /reports/statistics/2026-12-28-pbqp-geometry/compact/
                       /reports/statistics/2026-12-28-pbqp-geometry/races/
                       /reports/statistics/2026-12-28-pbqp-geometry/latent/
@@ -127,6 +132,7 @@ jobs:
                   d=$(mktemp -d)
                   python -m zipfile -e out/pbqp-verification.zip "$d"
                   python -B "$d/scripts/pbqp_replay_sample.py"
+                  (cd "$d" && python -B scripts/pbqp_reference_check.py --bootstrap)
             - uses: actions/upload-artifact@v4
               with:
                   name: certificates
