@@ -76,6 +76,13 @@ Check 23 retains the volume order inside every measured race.
 Check 24 verifies the RGB reference and distinguishes FP32 error. To
 regenerate all eight paired intervals with NumPy 2.5.4 run
     python -B scripts/pbqp_reference_check.py --bootstrap
+
+Check 25 replays all three worker-local timetables on 4,224 inputs.
+Check 26 verifies all paired timing summaries and observed worker prefixes.
+To enumerate the lower certificates for check 25 in the extracted folder:
+    g++ -std=c++20 -O3 scripts/pbqp_owner_proof.cpp -o proof
+    python -B scripts/pbqp_owner_proof.py
+No integer optimizer is needed. The six-worker bounds differ.
 """,
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
@@ -105,9 +112,16 @@ regenerate all eight paired intervals with NumPy 2.5.4 run
         ("Perfect child order", "pbqp_child_check"),
         ("Matched races", "pbqp_matched_check"),
         ("RGB and FP32 references", "pbqp_reference_check"),
+        ("Worker-local schedules", "pbqp_owner_proof", "--replay"),
+        ("Interrupted searches", "pbqp_continuation_check"),
     ),
     (
         f"{RACES}/schedules/switches.json",
+        f"{RACES}/schedules/ownership/*.json", f"{RACES}/schedules/ownership/*/*.json",
+        f"{RACES}/schedules/ownership/*/environment.txt",
+        "scripts/pbqp_owner_proof.cpp", "scripts/pbqp_owner_check.py",
+        "scripts/pbqp_continuation.cpp", "scripts/pbqp_continuation.py",
+        "scripts/pbqp_native_race.py",
         *(f"reports/statistics/2026-12-27-pbqp-{shard}/{file}.json"
           for shard in ("third", "domain") for file in ("test", "primary", "inputs")),
         f"{RACES}/matched/*/matched.json", f"{RACES}/matched/README.md",
