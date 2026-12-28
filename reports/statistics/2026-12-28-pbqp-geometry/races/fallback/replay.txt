@@ -1,0 +1,3 @@
+backup deadlines 165
+verified 4224 graphs and 24460 frames of length 8
+excluded 7 at 7306 mandatory 33376 extra 25604 capacity 58448

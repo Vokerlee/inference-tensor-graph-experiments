@@ -1,5 +1,6 @@
 # Which order information can a solver reuse?
 
+[Protection on unseen counts](fallback/README.md) ·
 [Minimum worker counts with pause and resume](schedules/README.md) ·
 [Minimum portfolios for a per-graph guarantee](coverage/README.md)
 
