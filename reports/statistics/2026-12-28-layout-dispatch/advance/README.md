@@ -13,6 +13,33 @@ flag can wait until its own block. The two words 000110000000 and
 layouts after block 4, so delaying it further fails. The verifier
 checks the sufficiency of this one-flag policy on all 2^36 words.
 
+## Try the two paths
+
+From the experiment root the [release dispatcher](../../../../scripts/layout_release.py)
+accepts a reader callback. Before each block it requests just the new
+flags, in the order shown by the first line of the protocol. Each
+pair identifies a one-based block and a zero-based bit. A supplied
+value is retained until its block uses it. For ResMLP bits 0, 1, 2
+govern token mixing, channel expansion and projection. An asserted
+bit selects INT8.
+
+```sh
+python3 -B scripts/layout_release.py axis-1-1 --word 000110000000
+python3 -B scripts/layout_release.py axis-1-1 --word 000100000000
+python3 -B scripts/layout_release_test.py
+```
+
+With `--word` only the input provider reads the complete string.
+Without this option supply one line of binary digits for each
+nonempty request. Orders and durations refer to the profile.
+This command selects implementations without running the network.
+
+The [audit](../../../../scripts/layout_release_test.py) propagates the
+maximum excess over a rival path through the product of two layouts
+and the known pending bits. It prices every possible reply on all
+32 known tables. It also checks that removing the indispensable
+early flag fails exactly at block 4.
+
 ## What is minimized
 
 The precision controller supplies independent bits. All mask words
