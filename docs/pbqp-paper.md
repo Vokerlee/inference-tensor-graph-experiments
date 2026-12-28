@@ -10,6 +10,7 @@ race bound. The explorer has no external assets or runtime dependencies.
 [Explore search order coverage](pbqp-portfolio.html) in the same way.
 Remove one order, inspect a layer and add a qualifying backup. The
 example starts from the minimum covering set for TAEF1 with volume.
+[How five workers cover both decoders](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/README.md) gives the common schedule and the proof that four cannot suffice.
 
 Reproduce the two main comparisons separately. The first starts
 with integer graph costs. The second starts with floating-point

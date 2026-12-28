@@ -36,6 +36,7 @@ jobs:
                   python3 -m pip freeze >> environment.txt
                   python3 -B scripts/pbqp_tapes.py
                   python3 -B scripts/pbqp_tape_check.py tapes.json | tee replay.txt
+                  python3 -B scripts/pbqp_tape_check.py reports/statistics/2026-12-28-pbqp-geometry/races/schedules/tapes.json
               shell: bash
             - uses: actions/upload-artifact@v4
               with:

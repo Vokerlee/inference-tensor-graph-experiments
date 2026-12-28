@@ -1,0 +1,12 @@
+certificate minimum service 21886 by 8438 lanes >= 3
+fixed minimum service 518477/2 by 40000 lanes >= 7
+free minimum service 28817 by 8438 lanes >= 4
+taesd3 {'first_proof_improved': 220, 'worst': '2', 'orders': 5, 'segments': 107}
+certificate minimum service 24211 by 7306 lanes >= 4
+fixed minimum service 324800 by 40000 lanes >= 9
+free minimum service 30710 by 7306 lanes >= 5
+taef1 {'first_proof_improved': 152, 'worst': '2', 'orders': 9, 'segments': 171}
+certificate minimum service 15892 by 4348 lanes >= 4
+fixed minimum service 348545 by 40000 lanes >= 9
+free minimum service 16961 by 4348 lanes >= 4
+combined {'first_proof_improved': 439, 'worst': '2', 'orders': 9, 'segments': 208}
