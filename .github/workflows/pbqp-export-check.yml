@@ -4,6 +4,7 @@ on:
         paths:
             - 'reports/statistics/2026-12-28-pbqp-export/**'
             - 'scripts/pbqp_export_check.py'
+            - 'docs/pbqp-paper.md'
             - '.github/workflows/pbqp-export-check.yml'
 permissions:
     contents: read
@@ -17,6 +18,24 @@ jobs:
                   persist-credentials: false
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
+                      /docs/pbqp-paper.md
                       /scripts/pbqp_export_check.py
                       /reports/statistics/2026-12-28-pbqp-export/
+            - name: Check reproduction links against the source tree
+              run: |
+                  python3 -B - <<'PY'
+                  import os
+                  from pathlib import Path
+                  import re
+                  import subprocess
+
+                  index = Path("docs/pbqp-paper.md")
+                  files = set(subprocess.check_output(
+                      ["git", "ls-tree", "-r", "--name-only", "HEAD"], text=True).splitlines())
+                  links = re.findall(r"\]\(([^ )]+)\)", index.read_text())
+                  assert links
+                  for target in links:
+                      if "://" not in target and not target.startswith("#"):
+                          assert os.path.normpath(index.parent / target.split("#")[0]) in files, target
+                  PY
             - run: python3 -B scripts/pbqp_export_check.py reports/statistics/2026-12-28-pbqp-export
