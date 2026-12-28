@@ -1,0 +1,26 @@
+combined 5 workers INFEASIBLE
+combined 6 workers INFEASIBLE
+combined 7 workers
+resident slots [1, 1, 1, 1, 1, 1] sum 6
+4224 graphs, 1197 earlier proofs, 0 tight deadlines, 7 required distinct backup orders, 7 used
+combined pinned FEASIBLE
+resident slots [2, 2, 2, 2] sum 8
+4224 graphs, 432 earlier proofs, 0 tight deadlines, 7 required distinct backup orders, 9 used
+taef1 5 workers INFEASIBLE
+taef1 6 workers
+resident slots [1, 1, 1, 1, 1] sum 5
+2112 graphs, 420 earlier proofs, 0 tight deadlines, 7 required distinct backup orders, 10 used
+taef1 pinned OPTIMAL
+resident slots [1, 1, 2, 2] sum 6
+2112 graphs, 217 earlier proofs, 0 tight deadlines, 7 required distinct backup orders, 7 used
+taesd3 4 workers INFEASIBLE
+taesd3 5 workers
+resident slots [1, 1, 1, 1] sum 4
+2112 graphs, 573 earlier proofs, 0 tight deadlines, 4 required distinct backup orders, 4 used
+taesd3 pinned OPTIMAL
+resident slots [2, 1, 2] sum 5
+2112 graphs, 315 earlier proofs, 0 tight deadlines, 4 required distinct backup orders, 5 used
+11 graphs exclude 6 workers in 191 states
+10 graphs exclude 5 workers in 138 states
+8 graphs exclude 4 workers in 528 states
+live backup peak 6 distinct searches 7 verified deadlines 4224
