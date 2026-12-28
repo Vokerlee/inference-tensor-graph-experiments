@@ -109,7 +109,13 @@ class Source:
 
 
 def compile_pair(tables, desc):
-    program = Bounded(Advice(tables[:3]), desc["widths"], desc["horizon"], desc["strategy"])
+    base = Advice(tables[:3])
+    if "penalty" in desc:
+        from layout_clusters import Clustered
+
+        program = Clustered(base, desc["widths"], desc["seed"], desc["penalty"])
+    else:
+        program = Bounded(base, desc["widths"], desc["horizon"], desc["strategy"])
     sender = Source(image(program, desc["horizon"]))
     receiver = Decoder(compile_decoder(program)[0])
     assert len(receiver.data) == desc["bytes"]

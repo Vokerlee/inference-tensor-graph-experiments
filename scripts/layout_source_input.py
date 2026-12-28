@@ -42,5 +42,6 @@ def generate(name, desc, target):
 if __name__ == "__main__":
     out = Path(sys.argv[2])
     out.mkdir(exist_ok=True)
+    payload = sys.argv[3] if len(sys.argv) > 3 else "38"
     for profile, record in json.loads(Path(sys.argv[1]).read_bytes()).items():
-        generate(profile, record["38"], out)
+        generate(profile, record[payload], out)
