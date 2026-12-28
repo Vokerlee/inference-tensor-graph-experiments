@@ -1,0 +1,41 @@
+name: Reduce the five-worker PBQP certificate by constraint generation
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_owner_subset.py'
+            - '.github/workflows/pbqp-owner-subset.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    subset:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_owner_subset.py
+                      /scripts/pbqp_ownership.py
+                      /scripts/pbqp_owner_optimum.py
+                      /scripts/pbqp_pinned.py
+                      /scripts/pbqp_owner_proof.py
+                      /scripts/pbqp_owner_proof.cpp
+                      /scripts/pbqp_owner_check.py
+                      /scripts/pbqp_tape_check.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/*/races.json
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/schedules/ownership/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: g++ -Wall -Wextra -Werror -O3 -std=c++20 scripts/pbqp_owner_proof.cpp -o proof
+            - run: |
+                  python3 -m pip install ortools==9.14.6206
+                  python3 -B scripts/pbqp_owner_subset.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: subset
+                  path: lower-5.json
+                  retention-days: 7
