@@ -98,7 +98,9 @@ The physical replay check recomputes routes and checks the recorded
 comparison results. It does not execute neural networks or remeasure costs.
 Checks 10 to 13 verify the one-shot message count, preview tradeoff, packed
 dispatcher and one physical replay record per message. Check 14 verifies each positive
-loss threshold and the adjacent infeasible budget one nanosecond lower.""",
+loss threshold and the adjacent infeasible budget one nanosecond lower.
+Checks 15 to 17 test jointly encoded precision words, calendar feasibility
+and the packed bitstream decoder. These use the same cost tables.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -115,12 +117,16 @@ loss threshold and the adjacent infeasible budget one nanosecond lower.""",
         ("Packed table", "layout_message_table", f"{DISPATCH}/advice/packed.json"),
         ("Message replay", "layout_message_records", f"{DISPATCH}/advice/execution"),
         ("Bits and regret", "layout_loss_check", f"{DISPATCH}/advice/loss.json"),
+        ("Joint calendar", "layout_joint_check", f"{DISPATCH}/advice/joint.json"),
+        ("Decoding trees", "layout_joint_brute"),
+        ("Joint decoder", "layout_joint_table", f"{DISPATCH}/advice/joint.json",
+         f"{DISPATCH}/advice/joint-table.json"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
             "advice", "advance", "budgets", "calendar", "chronology", "compatibility", "controllers",
             "cuts", "hidden", "lookahead", "release", "table",
-            "message_loss", "message_game", "message_sets",
+            "message_loss", "message_game", "message_sets", "joint_stream",
         )),
         "docs/layout-flag.html", "scripts/pbqp_kernel_plan.py",
         f"{REPLAY}/*-?-?.json", f"{DISPATCH}/chronology/*-?.json",

@@ -1,0 +1,287 @@
+{
+  "axis-1-0": [
+    {
+      "extra": 0,
+      "early": 0,
+      "words": 68719476736,
+      "bytes": 210,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "digest": "fd06036e1f1c27010aa5e54e45d65e05e3e78cde976f03bad2133beec261645e",
+      "routes": 1,
+      "same": 1
+    }
+  ],
+  "axis-1-1": [
+    {
+      "extra": 0,
+      "early": 1,
+      "words": 68719476736,
+      "bytes": 418,
+      "counts": [
+        1,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "digest": "85eefc1643e2986520b7dbcd77b7527f37db1b8233d90c6b7ec28d9ad8c85a8d",
+      "routes": 2,
+      "same": 2
+    }
+  ],
+  "axis-2-0": [
+    {
+      "extra": 0,
+      "early": 9,
+      "words": 68719476736,
+      "bytes": 117450,
+      "counts": [
+        1,
+        512,
+        536,
+        536,
+        536,
+        539,
+        551,
+        555,
+        538,
+        539,
+        76,
+        9
+      ],
+      "digest": "60e4c6fa71ef098376bdaf97710b5100197ae59bf807bb53b49bcb7e36cba930",
+      "routes": 64,
+      "same": 64
+    },
+    {
+      "extra": 1,
+      "early": 3,
+      "words": 68719476736,
+      "bytes": 3030,
+      "counts": [
+        1,
+        14,
+        22,
+        21,
+        19,
+        18,
+        17,
+        15,
+        20,
+        18,
+        13,
+        13
+      ],
+      "digest": "a97eb8affd218199920fb9eccc5bb46278ecad272eed98fbf348e8d3e96ac869",
+      "routes": 64,
+      "same": 64
+    }
+  ],
+  "axis-2-1": [
+    {
+      "extra": 0,
+      "early": 8,
+      "words": 68719476736,
+      "bytes": 60678,
+      "counts": [
+        1,
+        278,
+        276,
+        268,
+        268,
+        268,
+        268,
+        300,
+        268,
+        272,
+        68,
+        8
+      ],
+      "digest": "05aff3d4d6281ee6db0ec103ec9b7e06b745bec997bf1f083e58647a85af649e",
+      "routes": 64,
+      "same": 64
+    },
+    {
+      "extra": 1,
+      "early": 4,
+      "words": 68719476736,
+      "bytes": 4610,
+      "counts": [
+        1,
+        27,
+        45,
+        40,
+        30,
+        21,
+        28,
+        27,
+        17,
+        17,
+        18,
+        8
+      ],
+      "digest": "83827cd3cecd2523bc02336a20387af3c2757e787e16cd5f6200615c7cccff41",
+      "routes": 64,
+      "same": 64
+    },
+    {
+      "extra": 2,
+      "early": 3,
+      "words": 68719476736,
+      "bytes": 2178,
+      "counts": [
+        1,
+        13,
+        21,
+        16,
+        14,
+        13,
+        13,
+        11,
+        10,
+        8,
+        6,
+        4
+      ],
+      "digest": "09b7c418fa4ec83ba69afa4d3b4fc2f63fcf3aa7bf073561c74de2fa4b7f0112",
+      "routes": 64,
+      "same": 64
+    }
+  ],
+  "mobile-1-0": [
+    {
+      "extra": 0,
+      "early": 0,
+      "words": 4294967296,
+      "bytes": 150,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "digest": "ee1f2cd329ce95d338ec951baba66681ecb20b8bc4e19eb5edbe8542c4102242",
+      "routes": 1,
+      "same": 1
+    }
+  ],
+  "mobile-1-1": [
+    {
+      "extra": 0,
+      "early": 0,
+      "words": 4294967296,
+      "bytes": 150,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "digest": "33820b88fef29126e105615c503f6889dddb1648c7be0ef39c723460915e4756",
+      "routes": 1,
+      "same": 1
+    }
+  ],
+  "mobile-2-0": [
+    {
+      "extra": 0,
+      "early": 0,
+      "words": 4294967296,
+      "bytes": 150,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "digest": "0286645cf4f79069988949348da67c62ed2d33e5f566b433b2ec3cb70e5c499e",
+      "routes": 1,
+      "same": 1
+    }
+  ],
+  "mobile-2-1": [
+    {
+      "extra": 0,
+      "early": 0,
+      "words": 4294967296,
+      "bytes": 150,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "digest": "079cd32a8e1475f7b30bda64de4a474016ed0b351121ac4733613ce8c721b933",
+      "routes": 1,
+      "same": 1
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 [Dispatcher results](../README.md) · [Request alphabet and prices](../../2026-12-28-layout-lookahead/README.md) · [Initial-message witnesses](advice.json) · [Window witnesses](windows.json) · [Decoder sizes](packed.json)
 
+[Shorter messages](#what-does-one-fewer-bit-cost) · [Joint bit streams](#can-the-message-share-its-bits-with-the-requests)
+
 ## Answer
 
 An encoder sees the entire precision sequence and sends a single index
@@ -193,3 +195,111 @@ budget and may return an interval. The verification above has no timeout
 and never treats an incomplete search as a proof. Complexity can grow
 exponentially with the message count. The 1,350 physical replays elsewhere
 in this report apply only to the zero-loss decoder.
+
+## Can the message share its bits with the requests?
+
+[Calendar checks](joint.json) · [Packed tables](joint-table.json) · [Construction](../../../../../scripts/layout_joint_stream.py) · [Independent enumeration](../../../../../scripts/layout_joint_brute.py) · [Hosted run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52259585975)
+
+**Interface.** A producer knows the complete precision word and the
+profile. The decoder must reconstruct each requested mask and emit one
+optimal kernel immediately from the bits received so far. The calendar
+is fixed across inputs. No information is encoded in timing, lengths or
+a choice of decoder table. Costs and tie handling are shared in advance.
+
+For ResMLP let r be the number of bits available at block one. Another
+three bits arrive per block until the fixed total L is reached. The
+cumulative allowance at block i is min(L, r + 3(i−1)). Both ends know L.
+Three bits specify each of 12 masks, so any lossless fixed-length code
+requires at least 36 bits. The following entries are **minimum r**.
+
+| Total bits | Two threads A | Two threads B |
+|---|---:|---:|
+| 36 | 12 | 11 |
+| 37 | 6 | 7 |
+| 38 | 6 | 6 |
+
+The minimum for 38 bits on A also follows from the 37-bit code by
+padding and the impossibility at five startup bits even with all
+available packets. At 37 bits, A reads six bits, then ten groups of
+three and one final bit. B reads seven bits, then ten groups of three
+and no final bits. Both reconstruct all 2^36 mask words. One-thread
+A and B require three and four startup bits at 36 total. All MobileNetV2
+profiles can read their normal two-bit requests immediately.
+
+**Controls.** Reading the next three unchanged masks together with
+the current mask requires twelve startup bits on both two-thread
+profiles. Publishing individual flags in a fixed order needs eleven
+on B and twelve on A. The individual-bit witnesses in the
+[flag report](../advance/README.md) force peak early counts of eight
+and nine. Sending a separate six-bit message followed by unchanged
+requests uses nine startup bits and 42 in total. With one extra bit
+and unchanged masks, a uniform two-block window suffices, for ten startup
+bits. The joint code uses fewer startup bits at the cost of changing
+the wire format. It cannot be produced by observing just the current
+mask. Both 36 and 37 bits occupy five bytes if padded separately.
+Charging a bit is meaningful for a bit stream. No reduction in transfer
+time or physical storage follows from this example.
+
+### Exact calendar test
+
+Keep tight predecessor edges and the two-layout demand triple used for
+the separate message above. For each possible mask m, pull its child
+requirements back through the tight edges. Let a_m and b_m be the numbers
+of child paths forced to use parent layouts 0 and 1, and k_m the total
+number needed. These are the demands from the original recursion applied
+to that single child. Each observed prefix at a parent can now split
+into q distinct next packet values. Children for **different masks cannot
+share a value at the same prefix** because the mask must be decoded.
+
+The parent needs at least ceil(sum a_m / q) and ceil(sum b_m / q)
+prefixes in layouts 0 and 1 respectively. Its total must cover both
+numbers together and ceil(sum k_m / q). These conditions suffice.
+Reserve the mandatory packet slots in each layout for every mask. Fill
+the remaining requests up to k_m from either parent's unused capacity.
+The two-exit assignment for a single child routes its k_m slots to the
+child layouts. Assign packet values at each prefix in rank order. At
+the root there is one prefix in the prescribed layout. A calendar
+works exactly when this supply suffices. At the leaf there is one
+surviving prefix per word. Following the chosen predecessor ranks in
+reverse produces its encoded stream.
+
+The symbolic audit checks distinct input slots, full coverage of each
+child rank, tightness, and terminal costs for all reachable states.
+On 80 small three-block chains we also enumerated every set of words
+a decoding tree could serve under the 27 packet calendars with zero,
+one or two bits in each packet. The capacity test agreed on all
+2,160 cases, including 881 feasible ones.
+
+### Packet implementation and limitations
+
+[Packed decoder](../../../../../scripts/layout_joint_table.py) · [Audit](../../../../../scripts/layout_joint_check.py)
+
+Each state and packet selects a kernel ID and a successor state.
+The ID determines the three precision flags through the implementation
+catalogue. Identical suffix rows are shared. Unassigned packets remain
+invalid. A zero-bit packet performs a deterministic transition without
+reading data. Table sizes include the packet widths and header, exclude
+the encoder and kernel catalogue and are not minimum-size claims.
+
+| Profile | Total bits | First bits | Decoder bytes | Matches to archived kernel routes |
+|---|---:|---:|---:|---:|
+| 2 A | 36 | 12 | 117,450 | 64/64 |
+| 2 A | 37 | 6 | 3,030 | 64/64 |
+| 2 B | 36 | 11 | 60,678 | 64/64 |
+| 2 B | 37 | 7 | 4,610 | 64/64 |
+| 2 B | 38 | 6 | 2,178 | 64/64 |
+
+The direct tables can be large if a wide initial packet is used as
+one index. For example, at 36 bits A could simply buffer three future
+masks and use the smaller ordinary window decoder. The figures above
+compare one compiler, not lower bounds on memory. The packed audit
+counts all accepted strings and checks all their emitted transitions.
+It separately compares each route with a stored kernel sequence from
+the original execution study. These comparisons do not run the models
+again.
+
+Checks 15 to 17 in the archive reproduce the calendar scan, the small
+independent enumeration and the compiled table checks. The scan lists
+only the least overhead at each startup length and stops once the
+information-theoretic length is reached. A larger initial packet can
+always emulate a smaller one by buffering, with the same total length.
