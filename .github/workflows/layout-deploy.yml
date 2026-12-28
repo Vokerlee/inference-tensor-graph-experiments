@@ -1,0 +1,86 @@
+name: Test price-checked dispatch with live and matched approvals
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_deploy.py'
+            - '.github/workflows/layout-deploy.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    images:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 50
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_lookahead.py
+                      /scripts/layout_replay.py
+                      /scripts/layout_cuts.py
+                      /scripts/layout_immediate.py
+                      /scripts/layout_advice.py
+                      /scripts/layout_advice_test.py
+                      /scripts/layout_alphabets.py
+                      /scripts/layout_backlog.py
+                      /scripts/layout_message_windows.py
+                      /scripts/layout_feedback_inference.py
+                      /scripts/layout_synthesis.py
+                      /scripts/layout_guard.py
+                      /scripts/layout_switching.py
+                      /scripts/layout_branches.py
+                      /scripts/layout_portable.py
+                      /scripts/layout_upgrade.py
+                      /scripts/layout_union.py
+                      /reports/statistics/2026-12-28-layout-dispatch/labeled/profile-*.json
+                      /reports/statistics/2026-12-28-layout-dispatch/labeled/pilot/profile-*.json
+                      /reports/statistics/2026-12-28-layout-dispatch/recovery/*.json
+                      /scripts/layout_recovery.py
+                      /scripts/layout_immediate_check.py
+                      /reports/statistics/2026-12-28-layout-dispatch/immediate/replay.json
+                      /scripts/layout_feedback.py
+                      /scripts/layout_conflict_bound.py
+                      /reports/statistics/2026-12-28-layout-dispatch/feedback.json
+                      /reports/statistics/2026-12-28-layout-dispatch/labeled/training.json
+                      /scripts/layout_guard_images.py
+                      /scripts/layout_deploy.py
+                      /scripts/layout_price_guard.py
+                      /scripts/layout_dominance.py
+                      /scripts/layout_cheapest.py
+                      /scripts/layout_veto.py
+                      /scripts/layout_veto_images.py
+                      /reports/statistics/2026-12-28-layout-dispatch/synthesis.json
+                      /reports/statistics/2026-12-28-layout-dispatch/chronology/*.json
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/*.json
+                      /reports/statistics/2026-12-27-pbqp-axis/plans.json
+                      /scripts/pbqp_decoder.py
+                      /reports/statistics/2026-12-27-pbqp-mobile/plans.json
+                      /scripts/pbqp_axis_runtime.py
+                      /scripts/pbqp_kernel_plan.py
+                      /scripts/pbqp_kernel_runtime.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install numpy==2.5.4 pillow==13.0.0
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu torchvision==0.26.0+cpu
+                  curl -fsSL --retry 3 --max-filesize 100000 https://storage.googleapis.com/download.tensorflow.org/data/imagenet_class_index.json -o imagenet_class_index.json
+                  curl -fsSL --retry 3 --max-filesize 65000000 'https://huggingface.co/timm/resmlp_12_224.fb_in1k/resolve/59a4112ca93db165fd828bef7d47d758ad84295b/pytorch_model.bin' -o resmlp.bin
+            - name: Measure the next 100 images per class with frozen controls
+              run: |
+                  PYTHONPATH=scripts python -B -c 'from layout_veto_images import main; from layout_deploy import programs; main(programs, skip=110)'
+                  lscpu > out/cpu.txt
+                  python -m pip freeze > out/environment.txt
+            - if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: price-images
+                  path: out/
+                  retention-days: 7
