@@ -203,6 +203,62 @@ The [witness search](../../../../../scripts/pbqp_longest.py) relaxes storage
 for shorter attempts. These restrictions do not enter the replay.
 A timeout or failure of a particular grid is inconclusive.
 
+### When does restarting actually delay a proof?
+
+[First proof records](stops.json) · [Replay](../../../../../scripts/pbqp_stopping.py) · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52257824592)
+
+For any feasible timetable with eight rules, six live states and five
+workers, keep every expansion slot unchanged. Preserve one backup
+order j across its discards. This needs at most one extra state.
+The maximum number of rounds saved over all choices of j and input graph
+is at least **1,474**. The archived timetable attains this minimum.
+The bound concerns this fixed-slot comparison, with no replanning.
+
+**Proof.** Pick one first winner per graph. Trim each attempt to its last
+winning prefix and drop empty attempts. The original deadlines still hold.
+For a given order, these positive lengths increase in chronological order.
+Otherwise an earlier attempt would already have solved a later winner.
+Its repeated work is therefore the sum of all but the last length.
+
+Pick a graph won by that last attempt. Retaining progress in the original
+slots accumulates at least that many extra steps before this attempt.
+Because the order advances at most once per round, the same proof is
+available at least that many rounds earlier. Distinct orders charge
+distinct winning graphs. Retaining all progress therefore saves at least
+the sum of the trimmed repeated work over the dataset. Preserving just
+one order suffices for the largest individual saving.
+
+Use the same four graph subsets as above, now permitting up to 1,473
+repeats **per order** regardless of their sum. The respective assignment
+searches end in 107, 46, 194 and 148 states without a solution. Some order
+must therefore repeat at least 1,474 steps even after trimming to actual
+first winners. This proves the claimed lower bound.
+
+**Matching timetable.** The gaps between attempts of orders 3 and 14 do
+not overlap, so a single additional state can retain both. The following
+comparisons use the same slots as the six-state construction.
+
+| Progress retained | Earlier proofs out of 4,224 | Total rounds saved | Largest saving |
+|---|---:|---:|---:|
+| Order 3 only | 1 | 1,474 | 1,474 |
+| Order 14 only | 34 | 9,730 | 925 |
+| Both | 35 | 11,204 | 1,474 |
+
+TAEF1 output 1,022 finishes at round 42,048 with resets and 40,574
+with order 3 retained. Pauses can make the saving exceed the number of
+discarded steps, as for order 14. While 2,525 graphs reach a repeated step
+and 428 incur all 1,741 repeats, only 35 proofs finish later. Overall the
+round count changes from 38,853,676 to 38,842,472. On retrospective replay
+of the 2,112 generated-calibration graphs, 15 proofs move and both
+policies miss 28 deadlines. Neither set of differences is elapsed time.
+
+Check 12 in the archive verifies the bound and all first-proof times.
+From the experiment root the command is
+
+```sh
+python3 -B -S scripts/pbqp_stopping.py reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/stops.json
+```
+
 ## Is migration required?
 
 | Recorded inputs | One worker per order | No pauses | Pauses on the same worker | Free migration |
