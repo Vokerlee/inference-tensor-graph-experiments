@@ -14,7 +14,7 @@ ROOT = Path("reports/statistics/2026-12-28-pbqp-geometry/races/schedules/ownersh
 
 def exclude(workers, inputs, ratio):
     rows = cases(inputs, ratio)
-    assert len(rows) <= len(inputs)
+    assert len(rows) == len(inputs)
     lines = [f"{workers-1} {len(rows)}"]
     for due, _, entries in rows:
         lines.append(f"{due} {len(entries)} " + " ".join(f"{j} {w}" for j, w in entries))
@@ -26,7 +26,7 @@ def exclude(workers, inputs, ratio):
     return {rows[int(i)][1]: inputs[rows[int(i)][1]] for i in core}
 
 
-def verify(workers):
+def verify(workers, strict=True):
     data = load()
     assert len(data) == 4224
     upper = json.loads((ROOT/f"owner-{workers}.json").read_bytes())
@@ -36,13 +36,24 @@ def verify(workers):
     achieved = check(data, lanes)
     bound = Fraction(lower["lower"])
     assert achieved == Fraction(upper["ratio"]) >= bound
-    if workers == 4:
+    if workers in (4, 5):
         assert achieved == bound
     group = {name: data[name] for name in lower["graphs"]}
     assert len(group) == len(lower["graphs"])
-    exclude(workers, group, bound)
+    # The seed comes from the smaller migratory ratio. Some deadlines
+    # now admit the dedicated search without using a backup.
+    active = {name: data[name] for _, name, _ in cases(group, bound)}
+    assert len(active) == {4: 65, 5: 65, 6: 93}[workers]
+    print("covered by volume", sorted(set(group) - set(active)), flush=True)
+    print("Replay", workers, achieved, "lower witness size", len(group), flush=True)
+    if strict:
+        exclude(workers, active, bound)
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay", action="store_true", help="omit native lower enumeration")
+    options = parser.parse_args()
     for p in (4, 5, 6):
-        verify(p)
+        verify(p, strict=not options.replay)

@@ -13,6 +13,10 @@ on:
             - 'scripts/layout_byte_conflicts.py'
             - 'scripts/layout_byte_sender.py'
             - 'scripts/layout_price_*.py'
+            - 'scripts/pbqp_owner_proof.py'
+            - 'scripts/pbqp_owner_proof.cpp'
+            - 'scripts/pbqp_continuation_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/races/schedules/ownership/**'
             - 'scripts/layout_mixture_check.py'
             - 'scripts/layout_alphabets.py'
             - 'scripts/layout_alphabet_check.py'
@@ -136,6 +140,7 @@ jobs:
                   python -m zipfile -e out/pbqp-verification.zip "$d"
                   python -B "$d/scripts/pbqp_replay_sample.py"
                   (cd "$d" && python -B scripts/pbqp_reference_check.py --bootstrap)
+                  (cd "$d" && g++ -std=c++20 -O3 scripts/pbqp_owner_proof.cpp -o proof && python -B scripts/pbqp_owner_proof.py)
             - uses: actions/upload-artifact@v4
               with:
                   name: certificates
