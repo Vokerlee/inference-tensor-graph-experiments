@@ -5,6 +5,7 @@
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
 | P1 | application | [2026-12-28-layout-lookahead](../../../statistics/2026-12-28-layout-lookahead/README.md) | A three-block preview is necessary on two fresh ResMLP profiles. Four MobileNetV2 profiles require none. | reviewed |
+| P1 | application | [2026-12-28-layout-dispatch](../../../statistics/2026-12-28-layout-dispatch/README.md) | Opposing continuations certify delay while a prefix census counts the affected words. | reviewed |
 | P2 | application | [2026-12-20-ltx-skip-prefix-interval](../../../statistics/2026-12-20-ltx-skip-prefix-interval/README.md) | Does an already available GEMM prefix certify a narrower LTX skip? | comparison |
 | P2 | application | [2026-12-20-sana-early-projection-omission](../../../statistics/2026-12-20-sana-early-projection-omission/README.md) | Early modulation and whole-panel projection omission in SANA | comparison |
 | P2 | application | [2026-12-20-sana-projection-bias](../../../statistics/2026-12-20-sana-projection-bias/README.md) | A dynamic attention center as output projection bias | comparison |
