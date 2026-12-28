@@ -28,8 +28,11 @@ ROUNDS = 15
 def ordered(tables, packet, group, fixed):
     n = len(tables)
     metric, field = decode(tables, packet, "blocks")
-    if group == "volume":
+    if group == "volume" or isinstance(group, tuple) and group[0] == "volume":
         order = np.argsort(-volumes(metric), axis=1, kind="stable")[:, None, :]
+        if isinstance(group, tuple):
+            backups = np.broadcast_to(fixed[list(group[1:])], (n, len(group)-1, 9))
+            order = np.concatenate((order, backups), axis=1)
     elif group == "trace":
         blocks = packet.reshape(n, 9, 36)
         ii, jj = np.triu_indices(8)
