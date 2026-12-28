@@ -44,3 +44,23 @@ With Python 3.12.16 and OR-Tools 9.14.6206, run
 Repeat with 5 or 6. The solver limits and values of M apply to the
 specific input sets. Search durations are unrelated to inference or
 to the runtime of the resulting race.
+
+## Native search records
+
+[Implementation](../../../../../../scripts/pbqp_continuation.cpp) · [Paired repetitions](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52311587453) · [Independent replay](../../../../../../scripts/pbqp_continuation_check.py)
+
+Run `python3 -B scripts/pbqp_continuation_check.py` from the repository root.
+The four-worker comparison uses the [stored schedule](owner-4.json) on
+the 33 development graphs per decoder. Treat these as development
+timings. The ratio certificate covers 4,224 inputs separately. In each trial all completed
+searches match the archived assignment, cost and expansion count. A worker
+can cancel an incomplete search when a proof is available.
+
+The separate single-thread controls solve all ten orders without cancellation.
+In each round the same graphs are visited in shuffled order by all methods.
+The code randomizes method order and discards two warm-up rounds. Each record
+stores search and native call times in ns, index of the first proof (zero
+for a serial call), counted continuation calls, mutable state size in bytes,
+and prefix expansions per search. The native call includes initialization of
+the bound but excludes Python construction of the triangular guides. These
+are measurements of graph search only.
