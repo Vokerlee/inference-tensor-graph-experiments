@@ -1,0 +1,85 @@
+{
+  "1": {
+    "fee": 0,
+    "states": 5,
+    "worst": "1773/887",
+    "before_volume": 420,
+    "orders": 11
+  },
+  "2": {
+    "fee": 0,
+    "states": 21,
+    "worst": "1001/501",
+    "before_volume": 369,
+    "orders": 13
+  },
+  "4": {
+    "fee": 0,
+    "states": 51,
+    "worst": "1001/501",
+    "before_volume": 479,
+    "orders": 11
+  },
+  "8": {
+    "fee": 0,
+    "states": 424,
+    "worst": "7844/3923",
+    "before_volume": 475,
+    "orders": 12
+  },
+  "16": {
+    "fee": 0,
+    "states": 3481,
+    "worst": "1001/501",
+    "before_volume": 470,
+    "orders": 10
+  },
+  "32": {
+    "fee": 0,
+    "states": 3161,
+    "worst": "1001/501",
+    "before_volume": 448,
+    "orders": 11
+  },
+  "64": {
+    "fee": 0,
+    "states": 1056,
+    "worst": "1001/501",
+    "before_volume": 413,
+    "orders": 10
+  },
+  "128": {
+    "fee": 1,
+    "states": 2176,
+    "worst": "7313/3662",
+    "before_volume": 423,
+    "orders": 11
+  },
+  "256": {
+    "fee": 0,
+    "states": 29361,
+    "worst": "1001/501",
+    "before_volume": 449,
+    "orders": 10
+  },
+  "512": {
+    "fee": -1,
+    "states": 893
+  },
+  "1024": {
+    "fee": -1,
+    "states": 36
+  },
+  "2048": {
+    "fee": -1,
+    "states": 6
+  },
+  "4096": {
+    "fee": -1,
+    "states": 46
+  },
+  "8192": {
+    "fee": -1,
+    "states": 40
+  }
+}
