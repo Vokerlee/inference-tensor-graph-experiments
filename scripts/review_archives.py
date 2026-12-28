@@ -48,7 +48,9 @@ are listed separately because factorization can vary across platforms.
 These 66 graphs are distinct from the 4,224 used for scheduling.
 The scheduling checks use the larger recorded matrices directly.
 Check 8 freezes the schedules and chooses static orders on these same
-matrices before replaying another 2,112 generated-calibration graphs.""",
+matrices before replaying another 2,112 generated-calibration graphs.
+Check 9 adds two short schedules motivated by this comparison. Their
+generated-input counts are retrospective, not a second validation set.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -58,7 +60,7 @@ matrices before replaying another 2,112 generated-calibration graphs.""",
         ("Exact arithmetic", "pbqp_separation"),
         ("Equal spectra", "pbqp_cube"),
         ("Calibration transfer", "pbqp_schedule_transfer", DATA+"pbqp-geometry/latent/latent.json"),
-        ("Protect static races", "pbqp_protected"),
+        ("Protect static races", "pbqp_protected", DATA+"pbqp-geometry/latent/latent.json"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
