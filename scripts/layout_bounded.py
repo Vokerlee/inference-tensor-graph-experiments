@@ -69,8 +69,8 @@ def allocate(row, below, width, h, mode):
     return bins
 
 
-def compile_node(u, row, below, width, h, mode):
-    bins = allocate(row, below, 1 << width, h, mode)
+def compile_node(u, row, below, width, h, mode, allocator=allocate):
+    bins = allocator(row, below, 1 << width, h, mode)
     pool = tuple(map(len, bins))
     output = [(below[v][0], []) for v, _, _ in row]
     edges = [defaultdict(list) for _ in range(h)]
