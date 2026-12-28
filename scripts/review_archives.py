@@ -85,8 +85,10 @@ which proofs are delayed when the searches restart.""",
 
 
 LAYOUT = Kit(
-    "How Much Lookahead Does Optimal Kernel Selection Require?",
-    """Open docs/layout-flag.html locally to choose a layout before revealing
+    "Minimum Lookahead and Message Length for Optimal Kernel Selection in Neural Networks",
+    """Open docs/layout-stream.html to edit the precision plan, decode its 37 bits
+one packet at a time and compare the selected route with the offline optimum.
+Open docs/layout-flag.html locally to choose a layout before revealing
 the next token precision. Replay the two requests from this directory.
 
     python scripts/layout_release.py axis-1-1 --word 000110000000
@@ -157,6 +159,12 @@ def write_kit(name, kit, output, revision):
             view = Path(scratch)/"pbqp-stopping.html"
             subprocess.run([sys.executable, "-I", "-S", str(BASE/"scripts/review_stops.py"),
                             str(view)], check=True)
+            files["docs/"+view.name] = view.read_bytes()
+    elif name == "layout":
+        with TemporaryDirectory() as scratch:
+            view = Path(scratch)/"layout-stream.html"
+            subprocess.run([sys.executable, "-B", "-E", "-S",
+                            str(BASE/"scripts/layout_joint_view.py"), str(view)], check=True)
             files["docs/"+view.name] = view.read_bytes()
     files["verify.py"] = (BASE/"scripts/review_verify.py").read_bytes()
     help_text = f"""# {kit.title}

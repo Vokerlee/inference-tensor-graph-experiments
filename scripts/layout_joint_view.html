@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint decoding of precision requests and kernels · ResMLP</title>
+<style>
+:root { --ink:#142e40; --quiet:#466070; --green:#036454; --line:#c6d6db; --rust:#a23a0d }
+* { box-sizing:border-box }
+body { margin:auto; max-width:1100px; background:#f6f8f8; padding:24px;
+    color:var(--ink); font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+h1,h2,p { margin:0 0 10px }
+h1 { font:600 clamp(30px,5vw,47px)/1.1 Georgia,serif; letter-spacing:-.7px }
+h2 { font-size:19px; line-height:1.28 }
+header p { max-width:82ch }
+.eyebrow { color:var(--green); font-size:12px; font-weight:750; letter-spacing:1.25px; text-transform:uppercase }
+section { margin:16px auto; padding:20px; background:white; border:1px solid var(--line); border-radius:12px }
+.controls, .picker { display:flex; flex-wrap:wrap; gap:7px; align-items:center }
+button, select, input { padding:8px 13px; font:inherit; font-size:15px; color:inherit;
+    border-radius:7px; background:white; border:1px solid #9db4bd; max-width:100% }
+button, select { cursor:pointer }
+button:hover { background:#e9f4f3 }
+button[aria-pressed=true] { color:white; background:var(--green); border-color:var(--green) }
+:focus-visible { outline:3px solid #286bc1; outline-offset:3px }
+input { width:95px }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 }
+.stats div { background:#f0f5f6; padding:14px; border-radius:7px; font-size:14px }
+.stats b { display:block; font-size:27px; line-height:1.23 }
+.stats div:last-child { background:#def1eb; color:#005644 }
+.small, footer { font-size:14px; color:var(--quiet) }
+table { width:100%; border-collapse:collapse; font-size:14px; margin:12px 0 }
+th,td { text-align:right; padding:6px; border-bottom:1px solid var(--line) }
+th:first-child,td:first-child { text-align:left }
+td:first-child { font-weight:650 }
+tr.active { background:#e6f4ee }
+footer { margin:0 2px 15px }
+@media(max-width:670px) {
+    body { padding:12px; font-size:15px }
+    section { padding:13px }
+    .stats { grid-template-columns:repeat(2,1fr) }
+    .stats div { padding:9px }
+    .stats b { font-size:24px }
+    th,td { padding:4px; font-size:12px }
+    button,select,input { font-size:14px; padding:8px }
+}
+
+#stream { display:grid; grid-template-columns:1.75fr repeat(11,1fr); gap:5px; margin:15px 0 }
+.packet { text-align:center; font:650 16px/1.6 monospace; background:#e9eff1; border-radius:6px; padding:6px 0 }
+.packet span { display:block; font:12px system-ui; margin-bottom:2px }
+.sent { color:white; background:var(--green) }
+.live { outline:2px solid #144678; outline-offset:1px }
+#controls { display:grid; grid-template-columns:repeat(12,1fr); gap:5px; margin:12px 0; text-align:center }
+#controls div { font-size:13px }
+#controls button { display:block; width:100%; padding:6px 0; font-size:13px; margin:4px 0 }
+#controls button[aria-pressed=true] { background:#235885; border-color:#235885 }
+#caption { padding:12px; background:#eff6f6; border-left:4px solid var(--green); margin:14px 0 }
+#caption strong { color:var(--green) }
+#summary { margin-top:12px }
+small { color:var(--quiet) }
+button:disabled { opacity:.5; cursor:default }
+@media(max-width:780px){
+    #controls { grid-template-columns:repeat(6,1fr) }
+    #stream { grid-template-columns:1.7fr repeat(5,1fr) }
+    .packet { font-size:13px }
+    #controls button { font-size:12px }
+}
+</style>
+<body>
+<header>
+<p class="eyebrow">ResMLP-12 · Exact stream decoding</p>
+<h1>Joint decoding of precision requests and kernels</h1>
+<p>Choose a precision plan for 12 blocks. A producer sees all 36 decisions.
+It sends 37 bits. At each block, a small table decodes the next three decisions
+and chooses a kernel from the bits received so far.</p>
+</header>
+<section>
+<h2>1. Set the precision of each operation</h2>
+<p class="small">Columns indicate block numbers. From top to bottom the buttons control token mixing,
+channel expansion and channel projection. Blue means INT8 and white means FP32.</p>
+<div class="controls">
+<button id="base">All FP32</button><button id="example">Change projection 4</button>
+<button id="low">All INT8</button>
+</div>
+<div id="controls"></div>
+<p class="small">The same precision request can have several implementations.
+They can differ in the order of tokens and channels in memory.
+In profile B, compare all FP32 with the single change at block four.
+The best first output layout changes.</p>
+</section>
+<section>
+<h2>2. Select a measured two-thread cost table</h2>
+<div class="controls">
+<button id="a">Profile A</button><button id="b">Profile B</button>
+</div>
+<div class="stats">
+<div><b id="plain"></b>First bits, 36-bit code</div>
+<div><b id="joint"></b>First bits, 37-bit code</div>
+<div><b id="size"></b>Decoder table, bytes</div>
+<div><b id="seen"></b>Bits received so far</div>
+</div>
+<p class="small">These minimum first reads apply when three more bits arrive per block
+until the stream ends. Reading whole requests in their original order
+requires 12 startup bits on both profiles.</p>
+<div id="stream" aria-label="Packets in block order"></div>
+<p class="small">Green packets are available to the decoder. Gray packets are shown for
+inspection only. A dash means that the last decision needs no further bits.</p>
+<div class="controls">
+<button id="begin">First block</button><button id="advance">Next block</button>
+<button id="whole">Decode all</button>
+</div>
+<p id="caption" aria-live="polite"></p>
+</section>
+<section>
+<h2>3. Inspect the emitted kernels</h2>
+<p class="small">T × C stores tokens by channels. C × T stores channels by tokens.
+The mask is printed in projection, expansion, token order.
+A one selects INT8. Kernel IDs start at zero.</p>
+<table>
+<thead><tr><th>Block</th><th>Input bits</th><th>Mask</th><th>Kernel</th><th>Layout</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p id="summary"></p>
+</section>
+<footer>These are profiled additive costs. An independent shortest-path calculation
+checks the final cost, including the output conversion. The example uses archived
+CPU tables, with no neural network weights, execution or timing in the browser.
+It assumes a producer that knows the full precision word. It cannot infer
+requests chosen later from unseen activations.</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent);
+const fmt=x=>x.toLocaleString("en-US");
+let profile, decoder, table, widths, step=1;
+let word=Array(12).fill(0);
+const names=["Token mixing","Expansion","Projection"];
+const binary=(x,width)=>width ? x.toString(2).padStart(width,"0") : "–";
+
+function select(index) {
+    profile=data[index];
+    decoder=Uint8Array.from(atob(profile.binary),c=>c.charCodeAt(0));
+    widths=Array.from(decoder.subarray(6,18));
+    table=[];
+    let at=18;
+    for(let i=0;i<12;i++){
+        table.push(at);
+        at+=(1+decoder[5])*profile.counts[i]*(1<<widths[i]);
+    }
+    if(at!==decoder.length) throw Error("Invalid table length");
+    $("a").setAttribute("aria-pressed", index===0);
+    $("b").setAttribute("aria-pressed", index===1);
+    $("plain").textContent=index ? 11 : 12;
+    $("joint").textContent=widths[0];
+    $("size").textContent=fmt(decoder.length);
+    step=1;
+    show();
+}
+function encode(input) {
+    let node=0, rank=0;
+    const history=[];
+    for(const [i,m] of input.entries()){
+        const [child,links]=profile.encoder[i][node][m];
+        history.push(links);
+        node=child;
+    }
+    const packets=[];
+    for(let i=11;i>=0;i--){
+        const id=history[i][rank];
+        packets[i]=id% (1<<widths[i]);
+        rank=id>>widths[i];
+    }
+    return packets;
+}
+function dispatch(packets) {
+    let state=0,p=profile.start;
+    const route=[];
+    for(const [i,value] of packets.entries()){
+        if(value<0||value>=(1<<widths[i])) throw Error("Invalid packet");
+        const at=table[i]+(1+decoder[5])*((state<<widths[i])+value);
+        const kernel=decoder[at], mask=profile.masks[kernel];
+        if(kernel===255) throw Error("Unassigned packet");
+        state=decoder[at+1]+(decoder[5]===2 ? 256*decoder[at+2] : 0);
+        const [cost,exit]=profile.layers[i][p][mask].find(x=>x[2]===kernel);
+        route.push({kernel,mask,cost,exit});
+        p=exit;
+    }
+    return route;
+}
+const price=route=>route.reduce((a,x)=>a+x.cost,0)+profile.terminal[route.at(-1).exit];
+function offline(input) {
+    let u=[0,Infinity];
+    for(const [i,m] of input.entries()){
+        const next=[Infinity,Infinity];
+        for(let p=0;p<2;p++) for(const [cost,f] of profile.layers[i][p][m])
+            next[f]=Math.min(next[f],u[p]+cost);
+        u=next;
+    }
+    return Math.min(u[0]+profile.terminal[0],u[1]+profile.terminal[1]);
+}
+function show() {
+    const packets=encode(word);
+    const route=dispatch(packets.slice(0,step));
+    if(route.some((x,i)=>x.mask!==word[i])) throw Error("Mask disagreement");
+    $("controls").innerHTML=word.map((m,i)=>'<div>'+(i+1)+
+        names.map((name,j)=>'<button data-pos="'+i+'" data-bit="'+j+
+            '" aria-label="Block '+(i+1)+' '+name+' INT8" aria-pressed="'+Boolean(m&(1<<j))+'">'+
+            ((m&(1<<j)) ? "INT8":"FP32")+'</button>').join("")+'</div>').join("");
+    $("stream").innerHTML=packets.map((x,i)=>'<div class="packet '+(i<step?'sent ':'')+
+        (i+1===step?'live':'')+'"><span>'+(i+1)+'</span>'+binary(x,widths[i])+'</div>').join("");
+    const seen=widths.slice(0,step).reduce((a,b)=>a+b,0);
+    $("seen").textContent=seen+" / 37";
+    $("advance").disabled=$("whole").disabled=step===12;
+    $("begin").disabled=step===1;
+    const label=x=>x.exit ? "C × T":"T × C";
+    $("caption").innerHTML='After '+seen+' bits, block '+step+' uses <strong>kernel '+
+        route.at(-1).kernel+'</strong> and leaves layout <strong>'+label(route.at(-1))+'</strong>.';
+    $("results").innerHTML=route.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+
+        binary(packets[i],widths[i])+'</td><td>'+binary(x.mask,3)+'</td><td>'+x.kernel+'</td><td>'+
+        label(x)+'</td></tr>').join("");
+    if(step===12){
+        const full=offline(word), sent=price(route);
+        if(sent!==full) throw Error("Cost disagreement");
+        $("summary").textContent="Decoded and offline costs agree at "+fmt(full)+" profiled ns.";
+    }else{
+        $("summary").textContent="Decode all blocks to compare with the full-word optimum.";
+    }
+}
+$("controls").onclick=e=>{
+    if(e.target.tagName!=="BUTTON")return;
+    const {pos,bit}=e.target.dataset;
+    word[+pos]^=1<<bit;
+    step=1;
+    show();
+    $("controls").querySelectorAll("button")[+pos*3+Number(bit)].focus({preventScroll:true});
+};
+$("a").onclick=()=>select(0);
+$("b").onclick=()=>select(1);
+$("begin").onclick=()=>{step=1;show()};
+$("advance").onclick=()=>{step=Math.min(12,step+1);show()};
+$("whole").onclick=()=>{step=12;show()};
+$("example").onclick=()=>{word.fill(0);word[3]=4;step=1;show()};
+$("base").onclick=()=>{word.fill(0);step=1;show()};
+$("low").onclick=()=>{word.fill(7);step=1;show()};
+word[3]=4;
+select(1);
+</script>
+</body>
+</html>

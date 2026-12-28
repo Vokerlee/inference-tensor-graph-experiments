@@ -10,6 +10,7 @@ on:
             - 'scripts/layout_message_records.py'
             - 'scripts/layout_loss_check.py'
             - 'scripts/layout_joint_*.py'
+            - 'scripts/layout_joint_view.html'
             - 'scripts/layout_message_*.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/advice/**'
             - 'scripts/layout_drift.py'
@@ -53,6 +54,7 @@ jobs:
                       /scripts/review_*.py
                       /scripts/review_stops.html
                       /scripts/layout_*.py
+                      /scripts/layout_joint_view.html
                       /scripts/pbqp_*.py
                       /scripts/pbqp_*.cpp
                       /reports/statistics/2026-12-28-pbqp-geometry/compact/
@@ -78,6 +80,17 @@ jobs:
                   path: |
                       out/pbqp-stopping.html
                       out/proof-*.png
+                  retention-days: 7
+            - name: Verify the interactive kernel stream
+              run: |
+                  python -B -E -S scripts/layout_joint_view.py out/layout-stream.html --check
+                  unzip -p out/layout-verification.zip docs/layout-stream.html | cmp out/layout-stream.html -
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: stream-view
+                  path: |
+                      out/layout-stream.html
+                      out/stream-*.png
                   retention-days: 7
             - name: Rebuild and run the solver from the extracted archive
               run: |
