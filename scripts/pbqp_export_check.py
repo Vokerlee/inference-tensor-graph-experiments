@@ -10,10 +10,10 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def check(model, root, filename, reference, methods):
+def check(model, root, filename, reference, methods, rounds=5):
     directory = root/model
     trials = load(directory/filename)
-    assert len(trials) == 6 and all(set(t) == set(methods) for t in trials)
+    assert len(trials) == rounds+1 and all(set(t) == set(methods) for t in trials)
     for field in ("costs", "assignments", "hash"):
         hashes = {x[field] for t in trials for x in t.values()}
         assert len(hashes) == 1 and len(hashes.pop()) == 64
@@ -26,7 +26,7 @@ def check(model, root, filename, reference, methods):
         assert trials[0]["direct"]["nodes"] > 0
     else:
         census = load(directory/"counts.json")
-        for key in set(methods)-{"split"}:
+        for key in set(methods)-{"split", "reduced"}:
             values = census["volume" if key == "serial" else key]
             remaining = values["remaining"]
             assert len(remaining) == 2079 and len(values["pilot"]) == 33
@@ -35,6 +35,17 @@ def check(model, root, filename, reference, methods):
         fixed = census["fixed"]["remaining"]
         for key, counts in sorted(census.items()):
             v = counts["remaining"]
+            if rounds == 12:
+                full = v + counts["pilot"]
+                fixed_all = fixed + census["fixed"]["pilot"]
+                pairs = zip(full, fixed_all, strict=True)
+                wins = sum(a < b for a, b in pairs)
+                changes = [counts["pilot"][i] + sum(v[i*63:i*63+63])
+                           - census["fixed"]["pilot"][i] - sum(fixed[i*63:i*63+63])
+                           for i in range(33)]
+                print(model, key, "full", sum(full), max(full), wins,
+                      "layer wins", sum(d < 0 for d in changes))
+                continue
             groups = [sum(v[i:i+63]) for i in range(0, len(v), 63)]
             control = [sum(fixed[i:i+63]) for i in range(0, len(v), 63)]
             wins = sum(x < y for x, y in zip(v, fixed, strict=True))
@@ -49,6 +60,9 @@ def check(model, root, filename, reference, methods):
         for field in ("solve", "allocation", "total"):
             ratios = [t[key][field]/t[reference][field] for t in measured]
             print(model, key, field, *(round(f(ratios), 4) for f in (median, min, max)))
+            if rounds == 12 and field == "total":
+                print(model, key, "faster than volume", sum(x < 1 for x in ratios),
+                      "paired middle eight", *(round(x, 4) for x in sorted(ratios)[2:10:7]))
 
 
 def audit(model, root):
@@ -82,3 +96,9 @@ if __name__ == "__main__":
         check(name, base/"ordering", "volume.json", "volume",
               ("split", "fixed", "volume", "serial", "spread"))
         audit(name, base/"audit")
+        original = load(base/"ordering"/"images.json")
+        confirm = load(base/"confirm"/name/"images.json")
+        assert len(original) == len(confirm) == 8
+        assert len(set(original.values()) | set(confirm.values())) == 16
+        check(name, base/"confirm", "volume.json", "volume",
+              ("fixed", "volume", "spread", "reduced"), rounds=12)
