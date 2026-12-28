@@ -27,6 +27,7 @@ jobs:
                   lscpu >> environment.txt
                   python3 -B scripts/pbqp_cover.py
                   python3 -B scripts/pbqp_cover_check.py covers.json
+                  cmp covers.json reports/statistics/2026-12-28-pbqp-geometry/races/coverage/covers.json
             - uses: actions/upload-artifact@v4
               with:
                   name: covers
