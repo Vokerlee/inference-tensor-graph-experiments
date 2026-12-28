@@ -1,0 +1,37 @@
+name: Replay compact PBQP graphs without decoder dependencies
+on:
+    pull_request:
+        paths:
+            - 'reports/statistics/2026-12-28-pbqp-geometry/compact/**'
+            - 'scripts/pbqp_gram.py'
+            - '.github/workflows/pbqp-gram-replay.yml'
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 6
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_gram.py
+                      /scripts/pbqp_pivot.py
+                      /scripts/pbqp_pivot.cpp
+                      /scripts/pbqp_folded.cpp
+                      /scripts/pbqp_recombine.cpp
+                      /reports/statistics/2026-12-28-pbqp-geometry/compact/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install --only-binary=:all: numpy==2.5.4
+                  g++ -std=c++20 -O3 -march=native -ffp-contract=off -fopenmp -fPIC -shared scripts/pbqp_pivot.cpp -o orders.so
+                  root=reports/statistics/2026-12-28-pbqp-geometry/compact
+                  for model in taesd3 taef1; do
+                      python -B scripts/pbqp_gram.py "$root/$model/sample.npz" "$model-replay.json"
+                  done
