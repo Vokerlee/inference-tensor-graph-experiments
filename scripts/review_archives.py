@@ -61,7 +61,9 @@ Check 14 replays the second five-worker schedule.
 Check 15 audits the gaps and paired stage times on a separate fit.
 Check 16 excludes a 443rd preserved deadline without an optimizer and
 separates 526 individually forced delays from 52 additional losses.
-It reconstructs five other schedules meeting the latter targets.""",
+It reconstructs five other schedules meeting the latter targets.
+Check 17 verifies periodic batch deadlines at 14 sizes. Check 18 prices
+search changes with fixed worker and state sequences.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -81,8 +83,12 @@ It reconstructs five other schedules meeting the latter targets.""",
         ("Static deadlines", "pbqp_preserve_check", f"{RACES}/schedules/preserve.json"),
         ("Coordinate beams", "pbqp_beam_check"),
         ("Individual deadlines", "pbqp_individual_check", f"{RACES}/schedules/individual.json"),
+        ("Periodic charges", "pbqp_batched_service_check", f"{RACES}/schedules/frames.json",
+         f"{RACES}/schedules/service.json"),
+        ("Search changes", "pbqp_service_events_check", RACES, f"{RACES}/schedules/event.json"),
     ),
     (
+        f"{RACES}/schedules/switches.json",
         "scripts/pbqp_loss_bound.py", "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
         "scripts/pbqp_order_race.py", "scripts/pbqp_gram.py", "scripts/pbqp_pivot.py",
         "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",

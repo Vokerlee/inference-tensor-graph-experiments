@@ -1,5 +1,7 @@
 # Can a common schedule replace dedicated search workers?
 
+[Periodic service and event-driven dispatch](service.md)
+
 [Fixed worker counts and optimal worst ratios](minimax.md)
 
 [Fixed portfolios](../coverage/README.md) · [TAESD3](../taesd3/races.json) ·
