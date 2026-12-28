@@ -92,3 +92,39 @@ layout path and verifies the independent-menu comparisons.
     python -B -S scripts/layout_branches.py "$d/branches.json"
     python -B -S scripts/layout_recovery.py "$d/recovery.json"
     python -B -S scripts/layout_guard_test.py "$d/guard.json"
+
+## Allowing a bounded excess
+
+[Records](union.json) · [Threshold calculation](../../../../scripts/layout_union.py)
+
+Specifying a positive tolerance has a subtle consequence. For profile
+axis-2-0 every plan belongs to some recoverable controller at 54,696 ns
+of extra profiled cost. No single controller covers them all until
+183,677 ns. A test of one plan at a time would certify the wrong
+interface in this interval. At zero excess this profile has a greatest
+recoverable language. Increasing the allowance to 54,696 ns makes
+that property disappear. At 183,677 ns the full language works.
+
+To check one word, propagate two vectors of prefix costs. The unrestricted
+vector prices the cheapest path to each layout. The second keeps only
+paths that can still finish with zeros inside the allowance after each
+observed prefix. Once a path fails, a later discount cannot undo the
+earlier commitment. If some path survives at the end, follow it until the
+first deviation from this word and then accept only zeros. This policy
+demonstrates individual feasibility. Conversely any policy serving that
+word must provide all these zero continuations.
+
+To test all words individually, retain the componentwise maximal vectors
+of surviving costs for each normalized unrestricted vector. Future
+extensions can only be harder from these vectors. A failed prefix gives
+a counterexample. Binary search finds the least integer allowance.
+The shared controller instead chooses its exit before the next request.
+Its threshold is the zero-preview minimax cost. Ten two-thread profiles
+show a strict gap, while all ten one-thread profiles have equal thresholds.
+This is a property of the supplied tables. Different machines and capture
+conditions preclude attributing it to the thread count alone.
+
+Check 44 uses exhaustive path and policy comparisons on 120 short chains.
+It also counts the union at zero excess without the dominance shortcut.
+
+    python -B -S scripts/layout_union.py "$d/union.json"

@@ -147,7 +147,7 @@ against a relative loss target. Read the tolerance report for scope.
 
 
 LAYOUT = Kit(
-    "Minimum Lookahead and Message Length for Optimal Kernel Selection in Neural Networks",
+    "Optimal Kernel Dispatch for Neural Networks with Streaming Precision Requests",
     """Open docs/layout-stream.html to edit the precision plan, decode its 37 bits
 one packet at a time and compare the selected route with the offline optimum.
 Open docs/layout-flag.html locally to choose a layout before revealing
@@ -185,6 +185,7 @@ Checks 36 to 40 optimize masks when every choice must be immediate.
 See reports/statistics/2026-12-28-layout-dispatch/immediate/README.md
 for the independent path bound, live executions and changing prices.
 Checks 41 to 43 compare prefix-dependent menus and verify FP32 recovery.
+Check 44 distinguishes individual and common budgets for recovery.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
@@ -236,6 +237,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Conditional menus", "layout_branches", f"{DISPATCH}/recovery/branches.json"),
         ("Recovery paths", "layout_recovery", f"{DISPATCH}/recovery/recovery.json"),
         ("Packed dispatch", "layout_guard_test", f"{DISPATCH}/recovery/guard.json"),
+        ("Individual and common budgets", "layout_union", f"{DISPATCH}/recovery/union.json"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (

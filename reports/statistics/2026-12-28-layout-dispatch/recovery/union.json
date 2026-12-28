@@ -1,0 +1,294 @@
+{
+  "exhaustive": 120,
+  "profiles": {
+    "axis-1-0": {
+      "individual": 0,
+      "common": 0,
+      "witness": null,
+      "exact": 68719476736
+    },
+    "axis-1-1": {
+      "individual": 3689,
+      "common": 3689,
+      "witness": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exact": 64424509440
+    },
+    "axis-2-0": {
+      "individual": 54696,
+      "common": 183677,
+      "witness": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        4,
+        0,
+        2,
+        0,
+        1
+      ],
+      "exact": 43957391658
+    },
+    "axis-2-1": {
+      "individual": 60886,
+      "common": 170780,
+      "witness": [
+        1,
+        0,
+        4,
+        1,
+        0,
+        2,
+        0,
+        4,
+        0,
+        2,
+        0,
+        0
+      ],
+      "exact": 45941387248
+    },
+    "later-axis-1-0": {
+      "individual": 0,
+      "common": 0,
+      "witness": null,
+      "exact": 68719476736
+    },
+    "later-axis-1-1": {
+      "individual": 0,
+      "common": 0,
+      "witness": null,
+      "exact": 68719476736
+    },
+    "later-axis-1-2": {
+      "individual": 22913,
+      "common": 22913,
+      "witness": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exact": 64424509440
+    },
+    "later-axis-1-3": {
+      "individual": 50905,
+      "common": 50905,
+      "witness": [
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exact": 64424509440
+    },
+    "later-axis-1-4": {
+      "individual": 0,
+      "common": 0,
+      "witness": null,
+      "exact": 68719476736
+    },
+    "later-axis-1-5": {
+      "individual": 0,
+      "common": 0,
+      "witness": null,
+      "exact": 68719476736
+    },
+    "later-axis-2-0": {
+      "individual": 84859,
+      "common": 209401,
+      "witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "exact": 33073851888
+    },
+    "later-axis-2-1": {
+      "individual": 87809,
+      "common": 255912,
+      "witness": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "exact": 33023548368
+    },
+    "later-axis-2-2": {
+      "individual": 78125,
+      "common": 251810,
+      "witness": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "exact": 34935792544
+    },
+    "later-axis-2-3": {
+      "individual": 100106,
+      "common": 262394,
+      "witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "exact": 35365530624
+    },
+    "later-axis-2-4": {
+      "individual": 79702,
+      "common": 239304,
+      "witness": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "exact": 32987206392
+    },
+    "later-axis-2-5": {
+      "individual": 102514,
+      "common": 294999,
+      "witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "exact": 30686661440
+    },
+    "new-axis-1-0": {
+      "individual": 0,
+      "common": 0,
+      "witness": null,
+      "exact": 68719476736
+    },
+    "new-axis-1-1": {
+      "individual": 0,
+      "common": 0,
+      "witness": null,
+      "exact": 68719476736
+    },
+    "new-axis-2-0": {
+      "individual": 78826,
+      "common": 228787,
+      "witness": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        4,
+        1,
+        2,
+        0,
+        4,
+        0,
+        1
+      ],
+      "exact": 42708524497
+    },
+    "new-axis-2-1": {
+      "individual": 79367,
+      "common": 219515,
+      "witness": [
+        2,
+        0,
+        0,
+        4,
+        3,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        0
+      ],
+      "exact": 43537583896
+    }
+  }
+}
