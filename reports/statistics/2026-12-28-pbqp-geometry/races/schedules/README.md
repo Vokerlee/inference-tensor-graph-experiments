@@ -1,5 +1,7 @@
 # Can a common schedule replace dedicated search workers?
 
+[Fixed worker counts and optimal worst ratios](minimax.md)
+
 [Fixed portfolios](../coverage/README.md) · [TAESD3](../taesd3/races.json) ·
 [TAEF1](../taef1/races.json) · [Schedules and lower certificates](tapes.json) ·
 [Independent audit](replay.txt) · [Hosted run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52226577111)

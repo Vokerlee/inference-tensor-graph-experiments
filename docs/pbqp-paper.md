@@ -1,5 +1,7 @@
 # Parallel PBQP Search with Squared Residuals
 
+[Exact worst-case ratios and the cost of protecting individual deadlines](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md)
+
 [How much delay is unavoidable with fewer workers?](../reports/statistics/2026-12-28-pbqp-geometry/latent/protected/README.md)
 
 [Two seven-worker schedules and a three-graph obstruction](../reports/statistics/2026-12-28-pbqp-geometry/latent/protection.md)
