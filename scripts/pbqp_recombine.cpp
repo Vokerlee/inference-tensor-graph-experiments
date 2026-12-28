@@ -2,6 +2,7 @@
 // Each invocation operates on one real 64-channel decoder layer.
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <limits>
 #include <omp.h>
@@ -534,7 +535,57 @@ struct PrefixSquares {
     {
     }
 
-    bool prepare(const Cost* data, bool aliases)
+    // Move the guide origin toward the product of the label hulls.
+    // Only the integer displacement enters prepare(). Remainders are
+    // rebuilt from the original objective, so convergence is optional.
+    void translate(int iterations)
+    {
+        if (!iterations)
+            return;
+        using Real = std::array<std::array<double, Width>, T>;
+        Real offset{};
+        for (int step = 0; step < iterations; ++step) {
+            Vector vertex{};
+            for (int i = 0; i < T; ++i) {
+                double smallest = 0;
+                int label = 0;
+                for (int a = 1; a < L; ++a) {
+                    double score = 0;
+                    for (int j = i; j < T; ++j)
+                        for (int k = 0; k < Width; ++k)
+                            score += (origin[j][k] + offset[j][k]) * vectors[i][a][j][k];
+                    if (score < smallest) {
+                        smallest = score;
+                        label = a;
+                    }
+                }
+                for (int j = i; j < T; ++j)
+                    for (int k = 0; k < Width; ++k)
+                        vertex[j][k] += vectors[i][label][j][k];
+            }
+            double gain = 0, magnitude = 0;
+            for (int j = 0; j < T; ++j) {
+                for (int k = 0; k < Width; ++k) {
+                    double d = vertex[j][k] - offset[j][k];
+                    gain -= d * (origin[j][k] + offset[j][k]);
+                    magnitude += d * d;
+                }
+            }
+            if (gain <= 0 || magnitude == 0)
+                break;
+            double fraction = std::min(1.0, gain / magnitude);
+            for (int j = 0; j < T; ++j)
+                for (int k = 0; k < Width; ++k)
+                    offset[j][k] += fraction * (vertex[j][k] - offset[j][k]);
+        }
+        // Every coordinate is a convex combination of sums of at most
+        // nine entries of magnitude <= 5e6. Clamp before integer search.
+        for (int j = 0; j < T; ++j)
+            for (int k = 0; k < Width; ++k)
+                origin[j][k] = -std::clamp<Cost>(std::llround(offset[j][k]), -45000000, 45000000);
+    }
+
+    bool prepare(const Cost* data, bool aliases, int iterations)
     {
         scale = *data++;
         if (scale < 1 || scale > 1048576 || !read(origin, data, 0))
@@ -543,9 +594,9 @@ struct PrefixSquares {
             for (int a = 1; a < L; ++a)
                 if (!read(vectors[i][a], data, i))
                     return false;
-        // |each guide entry| <= 5e6, so each norm <= sqrt(72)*5e6.
-        // Each scaled original entry is at most 1e15. With nine taps
-        // all squared sums and the 45 remainders fit signed int64.
+        translate(iterations);
+        // Accumulated coordinates are <= 9e7 in magnitude. The norm,
+        // constant and all adjusted remainders together fit int64.
         initial = -dot(origin, origin);
         for (int i = 0; i < T; ++i) {
             active[i] = (1 << L) - 1;
@@ -648,9 +699,11 @@ extern "C" int replay_orders(const std::int64_t* tables, std::int64_t* out, int 
     return 0;
 }
 
-extern "C" int solve_squares(const std::int64_t* tables, const std::int64_t* guides,
-    std::int64_t* out, int rows, int threads, int aliases)
+extern "C" int solve_translated(const std::int64_t* tables, const std::int64_t* guides,
+    std::int64_t* out, int rows, int threads, int aliases, int iterations)
 {
+    if (iterations < 0 || iterations > 64)
+        return 1;
     constexpr int stride = T * L + (T * (T - 1) / 2) * L * L;
     if (rows <= 0 || rows > 4096 || threads < 1 || threads > 4)
         return 1;
@@ -670,7 +723,7 @@ extern "C" int solve_squares(const std::int64_t* tables, const std::int64_t* gui
         }
         Row row(costs, L);
         PrefixSquares solver(row);
-        if (!solver.prepare(guide, aliases != 0)) {
+        if (!solver.prepare(guide, aliases != 0, iterations)) {
             bad = 1;
             continue;
         }
@@ -685,4 +738,10 @@ extern "C" int solve_squares(const std::int64_t* tables, const std::int64_t* gui
         dest[30] = row.nodes;
     }
     return bad;
+}
+
+extern "C" int solve_squares(const std::int64_t* tables, const std::int64_t* guides,
+    std::int64_t* out, int rows, int threads, int aliases)
+{
+    return solve_translated(tables, guides, out, rows, threads, aliases, 0);
 }
