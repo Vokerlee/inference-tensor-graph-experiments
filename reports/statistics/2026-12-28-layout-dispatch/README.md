@@ -1,22 +1,43 @@
-# When must the dispatcher wait?
+# Minimum Lookahead and Message Length for Optimal Kernel Selection in Neural Networks
 
-[How many initial bits can replace preview?](advice/README.md) ·
-[What timing drift can preview tolerate?](drift/README.md) ·
-[When can release barriers change the answer?](calendar/README.md) ·
-[Which precision choices permit immediate execution?](immediate/README.md) ·
-[Which precision flags must arrive early?](advance/README.md) ·
-[Chronological test on later captures](chronology/README.md) ·
-[Run a controller without profile feedback](controllers/README.md) ·
-[Can one weighted planner match both price profiles?](mixtures/README.md) ·
-[When can preview compensate for a hidden profile?](hidden/README.md) ·
-[Live controller and change budgets](#when-does-a-small-number-of-precision-changes-force-a-wait) ·
-[Profiles and replay](../2026-12-28-layout-lookahead/README.md) ·
-[Cut witnesses](cuts.json) · [Delay counts](earliest.json) ·
-[Native timings](native) · [Tables](native/tables.json)
+Choose the information available to the runtime before reading the results.
+The dispatchers optimize the sum of measured prices for the realized
+precision plan. Accuracy of the precision choice is outside this objective.
 
-[Pending outputs and restricted controllers](#how-much-work-can-remain-in-the-queue)
+| Situation | Finding | Evidence |
+|---|---|---|
+| The next activation is unavailable. | Dependencies within blocks admit 2,418,647,040 plans with immediate optimal dispatch. Independent precision flags admit at most 33,554,432. | [Optimal sets and 200 paired executions](immediate/README.md), checks 36–40 |
+| The controller can supply two future requests. | With both uniform masks mandatory, the largest common ResMLP set is 0, 3, 5 and 7. | [Five conflicting pairs and a feasible policy](alphabets.md), check 35 |
+| The controller already knows the word. | Six extra bits remove preview on the original two-thread ResMLP profiles. | [Initial messages](advice/README.md), checks 10–13 |
+| The controller may recode every request. | One extra bit reduces the initial read from 12 to 6 and 11 to 7 bits on those profiles. | [37-bit transmission](advice/source/clustered/README.md), checks 28–31 |
 
-[When to launch the first kernel](#when-to-launch-the-first-kernel)
+Check numbers refer to the [offline verification archive](../../../docs/verification-archives.md).
+The first two rows constrain which plans are legal. The last two preserve
+all plans. None of the counts measures inference speed.
+
+## Related checks
+
+**Requests and release times**
+
+- [Which precision flags must arrive early?](advance/README.md)
+- [Live controller and change budgets](#when-does-a-small-number-of-precision-changes-force-a-wait)
+- [Pending outputs and restricted controllers](#how-much-work-can-remain-in-the-queue)
+- [When to launch the first kernel](#when-to-launch-the-first-kernel)
+- [When can release barriers change the answer?](calendar/README.md)
+
+**Profile information and transfer**
+
+- [What timing drift can preview tolerate?](drift/README.md)
+- [Chronological test on later captures](chronology/README.md)
+- [Run a controller without profile feedback](controllers/README.md)
+- [Can one weighted planner match both price profiles?](mixtures/README.md)
+- [When can preview compensate for a hidden profile?](hidden/README.md)
+
+**Execution records**
+
+- [Profiles and replay](../2026-12-28-layout-lookahead/README.md)
+- [Cut witnesses](cuts.json) · [Delay counts](earliest.json)
+- [Native timings](native) · [Tables](native/tables.json)
 
 ## Finding
 
