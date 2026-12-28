@@ -158,7 +158,9 @@ code at those budgets. Check 31 also reads the paired timing records.
 See reports/statistics/2026-12-28-layout-dispatch/advice/source/clustered/README.md for details.
 Check 32 verifies the exact sender lookahead over all five-byte calendars.
 Check 33 separates future kernel prices from unread precision requests.
-Check 34 verifies price lookahead under independent changes at each block.""",
+Check 34 verifies price lookahead under independent changes at each block.
+Check 35 verifies the largest precision repertoire at delay two. See
+reports/statistics/2026-12-28-layout-dispatch/alphabets.md for the restrictions.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -200,6 +202,7 @@ Check 34 verifies price lookahead under independent changes at each block.""",
          f"{DISPATCH}/backlog/local.json"),
         ("Blockwise prices", "layout_mixture_check", f"{DISPATCH}/backlog/enumeration.json",
          f"{DISPATCH}/backlog/mixtures.json"),
+        ("Precision repertoires", "layout_alphabet_check"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -217,7 +220,8 @@ Check 34 verifies price lookahead under independent changes at each block.""",
         "scripts/layout_source_input.py", "scripts/layout_source_time.cpp",
         f"{DISPATCH}/advice/source/*.csv", f"{DISPATCH}/advice/source/environment.txt",
         f"{DISPATCH}/backlog/prices.md", f"{DISPATCH}/backlog/mixtures.md",
-        "scripts/layout_price_mixtures.py",
+        "scripts/layout_price_mixtures.py", "scripts/layout_alphabets.py",
+        f"{DISPATCH}/alphabets.json", f"{DISPATCH}/alphabets.md",
         f"{DISPATCH}/advice/source/README.md", f"{DISPATCH}/advice/source/calendar.md",
         f"{DISPATCH}/advice/source/clustered/*.csv",
         f"{DISPATCH}/advice/source/clustered/environment.txt",
