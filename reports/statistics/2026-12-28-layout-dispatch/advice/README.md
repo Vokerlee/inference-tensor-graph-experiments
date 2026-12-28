@@ -118,3 +118,78 @@ These are checks 10 through 13 of the [offline archive](../../../../docs/verific
 The [advice model](https://doi.org/10.1145/2993749.2993766) counts initial
 information and [automata exploration](https://doi.org/10.4230/LIPIcs.CSL.2023.24)
 studies concurrent path choices. Only the selected route needs to execute here.
+
+## What does one fewer bit cost?
+
+[Exact prices by alphabet](loss.json) · [Threshold test](../../../../../scripts/layout_message_game.py) · [Exhaustive control](../../../../../scripts/layout_message_sets.py) · [Search run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52255272522)
+
+The request arrives just before its own block. The encoder has the entire
+word. Among sets of at most 2^b deterministic policies, minimize the largest
+excess over the offline optimum for the same word. The encoder picks the
+cheapest member for that word. These are **profiled, additive nanoseconds**
+for fixed prices. They do not measure changes in end-to-end inference time.
+
+| ResMLP profile | 0 bits | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2 A | 183,677 | 106,109 | 73,275 | 49,249 | 34,276 | 20,871 | 0 |
+| 2 B | 170,780 | 105,602 | 69,133 | 52,634 | 33,233 | 19,805 | 0 |
+
+ResMLP 1 B drops from 3,689 to zero at one bit. ResMLP 1 A and
+all MobileNetV2 profiles already attain zero with no message.
+The largest improvement in the two displayed rows is the first bit.
+The exact six-bit requirement does not by itself price the last bit.
+
+### Why the test is exact
+
+Each message starts with one path. For a transition from p to f with
+price c, charge the minimum prefix cost at p plus c minus the new minimum
+prefix cost at f. At the end add the minimum prefix cost at the final
+layout plus conversion minus the overall optimum. All charges are
+nonnegative and telescope to the path excess. Normalizing the minimum
+prefix vector after each block requires subtracting the removed increment
+from that block's charges.
+
+At budget B discard paths with accumulated charge above B. After every
+possible next request, route each remaining message exactly once. A choice
+must survive all further requests. At a leaf some path must still meet B
+after the terminal charge. The order of these quantifiers permits choosing
+a message with knowledge of the word. No individual dispatcher is allowed
+to inspect a future request. Equal layouts and accumulated charges permit
+permutations at that observed prefix. Splitting such a group by counts
+therefore enumerates all necessary choices.
+
+The zero-charge demand test gives a sufficient stopping rule. Conversely,
+if permitting **each** charge up to B separately still requires more
+paths, the total budget cannot suffice. Both tests retain the reachable
+prefix states. For identical successor prefix vectors one request can
+subsume another when it permits a subset of transitions and none is
+cheaper. In 2 A at five bits the separate-charge relaxation gives only
+14,973 ns. A total budget of 20,870 ns still fails.
+
+### Where pairwise conflicts stop working
+
+Take three blocks. A fixed first request lets the first exit predict the
+second bit. Each of the next two blocks pays one for a wrong prediction
+of its request by the previous exit. The second exit predicts the last bit.
+All exits are free to choose. The offline cost is zero. At budget one any
+pair of the four words can share a policy. If the second bits differ, the
+second request distinguishes the words in time to predict the third bit.
+If they agree, predict that common bit first. Yet a single policy can be
+forced to miss both predictions. Two messages suffice by revealing the
+second bit. Thus a pairwise conflict graph alone cannot certify this budget.
+
+### Recheck
+
+From the experiment root run
+
+```sh
+python3 -B -S scripts/layout_loss_check.py reports/statistics/2026-12-28-layout-dispatch/advice/loss.json
+```
+
+This tests feasibility at every reported integer and rejects one nanosecond
+less for each positive value. It also compares 720 tiny cases with explicit
+policy coverage. The separate discovery script searches within a time
+budget and may return an interval. The verification above has no timeout
+and never treats an incomplete search as a proof. Complexity can grow
+exponentially with the message count. The 1,350 physical replays elsewhere
+in this report apply only to the zero-loss decoder.
