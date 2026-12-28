@@ -5,6 +5,8 @@ on:
             - 'scripts/layout_lookahead.py'
             - 'scripts/layout_cuts.py'
             - 'scripts/layout_advance.py'
+            - 'scripts/layout_release.py'
+            - 'scripts/layout_release_test.py'
             - 'scripts/layout_advance_check.py'
             - 'scripts/pbqp_kernel_plan.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/chronology/*.json'
@@ -27,6 +29,8 @@ jobs:
                       /scripts/layout_lookahead.py
                       /scripts/layout_cuts.py
                       /scripts/layout_advance.py
+                      /scripts/layout_release.py
+                      /scripts/layout_release_test.py
                       /scripts/layout_advance_check.py
                       /reports/statistics/2026-12-28-layout-dispatch/chronology/*.json
                       /reports/statistics/2026-12-28-layout-dispatch/advance/advance.json
@@ -38,6 +42,9 @@ jobs:
                   python3 -B scripts/layout_advance.py
                   python3 -B scripts/layout_advance_check.py advance.json > verify.txt
                   cmp advance.json reports/statistics/2026-12-28-layout-dispatch/advance/advance.json
+                  python3 -B scripts/layout_release_test.py > audit.txt
+                  python3 -B scripts/layout_release.py axis-1-1 --word 000110000000 > left.txt
+                  python3 -B scripts/layout_release.py axis-1-1 --word 000100000000 > right.txt
             - uses: actions/upload-artifact@v4
               with:
                   name: advance
@@ -45,4 +52,7 @@ jobs:
                       environment.txt
                       advance.json
                       verify.txt
+                      audit.txt
+                      left.txt
+                      right.txt
                   retention-days: 7
