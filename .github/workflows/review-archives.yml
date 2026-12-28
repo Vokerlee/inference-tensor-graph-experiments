@@ -8,6 +8,8 @@ on:
             - 'scripts/layout_replay_records.py'
             - 'scripts/pbqp_replay_sample.py'
             - 'scripts/pbqp_pivot.cpp'
+            - 'scripts/pbqp_cube.py'
+            - 'scripts/pbqp_separation.py'
             - 'scripts/pbqp_folded.cpp'
             - 'scripts/pbqp_recombine.cpp'
             - 'scripts/pbqp_joint_check.py'
