@@ -1,0 +1,32 @@
+name: Check quota-based verification of local PBQP solutions
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_proof_quota.py'
+            - '.github/workflows/pbqp-proof-quota.yml'
+            - 'reports/statistics/2026-12-28-pbqp-export/consensus/*/fit-*.json'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    proof-quota:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 3
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_proof_quota.py
+                      /reports/statistics/2026-12-28-pbqp-export/consensus/*/fit-*.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B -S scripts/pbqp_proof_quota.py | tee proof.txt
+              shell: bash
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: proof-quota
+                  path: proof.txt
+                  retention-days: 7
