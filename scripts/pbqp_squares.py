@@ -24,6 +24,12 @@ def embed(codes, steps, gram, cross, tables):
     The first label is the origin. Each of the remaining 72 vectors
     has support on the 64 input channels at its own kernel position.
     """
+    metric, g = geometry(codes, steps, gram, cross)
+    return factor(metric, g, tables)
+
+
+def geometry(codes, steps, gram, cross):
+    """Form the common label metric and the field in physical order."""
     values = codes*steps.double().numpy().reshape(ROWS, 9, 1, 1)
     w = values[:, :, 0].reshape(ROWS, -1)
     delta = values[:, :, 1:]-values[:, :, :1]
@@ -37,6 +43,11 @@ def embed(codes, steps, gram, cross, tables):
             metric[:, i, :, j, :] = block
             metric[:, j, :, i, :] = block.transpose(0, 2, 1)
     metric = metric.reshape(ROWS, 72, 72)
+    return metric, g
+
+
+def factor(metric, g, tables):
+    """Consume a working copy of the label metric in search order."""
     # Regularize only the guide. Never change any target integer cost.
     damping = np.maximum(1e-18, np.diagonal(metric, axis1=1, axis2=2).max(1)*1e-8)
     metric += damping[:, None, None]*np.eye(72)
