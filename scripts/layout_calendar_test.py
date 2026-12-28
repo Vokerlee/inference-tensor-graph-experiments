@@ -5,6 +5,7 @@ from itertools import product
 import json
 from pathlib import Path
 import random
+import sys
 
 from layout_calendar import Deadlines, isolated_barrier
 from layout_lookahead import transitions
@@ -137,7 +138,11 @@ def main():
                                         unrestricted=complete, single_change=bounded, flags=preview)
         print(name, values, flush=True)
     assert len(report["profiles"]) == 8
-    Path("calendar.json").write_text(json.dumps(report, indent=2)+"\n")
+    result = json.dumps(report, indent=2)+"\n"
+    if len(sys.argv) > 1:
+        assert Path(sys.argv[1]).read_text() == result
+    else:
+        Path("calendar.json").write_text(result)
 
 
 if __name__ == "__main__":
