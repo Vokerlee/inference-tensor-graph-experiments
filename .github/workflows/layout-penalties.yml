@@ -3,6 +3,7 @@ on:
     pull_request:
         paths:
             - 'scripts/layout_message_loss.py'
+            - 'scripts/layout_message_game.py'
             - 'scripts/layout_advice_test.py'
             - 'scripts/layout_advice.py'
             - '.github/workflows/layout-penalties.yml'
@@ -22,6 +23,7 @@ jobs:
                   sparse-checkout: |
                       /scripts/layout_advice.py
                       /scripts/layout_message_loss.py
+                      /scripts/layout_message_game.py
                       /scripts/layout_advice_test.py
                       /scripts/layout_lookahead.py
                       /scripts/pbqp_kernel_plan.py
@@ -30,8 +32,11 @@ jobs:
               with:
                   python-version: "3.12.16"
             - run: python -B -S scripts/layout_message_loss.py
+            - run: python -B -S scripts/layout_message_game.py
             - uses: actions/upload-artifact@v4
               with:
                   name: penalties
-                  path: penalties.json
+                  path: |
+                      penalties.json
+                      game.json
                   retention-days: 7
