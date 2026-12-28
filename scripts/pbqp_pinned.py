@@ -9,10 +9,17 @@ from ortools.sat.python import cp_model
 from pbqp_tape_check import load
 
 
-def schedule(rows, capacity):
+def schedule(rows, capacity, *, numerator=2, denominator=1, first_only=False):
     # A chosen witness creates a milestone at its deadline on a single lane.
     model = cp_model.CpModel()
-    cases = sorted((2*min(w), name, w) for name, (w, v) in rows.items() if v > 2*min(w))
+    def deadline(work):
+        return numerator * min(work) // denominator
+
+    cases = sorted((deadline(w), name, w) for name, (w, v) in rows.items()
+                   if v > deadline(w))
+    if not cases:
+        return dict(workers=capacity+1, status="OPTIMAL",
+                    lanes=[[] for _ in range(capacity)], attempts=0)
     horizon = cases[-1][0]
     workers = range(capacity)
     assigned = {}
@@ -50,7 +57,8 @@ def schedule(rows, capacity):
                 model.add(value >= work).only_enforce_if(wins)
                 service[lane][j] = value
             model.add(sum(service[lane].values()) <= due)
-    model.minimize(sum(sum(flags) for flags in assigned.values()))
+    if not first_only:
+        model.minimize(sum(sum(flags) for flags in assigned.values()))
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = 22
     solver.parameters.num_search_workers = 1
