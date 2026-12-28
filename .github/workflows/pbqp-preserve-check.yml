@@ -1,0 +1,35 @@
+name: Verify the number of late proofs at the minimax ratio
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_preserve_check.py'
+            - 'scripts/pbqp_minimax_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/races/schedules/preserve.json'
+            - '.github/workflows/pbqp-preserve-check.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    deadlines:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /requirements.txt
+                      /scripts/pbqp_preserve_check.py
+                      /scripts/pbqp_tape_check.py
+                      /scripts/pbqp_minimax_check.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/schedule.txt"
+                  echo ortools==9.14.6206 >> "$RUNNER_TEMP/schedule.txt"
+                  python3 -m pip install -r "$RUNNER_TEMP/schedule.txt"
+                  python3 -B scripts/pbqp_preserve_check.py reports/statistics/2026-12-28-pbqp-geometry/races/schedules/preserve.json --exclude
+              shell: bash
