@@ -183,7 +183,9 @@ Check 35 verifies the largest precision repertoire at delay two. See
 reports/statistics/2026-12-28-layout-dispatch/alphabets.md for the restrictions.
 Checks 36 to 40 optimize masks when every choice must be immediate.
 See reports/statistics/2026-12-28-layout-dispatch/immediate/README.md
-for the independent path bound, live executions and changing prices.""",
+for the independent path bound, live executions and changing prices.
+Checks 41 to 43 compare prefix-dependent menus and verify FP32 recovery.
+See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -231,6 +233,9 @@ for the independent path bound, live executions and changing prices.""",
         ("Upper bound from eight profiles", "layout_conflict_bound"),
         ("Input-dependent execution", "layout_immediate_check"),
         ("Arbitrary price sequences", "layout_switching", f"{DISPATCH}/immediate/switching.json"),
+        ("Conditional menus", "layout_branches", f"{DISPATCH}/recovery/branches.json"),
+        ("Recovery paths", "layout_recovery", f"{DISPATCH}/recovery/recovery.json"),
+        ("Packed dispatch", "layout_guard_test", f"{DISPATCH}/recovery/guard.json"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -250,6 +255,7 @@ for the independent path bound, live executions and changing prices.""",
         f"{DISPATCH}/backlog/prices.md", f"{DISPATCH}/backlog/mixtures.md",
         "scripts/layout_price_mixtures.py", "scripts/layout_alphabets.py",
         f"{DISPATCH}/alphabets.json", f"{DISPATCH}/alphabets.md",
+        "scripts/layout_guard.py", f"{DISPATCH}/recovery/README.md",
         "scripts/layout_immediate.py", f"{DISPATCH}/immediate/*",
         f"{DISPATCH}/feedback.json", f"{DISPATCH}/synthesis.json",
         f"{DISPATCH}/advice/source/README.md", f"{DISPATCH}/advice/source/calendar.md",

@@ -76,6 +76,7 @@ and the exact baseline.
 | [What changes when the matrix reduction axis alternates?](statistics/2026-12-27-pbqp-axis/README.md) | ResMLP mixed 31 dynamic and five FP32 products. The separate control recovered every joint choice. |
 | [How high are the barriers to improving a pair solution?](statistics/2026-12-27-pbqp-escape/README.md) | Forced descent recovers two more optima. Changing up to two positions reduces the peak in all nine cases. |
 | [How many future masks must a kernel dispatcher know?](statistics/2026-12-28-layout-lookahead/README.md) | A three-block preview is necessary on two fresh ResMLP profiles. Four MobileNetV2 profiles require none. |
+| [When can a precision controller return to FP32?](statistics/2026-12-28-layout-dispatch/recovery/README.md) | A shortest completion test compiles a menu for every reachable prefix. |
 | [How often must dispatch wait for three masks?](statistics/2026-12-28-layout-dispatch/README.md) | Opposing continuations certify delay while a prefix census counts the affected words. |
 | [Can the unknown-profile guarantees run online?](statistics/2026-12-28-layout-dispatch/controllers/README.md) | A profile-blind table attains every kernel bound. On ResMLP two-thread tables, the last future request saves 7,492 ns of worst excess at 44,026 extra bytes. |
 | [How accurate must kernel prices be?](statistics/2026-12-28-layout-dispatch/drift/README.md) | One-step preview reaches the best possible 24.97% block margin at one thread. Separately varying prices shrink its margin to 0.70%. |
