@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <limits>
 #include <omp.h>
+#include <vector>
 
 namespace {
 
@@ -490,7 +491,6 @@ struct PrefixSquares {
     Fields linear{};
     Interactions pair{};
     std::array<int, T> active{};
-    Labels x{};
     Row& row;
 
     static Cost dot(const Vector& a, const Vector& b)
@@ -633,13 +633,37 @@ struct PrefixSquares {
         return true;
     }
 
-    void visit(int i, Cost base, const Vector& acc)
+    struct Cursor {
+        Labels x{};
+        Candidate best;
+        Cost nodes = 0;
+        Cost chunks = 1;
+    };
+
+    struct Branch {
+        int depth;
+        Cost base;
+        Vector acc;
+        Cursor state;
+    };
+
+    // On reaching the quota, pause only at the entrance to a subtree.
+    // Unwinding in DFS order records a disjoint cover of all remaining work.
+    template<bool bounded>
+    void visit(int i, Cost base, const Vector& acc, Cursor& state, int quota,
+        std::vector<Branch>* waiting) const
     {
-        ++row.nodes;
+        if constexpr (bounded) {
+            if (state.nodes == quota) {
+                waiting->push_back({i, base, acc, {state.x, state.best}});
+                return;
+            }
+        }
+        ++state.nodes;
         Site costs = linear[i];
         for (int j = 0; j < i; ++j)
             for (int a = 0; a < L; ++a)
-                costs[a] += pair[j][i][x[j]][a];
+                costs[a] += pair[j][i][state.x[j]][a];
         for (int a = 0; a < L; ++a) {
             if (!(active[i] & (1 << a)))
                 continue;
@@ -649,18 +673,42 @@ struct PrefixSquares {
                 Cost value = acc[i][k] + v[i][k];
                 bound += value * value;
             }
-            if (bound >= scale * row.best.cost)
+            if (bound >= scale * state.best.cost)
                 continue;
-            x[i] = a;
+            state.x[i] = a;
             if (i + 1 == T) {
-                row.best.accept(x, bound / scale);
+                state.best.accept(state.x, bound / scale);
                 continue;
             }
-            Vector next;
+            Vector next{};
             for (int j = i + 1; j < T; ++j)
                 for (int k = 0; k < Width; ++k)
                     next[j][k] = acc[j][k] + v[j][k];
-            visit(i + 1, bound, next);
+            visit<bounded>(i + 1, bound, next, state, quota, waiting);
+        }
+    }
+
+    void distribute(int i, Cost base, const Vector& acc, Cursor& state, int quota) const
+    {
+        std::vector<Branch> waiting;
+        visit<true>(i, base, acc, state, quota, &waiting);
+        if (waiting.empty())
+            return;
+        // The vector is stable and all children share the immutable solver.
+        // Tied solutions must use serial traversal order, not completion order.
+#pragma omp taskgroup
+        {
+            for (auto& branch : waiting) {
+                Branch* work = &branch;
+#pragma omp task firstprivate(work)
+                distribute(work->depth, work->base, work->acc, work->state, quota);
+            }
+        }
+        for (const auto& branch : waiting) {
+            const Cursor& result = branch.state;
+            state.nodes += result.nodes;
+            state.chunks += result.chunks;
+            state.best.accept(result.best.choice, result.best.cost);
         }
     }
 };
@@ -699,9 +747,11 @@ extern "C" int replay_orders(const std::int64_t* tables, std::int64_t* out, int 
     return 0;
 }
 
-extern "C" int solve_translated(const std::int64_t* tables, const std::int64_t* guides,
-    std::int64_t* out, int rows, int threads, int aliases, int iterations)
+extern "C" int solve_portions(const std::int64_t* tables, const std::int64_t* guides,
+    std::int64_t* out, int rows, int threads, int aliases, int iterations, int quota, Cost* chunks)
 {
+    if (quota < 0 || (quota && !chunks))
+        return 1;
     if (iterations < 0 || iterations > 64)
         return 1;
     constexpr int stride = T * L + (T * (T - 1) / 2) * L * L;
@@ -729,7 +779,15 @@ extern "C" int solve_translated(const std::int64_t* tables, const std::int64_t* 
         }
         auto dest = out + r * 31;
         row.run(dest, 4);
-        solver.visit(0, solver.initial, solver.origin);
+        PrefixSquares::Cursor state{{}, row.best};
+        if (quota)
+            solver.distribute(0, solver.initial, solver.origin, state, quota);
+        else
+            solver.visit<false>(0, solver.initial, solver.origin, state, 0, nullptr);
+        row.nodes = state.nodes;
+        row.best = state.best;
+        if (chunks)
+            chunks[r] = state.chunks;
         if (row.best.cost != row.score(row.best.choice))
             bad = 1;
         dest[20] = row.best.cost;
@@ -738,6 +796,12 @@ extern "C" int solve_translated(const std::int64_t* tables, const std::int64_t* 
         dest[30] = row.nodes;
     }
     return bad;
+}
+
+extern "C" int solve_translated(const std::int64_t* tables, const std::int64_t* guides,
+    std::int64_t* out, int rows, int threads, int aliases, int iterations)
+{
+    return solve_portions(tables, guides, out, rows, threads, aliases, iterations, 0, nullptr);
 }
 
 extern "C" int solve_squares(const std::int64_t* tables, const std::int64_t* guides,
