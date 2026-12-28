@@ -134,7 +134,7 @@ def check(tables, result, probe, *, library="orders.so"):
 
 
 def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver, *, probes, planner=None,
-        audit=True, library="orders.so", pool=None):
+        audit=True, library="orders.so", pool=None, include_base=False):
     started = time.perf_counter_ns()
     assert domain == "ball" and sweeps == 1
     x = activation(current, pos != 0)
@@ -151,8 +151,12 @@ def fit(mode, program, layer, dense, current, skip, pos, domain, sweeps, solver,
     base, tables = costs(codes, steps, gram, cross, energy)
     built = time.perf_counter_ns()
     probe = (len(probes)*23) % ROWS
-    result = (planner(codes, steps, gram, cross, tables, probe)
-              if planner is not None else optimize(tables, 9, 4, library=library))
+    if planner is None:
+        result = optimize(tables, 9, 4, library=library)
+    elif include_base:
+        result = planner(codes, steps, gram, cross, tables, probe, base=base)
+    else:
+        result = planner(codes, steps, gram, cross, tables, probe)
     solved = time.perf_counter_ns()
     if audit:
         check(tables, result, probe, library=library)
