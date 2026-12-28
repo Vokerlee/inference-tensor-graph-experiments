@@ -1,0 +1,24 @@
+{
+  "axis-2-0": {
+    "37": {
+      "sender_bytes": 5176,
+      "receiver_bytes": 3082,
+      "sender_sha256": "5f93517879fd71aa076d74d842266372704caa2f7aee48ed6f50334bff46691a",
+      "receiver_sha256": "404a6986348dc480e3ebef8dff96ab716e0cf22c380021353ec063e5afa252f3",
+      "links": 3842,
+      "routes": 64,
+      "equal": 64
+    }
+  },
+  "axis-2-1": {
+    "37": {
+      "sender_bytes": 7476,
+      "receiver_bytes": 4770,
+      "sender_sha256": "bbb500b524d49bfdcba788a9304138b57149b2873714de3a41e85da3dd633eee",
+      "receiver_sha256": "8e97ea9777b2802285e3e69197969b307c06aada87e070d09a9420c31b6255e5",
+      "links": 7107,
+      "routes": 64,
+      "equal": 64
+    }
+  }
+}
