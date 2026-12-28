@@ -6,7 +6,7 @@ factors. Variable zero is the constant 1 in the quadratic form.
 """
 
 from fractions import Fraction
-from itertools import product
+from itertools import permutations, product
 
 
 def quadratic(n, d):
@@ -86,14 +86,68 @@ def check(n):
     for d in range(1, n+1):
         matrix = quadratic(n, d)
         assert all(value(matrix, x) == c for x, c in words)
-        if d in (1, n):
-            forms = scaled(prefix_forms(matrix))
-            known, unknown = solve(forms, 0), solve(forms, local)
-            assert known == (1 if d == 1 else 2**n-1)
-            assert unknown == (n if d == 1 else 2**n-1)
-            print(f"n={n} d={d} prefixes from zero={known} from local={unknown}")
+        forms = scaled(prefix_forms(matrix))
+        known, unknown = solve(forms, 0), solve(forms, local)
+        assert known == work(n, d, False)
+        assert unknown == work(n, d, True)
+        print(f"n={n} d={d} prefixes from zero={known} from local={unknown}")
+    return local
+
+
+def work(n, position, local):
+    """Expansions to completion in a zero-first depth-first traversal."""
+    return 2**position-1+(n-position if local else 0)
+
+
+def position(n, slots):
+    """Earliest position per vertex in a balanced set of fixed orders."""
+    orders = [list(range(first, n, slots)) for first in range(min(n, slots))]
+    for order in orders:
+        order.extend(i for i in range(n) if i not in order)
+    return [min(order.index(d)+1 for order in orders) for d in range(n)]
+
+
+def race(n, local):
+    # For two slots the first order can be fixed up to relabeling.
+    # Measure all ranks from rational suffix solves before combining them.
+    ranks = list(range(n))
+    costs = []
+    for order in (ranks, ranks[::-1], ranks[::2]+ranks[1::2]):
+        trials = []
+        for vertex in ranks:
+            original = quadratic(n, vertex+1)
+            indices = [0]+[v+1 for v in order]
+            form = [[original[i][j] for j in indices] for i in indices]
+            trials.append(solve(scaled(prefix_forms(form)), local))
+            assert trials[-1] == work(n, order.index(vertex)+1, True)
+        if not costs:
+            costs = trials
+    target = [costs[i//2] for i in ranks]
+    best_worst = best_sum = None
+    for other in permutations(costs):
+        values = [min(a, b) for a, b in zip(costs, other, strict=True)]
+        if best_worst is None or max(values) < best_worst:
+            best_worst = max(values)
+        if best_sum is None or sum(values) < best_sum:
+            best_sum = sum(values)
+    assert best_worst == max(target) and best_sum == sum(target)
+    print(f"all two-slot races n={n}: worst={best_worst} sum={best_sum}")
+
+
+def portfolios(n):
+    for workers in (1, 2, 3, 4):
+        for bits in range(5):
+            slots = workers*2**bits
+            actual = position(n, slots)
+            assert actual == [1+k//slots for k in range(n)]
+            effort = [work(n, k, True) for k in actual]
+            print(f"n={n} workers={workers} bits={bits} worst={max(effort)} "
+                  f"randomized={Fraction(sum(effort), n)}")
 
 
 if __name__ == "__main__":
     for n in range(7, 13):
-        check(n)
+        seed = check(n)
+        portfolios(n)
+        if n <= 9:
+            race(n, seed)
