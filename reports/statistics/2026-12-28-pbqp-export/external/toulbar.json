@@ -1,0 +1,1216 @@
+{
+  "taesd3": [
+    {
+      "index": 0,
+      "hash": "ac95fa4ce48c174cc28258fa583ae76a40ff44019b18440ded7bd90af433fa4f",
+      "cost": 0,
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 964583,
+      "solve_ns": 4882094906,
+      "constant": -918516370313,
+      "strict_upper_bound": 918516370314,
+      "same_labels": true
+    },
+    {
+      "index": 1,
+      "hash": "9c770bf5f247c078d1b47a4f5bc41a4cddaa96cbe6902cf60a684b4b7d37b933",
+      "cost": -4193564,
+      "labels": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        4,
+        4
+      ],
+      "setup_ns": 995461,
+      "solve_ns": 2601671386,
+      "constant": -32785981288,
+      "strict_upper_bound": 32781787725,
+      "same_labels": true
+    },
+    {
+      "index": 2,
+      "hash": "5306f91b4a73c32b53cc22ee0919d624fec976a65f51bf8f9bbcb5b5fa554c1f",
+      "cost": -543452,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 901560,
+      "solve_ns": 2324544518,
+      "constant": -1003844564,
+      "strict_upper_bound": 1003301113,
+      "same_labels": true
+    },
+    {
+      "index": 3,
+      "hash": "97151b85e4630e0b45405b76ca2080d3a1bdb2265b784be4fc185fdac7046878",
+      "timeout": true
+    },
+    {
+      "index": 4,
+      "hash": "aea63efb3d6c8bf6abd2c5601ef367bf53eee45694ff0fce3ebed1faf2f46be1",
+      "cost": -23138095,
+      "labels": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "setup_ns": 1039918,
+      "solve_ns": 1488785776,
+      "constant": -27289551772,
+      "strict_upper_bound": 27266413678,
+      "same_labels": false
+    },
+    {
+      "index": 5,
+      "hash": "df6f32e696017b08fc2d5e0a6bbdd6b3b21ee54f19e6263358f72f707c23c464",
+      "cost": -25435173,
+      "labels": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "setup_ns": 935320,
+      "solve_ns": 2562559932,
+      "constant": -1693534448,
+      "strict_upper_bound": 1668099276,
+      "same_labels": true
+    },
+    {
+      "index": 6,
+      "hash": "be4d610d46897bc17b2a7df2b2c93949cf6fdbc54a1cd3bd072c65eaacbc2af6",
+      "cost": -101467443,
+      "labels": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "setup_ns": 1011726,
+      "solve_ns": 3457535899,
+      "constant": -284383340878,
+      "strict_upper_bound": 284281873436,
+      "same_labels": true
+    },
+    {
+      "index": 7,
+      "hash": "e7ec1700bbe1dc7e69db43c1518ecc9199a6c2e22ab160d1cec7674bd12cace7",
+      "cost": -94948411,
+      "labels": [
+        2,
+        2,
+        2,
+        8,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "setup_ns": 999967,
+      "solve_ns": 584976313,
+      "constant": -31862297747,
+      "strict_upper_bound": 31770049746,
+      "same_labels": true
+    },
+    {
+      "index": 8,
+      "hash": "1dd1deb4ade51281a1c404bcb906f77d7115b6cf917266e4889a4e5905a85ca3",
+      "cost": -3331220,
+      "labels": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "setup_ns": 922751,
+      "solve_ns": 2361901500,
+      "constant": -2093225767,
+      "strict_upper_bound": 2089894548,
+      "same_labels": true
+    },
+    {
+      "index": 9,
+      "hash": "4b9ebee7e4d80cb007bbbd1eb1a6d975113736f3b04ba33f2ea9cece5ecbd3ef",
+      "timeout": true
+    },
+    {
+      "index": 10,
+      "hash": "f52bd4940643441ef8dc0c06b5c028e389e2acbbf5fe08158c3e26dfe7f441a0",
+      "cost": -2766862765,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 1008141,
+      "solve_ns": 1188712934,
+      "constant": -1425709216575,
+      "strict_upper_bound": 1422942353811,
+      "same_labels": true
+    },
+    {
+      "index": 11,
+      "hash": "027dccec872a5fa3ea94334adf7d5f2ae27fdad5f3a19fb7616453c36fc1b665",
+      "cost": -8939406,
+      "labels": [
+        6,
+        8,
+        0,
+        1,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "setup_ns": 1049455,
+      "solve_ns": 281640128,
+      "constant": -68448685720,
+      "strict_upper_bound": 68439746315,
+      "same_labels": false
+    },
+    {
+      "index": 12,
+      "hash": "6af6ecf56a667ccaf6f0ef968879ab4e258c42aa1e4ca793380fff3f2321fab3",
+      "cost": -252439979,
+      "labels": [
+        4,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7
+      ],
+      "setup_ns": 1012097,
+      "solve_ns": 1978093667,
+      "constant": -40042378195,
+      "strict_upper_bound": 39798589964,
+      "same_labels": true
+    },
+    {
+      "index": 13,
+      "hash": "ce95f4ad34e665a79596b96dd9c026c22bcd6973608c7e78ef7f3da2fd92627a",
+      "timeout": true
+    },
+    {
+      "index": 14,
+      "hash": "f3d2b69b42ade263d2e6e1900fe5563c64119bea46cce95aa7d018bbe9971117",
+      "cost": -155463789,
+      "labels": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "setup_ns": 1012546,
+      "solve_ns": 4823787374,
+      "constant": -136693223081,
+      "strict_upper_bound": 136537759293,
+      "same_labels": true
+    },
+    {
+      "index": 15,
+      "hash": "dfd32d1746772155fa608f643289cb45f7c3684722d87dba8c5120e17d2d04f4",
+      "cost": -135062262,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 961319,
+      "solve_ns": 2195449497,
+      "constant": -39454674704,
+      "strict_upper_bound": 39319612443,
+      "same_labels": true
+    },
+    {
+      "index": 16,
+      "hash": "0b82d10f6d66601172adcaa380f28efce7a46427603618389f9b1ddefb75030b",
+      "timeout": true
+    },
+    {
+      "index": 17,
+      "hash": "47b8a6244006df10cfdbc91336bb4164549ae2dd7539316b49981b42c0d862ae",
+      "timeout": true
+    },
+    {
+      "index": 18,
+      "hash": "6371325db9e1b465e27ffded46ed7c51a0605e819559db9c1d9477126d5edd91",
+      "timeout": true
+    },
+    {
+      "index": 19,
+      "hash": "597ecead362847bf603f7d12d3cf25d29f923f1cf674e7a398b05bb26f01a9e5",
+      "timeout": true
+    },
+    {
+      "index": 20,
+      "hash": "c9959c53a45161c5cd04c8518355d3af2823a8bc5b2f3edcd1d893f23a358d39",
+      "cost": -3971724244,
+      "labels": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "setup_ns": 1011205,
+      "solve_ns": 1912887160,
+      "constant": -536876475940,
+      "strict_upper_bound": 532904751697,
+      "same_labels": true
+    },
+    {
+      "index": 21,
+      "hash": "d2118ce983c78efce4eae06f4795b7b29af0392ba1f92cca1847846d4e175043",
+      "cost": -13474304,
+      "labels": [
+        0,
+        7,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 1117747,
+      "solve_ns": 336195348,
+      "constant": -91982888349,
+      "strict_upper_bound": 91982888350,
+      "same_labels": true
+    },
+    {
+      "index": 22,
+      "hash": "399614359081abea26288b5293cae39cb77e6f4aba582d484cebd2babb41569e",
+      "cost": -79919292,
+      "labels": [
+        0,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "setup_ns": 944384,
+      "solve_ns": 138130998,
+      "constant": -11946149281,
+      "strict_upper_bound": 11866229990,
+      "same_labels": false
+    },
+    {
+      "index": 23,
+      "hash": "8198fe8edcdfe379281b840eaabf5537b841417d30776ee202778311f9872293",
+      "cost": -12049334,
+      "labels": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 1024535,
+      "solve_ns": 2836650011,
+      "constant": -304358635388,
+      "strict_upper_bound": 304346586055,
+      "same_labels": true
+    },
+    {
+      "index": 24,
+      "hash": "0ee8fda836a377122fac9ee0e1c3c8fdd3157c19f61ceaa6ae35313be792e470",
+      "cost": -36049454,
+      "labels": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "setup_ns": 935901,
+      "solve_ns": 397214904,
+      "constant": -20221253941,
+      "strict_upper_bound": 20185204488,
+      "same_labels": true
+    },
+    {
+      "index": 25,
+      "hash": "7a828fdabd355c181fce519db9205a8ac683870a41d27aa3c4215f9b836c064b",
+      "cost": -77919424,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 999047,
+      "solve_ns": 634068616,
+      "constant": -51628641772,
+      "strict_upper_bound": 51550722349,
+      "same_labels": true
+    },
+    {
+      "index": 26,
+      "hash": "6146f875fbe6e0365313d2738977a9f02772eb90c45b9729ca0455c30cbefef2",
+      "cost": -402080768,
+      "labels": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "setup_ns": 993849,
+      "solve_ns": 4208211238,
+      "constant": -404386921869,
+      "strict_upper_bound": 403984841102,
+      "same_labels": false
+    },
+    {
+      "index": 27,
+      "hash": "9be16aad085ec081a5a78913e2cf6c3a346214ef6347ed224c2732757554ea05",
+      "cost": -263555715,
+      "labels": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "setup_ns": 975431,
+      "solve_ns": 852887759,
+      "constant": -55341204951,
+      "strict_upper_bound": 55077649237,
+      "same_labels": true
+    },
+    {
+      "index": 28,
+      "hash": "9d7b03da3e9e91311fdb9569e60342d5f8d7978788af06e76accecc0a467f152",
+      "cost": -60721023,
+      "labels": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        6,
+        6
+      ],
+      "setup_ns": 1021390,
+      "solve_ns": 1601169072,
+      "constant": -20180577317,
+      "strict_upper_bound": 20119856295,
+      "same_labels": false
+    },
+    {
+      "index": 29,
+      "hash": "7aee21f3692e0b51b6229202f10fb4271bb9ede5d924a3e3388ea96fa99d27cd",
+      "cost": -216417207,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 1059128,
+      "solve_ns": 2674098249,
+      "constant": -240033641257,
+      "strict_upper_bound": 239817224051,
+      "same_labels": true
+    },
+    {
+      "index": 30,
+      "hash": "7fba1d6e7a496a466123cb7ddc64c1e2eea0e70288cd87414711c80f65d3e520",
+      "cost": -12015909,
+      "labels": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "setup_ns": 1047340,
+      "solve_ns": 1313313168,
+      "constant": -207842192751,
+      "strict_upper_bound": 207830176843,
+      "same_labels": true
+    },
+    {
+      "index": 31,
+      "hash": "afbfd9934b71962888c344d5d9740f04df4ee6860fda10dcfb1171f073f55270",
+      "cost": -134316686,
+      "labels": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "setup_ns": 932656,
+      "solve_ns": 216616981,
+      "constant": -29886654946,
+      "strict_upper_bound": 29752338261,
+      "same_labels": true
+    },
+    {
+      "index": 32,
+      "hash": "c4eda7be5f7653293268be213bf69d2f6d319f95861769ece617e17fb8e090cd",
+      "cost": -256446803,
+      "labels": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        6,
+        6
+      ],
+      "setup_ns": 938785,
+      "solve_ns": 100633923,
+      "constant": -12176102103,
+      "strict_upper_bound": 11919655301,
+      "same_labels": false
+    }
+  ],
+  "taef1": [
+    {
+      "index": 0,
+      "hash": "c56e2bc1bc305c93e2dbe1b9669b9dc96a1783658bebf80d79986c8d74ae08e2",
+      "cost": 0,
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 987068,
+      "solve_ns": 3392644175,
+      "constant": -256359010605,
+      "strict_upper_bound": 256359010606,
+      "same_labels": true
+    },
+    {
+      "index": 1,
+      "hash": "49995dfbc4ab76a2952fae75636fee4ca9c0d42b02fda8182253982f94dd84eb",
+      "cost": -6629494,
+      "labels": [
+        0,
+        5,
+        2,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 949322,
+      "solve_ns": 2357067952,
+      "constant": -6041504331,
+      "strict_upper_bound": 6037465655,
+      "same_labels": true
+    },
+    {
+      "index": 2,
+      "hash": "fcf671b47d30ad6cfa85c5dca3a6d5f8ff87aecf8ce419101b7580385e74e5c7",
+      "cost": -375332,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 929911,
+      "solve_ns": 255974984,
+      "constant": -61886126,
+      "strict_upper_bound": 61510795,
+      "same_labels": true
+    },
+    {
+      "index": 3,
+      "hash": "4cb747812bbb277ac64483088ee8517bff9c0875c5884dbe7520d7d0606eb882",
+      "cost": -151963330,
+      "labels": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "setup_ns": 1022973,
+      "solve_ns": 3682349498,
+      "constant": -67876526308,
+      "strict_upper_bound": 67724562979,
+      "same_labels": true
+    },
+    {
+      "index": 4,
+      "hash": "f70a689d71647333850a52c267546ce9c9279c6bfaabe75a8121da4ebcaf63e3",
+      "cost": -118005978,
+      "labels": [
+        2,
+        0,
+        5,
+        7,
+        7,
+        7,
+        2,
+        2,
+        2
+      ],
+      "setup_ns": 946036,
+      "solve_ns": 500032068,
+      "constant": -26291446373,
+      "strict_upper_bound": 26181799352,
+      "same_labels": true
+    },
+    {
+      "index": 5,
+      "hash": "873ba01ef22a5429be60546063b059659dea83033a02539e002158a2fdcb5020",
+      "cost": 0,
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 930703,
+      "solve_ns": 170370619,
+      "constant": -201210364,
+      "strict_upper_bound": 201210365,
+      "same_labels": true
+    },
+    {
+      "index": 6,
+      "hash": "cd30ec87deaa8f366fbd3ad0523481629e6749545d4aca5db7156eb2b4b5dcea",
+      "cost": 0,
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 969271,
+      "solve_ns": 3591700138,
+      "constant": -33175468343,
+      "strict_upper_bound": 33175468344,
+      "same_labels": true
+    },
+    {
+      "index": 7,
+      "hash": "48a07b683ee6ac50aba19bc321af0671c85fec20ccedec2ef5bc0d2a28aa141b",
+      "cost": -6514110,
+      "labels": [
+        1,
+        1,
+        8,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "setup_ns": 969863,
+      "solve_ns": 1796110654,
+      "constant": -2874640128,
+      "strict_upper_bound": 2868126019,
+      "same_labels": true
+    },
+    {
+      "index": 8,
+      "hash": "2018cecbdd26ed9d7edd6199f0e747260acd7ccd64e0038188df9d4c379a5559",
+      "cost": -209900,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 946938,
+      "solve_ns": 476353142,
+      "constant": -82226891,
+      "strict_upper_bound": 82016992,
+      "same_labels": true
+    },
+    {
+      "index": 9,
+      "hash": "def62b052e2c3b3da7e27744573d24a1f36f270a2334673305e8e8ac9b5ecf77",
+      "cost": 0,
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 1037946,
+      "solve_ns": 4408801729,
+      "constant": -159811109603,
+      "strict_upper_bound": 159811109604,
+      "same_labels": true
+    },
+    {
+      "index": 10,
+      "hash": "02ecb203d5dccb2c9a193571e87daad842b9fc3ddbf1bdf86ec535b6b131387c",
+      "cost": 0,
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 1008241,
+      "solve_ns": 1061512190,
+      "constant": -343871279941,
+      "strict_upper_bound": 343871279942,
+      "same_labels": true
+    },
+    {
+      "index": 11,
+      "hash": "d1fba680aae7f8dd85f3791484e0d32d9ec2856a5cf272d8c1f152def0e801bf",
+      "cost": -4365317066,
+      "labels": [
+        7,
+        6,
+        7,
+        8,
+        7,
+        7,
+        7,
+        5,
+        5
+      ],
+      "setup_ns": 1030685,
+      "solve_ns": 1498387263,
+      "constant": -435708439391,
+      "strict_upper_bound": 431343122326,
+      "same_labels": false
+    },
+    {
+      "index": 12,
+      "hash": "a59a3fe7f5f789fdf3d57981ba35ec36bb33f3f1a14e6c8f1248336934857842",
+      "cost": -28627694,
+      "labels": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "setup_ns": 923402,
+      "solve_ns": 3804993151,
+      "constant": -14071533810,
+      "strict_upper_bound": 14042906117,
+      "same_labels": true
+    },
+    {
+      "index": 13,
+      "hash": "4db05a95115c96d56717bc9530e6764c6319903b9003c5ef76edfae388f82a61",
+      "timeout": true
+    },
+    {
+      "index": 14,
+      "hash": "52b74272a853bd3afc47c47bac7d757aa3963afff878ba03ac43aba9ca5ee7ca",
+      "timeout": true
+    },
+    {
+      "index": 15,
+      "hash": "ccb0909d32142f8df81fccc19dcef4609c4ce6918672b88c7665c2cbd943eb29",
+      "cost": -47754156,
+      "labels": [
+        2,
+        6,
+        7,
+        1,
+        2,
+        2,
+        1,
+        2,
+        4
+      ],
+      "setup_ns": 961380,
+      "solve_ns": 2409608215,
+      "constant": -14308521373,
+      "strict_upper_bound": 14261469204,
+      "same_labels": true
+    },
+    {
+      "index": 16,
+      "hash": "a02eddadf1c79c854fb796b66f5f74346fde92e177e9e6369d740ef2a9613b26",
+      "timeout": true
+    },
+    {
+      "index": 17,
+      "hash": "5d3b6eb17d2a5fc85bd339257fb051665039986863eafe658422fc5c9dd1db94",
+      "cost": -3301496,
+      "labels": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "setup_ns": 974830,
+      "solve_ns": 1887572947,
+      "constant": -17679081003,
+      "strict_upper_bound": 17675779508,
+      "same_labels": false
+    },
+    {
+      "index": 18,
+      "hash": "2dd7108189b6bc41e7c109cb76f380ea8a7664059f9202e7fc7c6ae00649c8a3",
+      "cost": -2281207,
+      "labels": [
+        5,
+        0,
+        6,
+        1,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "setup_ns": 963993,
+      "solve_ns": 1399993438,
+      "constant": -2201737175,
+      "strict_upper_bound": 2200662288,
+      "same_labels": true
+    },
+    {
+      "index": 19,
+      "hash": "4701ba3dde6baef62f930413a788af9c787ea0d1a922d34575075f62fb26f00a",
+      "timeout": true
+    },
+    {
+      "index": 20,
+      "hash": "081e959ec96b9316663ca2f86e4dc6dd7f0f6acae243088e9f717137f423a1f8",
+      "cost": -69350740,
+      "labels": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "setup_ns": 1033329,
+      "solve_ns": 2772778731,
+      "constant": -249017349950,
+      "strict_upper_bound": 248947999211,
+      "same_labels": true
+    },
+    {
+      "index": 21,
+      "hash": "7556b3acbfa91944ddb96db41a680f3809d7be5e46107e709880848a90ae2f13",
+      "cost": -2087005724,
+      "labels": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "setup_ns": 1026448,
+      "solve_ns": 427750024,
+      "constant": -462064335710,
+      "strict_upper_bound": 459977329987,
+      "same_labels": true
+    },
+    {
+      "index": 22,
+      "hash": "d018fde7d9d63161a138b935723229c0ae78b3d3f76bc98709c3e975eade0663",
+      "cost": -41276555,
+      "labels": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "setup_ns": 915970,
+      "solve_ns": 349078600,
+      "constant": -4243448457,
+      "strict_upper_bound": 4202171903,
+      "same_labels": true
+    },
+    {
+      "index": 23,
+      "hash": "b82930f0d50206c5c47f7d262db971d21990427b2fc36ec8362416b5ab380f37",
+      "cost": -1388391883,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 1017905,
+      "solve_ns": 3463921701,
+      "constant": -634332310806,
+      "strict_upper_bound": 632943918924,
+      "same_labels": true
+    },
+    {
+      "index": 24,
+      "hash": "111435e8ce7c596ec8e1e421958f100950721c26b1a24a25dd141e99f7888fe8",
+      "cost": -3193444,
+      "labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "setup_ns": 893336,
+      "solve_ns": 380508527,
+      "constant": -5490346915,
+      "strict_upper_bound": 5487153472,
+      "same_labels": true
+    },
+    {
+      "index": 25,
+      "hash": "7079f552f5238cfa05d53253faad8b70fb5bd8a0114de1cbb33fd3c6b12abd90",
+      "cost": -176797754,
+      "labels": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "setup_ns": 965686,
+      "solve_ns": 954147193,
+      "constant": -23716226491,
+      "strict_upper_bound": 23539428738,
+      "same_labels": true
+    },
+    {
+      "index": 26,
+      "hash": "e4bd71c35f83a4dc67b125f434554a937def0ef061c600784b2a537486f89684",
+      "cost": -207288490,
+      "labels": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "setup_ns": 1014790,
+      "solve_ns": 2233717913,
+      "constant": -84277544043,
+      "strict_upper_bound": 84070255554,
+      "same_labels": true
+    },
+    {
+      "index": 27,
+      "hash": "64ff006c0f1b03173ad8ce73af8ce7df87b61855545954457f7008785bd99908",
+      "cost": -22018222,
+      "labels": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "setup_ns": 915180,
+      "solve_ns": 426320026,
+      "constant": -10239386247,
+      "strict_upper_bound": 10217368026,
+      "same_labels": true
+    },
+    {
+      "index": 28,
+      "hash": "93793ef499e3ec750edac14a1305774383faa87df2667912ab2c3796725539d6",
+      "cost": 0,
+      "labels": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 960728,
+      "solve_ns": 590586950,
+      "constant": -1702460140,
+      "strict_upper_bound": 1702460141,
+      "same_labels": false
+    },
+    {
+      "index": 29,
+      "hash": "dae8da31021ee86e2e13546a17cdb8f5aa7958ef0cc942bbecf2de0645a239b5",
+      "cost": 0,
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "setup_ns": 1015191,
+      "solve_ns": 2041482038,
+      "constant": -136994000727,
+      "strict_upper_bound": 136994000728,
+      "same_labels": true
+    },
+    {
+      "index": 30,
+      "hash": "1bfc5d8425120c00210777e7271872952de10bfc8a75ba589abb9e3a1c212095",
+      "cost": -41190846,
+      "labels": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "setup_ns": 947038,
+      "solve_ns": 1047305102,
+      "constant": -42717059912,
+      "strict_upper_bound": 42675869067,
+      "same_labels": true
+    },
+    {
+      "index": 31,
+      "hash": "e22c6b63e8dc90fb798586d8abf6244ee964811eb83cf7d1a0844cb3e8986347",
+      "cost": -31996468,
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "setup_ns": 943693,
+      "solve_ns": 515203289,
+      "constant": -11913258163,
+      "strict_upper_bound": 11881261696,
+      "same_labels": true
+    },
+    {
+      "index": 32,
+      "hash": "2f4c45f4d613fde5e2cc494719f26b2252f3b8132fa87c19af7b269c931a7a35",
+      "cost": -26551549,
+      "labels": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "setup_ns": 945556,
+      "solve_ns": 1440779692,
+      "constant": -16188492222,
+      "strict_upper_bound": 16161940674,
+      "same_labels": true
+    }
+  ]
+}

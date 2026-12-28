@@ -1,0 +1,60 @@
+"""Audit end-to-end file and graph controls without running either decoder."""
+
+import json
+from pathlib import Path
+from statistics import median
+import sys
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def check(model, root, filename, reference, methods):
+    directory = root/model
+    trials = load(directory/filename)
+    assert len(trials) == 6 and all(set(t) == set(methods) for t in trials)
+    for field in ("costs", "assignments", "hash"):
+        hashes = {x[field] for t in trials for x in t.values()}
+        assert len(hashes) == 1 and len(hashes.pop()) == 64
+    for row in (r for t in trials for r in t.values()):
+        assert row["setup"] + row["solve"] == row["allocation"]
+        assert row["total"] >= row["allocation"] + row["proposals"] + row["tables"]
+    if reference == "folded":
+        active = set(methods)-{"split", "reduced"}
+        assert len({(t[k]["nodes"], t[k]["peak"]) for t in trials for k in active}) == 1
+        assert trials[0]["direct"]["nodes"] > 0
+    else:
+        census = load(directory/"counts.json")
+        for key in set(methods)-{"split"}:
+            values = census["volume" if key == "serial" else key]
+            remaining = values["remaining"]
+            assert len(remaining) == 2079 and len(values["pilot"]) == 33
+            assert all(t[key]["nonpilot"] == sum(remaining) for t in trials)
+            assert all(t[key]["peak"] == max(remaining) for t in trials)
+        fixed = census["fixed"]["remaining"]
+        for key, counts in sorted(census.items()):
+            v = counts["remaining"]
+            groups = [sum(v[i:i+63]) for i in range(0, len(v), 63)]
+            control = [sum(fixed[i:i+63]) for i in range(0, len(v), 63)]
+            wins = sum(x < y for x, y in zip(v, fixed, strict=True))
+            losses = sum(x > y for x, y in zip(v, fixed, strict=True))
+            print(model, key, "visits", sum(v), max(v), "row wins/losses", wins, losses,
+                  "layer wins", sum(x < y for x, y in zip(groups, control, strict=True)))
+    measured = trials[1:]
+    for key in methods:
+        medians = [median(t[key][field] for t in measured)/1e9
+                   for field in ("setup", "solve", "allocation", "proposals", "total")]
+        print(model, key, "time", *(round(t, 4) for t in medians))
+        for field in ("solve", "allocation", "total"):
+            ratios = [t[key][field]/t[reference][field] for t in measured]
+            print(model, key, field, *(round(f(ratios), 4) for f in (median, min, max)))
+
+
+if __name__ == "__main__":
+    for name in ("taesd3", "taef1"):
+        base = Path(sys.argv[1])
+        check(name, base/"schedules", "comparison.json", "folded",
+              ("split", "reduced", "direct", "folded", "serial", "rows"))
+        check(name, base/"ordering", "volume.json", "volume",
+              ("split", "fixed", "volume", "serial", "spread"))

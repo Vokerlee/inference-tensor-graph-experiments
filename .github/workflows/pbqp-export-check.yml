@@ -1,0 +1,22 @@
+name: Verify paired PBQP writer timings and decision hashes
+on:
+    pull_request:
+        paths:
+            - 'reports/statistics/2026-12-28-pbqp-export/**'
+            - 'scripts/pbqp_export_check.py'
+            - '.github/workflows/pbqp-export-check.yml'
+permissions:
+    contents: read
+jobs:
+    validate:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 3
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_export_check.py
+                      /reports/statistics/2026-12-28-pbqp-export/
+            - run: python3 -B scripts/pbqp_export_check.py reports/statistics/2026-12-28-pbqp-export

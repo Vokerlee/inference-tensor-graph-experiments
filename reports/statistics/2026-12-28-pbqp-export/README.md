@@ -1,0 +1,146 @@
+# Full PBQP export at identical graph costs and file bytes
+
+[Application map](../2026-12-27-pbqp-applications/README.md) ·
+[Vertex-order development](../2026-12-28-pbqp-geometry/README.md) ·
+[Independent audit](../../../scripts/pbqp_export_check.py)
+
+## Result
+
+A corrected residual bound with folded contributions and a regularized
+volume order produced the same complete files as exact search over
+triples. Under the same proposal schedule, median paired complete
+export speedups against that control were 6.43× for TAESD3 and 6.33×
+for TAEF1. Changing only the vertex order accelerated the C++ solver
+by 5.40× and 3.54×. The complete writer benefits much less from this
+last change because the surrounding tensor operations still run.
+
+## Two controlled comparisons
+
+Each table has a separate host per checkpoint. Compare rows only
+within each host and table. Each schedule refits all 33 convolutions
+from the same initial checkpoint and eight encoded photographs. One
+graph is solved for each of 64 output channels per convolution.
+After one warm-up, five shuffled rounds time the full writer through
+file close. The file is then read and tested against the fitted
+decoder on its calibration inputs. Every fit checks graph, decision
+and file SHA-256 digests, including label choices under ties. File
+size is 524,108 bytes. The two jobs for each table used two reported
+cores with two logical threads each. Inputs, dependency pins, build
+flags and compiler are retained with the runs.
+
+These are CPU export measurements. No solver timing measures model
+inference or the quality of a prediction. See the [transfer tests](../2026-12-27-pbqp-domain/README.md)
+before attributing any image benefit to exact local fitting.
+
+### Scheduling, bounds and dominance elimination
+
+[Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52199670032) ·
+[Driver](../../../scripts/pbqp_same_host.py) ·
+[TAESD3, Xeon 6973P-C](schedules/taesd3/comparison.json) ·
+[TAEF1, EPYC 9V74](schedules/taef1/comparison.json)
+
+Times are medians in seconds for allocation including solver setup and
+for the whole export. Ratios divide each total by the folded reference
+in the same round and then take the median.
+
+| Method | TAESD3 allocation | Total | Ratio | TAEF1 allocation | Total | Ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| Split | 68.92 | 80.61 | 5.61 | 97.38 | 117.00 | 5.54 |
+| Reduced | 54.35 | 65.88 | 4.60 | 71.67 | 91.45 | 4.31 |
+| Direct | 3.14 | 14.80 | 1.04 | 2.37 | 22.03 | 1.04 |
+| Folded | 2.65 | 14.36 | 1 | 1.68 | 21.10 | 1 |
+| Serial selection | 5.14 | 20.19 | 1.41 | 3.15 | 26.88 | 1.26 |
+| Parallel rows | 2.61 | 16.92 | 1.19 | 1.68 | 24.69 | 1.16 |
+
+Split uses three lists of triples. Reduced eliminates strictly dominated
+labels and aliases before enumerating surviving triples. Direct and
+folded use the same physical order and triangular residual bound.
+Folding moves repeated inner products into the corrected tables after
+shifting their minima. Every direct and folded traversal had the same
+total number and maximum number of prefix visits. The serial selection
+control uses one worker during both proposal generation and solving.
+Other tensor operations retain their four-thread limit. Parallel rows
+uses four workers within a single proposal order. The other four methods
+process different proposal orders concurrently with four workers, then
+solve independent graphs with four workers.
+
+### Vertex order chosen before triangularization
+
+[Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52201680920) ·
+[Driver](../../../scripts/pbqp_volume_trial.py) ·
+[Ordering](../../../scripts/pbqp_volume.py) ·
+[TAESD3, Xeon 6973P-C](ordering/taesd3/volume.json) ·
+[TAEF1, Xeon 8573C](ordering/taef1/volume.json)
+
+Each vertex has nine displacement vectors including zero. Center the
+vectors and form their Gram matrix in the patch metric. Let t be the
+mean squared centered norm over all 81 labels, floored at 1e-18. Rank
+vertices by descending log det(I + G/t), preserving original order
+on ties. The spread control uses the trace of G. The factor and field
+are computed in the chosen order. The search compares tied improved
+assignments in the original order, and preserves the initial descent
+answer if optimal. Timing includes building the permutation and guide.
+
+| Order | TAESD3 C++ | With setup | Total | TAEF1 C++ | With setup | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed | 1.941 | 2.341 | 14.586 | 1.224 | 1.684 | 16.329 |
+| Spread | 0.415 | 0.856 | 13.225 | 0.379 | 0.883 | 15.628 |
+| Volume | 0.365 | 0.809 | 13.037 | 0.344 | 0.863 | 15.418 |
+| Volume, one search worker | 0.815 | 1.273 | 13.648 | 0.752 | 1.261 | 15.718 |
+| Split | 72.002 | 72.002 | 84.204 | 84.626 | 84.626 | 99.358 |
+
+The C++ column includes constructing corrected tables and the initial
+incumbent. The separate setup column adds ordering and factorization.
+All methods use four proposal workers. The one-worker control varies
+only the search. The complete speedup over the simple spread order
+was 1.012× and 1.007×, and the range includes ratios below one.
+The largest single graph for TAEF1 required more work under volume
+than spread. The ordering is a heuristic.
+
+### Channels outside the pilot
+
+[TAESD3 counts](ordering/taesd3/counts.json) ·
+[TAEF1 counts](ordering/taef1/counts.json)
+
+For layer j, starting at zero, channel (23j) mod 64 was used during
+development. Exclude these 33 positions from each transfer count below.
+This leaves 2,079 channels *in the same model*, not an independent
+architecture. Counts include the root and every expanded proper prefix.
+Timings in both tables include all 2,112 positions.
+
+| Order | TAESD3 total | Max. | TAEF1 total | Max. |
+|---|---:|---:|---:|---:|
+| Fixed | 179,318,829 | 7,993,385 | 87,870,061 | 2,084,687 |
+| Spread | 31,375,885 | 421,663 | 21,038,580 | 461,850 |
+| Volume | 26,620,924 | 358,715 | 18,096,340 | 563,674 |
+
+The volume rule visited fewer prefixes on 1,930 of 2,079 TAESD3
+graphs and 1,961 of 2,079 TAEF1 graphs than physical order. The
+remaining 149 and 118 graphs required more. Total visits over the
+63 nonpilot channels fell in each of the 33 layers on each decoder.
+
+## Independent finite-domain control
+
+[ToulBar2 driver](../../../scripts/pbqp_toulbar.py) · [Raw results](external/toulbar.json) ·
+[Host](external/host.txt) · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52203629254)
+
+We gave PyToulBar2 1.4.0.3 the 66 [archived pilot tables](../2026-12-27-pbqp-squares/README.md)
+and an upper bound from feasible descent, without the residual guide.
+Subtracting the minimum from each table preserves the minimizers. Set
+a strict ceiling one above the shifted feasible cost. Clipping any entry
+at the ceiling cannot affect an optimum because the shifted entries
+are nonnegative. Every returned label vector was priced again using
+the original signed integers. Costs matched on all 26 of 33 completed
+TAESD3 graphs and all 29 of 33 completed TAEF1 graphs. Eleven cases
+hit the five-second per-process wall limit including interpreter
+startup, library import and modeling. A timeout is inconclusive.
+This is a cost check, not a timing ratio against a general solver.
+
+## Audit
+
+From the repository root run
+`python3 -B scripts/pbqp_export_check.py reports/statistics/2026-12-28-pbqp-export`.
+The checker recomputes all paired ratios, ranges and medians, validates
+digests and tests the exclusion of the pilot positions against the
+recorded counters. Durations in the archive are nanoseconds. The first
+trial in each file is the discarded warm-up.
