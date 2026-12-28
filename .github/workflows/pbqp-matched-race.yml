@@ -1,0 +1,57 @@
+name: Compare PBQP races including the volume order
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_native_race.py'
+            - 'scripts/pbqp_matched_race.py'
+            - 'scripts/pbqp_pivot.cpp'
+            - '.github/workflows/pbqp-matched-race.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        strategy:
+            fail-fast: false
+            matrix:
+                model: [taesd3, taef1]
+        env:
+            OMP_NUM_THREADS: "1"
+            MKL_NUM_THREADS: "1"
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_gram.py
+                      /scripts/pbqp_native_race.py
+                      /scripts/pbqp_matched_race.py
+                      /scripts/pbqp_order_race.py
+                      /scripts/pbqp_pivot.py
+                      /scripts/pbqp_pivot.cpp
+                      /scripts/pbqp_folded.cpp
+                      /scripts/pbqp_recombine.cpp
+                      /reports/statistics/2026-12-28-pbqp-geometry/compact/
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/*/race.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install --only-binary=:all: numpy==2.5.4
+                  g++ -std=c++20 -Wall -Wextra -Werror -O3 -march=native -ffp-contract=off -fopenmp -fPIC -shared scripts/pbqp_pivot.cpp -o orders.so
+                  lscpu > environment.txt
+                  python -m pip freeze >> environment.txt
+                  g++ --version >> environment.txt
+                  python -B scripts/pbqp_matched_race.py ${{ matrix.model }}
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: matched-race-${{ matrix.model }}
+                  path: |
+                      matched.json
+                      environment.txt
+                  retention-days: 7
