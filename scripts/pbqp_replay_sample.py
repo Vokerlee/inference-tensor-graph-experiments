@@ -40,6 +40,7 @@ def contrast(model, costs, packet, target, volume):
 def replay(root):
     import numpy as np
     from pbqp_check_single import verify
+    from pbqp_child_orders import collect, report
     from pbqp_order_race import library, record
 
     base = root/"reports/statistics/2026-12-28-pbqp-geometry"
@@ -61,6 +62,8 @@ def replay(root):
         for key in ("counts", "volume", "mismatched"):
             print(key, "changed work entries", np.count_nonzero(
                 np.asarray(fresh[key]) != np.asarray(old[key])))
+        print(model, "child oracle on the same 33 graphs")
+        report(model, collect(model, base/"compact"))
         print(model, "archived CPU controls")
         with chdir(root):
             verify(model)
@@ -77,7 +80,7 @@ def main():
     with TemporaryDirectory() as work:
         subprocess.run(["g++", "-std=c++20", "-O3", "-march=native",
                         "-ffp-contract=off", "-fopenmp", "-fPIC", "-shared",
-                        str(root/"scripts/pbqp_pivot.cpp"), "-o", "orders.so"],
+                        str(root/"scripts/pbqp_child_orders.cpp"), "-o", "orders.so"],
                        cwd=work, check=True)
         with chdir(work):
             replay(root)
