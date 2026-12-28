@@ -1,5 +1,6 @@
 """Audit end-to-end file and graph controls without running either decoder."""
 
+from itertools import combinations
 import json
 from pathlib import Path
 from statistics import median
@@ -88,6 +89,73 @@ def audit(model, root):
               "layers", sum(any(item[key]) for item in layers))
 
 
+def radius(model, root):
+    data = load(root/model/"radii.json")
+    s = data["audit"]
+    assert s["model"] == model and s["graphs"] == data["total"] == 2112
+    assert s["nonzero"]["code_loss"] == 0
+    histogram, recovered = [0]*10, [0]*10
+    seen = set()
+    for row in data["rows"]:
+        key = row["layer"], row["channel"]
+        assert key not in seen and 0 <= key[0] < 33 and 0 <= key[1] < 64
+        seen.add(key)
+        local, *start = row["pair"]
+        graph, d = row["graph"], row["radius"]
+        assert 3 <= d <= 9
+        histogram[d] += 1
+        sites = [i for i in range(9) if start[i] != row["nearest"][i]]
+        assert sites == graph["sites"] and len(sites) == d
+        best = local
+        for k in range(10):
+            if str(k) in row["by_distance"]:
+                count, value, word = row["by_distance"][str(k)]
+                assert count > 0 and value < local and k >= d
+                labels = [word//9**j % 9 for j in reversed(range(9))]
+                assert sum(a != b for a, b in zip(labels, start, strict=True)) == k
+                if k == d:
+                    assert labels == row["nearest"] and local-value == graph["gain"]
+                best = min(value, best)
+            recovered[k] += local-best
+        assert best == row["exact"]
+        pairs = list(combinations(range(d), 2))
+        costs = []
+        for mask in range(1 << d):
+            active = [bool(mask & (1 << i)) for i in range(d)]
+            cost = sum(v for i, v in enumerate(graph["unary"]) if active[i])
+            cost += sum(v for (i, j), v in zip(pairs, graph["edges"], strict=True)
+                        if active[i] and active[j])
+            costs.append(cost)
+        assert min(costs[:-1]) == 0 and costs[-1] == -graph["gain"]
+        cuts = [costs[i]+costs[-1-i]-costs[-1] for i in range(1, len(costs)-1)]
+        assert min(cuts) == graph["weakest_cut"] >= graph["gain"]
+    assert sum(histogram) == s["nonzero"]["vs_pairs"]
+    assert histogram == data["histogram"] and recovered == data["recovered"]
+    assert set(map(int, data["samples"])) == {i for i, x in enumerate(histogram) if x}
+    for size, sample in data["samples"].items():
+        row = data["rows"][sample["index"]]
+        assert row["radius"] == int(size)
+        assert sample["gain"] == row["graph"]["gain"] == max(
+            x["graph"]["gain"] for x in data["rows"] if x["radius"] == int(size))
+        table = sample["tables"]
+        assert len(table) == 2997
+        original, *base = row["pair"]
+        for mask in range(1 << int(size)):
+            labels, delta = base.copy(), 0
+            graph = row["graph"]
+            for i, pos in enumerate(graph["sites"]):
+                if mask >> i & 1:
+                    labels[pos] = row["nearest"][pos]
+                    delta += graph["unary"][i]
+            delta += sum(w for (i, j), w in zip(combinations(range(int(size)), 2),
+                                                graph["edges"], strict=True)
+                         if mask >> i & 1 and mask >> j & 1)
+            raw = sum(table[9*i+a] for i, a in enumerate(labels))
+            raw += sum(table[81+81*k+9*a+b] for k, (a, b) in enumerate(combinations(labels, 2)))
+            assert raw == original+delta
+    print(model, histogram, recovered)
+
+
 if __name__ == "__main__":
     for name in ("taesd3", "taef1"):
         base = Path(sys.argv[1])
@@ -96,6 +164,7 @@ if __name__ == "__main__":
         check(name, base/"ordering", "volume.json", "volume",
               ("split", "fixed", "volume", "serial", "spread"))
         audit(name, base/"audit")
+        radius(name, base/"radii")
         original = load(base/"ordering"/"images.json")
         confirm = load(base/"confirm"/name/"images.json")
         assert len(original) == len(confirm) == 8

@@ -73,7 +73,11 @@ neither inference speedups nor parallel scaling factors.
 - [Earlier controls](../reports/statistics/2026-12-27-pbqp-applications/README.md)
   link the original data and procedures. The current paper uses filter
   graphs. Older applications have separate protocols.
-- [Complete enumeration](../reports/statistics/2026-12-27-pbqp-distance/README.md)
+- [All 4,224 filter graphs](../reports/statistics/2026-12-28-pbqp-export/radii/README.md)
+  include 13 incumbents requiring all nine labels to change for any
+  strict improvement. The archive includes small signed graphs with
+  every submove checked.
+- [Earlier enumeration](../reports/statistics/2026-12-27-pbqp-distance/README.md)
   explains why changing one or two labels can miss an improvement.
 - [First image study](../reports/statistics/2026-12-27-pbqp-third/README.md)
   and [second image study](../reports/statistics/2026-12-27-pbqp-domain/README.md)
