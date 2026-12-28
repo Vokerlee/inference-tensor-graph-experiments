@@ -11,6 +11,7 @@ on:
             - 'scripts/layout_guard.py'
             - 'scripts/layout_upgrade.py'
             - 'scripts/layout_price_guard.py'
+            - 'scripts/layout_dominance.py'
             - 'scripts/layout_union.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/labeled/**/profile-*.json'
             - 'scripts/layout_recovery.py'
@@ -49,6 +50,7 @@ jobs:
                       /scripts/layout_portable.py
                       /scripts/layout_upgrade.py
                       /scripts/layout_price_guard.py
+                      /scripts/layout_dominance.py
                       /scripts/layout_union.py
                       /reports/statistics/2026-12-28-layout-dispatch/labeled/profile-*.json
                       /reports/statistics/2026-12-28-layout-dispatch/labeled/pilot/profile-*.json
@@ -74,10 +76,12 @@ jobs:
                   ulimit -v 2000000
                   python -B -S scripts/layout_upgrade.py
                   python -B -S scripts/layout_price_guard.py
+                  python -B -S scripts/layout_dominance.py
             - uses: actions/upload-artifact@v4
               with:
                   name: upgrade
                   path: |
                       upgrade.json
                       price-check.json
+                      dominance.json
                   retention-days: 7
