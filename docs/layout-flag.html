@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bit before dispatch · ResMLP-12</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163546;--dim:#4d6370;--accent:#006754;--light:#e1f4ef;--bad:#9d3918;--line:#c8d7dc}
+body{margin:0;color:var(--ink);background:#f2f6f7;font:17px/1.45 system-ui,sans-serif}
+main{width:min(980px,100%);margin:auto;padding:32px 28px 44px}
+header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{font:600 clamp(29px,4.2vw,45px)/1.15 Georgia,serif;margin:24px 0 12px}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:8px 0}
+small,footer,header{font-size:14px;color:var(--dim)}
+section{padding:21px 23px;margin-top:18px;border:1px solid var(--line);border-radius:11px;background:white}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+button{color:inherit;background:white;border:1px solid #8da6ae;padding:11px 16px;
+  font:600 16px system-ui;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:hover{box-shadow:0 0 0 2px var(--accent)}
+button:focus-visible{outline:3px solid #947100;outline-offset:3px}
+.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 10px}
+#reply button[aria-pressed=true]{background:var(--accent)}
+#chart{display:grid;grid-template-columns:90px repeat(12,1fr);gap:4px;
+  margin-top:12px;align-items:center;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+#chart b{text-align:left;font-size:14px}
+#chart span{padding:5px 0;border-radius:3px;background:#eef3f6}
+#chart .choice{background:var(--ink);color:white}
+#chart .flag{background:var(--light);color:var(--accent);font-weight:bold}
+#chart .word{border:1px solid var(--line);background:white}
+#chart .word.flag{background:var(--light)}
+table{margin:16px 0 6px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-top:1px solid var(--line);padding:10px}
+tr>*:first-child{text-align:left}
+th{font-size:15px}
+.good{color:var(--accent);font-weight:bold}
+.loss{color:var(--bad);font-weight:bold}
+#explain{margin:15px 0 0;min-height:2.9em}
+footer{padding-top:16px}
+@media(max-width:680px){
+  main{padding:18px 12px}body{font-size:16px}section{padding:15px 11px}
+  .pair{display:block}button{padding:10px 12px}th,td{font-size:13px;padding:8px 4px}
+  #chart{grid-template-columns:52px repeat(12,1fr);font-size:12px;gap:2px}
+  #chart b{font-size:11px}header{font-size:12px}h2{font-size:17px}
+}
+</style>
+<body>
+<main>
+<header><strong>Kernel selection</strong><span>ResMLP-12 · 1 thread · profile B</span></header>
+<h1>Which layout should block 4 produce?</h1>
+<p>The first four requests are identical. The next block can mix tokens in FP32 or INT8.
+Changing this one flag changes the cheapest output layout of the current block.</p>
+<div class="pair">
+<section>
+<h2>1. Choose before seeing block 5</h2>
+<p>Block 4 must use INT8 for token mixing. You choose the output layout.</p>
+<div id="choice" class="buttons" role="group" aria-label="Layout after block four">
+<button aria-pressed="true">Layout 0</button><button aria-pressed="false">Layout 1</button>
+</div>
+<small>0 stores tokens by channels. 1 reverses the axes.</small>
+</section>
+<section>
+<h2>2. Reveal the next precision flag</h2>
+<p>Keep all other requests fixed. Select a precision or compare both possibilities.</p>
+<div id="reply" class="buttons" role="group" aria-label="Token mixing in block five">
+<button aria-pressed="true">Hidden</button><button aria-pressed="false">FP32</button><button aria-pressed="false">INT8</button>
+</div>
+<small>This flag comes from an external controller.</small>
+</section>
+</div>
+<section aria-live="polite">
+<h2 id="heading">Two possible continuations</h2>
+<div id="chart"></div>
+<table>
+<thead><tr><th>Block 5</th><th>Best exit at 4</th><th>Best cost (ns)</th><th>Extra cost (ns)</th></tr></thead>
+<tbody id="costs"></tbody>
+</table>
+<p id="explain"></p>
+</section>
+<footer>Modeled costs sum profiled kernels, layout conversions and final restoration.
+Each row has its own precision requests and optimum. The extra cost is the minimum
+penalty for your choice, even with optimal decisions elsewhere. No model executes in this page.
+The INT8 bit applies to token mixing. The two rows prove the need for the flag. The accompanying all-word verifier checks sufficiency.</footer>
+</main>
+<script id="data" type="application/json">
+{"rows":[{"cost":[2747936,3097275,1994290,3157862,3006152,2359490,2030953,2357562,1207028,2867771,3155690,2084437,3189041,2991706,2384208,2136779,2406453,1333187,2822124,3092830,2014762,3125649,2956818,2342845,2052422,2327202,1227932],"transpose":[37246,36956]},{"cost":[2747853,3099341,1991742,3190863,3556498,2915980,2620398,2967367,1516116,3622285,3936920,2596255,3997146,3786679,2956127,2652826,2983102,1635542,3548190,3866194,2518440,3940870,3727944,2894775,2576199,2888426,1526257],"transpose":[37119,36992]},{"cost":[3469174,3885173,2486904,3960057,3796185,2905975,2551326,2942878,1512484,3608986,3947004,2434667,3194178,2991542,2395309,2131948,2400711,1319971,2807570,3114525,2015057,3148829,2959862,2344334,2059173,2325171,1222128],"transpose":[43418,43361]},{"cost":[2753199,3110211,1991915,3149694,3001151,2360089,2038586,2363133,1208056,2863199,3140654,2086291,3187473,2983569,2384263,2124619,2407296,1311193,2913306,3116081,2000765,3161178,2946666,2340148,2051168,2327447,1223454],"transpose":[39810,40303]},{"cost":[2747731,3097768,1984460,3142831,2999735,2348346,2031632,2367041,1196952,2862237,3156186,2091144,3170171,2988755,2369103,2126451,2399683,1323637,2808866,3095926,2021126,3160360,2949189,2348672,2064906,2324270,1224154],"transpose":[37049,37012]},{"cost":[2744576,3095751,1996597,3150591,3000165,2359175,2029062,2362741,1208011,2851787,3156272,2082976,3181095,2989614,2381007,2124555,2403146,1320467,2795398,3115204,2013013,3150051,2951906,2331032,2054419,2318891,1217137],"transpose":[36961,36971]},{"cost":[2760614,3099918,2023972,3155628,3002897,2399448,2356791,2869526,1584007,3630345,3935090,2607451,3990424,3778595,2949300,2664505,2992598,1322407,2816668,3115179,2028966,3138352,2944658,2325084,2051968,2322830,1213230],"transpose":[37375,37212]},{"cost":[2747721,3099678,1983430,3159527,3015787,2351631,2045609,2356608,1205772,2864450,3154460,2094415,3195371,2987569,2402486,2130050,2406219,1319508,2815176,3090806,2309756,3166737,2950739,2341902,2054527,2326978,1225543],"transpose":[37317,37385]},{"cost":[2762521,3090023,1986493,3144405,2999582,2369512,2029033,2351854,1200139,2857042,3155453,2094433,3195084,2994340,2376316,2133929,2410196,1311840,2810513,3093248,2020337,3151898,2953512,2331820,2058492,2322018,1215540],"transpose":[39760,39674]},{"cost":[2767911,3110614,1992956,3151575,3003852,2356784,2025605,2362068,1204486,2867463,3147405,2081233,3185756,2985056,2377340,2133077,2405553,1312003,2873451,3111388,2026978,3157469,2945645,2332076,2056077,2322890,1222919],"transpose":[37055,37007]},{"cost":[2747520,3095855,1995598,3146671,2993887,2344188,2031425,2360093,1211770,2857944,3144811,2093040,3188312,2992760,2383275,2137379,2398813,1319500,2801138,3105852,1993541,3143945,2953407,2331400,2050767,2322998,1221330],"transpose":[37092,37027]},{"cost":[2755611,3118605,1986958,3141164,3007259,2362170,2020296,2360792,1204313,2848644,3139072,2080742,3180765,2989761,2401459,2123886,2405218,1319318,2802494,3104254,1997080,3149810,2946446,2329284,2052491,2326420,1224643],"transpose":[40824,39783]}],"final":39937}
+</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const {rows,final} = JSON.parse(get("data").textContent);
+const names = ["FP32","INT8"];
+const fmt = new Intl.NumberFormat("en-US");
+function cheapest(bit,forced) {
+    // At every boundary keep the cheapest prefix reaching each layout.
+    let prefix = [{cost:0,path:[]}, null];
+    rows.forEach((row,i) => {
+        const next = [null,null];
+        const mask = i===3 ? 1 : i===4 ? bit : 0;
+        row.cost.forEach((price,k) => {
+            const a = Math.floor(k/9), b = Math.floor(k/3)%3, c = k%3;
+            const requested = Number(a===2)+2*Number(b===2)+4*Number(c===2);
+            const exit = Number(c===1);
+            if (mask!==requested || (i===3 && exit!==forced)) return;
+            prefix.forEach((prior,entry) => {
+                if (!prior) return;
+                const change = entry===Number(a!==0) ? 0 : row.transpose[entry];
+                const cost = prior.cost+price+change;
+                if (!next[exit] || cost<next[exit].cost) next[exit] = {cost,path:[...prior.path,k]};
+            });
+        });
+        prefix = next;
+    });
+    const [a,b] = prefix;
+    return a.cost<=b.cost+final ? a : {cost:b.cost+final,path:b.path};
+}
+const choices = [0,1].map(bit => [0,1].map(exit => cheapest(bit,exit)));
+let exit = 0, bit = -1;
+function select(group,value) {
+    Array.from(get(group).children).forEach((btn,i) => btn.setAttribute("aria-pressed",String(i===value)));
+}
+function draw() {
+    select("choice",exit);
+    select("reply",bit+1);
+    const visible = bit<0 ? [0,1] : [bit];
+    get("heading").textContent = bit<0 ? "Two possible continuations" : "Block 5 uses "+names[bit]+" for token mixing";
+    const chart = get("chart");
+    chart.replaceChildren();
+    function line(title,values,word=false) {
+        const label = document.createElement("b");
+        label.textContent = title;
+        chart.append(label);
+        values.forEach((v,i) => {
+            const box = document.createElement("span");
+            box.textContent = v;
+            box.className = i===3 ? "choice" : (word ? "word " : "")+(i===4 ? "flag" : "");
+            chart.append(box);
+        });
+    }
+    line("Block",rows.map((_,i)=>i+1));
+    line("INT8 bit",rows.map((_,i)=>i===4 && bit<0 ? "?" : Number(i===3 || (i===4 && bit===1))),true);
+    if (bit>=0) line("Kernel",choices[bit][exit].path);
+    get("costs").replaceChildren();
+    let worst=0;
+    for (const future of visible) {
+        const opts=choices[future], best=Number(opts[1].cost<opts[0].cost);
+        const loss=opts[exit].cost-opts[best].cost;
+        worst=Math.max(worst,loss);
+        const row=get("costs").insertRow();
+        for (const v of [names[future],best+" (ID "+opts[best].path[3]+")",fmt.format(opts[best].cost),fmt.format(loss)]) {
+            row.insertCell().textContent=v;
+        }
+        row.lastElementChild.className=loss ? "loss" : "good";
+    }
+    get("explain").textContent = bit<0 ?
+        "With layout "+exit+", the larger of the two penalties is "+fmt.format(worst)+" ns. Switch layouts to see which continuation loses." :
+        worst ? "Layout "+exit+" costs "+fmt.format(worst)+" ns extra. Switch the output layout to recover the optimum." :
+        "Layout "+exit+" matches the full-information optimum. Change the flag while keeping this layout.";
+}
+for (const [group,change] of [["choice",i=>exit=i],["reply",i=>bit=i-1]]) {
+    Array.from(get(group).children).forEach((btn,i)=>btn.onclick=()=>{change(i);draw()});
+}
+draw();
+</script>
+</body>
+</html>
