@@ -37,6 +37,12 @@ recompute paired export statistics and check a family of search trees.
 The count matrices and timing records are inputs. Replaying a schedule
 does not measure wall time or rerun the calibration and export.
 
+## Fit your own filter
+
+Read docs/pbqp-fitting.md and run `python -B scripts/pbqp_fit.py`. The
+example checks 19,683 choices and the reconstruction from patches.
+Use the same dependencies as for the native search below.
+
 ## Optional native search
 
 In a Linux x86-64 environment with Python 3.12, GCC 13, OpenMP and
@@ -138,6 +144,7 @@ Check 29 tests arbitrary channel subsets and unknown channel weights.
         f"{EXPORT}/discovery/README.md", f"{EXPORT}/discovery/*/*.txt",
         "scripts/pbqp_loss_bound.py", "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
         "scripts/pbqp_order_race.py", "scripts/pbqp_gram.py", "scripts/pbqp_pivot.py",
+        "scripts/pbqp_compact.cpp", "scripts/pbqp_fit.py", "docs/pbqp-fitting.md",
         "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",
         DATA+"pbqp-geometry/compact/*/sample.npz",
         DATA+"pbqp-geometry/compact/single/*/single.json", f"{RACES}/*/race.json",

@@ -2,7 +2,8 @@
 
 A filter contributes one graph with nine vertices and nine proposals per
 vertex. Exact search certifies the optimum of the rounded filter objective.
-The following comparisons answer different questions.
+[Fit a filter from your own patches](pbqp-fitting.md) or start with
+the self-contained example. The following comparisons answer different questions.
 
 | Question | Result | Reproduction |
 |---|---|---|
