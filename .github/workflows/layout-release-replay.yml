@@ -1,0 +1,61 @@
+name: Replay partial precision requests against full-word CPU inference
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_release_replay.py'
+            - '.github/workflows/layout-release-replay.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    releases:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 12
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_lookahead.py
+                      /scripts/layout_replay.py
+                      /scripts/layout_cuts.py
+                      /scripts/layout_release.py
+                      /scripts/layout_advance.py
+                      /scripts/layout_release_replay.py
+                      /reports/statistics/2026-12-28-layout-dispatch/advance/advance.json
+                      /reports/statistics/2026-12-28-layout-dispatch/chronology/*.json
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/*.json
+                      /reports/statistics/2026-12-27-pbqp-axis/plans.json
+                      /scripts/pbqp_decoder.py
+                      /reports/statistics/2026-12-27-pbqp-mobile/plans.json
+                      /scripts/pbqp_axis_runtime.py
+                      /scripts/pbqp_kernel_plan.py
+                      /scripts/pbqp_kernel_runtime.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install numpy==2.5.4 pillow==13.0.0
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu torchvision==0.26.0+cpu
+                  curl -fsSL --retry 3 --max-filesize 65000000 'https://huggingface.co/timm/resmlp_12_224.fb_in1k/resolve/59a4112ca93db165fd828bef7d47d758ad84295b/pytorch_model.bin' -o resmlp.bin
+                  mkdir inputs
+                  cd inputs
+                  for file in aloeL.jpg apple.jpg basketball1.png box.png building.jpg butterfly.jpg fruits.jpg graf1.png baboon.jpg board.jpg smarties.png cards.png home.jpg leuvenA.jpg messi5.jpg orange.jpg rubberwhale1.png squirrel_cls.jpg; do
+                      curl -fsSL --retry 3 "https://raw.githubusercontent.com/opencv/opencv/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data/$file" -o "$file"
+                  done
+            - name: Compare physical choices and output values
+              run: |
+                  python -B scripts/layout_release_replay.py
+                  lscpu > out/cpu.txt
+                  python -m pip freeze > out/environment.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: releases
+                  path: out/
+                  retention-days: 7
