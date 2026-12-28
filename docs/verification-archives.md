@@ -7,7 +7,7 @@ for the standard checks.
 
 | Question | Build and test | First evidence after extraction |
 |---|---|---|
-| [How much parallel search is necessary?](pbqp-paper.md) | `python3 -B scripts/review_archives.py pbqp out` | `python verify.py 1` checks the three simultaneous minima. Open `docs/pbqp-portfolio.html` to change the order set. |
+| [How much parallel search is necessary?](pbqp-paper.md) | `python3 -B scripts/review_archives.py pbqp out` | `python verify.py 1` checks the three simultaneous minima. Check 11 proves the price of reducing storage. Open `docs/pbqp-portfolio.html` to change the order set. |
 | [Which precision flags must arrive early?](../reports/statistics/2026-12-28-layout-dispatch/advance/README.md) | `python3 -B scripts/review_archives.py layout out` | Open `docs/layout-flag.html` to choose a layout. Run `python verify.py` to audit the scheduled decisions. |
 | [Minimum initial message](../reports/statistics/2026-12-28-layout-dispatch/advice/README.md) | Use the same layout archive. | Checks 10 to 13 verify message counts, deadlines, table bytes and recorded inference. Check 14 tests the cost of shorter messages. |
 
