@@ -144,3 +144,35 @@ The checker recomputes all paired ratios, ranges and medians, validates
 digests and tests the exclusion of the pilot positions against the
 recorded counters. Durations in the archive are nanoseconds. The first
 trial in each file is the discarded warm-up.
+
+## Which optima survive cost rounding?
+
+[Audited writer and usage](../../../docs/pbqp-certified-export.md) ·
+[TAESD3 rows](audit/taesd3/audit.json) · [TAEF1 rows](audit/taef1/audit.json) ·
+[Workflow](https://github.com/Vokerlee/tensor-inference-experiments/blob/d34e18c5a60bf6f6604dae2d0cea44660be2a407/.github/workflows/pbqp-audit.yml) ·
+[Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52206560520)
+
+These are separate fits with the original eight photographs. Every
+comparison uses the current exact trajectory, with identical proposals,
+inputs and scales within each comparison. The writer also reloaded each
+524,108-byte decoder. Its output matched the fitted network exactly on
+the calibration latents. This is a separate validation run, outside
+the timed trials. Cross-host identity is not assumed. The TAEF1 tables
+and file digest differ from those in the order experiment.
+
+| Model | Graphs | Better than intact | Better than single | Better than pair | Uncertified by label | Uncertified by code |
+|---|---:|---:|---:|---:|---:|---:|
+| TAESD3 | 2,112 | 681 | 259 | 91 | 769 | 0 |
+| TAEF1 | 2,112 | 595 | 238 | 89 | 807 | 0 |
+
+Counts of strict improvements compare the integer objective against
+the best whole proposal, single-position descent and two-position
+descent. A failed certificate means some perturbation in the chosen
+interval model makes the selected assignment suboptimal. It does not
+mean actual rounding changed the filter. With one perturbation per
+distinct coefficient lookup, every selected filter remained optimal
+under all half-unit entry changes, allowing ties. Treating equal
+alternatives as unrelated loses this conclusion on 1,576 graphs.
+The uncertainty set covers conversion to integer costs at scale
+10^12. It does not include errors in constructing the floating-point
+tables, changed calibration inputs or final image quality.

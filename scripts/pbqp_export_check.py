@@ -51,6 +51,29 @@ def check(model, root, filename, reference, methods):
             print(model, key, field, *(round(f(ratios), 4) for f in (median, min, max)))
 
 
+def audit(model, root):
+    data = load(root/model/"audit.json")
+    evidence, layers = data["summary"], data["layers"]
+    assert evidence["model"] == model and evidence["bytes"] == 524108
+    assert len(layers) == 33 and evidence["graphs"] == 2112
+    for field in ("tables", "assignments", "sha256"):
+        assert len(bytes.fromhex(evidence[field])) == 32
+    fields = ("vs_intact", "vs_single", "vs_pairs", "label_loss", "code_loss")
+    for row in layers:
+        assert set(row) == set(fields)
+        assert all(len(values) == 64 for values in row.values())
+        for intact, first, pair, labels, codes in zip(*(row[f] for f in fields), strict=True):
+            assert intact >= first >= pair >= 0
+            assert 45 >= labels >= codes >= 0
+    for key in fields:
+        values = [v for layer in layers for v in layer[key]]
+        assert all(type(v) is int for v in values)
+        count = sum(x > 0 for x in values)
+        assert evidence["nonzero"][key] == count
+        print(model, key, "nonzero", count, "worst", max(values),
+              "layers", sum(any(item[key]) for item in layers))
+
+
 if __name__ == "__main__":
     for name in ("taesd3", "taef1"):
         base = Path(sys.argv[1])
@@ -58,3 +81,4 @@ if __name__ == "__main__":
               ("split", "reduced", "direct", "folded", "serial", "rows"))
         check(name, base/"ordering", "volume.json", "volume",
               ("split", "fixed", "volume", "serial", "spread"))
+        audit(name, base/"audit")
