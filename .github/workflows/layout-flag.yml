@@ -1,0 +1,36 @@
+name: Check the one-bit dispatch example
+on:
+    pull_request:
+        paths:
+            - 'docs/layout-flag.html'
+            - 'scripts/layout_flag_check.py'
+            - 'scripts/layout_lookahead.py'
+            - 'reports/statistics/2026-12-28-layout-lookahead/replay/axis-1-1.json'
+            - 'reports/statistics/2026-12-28-layout-dispatch/advance/execution/axis-1-1.json'
+            - '.github/workflows/layout-flag.yml'
+permissions:
+    contents: read
+jobs:
+    flag:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 3
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /docs/layout-flag.html
+                      /scripts/layout_flag_check.py
+                      /scripts/layout_lookahead.py
+                      /scripts/pbqp_kernel_plan.py
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/axis-1-1.json
+                      /reports/statistics/2026-12-28-layout-dispatch/advance/execution/axis-1-1.json
+            - run: python3 -B scripts/layout_flag_check.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: flag
+                  path: |
+                      docs/layout-flag.html
+                      flag-*.png
+                  retention-days: 7

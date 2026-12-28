@@ -53,7 +53,8 @@ does not measure wall time or rerun the calibration and export.""",
 
 LAYOUT = Kit(
     "How Much Lookahead Does Optimal Kernel Selection Require?",
-    """For the one-bit example run these commands from this directory.
+    """Open docs/layout-flag.html locally to choose a layout before revealing
+the next token precision. Replay the two requests from this directory.
 
     python scripts/layout_release.py axis-1-1 --word 000110000000
     python scripts/layout_release.py axis-1-1 --word 000100000000
@@ -75,7 +76,7 @@ comparison results. It does not execute neural networks or remeasure costs.""",
             "advance", "budgets", "chronology", "compatibility", "controllers",
             "cuts", "hidden", "lookahead", "release", "table",
         )),
-        "scripts/pbqp_kernel_plan.py",
+        "docs/layout-flag.html", "scripts/pbqp_kernel_plan.py",
         f"{REPLAY}/*-?-?.json", f"{DISPATCH}/chronology/*-?.json",
         f"{DISPATCH}/hidden/hidden.json", f"{DISPATCH}/mixtures/mixtures.json",
         f"{DISPATCH}/advance/execution/*-?-?.json",

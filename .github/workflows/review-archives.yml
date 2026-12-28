@@ -24,6 +24,7 @@ jobs:
                   sparse-checkout: |
                       /LICENSE
                       /docs/pbqp-*.html
+                      /docs/layout-flag.html
                       /scripts/review_*.py
                       /scripts/layout_*.py
                       /scripts/pbqp_*.py
