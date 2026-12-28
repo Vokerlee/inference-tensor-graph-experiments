@@ -1,0 +1,42 @@
+{
+  "axis-2-0": {
+    "37": {
+      "sender_bytes": 4560,
+      "receiver_bytes": 2710,
+      "sender_sha256": "3167774d7db16e9f582e7e414a9f507e33b2a551eeb19cbc421696a18f0914a4",
+      "receiver_sha256": "a983a9f48c68233da6be4207c664496459ebfb5a2ff5b2019da3db83f77cd018",
+      "links": 3854,
+      "routes": 64,
+      "equal": 64
+    },
+    "38": {
+      "sender_bytes": 4186,
+      "receiver_bytes": 2002,
+      "sender_sha256": "43098d79103800a4f4f3c380da207cd9cb9c8219379c43a55e384611f014d1a1",
+      "receiver_sha256": "ec52c68c45e66222a7285a3fc0c3384cb1cc43089dfeffe394b45f8eaa25a828",
+      "links": 2455,
+      "routes": 64,
+      "equal": 64
+    }
+  },
+  "axis-2-1": {
+    "37": {
+      "sender_bytes": 6590,
+      "receiver_bytes": 4226,
+      "sender_sha256": "ae8303108d8845c8fe667da711d7b6df4cb075f63e49071f710febcc4877b242",
+      "receiver_sha256": "c3232edbefb987259d80269e99e50cb36fc67392086b26ef3a4d387709a67e95",
+      "links": 6997,
+      "routes": 64,
+      "equal": 64
+    },
+    "38": {
+      "sender_bytes": 5282,
+      "receiver_bytes": 2994,
+      "sender_sha256": "f122e187ec9cff2097964b40996eb62882e4cd83873eaaadcef469fcaa0488d6",
+      "receiver_sha256": "525aa2fd98ce475411491ae1a2cef8c5b5e035c13d8a0b9386632938fae160a8",
+      "links": 4174,
+      "routes": 64,
+      "equal": 64
+    }
+  }
+}
