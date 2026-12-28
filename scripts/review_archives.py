@@ -57,9 +57,11 @@ Check 11 proves the sharp cost of saving one live state with five workers
 and eight rules. Check 12 uses the original expansion slots to measure
 which proofs are delayed when the searches restart.
 Check 13 verifies both exact worst ratios for four, five and six workers.
-Check 14 replays the second five-worker schedule. Its lower bound on
-the number of losses requires a separate CP-SAT run with --exclude.
-Check 15 audits the gaps and paired stage times on a separate fit.""",
+Check 14 replays the second five-worker schedule.
+Check 15 audits the gaps and paired stage times on a separate fit.
+Check 16 excludes a 443rd preserved deadline without an optimizer and
+separates 526 individually forced delays from 52 additional losses.
+It reconstructs five other schedules meeting the latter targets.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -78,9 +80,10 @@ Check 15 audits the gaps and paired stage times on a separate fit.""",
          f"{RACES}/schedules/ratios.json"),
         ("Static deadlines", "pbqp_preserve_check", f"{RACES}/schedules/preserve.json"),
         ("Coordinate beams", "pbqp_beam_check"),
+        ("Individual deadlines", "pbqp_individual_check", f"{RACES}/schedules/individual.json"),
     ),
     (
-        "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
+        "scripts/pbqp_loss_bound.py", "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
         "scripts/pbqp_order_race.py", "scripts/pbqp_gram.py", "scripts/pbqp_pivot.py",
         "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",
         DATA+"pbqp-geometry/compact/*/sample.npz",

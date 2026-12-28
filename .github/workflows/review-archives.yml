@@ -36,6 +36,8 @@ on:
             - 'reports/statistics/2026-12-28-pbqp-geometry/latent/latent.json'
             - 'scripts/pbqp_export_check.py'
             - 'scripts/pbqp_beam_check.py'
+            - 'scripts/pbqp_loss_bound.py'
+            - 'scripts/pbqp_individual_check.py'
             - 'reports/statistics/2026-12-28-pbqp-geometry/races/beams/**'
             - 'reports/statistics/2026-12-28-pbqp-export/**'
             - 'scripts/pbqp_cutoff_check.py'
