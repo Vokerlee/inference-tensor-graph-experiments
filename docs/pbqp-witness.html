@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When nine changes beat every smaller move · PBQP</title>
+<style>
+:root { --ink:#142e40; --muted:#465f70; --green:#00675e; --amber:#993812; --line:#cbd9db;
+        --tint:#e1f3eb; --bg:#f4f6f5 }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.48 system-ui,sans-serif }
+main { width:min(1080px,94%); margin:28px auto }
+h1,h2,h3,p { margin:0 }
+h1 { font:600 clamp(26px,4.2vw,45px)/1.07 Georgia,serif; margin:9px 0 14px; letter-spacing:-.025em }
+h2 { font-size:19px; line-height:1.26 }
+h3 { font-size:15px }
+a { color:var(--green) }
+small,.note { display:block; font-size:14px; color:var(--muted) }
+.kicker { font-size:12px; font-weight:750; letter-spacing:.13em; color:var(--green); text-transform:uppercase }
+.header,.controls,.flex { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px }
+header p { max-width:860px }
+.controls { margin-top:20px }
+button,select { color:inherit; border:1px solid #aebfc2; background:white; padding:9px 14px;
+                border-radius:6px; font:600 14px system-ui; cursor:pointer }
+button:disabled { cursor:default; opacity:.72 }
+button:hover:not(:disabled),button:focus-visible { border-color:var(--green); background:var(--tint) }
+button:focus-visible,select:focus-visible { outline:3px solid #3279c7; outline-offset:3px }
+button[aria-pressed=true],button[aria-pressed=true]:hover { color:white; background:var(--green); border-color:var(--green) }
+.panel { background:white; border:1px solid var(--line); border-radius:11px; padding:22px; min-width:0 }
+.duo { display:grid; grid-template-columns: 39% 1fr; gap:16px; margin:14px 0 }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:15px 0 }
+.grid button { min-width:0; text-align:left; height:75px; padding:6px 11px; font-size:20px; font-variant-numeric:tabular-nums }
+.grid button span { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.065em; margin-bottom:5px }
+.grid button:disabled { background:#f3f5f5; color:#657583; border:1px dashed #d2dfe2; cursor:default }
+.grid button[aria-pressed=false]:enabled { background:#f4faf8; border-color:#6a9996 }
+.grid button[aria-pressed=false]:enabled:hover { background:#d2eddf }
+#step { border-color:var(--green); color:var(--green) }
+.totals { margin:13px 0; font-variant-numeric:tabular-nums }
+.totals div { display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+              padding:4px 0 }
+.totals b { white-space:nowrap; font-size:18px }
+.totals .sum { margin-top:6px; border-top:1px solid var(--line); padding-top:9px }
+.minus { color:var(--green) }
+.plus { color:var(--amber) }
+#status { background:var(--bg); border-left:4px solid currentColor; padding:8px 13px;
+          font-weight:600; min-height:42px; margin:0 0 12px }
+#detail { margin:4px 0 10px; font-size:14px; color:var(--muted); min-height:22px }
+.strip { display:flex; gap:4px; margin:8px 0 }
+.strip div { flex:1; text-align:center; font-size:14px; padding:5px 0;
+             background:#f6e8df; border:2px solid transparent; border-radius:4px }
+.strip div.better { background:var(--tint) }
+.strip .marked { border-color:currentColor; font-weight:700 }
+.strip div:first-child { background:var(--bg) }
+section p { margin-top:7px }
+.explain { border-top:1px solid var(--line); margin-top:16px; padding-top:13px }
+details { margin:14px 0 }
+summary { font-weight:650; cursor:pointer }
+table { margin-top:10px; width:100%; border-collapse:collapse; text-align:right; font-size:14px; font-variant-numeric:tabular-nums }
+th,td { border-bottom:1px solid var(--line); padding:4px }
+th:first-child,td:first-child { text-align:left }
+td:first-child { overflow-wrap:anywhere }
+.race { margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start }
+.race label { font-size:14px; font-weight:600; display:block }
+#rounds { display:block; font:600 32px Georgia,serif; margin:0 0 5px }
+footer { margin:18px 0; display:flex; justify-content:space-between; gap:9px; flex-wrap:wrap; font-size:14px }
+@media(max-width:770px) {
+    .duo,.race { grid-template-columns:1fr }
+    main { margin:16px auto }
+    .panel { padding:15px }
+    .grid button { font-size:17px }
+    .totals b { font-size:16px }
+    button,select { padding:8px }
+    th,td { padding:5px 2px }
+    table { font-size:12px }
+}
+</style>
+<main>
+<header>
+    <div class="header">
+        <b class="kicker">Partitioned Boolean quadratic programming (PBQP)</b>
+        <span class="note">Ivan Shumakov &amp; Roman Glaz</span>
+    </div>
+    <h1>When must all nine positions change?</h1>
+    <p>A solver has tried every pair of edits and stopped. Each position in this 3 × 3 filter
+    holds a group of 64 coefficients. Labels 0–8 select one of nine proposed groups.
+    A lower cost means a better fit to the same calibration inputs.</p>
+</header>
+<nav class="controls" aria-label="Measured cases">
+    <div class="flex">
+        <button id="three">Three positions</button>
+        <button id="nine">All nine positions</button>
+    </div>
+    <span class="note" id="caseLabel"></span>
+</nav>
+<div class="duo">
+    <section class="panel">
+        <div class="flex"><h2>Filter positions</h2><b id="count"></b></div>
+        <div class="grid" id="grid" aria-label="Select replacements"></div>
+        <div class="flex">
+            <button id="clear">Reset</button>
+            <button id="step">Next edit</button>
+            <button id="all">Apply all</button>
+        </div>
+        <p class="note" id="hint"></p>
+    </section>
+    <section class="panel">
+        <h2>How the edits interact</h2>
+        <p class="note">Exact integer costs relative to the pair solution. One unit is 10⁻¹² of local squared loss.</p>
+        <div class="totals">
+            <div>Individual edits <b id="unary"></b></div>
+            <div>Interactions <b id="edges"></b></div>
+            <div class="sum">Total change <b id="delta"></b></div>
+        </div>
+        <div id="status" role="status"></div>
+        <h3>Can any choice of labels improve the fit?</h3>
+        <div class="strip" id="strip"></div>
+        <small>Number of changed positions. A plus sign means every move costs at least as much.
+        A minus sign means some move improves the fit.</small>
+        <p id="detail"></p>
+    </section>
+</div>
+<section class="panel">
+    <h2>What the exhaustive search establishes</h2>
+    <p id="evidence"></p>
+    <p>Across both decoders, pair descent reached the minimum on <b>4,047 of 4,224</b> graphs.
+    On 13 graphs any strict improvement required all nine positions. These are local results
+    from the same fitted inputs. They do not predict image quality or inference speed.</p>
+    <details>
+        <summary>Inspect the active pair costs</summary>
+        <table><thead><tr><th>Positions</th><th>Interaction</th><th>Interpretation</th></tr></thead>
+        <tbody id="pairs"></tbody></table>
+        <p class="note">For two edits the interaction is their joint cost change minus their two
+        separate changes. The sum of the active interactions applies exactly once.</p>
+    </details>
+</section>
+<section class="panel" style="margin-top:16px">
+    <div class="kicker">Separate analytical example</div>
+    <h2>One more bit of information or twice as many workers?</h2>
+    <p>In a constructed family of binary graphs one vertex controls the search tree.
+    The ordinary cost tables hide its identity. A hint selects one group of traversal
+    orders. Each worker tests one order and the first completed proof stops the race.</p>
+    <div class="race">
+        <div class="flex">
+            <label>Vertices <select id="size"></select></label>
+            <label>Workers <select id="workers"></select></label>
+            <label>Hint bits <select id="bits"></select></label>
+        </div>
+        <div><output id="rounds"></output><small id="reason"></small></div>
+    </div>
+    <p class="explain note">Each worker expands one prefix per ideal round. The optimal worst case is
+    2ᵏ − 1 + n − k, where k is the number of vertices divided by the number of available orders,
+    rounded up. This example excludes setup and measures neither wall time nor the decoder graphs above.</p>
+</section>
+<footer>
+    <a href="https://github.com/Vokerlee/tensor-inference-experiments/tree/59cb0d03da05748825a06d0826f9db0c55e56f69/reports/statistics/2026-12-28-pbqp-export/radii">Original integer tables</a>
+    <a href="https://github.com/Vokerlee/tensor-inference-experiments/blob/59cb0d03da05748825a06d0826f9db0c55e56f69/scripts/pbqp_separation.py">Rational proof checks</a>
+    <a href="https://github.com/Vokerlee/tensor-inference-experiments/blob/59cb0d03da05748825a06d0826f9db0c55e56f69/docs/pbqp-paper.md">Reproduction guide</a>
+</footer>
+</main>
+<script id="data" type="application/json">
+[{"layer":11,"channel":21,"pair":[-3561923629,2,2,2,2,2,4,2,3,2],"exact":-3652563018,"radius":3,"nearest":[2,3,4,2,2,4,2,3,3],"graph":{"sites":[1,2,8],"unary":[7185331532,1783403878,5376402279],"edges":[-4957865410,-11316136984,1860373213],"gain":68491492,"weakest_cut":3097492197},"by_distance":{"3":[4,-3630415121,102702441],"4":[28,-3652563018,102700254],"5":[75,-3652563018,102641205],"6":[92,-3652563018,102641286],"7":[44,-3639208369,102641277]}},{"layer":14,"channel":25,"pair":[-62206621,2,2,2,2,2,2,2,2,2],"exact":-80453557,"radius":9,"nearest":[8,4,4,8,7,3,0,5,4],"graph":{"sites":[0,1,2,3,4,5,6,7,8],"unary":[204131505,2254752292,1123065559,786446450,958102,171657018,13838367042,402605836,17206728027],"edges":[-398048626,4143733,260368014,6998969,-87933149,974552425,-27947516,-1313274398,-2286343990,-2220820388,87288012,173132971,-8756619193,-368237965,9574042099,1203085452,-70882901,-465346126,5085420272,473339350,-6098831816,-91307437,-141178899,5096860557,165618667,-5978588450,166416,-386878361,2396305,431491689,-299059621,50724647,205377396,570713456,-29370097599,-2011282762],"gain":18246936,"weakest_cut":20727308},"by_distance":{"9":[4,-80453557,366151963]}}]
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const show = (id, text) => { byId(id).textContent = text; };
+const cases = JSON.parse(byId("data").textContent);
+const signed = new Intl.NumberFormat("en-US", {signDisplay:"exceptZero"});
+const format = value => signed.format(value).replace("-", "−");
+let item, active;
+
+function contribution(graph, selected) {
+    let unary = 0, edges = 0, k = 0;
+    const pairs = [];
+    for (let i = 0; i < graph.sites.length; i++) {
+        const a = graph.sites[i];
+        if (selected.has(a)) unary += graph.unary[i];
+        for (let j = i + 1; j < graph.sites.length; j++) {
+            const b = graph.sites[j], change = graph.edges[k++];
+            if (selected.has(a) && selected.has(b)) {
+                pairs.push([a, b, change]);
+                edges += change;
+            }
+        }
+    }
+    return {unary, edges, pairs, delta:unary + edges};
+}
+
+function select(index) {
+    item = cases[index];
+    active = new Set(item.graph.sites.slice(0, -1));
+    byId("three").setAttribute("aria-pressed", index === 0);
+    byId("nine").setAttribute("aria-pressed", index === 1);
+    show("caseLabel", "TAEF1   /   Layer " + item.layer + "   /   Output " + item.channel + "   ·   Zero-based");
+    show("hint", index === 0
+        ? "Three positions can change here. The other six stay fixed. Toggle a tile to apply or undo an edit."
+        : "Every tile is editable. Toggle any position to remove one change or restore it.");
+    const count = item.by_distance[item.radius][0];
+    show("evidence", "Among all 387,420,489 label assignments on this filter, none improves the starting cost with fewer than "
+        + item.radius + " edits. Exactly " + count + " assignments improve it at that distance. The grid explores subsets of the best such move.");
+    const buttons = [];
+    for (let i = 0; i < 9; i++) {
+        const button = document.createElement("button");
+        button.disabled = !item.graph.sites.includes(i);
+        const label = document.createElement("span");
+        label.textContent = "Site " + i;
+        button.append(label, button.disabled ? String(item.pair[i + 1]) : item.pair[i + 1] + " → " + item.nearest[i]);
+        button.onclick = () => {
+            if (active.has(i)) active.delete(i);
+            else active.add(i);
+            draw();
+        };
+        buttons.push(button);
+    }
+    byId("grid").replaceChildren(...buttons);
+    draw();
+}
+
+function draw() {
+    const n = active.size;
+    Array.from(byId("grid").children).forEach((button, i) => button.setAttribute("aria-pressed", active.has(i)));
+    show("count", n + " / " + item.radius);
+    byId("step").disabled = n === item.radius;
+    byId("all").disabled = n === item.radius;
+    byId("clear").disabled = !n;
+    const result = contribution(item.graph, active);
+    for (const id of ["unary", "edges", "delta"]) {
+        const value = result[id];
+        show(id, format(value));
+        byId(id).className = value === 0 ? "" : value > 0 ? "plus" : "minus";
+    }
+    show("status", !n ? "Starting solution from pair descent." : result.delta < 0 ?
+        "Improvement. The joint edit lowers the cost." : result.delta === 0 ?
+        "The cost is unchanged." : "No improvement. The selected edits raise the cost.");
+    byId("status").className = byId("delta").className;
+    byId("pairs").replaceChildren();
+    for (const [a, b, change] of result.pairs.sort((u, v) => Math.abs(v[2]) - Math.abs(u[2]))) {
+        const row = byId("pairs").insertRow();
+        row.insertCell().textContent = a + " and " + b;
+        row.insertCell().textContent = format(change);
+        row.insertCell().textContent = change < 0 ? "Reduces cost" : change ? "Adds cost" : "No effect";
+    }
+    if (!result.pairs.length) byId("pairs").insertRow().insertCell().textContent = "Select two sites.";
+    const marks = [];
+    for (let k = 0; k <= 9; k++) {
+        const mark = document.createElement("div");
+        mark.textContent = k + (k === 0 ? "" : item.by_distance[k] ? "−" : "+");
+        if (k === n) mark.classList.add("marked");
+        if (item.by_distance[k]) mark.classList.add("better");
+        marks.push(mark);
+    }
+    byId("strip").replaceChildren(...marks);
+    const found = item.by_distance[n];
+    show("detail", !n ? "Zero edits give the reference cost." : found ?
+        "Best at " + n + " edits among all labels: " + format(found[1] - item.pair[0]) + " units." :
+        "No strictly better assignment exists at this distance.");
+}
+
+function race() {
+    const n = Number(byId("size").value);
+    const orders = Number(byId("workers").value) * 2 ** Number(byId("bits").value);
+    const k = Math.ceil(n / orders);
+    show("rounds", (2 ** k - 1 + n - k).toLocaleString("en-US") + " rounds");
+    show("reason", "Available orders: " + orders + ". The best schedule reaches the hidden vertex by position " + k + ".");
+}
+
+for (const [id, values, start] of [["size", [7, 8, 9, 10, 11, 12], 12],
+                                    ["workers", [1, 2, 3, 4], 1], ["bits", [0, 1, 2, 3, 4], 0]]) {
+    for (const value of values) byId(id).add(new Option(value, value));
+    byId(id).value = start;
+    byId(id).onchange = race;
+}
+byId("three").onclick = () => select(0);
+byId("nine").onclick = () => select(1);
+byId("clear").onclick = () => { active.clear(); draw(); };
+byId("step").onclick = () => { active.add(item.graph.sites.find(i => !active.has(i))); draw(); };
+byId("all").onclick = () => { active = new Set(item.graph.sites); draw(); };
+select(new URLSearchParams(location.search).get("case") === "9" ? 1 : 0);
+race();
+</script>
+</html>

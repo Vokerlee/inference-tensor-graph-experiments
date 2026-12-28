@@ -1,0 +1,32 @@
+name: Check the PBQP filter explorer
+on:
+    pull_request:
+        paths:
+            - 'docs/pbqp-witness.html'
+            - 'scripts/pbqp_witness_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-export/radii/taef1/radii.json'
+            - '.github/workflows/pbqp-witness.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    browser:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 4
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /docs/pbqp-witness.html
+                      /scripts/pbqp_witness_check.py
+                      /reports/statistics/2026-12-28-pbqp-export/radii/taef1/radii.json
+            - run: |
+                  google-chrome --version
+                  python3 -B scripts/pbqp_witness_check.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: explorer
+                  path: demo-*.png
+                  retention-days: 7
