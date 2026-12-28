@@ -117,7 +117,11 @@ and the packed bitstream decoder. These use the same cost tables.
 Check 18 verifies a sharp first-read guarantee independent of the tables.
 Checks 19 and 20 verify byte packets and a measured counterexample to
 all fixed placements of the raw flags with arbitrary auxiliary bits.
-Check 21 verifies minimum complete path suites, including the cut witnesses.""",
+Check 21 verifies minimum complete path suites, including the cut witnesses.
+Checks 22 to 27 compare sender partitions with decoding trees, measure
+source lookahead before and after packet reassignment, check the bounded
+encoder image and summarize CPU costs. Timing samples are inputs.
+See reports/statistics/2026-12-28-layout-dispatch/advice/source/README.md for the native comparison.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -142,6 +146,13 @@ Check 21 verifies minimum complete path suites, including the cut witnesses.""",
         ("Byte capacity", "layout_joint_bytes", f"{DISPATCH}/advice/bytes.json"),
         ("Raw flags", "layout_byte_conflicts", f"{DISPATCH}/advice/cubes.json"),
         ("Complete test suites", "layout_suite_records", f"{DISPATCH}/advice/suites"),
+        ("Sender partitions", "layout_sender_cells_test"),
+        ("Source lookahead", "layout_sender", f"{DISPATCH}/advice/source/sender.json"),
+        ("Regrouped paths", "layout_regrouped", f"{DISPATCH}/advice/source/regrouped.json"),
+        ("Flexible ranks", "layout_bounded", f"{DISPATCH}/advice/source/bounded.json"),
+        ("Sender image", "layout_source", f"{DISPATCH}/advice/source/bounded.json",
+         f"{DISPATCH}/advice/source/source.json"),
+        ("Endpoint cost", "layout_source_records", f"{DISPATCH}/advice/source"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -155,6 +166,10 @@ Check 21 verifies minimum complete path suites, including the cut witnesses.""",
         f"{DISPATCH}/hidden/hidden.json", f"{DISPATCH}/mixtures/mixtures.json",
         f"{DISPATCH}/advance/execution/*-?-?.json", f"{DISPATCH}/advice/execution/*-?-?.json",
         f"{DISPATCH}/advice/suites/*-?-?.json",
+        "scripts/layout_sender_cells.py", "scripts/layout_compile.py",
+        "scripts/layout_source_input.py", "scripts/layout_source_time.cpp",
+        f"{DISPATCH}/advice/source/*.csv", f"{DISPATCH}/advice/source/environment.txt",
+        f"{DISPATCH}/advice/source/README.md",
     ),
 )
 
