@@ -133,6 +133,8 @@ It also counts the union at zero excess without the dominance shortcut.
 
 ## Deploy one policy on several configurations
 
+[Price guarantees and minimum price control](prices.md) · [Executable schedules](cheapest.json)
+
 Suppose a runtime chooses a thread count at startup but a common controller
 must make the same precision options available on every installation. Match
 the block order and bit meanings first. Measure each configuration separately.
