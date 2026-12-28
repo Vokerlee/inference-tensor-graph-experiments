@@ -1,0 +1,155 @@
+{
+  "sample": "50c935952fc465d04b3240bab1f2ffe6e1135c20e1df52adda2f734bdc440b95",
+  "name": "taesd3",
+  "specs": {
+    "static1": [
+      17
+    ],
+    "static2": [
+      3,
+      14
+    ],
+    "static4": [
+      5,
+      14,
+      17,
+      20
+    ],
+    "volume": "volume",
+    "trace": "trace",
+    "serial": "volume"
+  },
+  "summary": {
+    "static1": {
+      "setup": 4162545,
+      "solve": 16735574,
+      "full": 21114100,
+      "work": 1243253,
+      "winner": 1243253,
+      "full_ratios": [
+        1.4189619101011102,
+        1.7294129730664392,
+        2.2847816771747342
+      ],
+      "full_wins": 0,
+      "solve_ratios": [
+        2.264478115679988,
+        2.47736595055845,
+        2.615741869782524
+      ],
+      "solve_wins": 0
+    },
+    "static2": {
+      "setup": 10169130,
+      "solve": 21389227,
+      "full": 31524461,
+      "work": 1782716,
+      "winner": 886588,
+      "full_ratios": [
+        2.102970331280286,
+        2.4061295805247966,
+        3.338674814385767
+      ],
+      "full_wins": 0,
+      "solve_ratios": [
+        2.8720296685949944,
+        3.1826973732713806,
+        3.26857320600859
+      ],
+      "solve_wins": 0
+    },
+    "static4": {
+      "setup": 17340456,
+      "solve": 34640792,
+      "full": 51983881,
+      "work": 2748783,
+      "winner": 685406,
+      "full_ratios": [
+        3.6251841934702576,
+        4.297988920513783,
+        5.242311166483736
+      ],
+      "full_wins": 0,
+      "solve_ratios": [
+        4.680389370675187,
+        5.158145850362013,
+        5.189926845680643
+      ],
+      "solve_wins": 0
+    },
+    "volume": {
+      "setup": 4910991,
+      "solve": 6715628,
+      "full": 12334868,
+      "work": 456468,
+      "winner": 456468,
+      "full_ratios": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "full_wins": 0,
+      "solve_ratios": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "solve_wins": 0
+    },
+    "trace": {
+      "setup": 6689130,
+      "solve": 10565000,
+      "full": 17210657,
+      "work": 702660,
+      "winner": 702660,
+      "full_ratios": [
+        1.0160299602520317,
+        1.267122977488155,
+        1.7383124065092692
+      ],
+      "full_wins": 0,
+      "solve_ratios": [
+        1.4234321231345832,
+        1.5693551225804274,
+        1.5790347151039872
+      ],
+      "solve_wins": 0
+    },
+    "serial": {
+      "setup": 4670275,
+      "solve": 16131722,
+      "full": 20819844,
+      "work": 456468,
+      "winner": 456468,
+      "full_ratios": [
+        1.484541749498293,
+        1.6854326288696402,
+        2.2408477876431223
+      ],
+      "full_wins": 0,
+      "solve_ratios": [
+        2.1814511474260687,
+        2.392189138392707,
+        2.421342413015353
+      ],
+      "solve_wins": 0
+    }
+  },
+  "trials": [
+    {"static4":{"setup":17367439,"solve":34585907,"full":51953346,"work":2743727,"winner":685406},"volume":{"setup":7157793,"solve":6702320,"full":13860113,"work":456468,"winner":456468},"static2":{"setup":10086013,"solve":21315756,"full":31401769,"work":1780179,"winner":886588},"trace":{"setup":6689130,"solve":10359137,"full":17048267,"work":702660,"winner":702660},"static1":{"setup":4186790,"solve":17037181,"full":21223971,"work":1243253,"winner":1243253},"serial":{"setup":4716654,"solve":16103190,"full":20819844,"work":456468,"winner":456468}},
+    {"static2":{"setup":7841494,"solve":21329737,"full":29171231,"work":1782355,"winner":886588},"static1":{"setup":6621290,"solve":16551802,"full":23173092,"work":1243253,"winner":1243253},"serial":{"setup":4672288,"solve":16149308,"full":20821596,"work":456468,"winner":456468},"volume":{"setup":3432425,"solve":6709941,"full":10142366,"work":456468,"winner":456468},"static4":{"setup":17228013,"solve":34609001,"full":51837014,"work":2748783,"winner":685423},"trace":{"setup":6903247,"solve":10573774,"full":17477021,"work":702660,"winner":702660}},
+    {"volume":{"setup":4646610,"solve":6734878,"full":11381488,"work":456468,"winner":456468},"trace":{"setup":4219178,"solve":9872788,"full":14091966,"work":702660,"winner":702660},"serial":{"setup":4628143,"solve":16111102,"full":20739245,"work":456468,"winner":456468},"static1":{"setup":3095818,"solve":16587475,"full":19683293,"work":1243253,"winner":1243253},"static4":{"setup":17211208,"solve":34558847,"full":51770055,"work":2734639,"winner":685406},"static2":{"setup":11832235,"solve":21573097,"full":33405332,"work":1796796,"winner":886588}},
+    {"static1":{"setup":6593238,"solve":16811207,"full":23404445,"work":1243253,"winner":1243253},"volume":{"setup":4910991,"solve":7423877,"full":12334868,"work":456468,"winner":456468},"serial":{"setup":4594764,"solve":16194825,"full":20789589,"work":456468,"winner":456468},"static2":{"setup":7961111,"solve":21321595,"full":29282706,"work":1778108,"winner":886588},"trace":{"setup":6643272,"solve":10567385,"full":17210657,"work":702660,"winner":702660},"static4":{"setup":18268491,"solve":34746635,"full":53015126,"work":2758057,"winner":685194}},
+    {"static2":{"setup":11724285,"solve":21909475,"full":33633760,"work":1784147,"winner":886588},"trace":{"setup":6724513,"solve":10574825,"full":17299338,"work":702660,"winner":702660},"static4":{"setup":17228984,"solve":34576253,"full":51805237,"work":2748254,"winner":685406},"serial":{"setup":7118765,"solve":15455502,"full":22574267,"work":456468,"winner":456468},"volume":{"setup":3370915,"solve":6703070,"full":10073985,"work":456468,"winner":456468},"static1":{"setup":4162545,"solve":16989079,"full":21151624,"work":1243253,"winner":1243253}},
+    {"static4":{"setup":17199590,"solve":34784291,"full":51983881,"work":2763681,"winner":685406},"trace":{"setup":6763090,"solve":10583117,"full":17346207,"work":702660,"winner":702660},"static2":{"setup":10123859,"solve":21844158,"full":31968017,"work":1782716,"winner":886588},"volume":{"setup":7161038,"solve":6702270,"full":13863308,"work":456468,"winner":456468},"serial":{"setup":4599521,"solve":16116690,"full":20716211,"work":456468,"winner":456468},"static1":{"setup":3085843,"solve":16585663,"full":19671506,"work":1243253,"winner":1243253}},
+    {"static1":{"setup":4171538,"solve":16535489,"full":20707027,"work":1243253,"winner":1243253},"trace":{"setup":4336091,"solve":10528317,"full":14864408,"work":702660,"winner":702660},"serial":{"setup":4691257,"solve":16149788,"full":20841045,"work":456468,"winner":456468},"volume":{"setup":3399005,"solve":6700578,"full":10099583,"work":456468,"winner":456468},"static2":{"setup":10198549,"solve":21325912,"full":31524461,"work":1782460,"winner":886588},"static4":{"setup":18129846,"solve":34596383,"full":52726229,"work":2748577,"winner":685559}},
+    {"static1":{"setup":6799043,"solve":16735574,"full":23534617,"work":1243253,"winner":1243253},"trace":{"setup":4286578,"solve":9908150,"full":14194728,"work":702660,"winner":702660},"serial":{"setup":4617978,"solve":16131722,"full":20749700,"work":456468,"winner":456468},"static2":{"setup":7950386,"solve":21438898,"full":29389284,"work":1787938,"winner":886588},"static4":{"setup":18048486,"solve":34744181,"full":52792667,"work":2762718,"winner":685406},"volume":{"setup":7221388,"solve":6749389,"full":13970777,"work":456468,"winner":456468}},
+    {"static4":{"setup":17323193,"solve":34618917,"full":51942110,"work":2752606,"winner":685406},"serial":{"setup":7179966,"solve":15543232,"full":22723198,"work":456468,"winner":456468},"static2":{"setup":7940721,"solve":21342977,"full":29283698,"work":1781308,"winner":886588},"trace":{"setup":6694838,"solve":10528187,"full":17223025,"work":702660,"winner":702660},"static1":{"setup":4147833,"solve":16863914,"full":21011747,"work":1243253,"winner":1243253},"volume":{"setup":4792556,"solve":6800245,"full":11592801,"work":456468,"winner":456468}},
+    {"trace":{"setup":4279848,"solve":9878906,"full":14158754,"work":702660,"winner":702660},"static2":{"setup":10193883,"solve":21362425,"full":31556308,"work":1784252,"winner":886588},"volume":{"setup":7083053,"solve":6701408,"full":13784461,"work":456468,"winner":456468},"static4":{"setup":17146302,"solve":34635970,"full":51782272,"work":2733278,"winner":685406},"serial":{"setup":7163046,"solve":15501910,"full":22664956,"work":456468,"winner":456468},"static1":{"setup":3050435,"solve":16601840,"full":19652275,"work":1243253,"winner":1243253}},
+    {"static1":{"setup":4183678,"solve":17568918,"full":21752596,"work":1243253,"winner":1243253},"static4":{"setup":17378702,"solve":34645254,"full":52023956,"work":2746221,"winner":685406},"static2":{"setup":11890473,"solve":21565297,"full":33455770,"work":1781692,"winner":886588},"trace":{"setup":7015777,"solve":10598002,"full":17613779,"work":702660,"winner":702660},"serial":{"setup":4678806,"solve":16145248,"full":20824054,"work":456468,"winner":456468},"volume":{"setup":3416079,"solve":6716610,"full":10132689,"work":456468,"winner":456468}},
+    {"serial":{"setup":4601933,"solve":16204006,"full":20805939,"work":456468,"winner":456468},"volume":{"setup":3395458,"solve":6692158,"full":10087616,"work":456468,"winner":456468},"static1":{"setup":4140220,"solve":16783023,"full":20923243,"work":1243253,"winner":1243253},"trace":{"setup":4247488,"solve":10528238,"full":14775726,"work":702660,"winner":702660},"static2":{"setup":10169130,"solve":21342701,"full":31511831,"work":1782332,"winner":886588},"static4":{"setup":18230271,"solve":34652151,"full":52882422,"work":2750686,"winner":685406}},
+    {"volume":{"setup":7216910,"solve":6774324,"full":13991234,"work":456468,"winner":456468},"trace":{"setup":4218184,"solve":10565000,"full":14783184,"work":702660,"winner":702660},"serial":{"setup":4621242,"solve":16149329,"full":20770571,"work":456468,"winner":456468},"static2":{"setup":8033923,"solve":21389227,"full":29423150,"work":1783996,"winner":886588},"static1":{"setup":6575487,"solve":16580096,"full":23155583,"work":1243253,"winner":1243253},"static4":{"setup":17340456,"solve":34741234,"full":52081690,"work":2758238,"winner":685406}},
+    {"static2":{"setup":11841962,"solve":21418049,"full":33260011,"work":1783356,"winner":886588},"volume":{"setup":7067347,"solve":6755687,"full":13823034,"work":456468,"winner":456468},"static1":{"setup":4092831,"solve":17021269,"full":21114100,"work":1243253,"winner":1243253},"static4":{"setup":17654511,"solve":34748372,"full":52402883,"work":2755218,"winner":685406},"trace":{"setup":6913412,"solve":10602072,"full":17515484,"work":702660,"winner":702660},"serial":{"setup":4670275,"solve":16122371,"full":20792646,"work":456468,"winner":456468}},
+    {"static1":{"setup":3113764,"solve":16597950,"full":19711714,"work":1243253,"winner":1243253},"serial":{"setup":4669061,"solve":16179374,"full":20848435,"work":456468,"winner":456468},"static4":{"setup":15620567,"solve":34640792,"full":50261359,"work":2748766,"winner":685406},"trace":{"setup":6880058,"solve":10593972,"full":17474030,"work":702660,"winner":702660},"static2":{"setup":10261742,"solve":21425749,"full":31687491,"work":1783251,"winner":886588},"volume":{"setup":7148870,"solve":6715628,"full":13864498,"work":456468,"winner":456468}}
+  ]
+}
