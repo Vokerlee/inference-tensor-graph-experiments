@@ -29,7 +29,8 @@ class Kit:
 
 PBQP = Kit(
     "Parallel PBQP Search with Squared Residuals",
-    """Open docs/pbqp-witness.html and docs/pbqp-portfolio.html locally.
+    """Open docs/pbqp-witness.html, docs/pbqp-portfolio.html and docs/pbqp-stopping.html locally.
+The last view lets you retain one order and inspect every first proof.
 The checks reconstruct coverage, assign expansion slots and verify
 capacity inequalities, including the eight-worker fallback. They also
 recompute paired export statistics and check a family of search trees.
@@ -145,6 +146,12 @@ def collect(kit):
 
 def write_kit(name, kit, output, revision):
     files = dict(collect(kit))
+    if name == "pbqp":
+        with TemporaryDirectory() as scratch:
+            view = Path(scratch)/"pbqp-stopping.html"
+            subprocess.run([sys.executable, "-I", "-S", str(BASE/"scripts/review_stops.py"),
+                            str(view)], check=True)
+            files["docs/"+view.name] = view.read_bytes()
     files["verify.py"] = (BASE/"scripts/review_verify.py").read_bytes()
     help_text = f"""# {kit.title}
 
