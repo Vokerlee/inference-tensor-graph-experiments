@@ -9,6 +9,8 @@ mask and still return to FP32 for the entire remaining suffix. The
 dispatcher minimizes the sum of profiled kernel and restoration prices
 for the actual mask sequence. It cannot certify prediction quality.
 
+[Deploy one policy on several configurations](#deploy-one-policy-on-several-configurations) · [Retain existing INT8 work](#retain-existing-int8-work)
+
 ## Try two blocks
 
 From the repository root or the unpacked verification archive run
@@ -128,3 +130,98 @@ Check 44 uses exhaustive path and policy comparisons on 120 short chains.
 It also counts the union at zero excess without the dominance shortcut.
 
     python -B -S scripts/layout_union.py "$d/union.json"
+
+## Deploy one policy on several configurations
+
+Suppose a runtime chooses a thread count at startup but a common controller
+must make the same precision options available on every installation. Match
+the block order and bit meanings first. Measure each configuration separately.
+Never switch the cost table inside one invocation.
+
+1. For each profile call `greatest(game)` from `scripts/layout_portable.py`.
+   It checks the number of words accepted by an exact dispatcher against the
+   number supportable one at a time with the same FP32 escape requirement.
+   Every word in the first set belongs to the second. Equal cardinalities
+   certify that no other dispatcher can add a word. A failed check means
+   that ties force a choice. Do not claim universality by intersecting
+   arbitrary maximum-size solutions.
+2. Run `rows = common(tables)` on the certified dispatchers. Start at
+   `s = len(rows)-1`. A mask `m` is legal if `rows[s][m]` is not `None`.
+   Advance to that index and issue the same mask on the selected local
+   dispatcher. State 0 in the common menu marks completion. The local
+   kernel table uses its own numbering and its own terminal sentinel.
+3. Before adding a machine use `compare(rows, new_table)`. If any words
+   are lost, inspect its shortest excluded prefix and recompile the
+   intersection or keep a separate policy for that machine.
+
+This construction is exact for fixed known profiles. A common word must
+be individually supportable everywhere. Conversely its prefixes and their
+zero completions belong to every local table. Restricting local choices
+to the intersection therefore preserves both optimal price and recovery.
+The common object describes precision. The kernel identifiers can differ.
+
+With the first 16 profiles the intersection contains 10,006,023,078 words.
+Adding the next two one-thread captures separately removes none. Each of
+the next two two-thread captures rules out the prefix 0, 6. With all 24
+captures, including both labeled runs, the common menu has 50 nonterminal
+states and 5,593,184,698 words. The largest independent product with FP32
+available everywhere has 1,792 words. This is a count of options, unrelated
+to their frequency, prediction accuracy or throughput.
+
+## Retain existing INT8 work
+
+A controller may allow INT8 for the block or veto it. Suppose the existing
+implementation uses a fixed mask per block when allowed, and zero otherwise.
+Use this procedure if every existing INT8 product must remain available for
+every identical veto sequence. Choose the permissible masks according to
+the application. Whole blocks allow only 0 and 7. A partial mask is safe to
+consider only if the caller explicitly permits any subset on approval.
+
+From the repository root or extracted archive, in a shell with Python 3.12
+
+```sh
+PYTHONPATH=scripts python -B -S - <<'PY'
+from layout_branches import profiles
+from layout_portable import common, greatest, labeled
+from layout_upgrade import compile_upgrade, fixed, simulate
+
+base, extra = profiles()
+games = {**base, **extra, **labeled()}
+rows = common([greatest(g)[0] for g in games.values()])
+allowed = range(8)
+size, plan = fixed(rows, allowed)
+_, policy = compile_upgrade(rows, plan, allowed)
+votes = [1] * 12
+issued = simulate(rows, policy, votes)
+assert all((a & b) == a for a, b in zip(plan, issued, strict=True))
+print(size, plan, issued)
+PY
+```
+
+Here the reference maximizes total nominal INT8 work for an all-approved
+stream subject to availability under all veto patterns. For an existing
+legal schedule substitute its masks for `plan`. The update selects a
+superset of the approved reference mask only if it can meet every remaining
+commitment after both possible votes. The secondary objective sums nominal
+INT8 work equally over veto streams. It does not model their frequency.
+
+In the 24-profile mixed case the reference has 3,554 units on all approvals.
+One unit is 4 × 196 × 384 multiply-accumulates. Across the 4,096 veto streams,
+the update adds work on 3,216 streams and preserves the reference on the rest.
+Choosing the largest immediate admissible work without a suffix check drops
+at least one committed product on 928 streams. An activation-based veto can
+itself change when earlier products change. The inclusion statement applies
+only to identical votes. Remeasure latency and application quality.
+
+The objective matters. In a separate single-profile minimax test with
+whole-block permissions, a conditional policy never improved the worst
+unnecessary FP32 block count over the best independent menus in 20 tables.
+With separate product permissions, four tables improved in product count.
+Minimax work and preserving an existing plan answer different questions.
+
+```sh
+d=reports/statistics/2026-12-28-layout-dispatch/recovery
+python -B -S scripts/layout_service.py "$d/service.json"
+python -B -S scripts/layout_portable.py "$d/portable.json"
+python -B -S scripts/layout_upgrade.py "$d/upgrade.json"
+```
