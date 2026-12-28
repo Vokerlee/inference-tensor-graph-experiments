@@ -17,6 +17,7 @@ on:
             - 'scripts/pbqp_recombine.cpp'
             - 'scripts/pbqp_joint_check.py'
             - 'scripts/pbqp_schedule_transfer.py'
+            - 'scripts/pbqp_protected.py'
             - 'reports/statistics/2026-12-28-pbqp-geometry/latent/latent.json'
             - 'scripts/pbqp_export_check.py'
             - 'reports/statistics/2026-12-28-pbqp-export/**'
