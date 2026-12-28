@@ -1,5 +1,7 @@
 # Parallel PBQP Search with Squared Residuals
 
+[Does the five-worker advantage transfer?](../reports/statistics/2026-12-28-pbqp-geometry/latent/README.md)
+
 [An order that defeats the volume score](../reports/statistics/2026-12-28-pbqp-geometry/contrast/README.md) · [Exact check](../scripts/pbqp_cube.py)
 
 [When discarding work saves one live state](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#can-recomputation-save-storage) · [Restart intervals](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/restarts.json)
