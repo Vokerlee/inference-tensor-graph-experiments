@@ -63,7 +63,8 @@ def certify(tables, result, guide, order, codes, share_codes):
 
 
 class Audit:
-    def __init__(self):
+    def __init__(self, observe=None):
+        self.observe = observe
         self.rows = []
         self.assignment = hashlib.sha256()
         self.costs = hashlib.sha256()
@@ -76,7 +77,10 @@ class Audit:
         self.assignment.update(result[:, :30].tobytes())
         self.costs.update(tables)
         np.testing.assert_array_equal(evaluate(tables, result[:, 21:30]), result[:, 20])
-        pair = improve(tables, "pairs", 4, "orders.so")[:, 20]
+        local = improve(tables, "pairs", 4, "orders.so")
+        if self.observe is not None:
+            self.observe(tables, local, result, codes)
+        pair = local[:, 20]
         costs = result[:, [0, 10, 20]]
         if not (np.all(costs[:, 0] >= costs[:, 1]) and np.all(costs[:, 1] >= pair)
                 and np.all(pair >= costs[:, 2])):
@@ -102,7 +106,7 @@ class Audit:
 
 
 @torch.inference_mode()
-def export(inputs_dir, dest, name):
+def export(inputs_dir, dest, name, *, observe=None):
     if not __debug__:
         raise RuntimeError("run without -O to retain validation")
     torch.set_num_threads(4)
@@ -113,7 +117,7 @@ def export(inputs_dir, dest, name):
                      str(inputs_dir/f"{name}_decoder.pth")).eval()
     z = net.encoder(inputs(inputs_dir, CALIBRATION))
     direct = {1: SelectCodes("libquartet.so", method="ball", threads=1)}
-    plan = Audit()
+    plan = Audit(observe)
     dest.mkdir()
     with ThreadPoolExecutor(max_workers=4, initializer=torch.set_num_threads, initargs=(1,)) as pool:
         choose = partial(route("orders", direct, pool), "exact", probes=[], planner=plan,
