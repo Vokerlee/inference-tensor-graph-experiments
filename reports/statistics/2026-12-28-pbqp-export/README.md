@@ -1,6 +1,7 @@
 # Full PBQP export at identical graph costs and file bytes
 
 [Disjoint calibration check](#recheck-against-elimination-on-disjoint-calibration-images) ·
+[Certified stopping and relative loss](tolerance/README.md) ·
 [Cost of exactness over pair descent](premium/README.md) ·
 [Stopping before the proof](discovery/README.md) ·
 [Agreement of local starts](consensus/README.md) ·
