@@ -54,6 +54,8 @@ for model in taesd3 taef1; do
 done
 ```
 
+[Guaranteed coverage](../reports/statistics/2026-12-28-pbqp-geometry/races/coverage/README.md) gives explicit portfolios, lower witnesses and a transfer check between the two decoders.
+
 The [worker comparison](../reports/statistics/2026-12-28-pbqp-geometry/races/README.md)
 includes the fixed library, pilot selection, all order counts, machine
 descriptions and cancellation timings. The median paired batch ratios

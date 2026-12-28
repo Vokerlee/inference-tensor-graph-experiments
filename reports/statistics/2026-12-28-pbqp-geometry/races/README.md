@@ -1,5 +1,7 @@
 # Which order information can a solver reuse?
 
+[Minimum portfolios for a per-graph guarantee](coverage/README.md)
+
 Compare three regimes at the same integer objective. A graph may be
 scheduled with one fixed order, several independent orders in parallel,
 or one order determined by its actual label geometry. The strongest
