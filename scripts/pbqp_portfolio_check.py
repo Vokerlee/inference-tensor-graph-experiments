@@ -6,6 +6,24 @@ import subprocess
 import sys
 
 
+def scheduling(folder, model, records):
+    record = json.loads((folder/"schedules"/"tapes.json").read_text())[model]
+    target = record["free"]
+    witnesses = {int(g.split("/")[1]): w for g, w in target["weights"].items()}
+    assert target["lanes"] == record["backups"] + 1
+    rows = []
+    for layer, batch in enumerate(records["current"]):
+        for channel, vol in enumerate(batch["volume"]):
+            g = layer*64 + channel
+            prices = [col[channel] for col in batch["counts"]]
+            deadline = 2*min(prices)
+            if vol > deadline or g in witnesses:
+                valid = [[j, w] for j, w in enumerate(prices+[vol]) if w <= deadline]
+                rows.append([g, deadline, witnesses.get(g, 0), valid])
+    return dict(rows=rows, scale=target["scale"], cut=target["cut"],
+                tapes=record["tapes"], misses=record["exceptions"])
+
+
 def payload(folder):
     archive = json.loads((folder/"coverage"/"covers.json").read_bytes())
     models = {}
@@ -33,6 +51,7 @@ def payload(folder):
                 for i, g in enumerate(witnesses):
                     assert all(both[g].isdisjoint(both[j]) for j in witnesses[:i])
             item[mode] = dict(portfolio=result["portfolio"], contrary=witnesses)
+        item["schedule"] = scheduling(folder, model, data)
         models[model] = item
     return json.dumps(models, separators=(",", ":"))
 
@@ -56,6 +75,18 @@ let verified = 0;
 for (const [model, fixed, geom, only] of [["taesd3",14,5,89],["taef1",18,8,76]]) {
     get("network").value = model;
     get("network").dispatchEvent(new Event("change"));
+    const minLanes = model === "taef1" ? 5 : 4;
+    check(Number(get("slotsneeded").textContent) === minLanes);
+    for(let i=1;i<minLanes;++i){
+        get("lanes").value=i;
+        get("lanes").dispatchEvent(new Event("change"));
+        const missing = Number(get("failures").textContent);
+        check(i===1 ? missing===only : missing>0);
+        check(get("result").textContent.includes("expansions short"));
+    }
+    get("enough").click();
+    check(get("failures").textContent==="0");
+    check(get("events").children.length>0);
     for (const rule of [true,false]) {
         if (rule !== useRule) get("rule").click();
         check(Number(get("best").textContent) === (rule ? geom : fixed));
@@ -86,7 +117,7 @@ document.body.dataset.verified = verified;
 """
     test = Path("test-portfolio.html")
     test.write_text(document.replace("</html>", checks+"</html>"))
-    for size in ("1280,1120", "390,1710"):
+    for size in ("1280,1770", "390,2850"):
         cmd = ["google-chrome", "--headless", "--no-first-run", "--disable-gpu",
                "--window-size="+size]
         result = subprocess.run([*cmd, "--dump-dom", test.resolve().as_uri()],
