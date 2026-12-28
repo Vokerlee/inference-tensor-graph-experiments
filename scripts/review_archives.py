@@ -55,7 +55,10 @@ generated-input counts are retrospective, not a second validation set.
 Check 10 constructs and verifies the sharp five- and six-worker bounds.
 Check 11 proves the sharp cost of saving one live state with five workers
 and eight rules. Check 12 uses the original expansion slots to measure
-which proofs are delayed when the searches restart.""",
+which proofs are delayed when the searches restart.
+Check 13 verifies both exact worst ratios for four, five and six workers.
+Check 14 replays the second five-worker schedule. Its lower bound on
+the number of losses requires a separate CP-SAT run with --exclude.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -70,6 +73,9 @@ which proofs are delayed when the searches restart.""",
         ("Recomputation cost", "pbqp_eviction_check", f"{RACES}/cutoffs/eviction.json",
          f"{RACES}/cutoffs/joint-lower.json"),
         ("First proof delay", "pbqp_stopping", f"{RACES}/cutoffs/stops.json"),
+        ("Minimax ratios", "pbqp_minimax_check", f"{RACES}/schedules/minimax.json",
+         f"{RACES}/schedules/ratios.json"),
+        ("Static deadlines", "pbqp_preserve_check", f"{RACES}/schedules/preserve.json"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
