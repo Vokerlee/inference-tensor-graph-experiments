@@ -1,0 +1,44 @@
+name: Verify simultaneous PBQP worker and storage bounds with discards
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_recompute.py'
+            - 'scripts/pbqp_recompute_check.py'
+            - '.github/workflows/pbqp-recompute.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    recompute:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /requirements.txt
+                      /scripts/pbqp_recompute.py
+                      /scripts/pbqp_recompute_check.py
+                      /scripts/pbqp_tape_check.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/schedule.txt"
+                  echo ortools==9.14.6206 >> "$RUNNER_TEMP/schedule.txt"
+                  python3 -m pip install -r "$RUNNER_TEMP/schedule.txt"
+                  python3 -VV > environment.txt
+                  python3 -m pip freeze >> environment.txt
+                  python3 -B scripts/pbqp_recompute.py
+                  python3 -B scripts/pbqp_recompute_check.py recompute.json
+              shell: bash
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: recompute
+                  path: |
+                      environment.txt
+                      recompute.json
+                  retention-days: 7
