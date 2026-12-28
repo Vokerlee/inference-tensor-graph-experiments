@@ -85,6 +85,7 @@ To enumerate the lower certificates for check 25 in the extracted folder:
 No integer optimizer is needed. The six-worker bounds differ.
 Checks 27 and 28 compare stopping at saved checkpoints with pruning
 against a relative loss target. Read the tolerance report for scope.
+Check 29 tests arbitrary channel subsets and unknown channel weights.
 """,
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
@@ -118,6 +119,7 @@ against a relative loss target. Read the tolerance report for scope.
         ("Interrupted searches", "pbqp_continuation_check"),
         ("Certified layer gain", "pbqp_progress", f"{EXPORT}/tolerance/checkpoints.json"),
         ("Relative filter loss", "pbqp_tolerance_check"),
+        ("Arbitrary channel groups", "pbqp_group_loss"),
     ),
     (
         f"{RACES}/schedules/switches.json",

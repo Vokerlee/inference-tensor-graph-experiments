@@ -111,3 +111,29 @@ captures the second study and checks every assignment against the original
 integer tables. Input hashes can vary when arithmetic changes between hosts.
 Machine, compiler and software records accompany [TAESD3](taesd3/) and
 [TAEF1](taef1/).
+
+## Which channel weights must the fit support?
+
+[Check 29](../../../../scripts/pbqp_group_loss.py) answers this question
+without retraining or changing any table. It treats each layer separately.
+Let b be the individually optimal rounded total loss and g the excess of
+the chosen filter. A one-percent budget assigns margin z = 100g − b.
+A positive sum of margins violates the specification.
+
+- For any nonnegative weighting, every individual margin must be
+  nonpositive. This is sufficient by summation and necessary by
+  concentrating on one channel.
+- For any subset of k filters, sum the k largest margins. This is the
+  largest violation, irrespective of how a later application forms groups.
+- For weights between 1 and H, the worst contribution of a filter is
+  max(z, Hz). A fit passes for every such weighting if and only if the
+  sum of these contributions is nonpositive.
+
+Replacing one filter by its exact solution reduces this last sum by
+max(z, Hz) + b. Take the largest savings first. The shortest prefix that
+meets the target uses the fewest substitutions at unit cost. These are
+retrospective counts requiring the exact optimum. They do not predict
+how to find the required filters cheaply. The inputs and proposals are
+fixed throughout. Refitting later layers creates new graphs.
+
+    python -B -S scripts/pbqp_group_loss.py
