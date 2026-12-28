@@ -1,0 +1,449 @@
+{
+  "exhaustive": 160,
+  "known": {
+    "axis-1-0": {
+      "free": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 146
+      },
+      "rescue": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 146
+      }
+    },
+    "axis-1-1": {
+      "free": {
+        "words": 64424509440,
+        "local_tie_min": 64424509440,
+        "paths": 68719476736,
+        "both": 64424509440,
+        "states": 148
+      },
+      "rescue": {
+        "words": 64424509440,
+        "local_tie_min": 64424509440,
+        "paths": 64424509440,
+        "both": 64424509440,
+        "states": 148
+      }
+    },
+    "axis-2-0": {
+      "free": {
+        "words": 44294859852,
+        "local_tie_min": 35325312674,
+        "paths": 68719476736,
+        "both": 43957391658,
+        "states": 234
+      },
+      "rescue": {
+        "words": 43957391658,
+        "local_tie_min": 43957391658,
+        "paths": 43957391658,
+        "both": 43957391658,
+        "states": 206
+      }
+    },
+    "axis-2-1": {
+      "free": {
+        "words": 46554417760,
+        "local_tie_min": 34654877024,
+        "paths": 68719476736,
+        "both": 46554417760,
+        "states": 232
+      },
+      "rescue": {
+        "words": 45941387248,
+        "local_tie_min": 45941387248,
+        "paths": 45941387248,
+        "both": 45941387248,
+        "states": 206
+      }
+    },
+    "later-axis-1-0": {
+      "free": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 148
+      },
+      "rescue": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 148
+      }
+    },
+    "later-axis-1-1": {
+      "free": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 146
+      },
+      "rescue": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 146
+      }
+    },
+    "later-axis-1-2": {
+      "free": {
+        "words": 64424509440,
+        "local_tie_min": 64424509440,
+        "paths": 68719476736,
+        "both": 64424509440,
+        "states": 148
+      },
+      "rescue": {
+        "words": 64424509440,
+        "local_tie_min": 64424509440,
+        "paths": 64424509440,
+        "both": 64424509440,
+        "states": 147
+      }
+    },
+    "later-axis-1-3": {
+      "free": {
+        "words": 64424509440,
+        "local_tie_min": 64424509440,
+        "paths": 68719476736,
+        "both": 64424509440,
+        "states": 146
+      },
+      "rescue": {
+        "words": 64424509440,
+        "local_tie_min": 64424509440,
+        "paths": 64424509440,
+        "both": 64424509440,
+        "states": 146
+      }
+    },
+    "later-axis-1-4": {
+      "free": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 148
+      },
+      "rescue": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 148
+      }
+    },
+    "later-axis-1-5": {
+      "free": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 146
+      },
+      "rescue": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 146
+      }
+    },
+    "later-axis-2-0": {
+      "free": {
+        "words": 35226603980,
+        "local_tie_min": 32499391308,
+        "paths": 68719476736,
+        "both": 35226603980,
+        "states": 188
+      },
+      "rescue": {
+        "words": 33073851888,
+        "local_tie_min": 33073851888,
+        "paths": 33073851888,
+        "both": 33073851888,
+        "states": 167
+      }
+    },
+    "later-axis-2-1": {
+      "free": {
+        "words": 35309791776,
+        "local_tie_min": 32429515136,
+        "paths": 68719476736,
+        "both": 35309791776,
+        "states": 194
+      },
+      "rescue": {
+        "words": 33023548368,
+        "local_tie_min": 33023548368,
+        "paths": 33023548368,
+        "both": 33023548368,
+        "states": 170
+      }
+    },
+    "later-axis-2-2": {
+      "free": {
+        "words": 37362887080,
+        "local_tie_min": 34262378304,
+        "paths": 68719476736,
+        "both": 37362887080,
+        "states": 194
+      },
+      "rescue": {
+        "words": 34935792544,
+        "local_tie_min": 34935792544,
+        "paths": 34935792544,
+        "both": 34935792544,
+        "states": 172
+      }
+    },
+    "later-axis-2-3": {
+      "free": {
+        "words": 37193021408,
+        "local_tie_min": 34397110400,
+        "paths": 68719476736,
+        "both": 37193021408,
+        "states": 188
+      },
+      "rescue": {
+        "words": 35365530624,
+        "local_tie_min": 35365530624,
+        "paths": 35365530624,
+        "both": 35365530624,
+        "states": 171
+      }
+    },
+    "later-axis-2-4": {
+      "free": {
+        "words": 35920418096,
+        "local_tie_min": 31595273856,
+        "paths": 68719476736,
+        "both": 35920418096,
+        "states": 190
+      },
+      "rescue": {
+        "words": 32987206392,
+        "local_tie_min": 32987206392,
+        "paths": 32987206392,
+        "both": 32987206392,
+        "states": 169
+      }
+    },
+    "later-axis-2-5": {
+      "free": {
+        "words": 33119064600,
+        "local_tie_min": 29716577184,
+        "paths": 68719476736,
+        "both": 33119064600,
+        "states": 198
+      },
+      "rescue": {
+        "words": 30686661440,
+        "local_tie_min": 30686661440,
+        "paths": 30686661440,
+        "both": 30686661440,
+        "states": 175
+      }
+    },
+    "new-axis-1-0": {
+      "free": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 150
+      },
+      "rescue": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 150
+      }
+    },
+    "new-axis-1-1": {
+      "free": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 146
+      },
+      "rescue": {
+        "words": 68719476736,
+        "local_tie_min": 68719476736,
+        "paths": 68719476736,
+        "both": 68719476736,
+        "states": 146
+      }
+    },
+    "new-axis-2-0": {
+      "free": {
+        "words": 42708524497,
+        "local_tie_min": 35136962777,
+        "paths": 68719476736,
+        "both": 42708524497,
+        "states": 254
+      },
+      "rescue": {
+        "words": 42708524497,
+        "local_tie_min": 42708524497,
+        "paths": 42708524497,
+        "both": 42708524497,
+        "states": 220
+      }
+    },
+    "new-axis-2-1": {
+      "free": {
+        "words": 43537583896,
+        "local_tie_min": 33641160538,
+        "paths": 68719476736,
+        "both": 43537583896,
+        "states": 246
+      },
+      "rescue": {
+        "words": 43537583896,
+        "local_tie_min": 43537583896,
+        "paths": 43537583896,
+        "both": 43537583896,
+        "states": 214
+      }
+    }
+  },
+  "conflict": {
+    "base": {
+      "names": [
+        "axis-1-0",
+        "axis-1-1",
+        "axis-2-0",
+        "axis-2-1",
+        "later-axis-1-0",
+        "later-axis-1-1",
+        "later-axis-1-2",
+        "later-axis-1-3",
+        "later-axis-1-4",
+        "later-axis-1-5",
+        "later-axis-2-0",
+        "later-axis-2-1",
+        "later-axis-2-2",
+        "later-axis-2-3",
+        "later-axis-2-4",
+        "later-axis-2-5"
+      ],
+      "cut": 1,
+      "prefix": [
+        2
+      ],
+      "low": [
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        15,
+        15,
+        9,
+        0
+      ],
+      "high": [
+        6,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        15,
+        15,
+        9,
+        0
+      ],
+      "delta": 3612,
+      "endpoints": [
+        -31644,
+        52719
+      ],
+      "penalties": [
+        35256,
+        49107
+      ]
+    },
+    "all": {
+      "names": [
+        "axis-1-0",
+        "axis-1-1",
+        "axis-2-0",
+        "axis-2-1",
+        "later-axis-1-0",
+        "later-axis-1-1",
+        "later-axis-1-2",
+        "later-axis-1-3",
+        "later-axis-1-4",
+        "later-axis-1-5",
+        "later-axis-2-0",
+        "later-axis-2-1",
+        "later-axis-2-2",
+        "later-axis-2-3",
+        "later-axis-2-4",
+        "later-axis-2-5",
+        "new-axis-1-0",
+        "new-axis-1-1",
+        "new-axis-2-0",
+        "new-axis-2-1"
+      ],
+      "cut": 1,
+      "prefix": [
+        2
+      ],
+      "low": [
+        18,
+        18,
+        18,
+        19,
+        19,
+        18,
+        19,
+        15,
+        15,
+        9,
+        0
+      ],
+      "high": [
+        6,
+        18,
+        18,
+        19,
+        19,
+        18,
+        19,
+        15,
+        15,
+        9,
+        0
+      ],
+      "delta": 3612,
+      "endpoints": [
+        -50578,
+        52719
+      ],
+      "penalties": [
+        54190,
+        49107
+      ]
+    }
+  }
+}
