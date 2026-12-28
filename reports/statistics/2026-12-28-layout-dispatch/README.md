@@ -1,5 +1,6 @@
 # When must the dispatcher wait?
 
+[Chronological test on later captures](chronology/README.md) ·
 [Run a controller without profile feedback](controllers/README.md) ·
 [Can one weighted planner match both price profiles?](mixtures/README.md) ·
 [When can preview compensate for a hidden profile?](hidden/README.md) ·
