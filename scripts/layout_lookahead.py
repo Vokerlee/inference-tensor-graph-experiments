@@ -22,12 +22,19 @@ def axis_mask(option):
 def load_profile(name, factor=1):
     path = Path(f"reports/statistics/2026-12-27-pbqp-{name}/plans.json")
     data = json.loads(path.read_bytes())
+    values = transitions(name, data["rows"], data["final_ns"], factor)
+    layers, terminal, start, mask, options = values
+    return layers, terminal, start, data, mask, options, hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def transitions(name, rows, final, factor=1):
+    """Build the same min-plus tables on archived and newly measured profiles."""
     mobile = name == "mobile"
     options = OPTIONS if mobile else tuple(product(range(3), repeat=3))
     mask = mode if mobile else axis_mask
     size = 4 if mobile else 8
     layers = []
-    for row in data["rows"]:
+    for row in rows:
         table = [[{} for _ in range(size)] for _ in range(2)]
         for p, k in product(range(2), range(len(options))):
             a = options[k]
@@ -44,8 +51,8 @@ def load_profile(name, factor=1):
             edges[f] = min(edges.get(f, candidate), candidate)
         layers.append([[tuple((c, f, k) for f, (c, k) in sorted(edges.items()))
                         for edges in by_mask] for by_mask in table])
-    terminal = (factor * data["final_ns"], 0) if mobile else (0, factor * data["final_ns"])
-    return layers, terminal, int(mobile), data, mask, options, hashlib.sha256(path.read_bytes()).hexdigest()
+    terminal = (factor * final, 0) if mobile else (0, factor * final)
+    return layers, terminal, int(mobile), mask, options
 
 
 def step(table, m, d):
