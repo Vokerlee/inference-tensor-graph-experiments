@@ -1,0 +1,45 @@
+name: Measure vertex order effects on PBQP residual bounds
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_folded.cpp'
+            - 'scripts/pbqp_pivot.cpp'
+            - 'scripts/pbqp_pivot.py'
+            - '.github/workflows/pbqp-pivot.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    pivot:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OMP_NUM_THREADS: "4"
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_pivot.py
+                      /scripts/pbqp_recombine.cpp
+                      /scripts/pbqp_folded.cpp
+                      /scripts/pbqp_pivot.cpp
+                      /reports/statistics/2026-12-27-pbqp-squares/*/sample.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install numpy==2.5.4
+                  g++ -std=c++20 -O3 -march=native -ffp-contract=off -Wall -Wextra -Werror -fopenmp -fPIC -shared scripts/pbqp_pivot.cpp -o orders.so
+                  python -B scripts/pbqp_pivot.py
+                  g++ --version | head -1 > host.txt
+                  lscpu >> host.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: pivot
+                  path: |
+                      pivot.json
+                      host.txt
+                  retention-days: 7
