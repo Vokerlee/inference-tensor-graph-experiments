@@ -6,6 +6,7 @@ on:
             - 'scripts/layout_joint_check.py'
             - 'scripts/layout_joint_table.py'
             - 'scripts/layout_joint_brute.py'
+            - 'scripts/layout_joint_bound.py'
             - 'scripts/layout_advice_test.py'
             - 'scripts/layout_advice.py'
             - '.github/workflows/layout-joint-stream.yml'
@@ -28,6 +29,7 @@ jobs:
                       /scripts/layout_joint_check.py
                       /scripts/layout_joint_table.py
                       /scripts/layout_joint_brute.py
+                      /scripts/layout_joint_bound.py
                       /reports/statistics/2026-12-28-layout-dispatch/advice/execution/*-?-?.json
                       /scripts/layout_advice_test.py
                       /scripts/layout_lookahead.py
@@ -37,6 +39,7 @@ jobs:
               with:
                   python-version: "3.12.16"
             - run: python -B -S scripts/layout_joint_brute.py
+            - run: python -B -S scripts/layout_joint_bound.py
             - run: python -B -S scripts/layout_joint_check.py
             - run: python -B -S scripts/layout_joint_table.py joint.json
             - uses: actions/upload-artifact@v4
