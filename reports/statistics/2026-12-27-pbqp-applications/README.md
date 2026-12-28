@@ -16,6 +16,10 @@ For deployment start with [eight unlabeled inputs](../2026-12-27-pbqp-prospectiv
 The selected file beat a photo-calibrated baseline on 120 new images,
 but the added exact candidates were not needed for this decision.
 
+[Ordering and prefix evaluation](../2026-12-28-pbqp-geometry/README.md)
+compares five pilots on identical saved graphs, including unsuccessful
+recentering and work donation. It separates setup and exact traversal.
+
 ## Recheck the headline results
 
 From the experiment repository root, run

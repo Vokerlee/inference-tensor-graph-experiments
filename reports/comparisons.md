@@ -77,6 +77,7 @@ and the exact baseline.
 | [How high are the barriers to improving a pair solution?](statistics/2026-12-27-pbqp-escape/README.md) | Forced descent recovers two more optima. Changing up to two positions reduces the peak in all nine cases. |
 | [How many future masks must a kernel dispatcher know?](statistics/2026-12-28-layout-lookahead/README.md) | A three-block preview is necessary on two fresh ResMLP profiles. Four MobileNetV2 profiles require none. |
 | [How often must dispatch wait for three masks?](statistics/2026-12-28-layout-dispatch/README.md) | Opposing continuations certify delay while a prefix census counts the affected words. |
+| [Which PBQP vertex order reduces residual search?](statistics/2026-12-28-pbqp-geometry/README.md) | Label volume reduced total and peak visits on both pilot sets. Conditional spread required more setup. |
 | [Does the entire residual finish earlier?](statistics/2026-12-27-residual-finish/README.md) | The modeled finish beats a class lower bound from 43 groups onward within capacity. The shift matters for the skip port. |
 | [Can rounding hide a different operator?](statistics/2026-12-27-tied-receiver/README.md) | A tied residual identifies each filter on the declared integer domain. Changing ties or tolerance alters the conclusion. |
 | [Can a larger exact transform beat paired tiles?](statistics/2026-12-27-dense-operands/README.md) | All minimal ordinary rectangles below the issue rate fail a signed-byte rank test on ten layers. |
