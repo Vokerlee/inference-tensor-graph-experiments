@@ -1,0 +1,43 @@
+name: Build offline verification archives
+on:
+    pull_request:
+        paths:
+            - '.github/workflows/review-archives.yml'
+            - 'scripts/review_archives.py'
+            - 'scripts/review_verify.py'
+            - 'scripts/layout_replay_records.py'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    certificates:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /LICENSE
+                      /docs/pbqp-*.html
+                      /scripts/review_*.py
+                      /scripts/layout_*.py
+                      /scripts/pbqp_*.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/
+                      /reports/statistics/2026-12-28-pbqp-export/
+                      /reports/statistics/2026-12-28-layout-dispatch/
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Verify the extracted graph search archive
+              run: python -I -S scripts/review_archives.py pbqp out
+            - name: Verify the extracted dispatch archive
+              run: python -I -S scripts/review_archives.py layout out
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: certificates
+                  path: out/*-verification.zip
+                  if-no-files-found: error
+                  retention-days: 30

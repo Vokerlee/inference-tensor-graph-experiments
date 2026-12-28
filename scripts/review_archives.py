@@ -1,0 +1,132 @@
+"""Build two small, offline bundles from the published experimental records."""
+
+from argparse import ArgumentParser
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+
+BASE = Path(__file__).resolve().parents[1]
+DATA = "reports/statistics/2026-12-28-"
+RACES = DATA + "pbqp-geometry/races"
+EXPORT = DATA + "pbqp-export"
+DISPATCH = DATA + "layout-dispatch"
+REPLAY = DATA + "layout-lookahead/replay"
+
+
+@dataclass(frozen=True)
+class Kit:
+    title: str
+    scope: str
+    checks: tuple
+    files: tuple
+
+
+PBQP = Kit(
+    "Parallel PBQP Search with Squared Residuals",
+    """Open docs/pbqp-witness.html and docs/pbqp-portfolio.html locally.
+The checks reconstruct coverage, assign expansion slots and verify
+capacity inequalities, including the eight-worker fallback. They also
+recompute paired export statistics and check a family of search trees.
+The count matrices and timing records are inputs. Replaying a schedule
+does not measure wall time or rerun the calibration and export.""",
+    (
+        ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
+        ("Resumable orders", "pbqp_tape_check", f"{RACES}/schedules/tapes.json"),
+        ("Unseen counts", "pbqp_frame_check", f"{RACES}/fallback/frames.json"),
+        ("Complete export", "pbqp_export_check", EXPORT),
+        ("Exact arithmetic", "pbqp_separation"),
+    ),
+    (
+        "docs/pbqp-witness.html", "docs/pbqp-portfolio.html",
+        f"{RACES}/*/races.json", f"{EXPORT}/**/*.json",
+    ),
+)
+
+
+LAYOUT = Kit(
+    "How Much Lookahead Does Optimal Kernel Selection Require?",
+    """For the one-bit example run these commands from this directory.
+
+    python scripts/layout_release.py axis-1-1 --word 000110000000
+    python scripts/layout_release.py axis-1-1 --word 000100000000
+
+Compare implementation 22 with 18 at block four. Check the scheduled bits,
+the worst modeled excess under two profiles, and the later measurements.
+The physical replay check recomputes routes and checks the recorded
+comparison results. It does not execute neural networks or remeasure costs.""",
+    (
+        ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
+        ("All legal replies", "layout_release_test"),
+        ("Physical replay records", "layout_replay_records"),
+        ("Hidden prices", "layout_hidden_check"),
+        ("Fixed mixtures", "layout_weight_check"),
+        ("Later prices", "layout_chronology_check", f"{DISPATCH}/chronology"),
+    ),
+    (
+        *(f"scripts/layout_{part}.py" for part in (
+            "advance", "budgets", "chronology", "compatibility", "controllers",
+            "cuts", "hidden", "lookahead", "release", "table",
+        )),
+        "scripts/pbqp_kernel_plan.py",
+        f"{REPLAY}/*-?-?.json", f"{DISPATCH}/chronology/*-?.json",
+        f"{DISPATCH}/hidden/hidden.json", f"{DISPATCH}/mixtures/mixtures.json",
+        f"{DISPATCH}/advance/execution/*-?-?.json",
+    ),
+)
+
+
+def collect(kit):
+    patterns = set(kit.files) | {"LICENSE"}
+    for _, script, *args in kit.checks:
+        patterns.add(f"scripts/{script}.py")
+        patterns.update(arg for arg in args if arg.endswith(".json"))
+    for pattern in sorted(patterns):
+        paths = sorted(BASE.glob(pattern))
+        if not paths:
+            raise FileNotFoundError(pattern)
+        for path in paths:
+            yield path.relative_to(BASE).as_posix(), path.read_bytes()
+
+
+def write_kit(name, kit, output, revision):
+    files = dict(collect(kit))
+    files["verify.py"] = (BASE/"scripts/review_verify.py").read_bytes()
+    help_text = f"""# {kit.title}
+
+Extract the entire archive and run `python verify.py` with Python 3.12.
+The checks use the standard library only. Allow several minutes.
+For the list of individual checks run `python verify.py --list`.
+
+{kit.scope}
+
+[Source and full experimental procedures](https://github.com/Vokerlee/tensor-inference-experiments/tree/{revision})
+"""
+    files["README.md"] = help_text.encode()
+    manifest = dict(revision=revision, checks=kit.checks,
+                    sha256={k: sha256(v).hexdigest() for k, v in files.items()})
+    files["manifest.json"] = json.dumps(manifest, indent=2, sort_keys=True).encode()
+    archive = output/f"{name}-verification.zip"
+    with ZipFile(archive, "w") as bundle:
+        for path, content in sorted(files.items()):
+            bundle.writestr(ZipInfo(path), content, compress_type=ZIP_DEFLATED)
+    with TemporaryDirectory() as work:
+        with ZipFile(archive) as bundle:
+            bundle.extractall(work)
+        subprocess.run([sys.executable, "-I", "-S", "verify.py"], cwd=work, check=True)
+    print(archive, sha256(archive.read_bytes()).hexdigest())
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("paper", choices=("pbqp", "layout"))
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=BASE, text=True)
+    write_kit(args.paper, PBQP if args.paper == "pbqp" else LAYOUT, args.output, commit.strip())
