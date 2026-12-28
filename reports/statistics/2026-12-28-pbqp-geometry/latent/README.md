@@ -1,5 +1,7 @@
 # Do the frozen schedules still meet their deadlines?
 
+[Protecting every finish time of a static race](protection.md)
+
 [Schedule construction](../races/cutoffs/README.md) · [Fallback](../races/fallback/README.md) · [Full counts](latent.json) · [Input capture](../../../../scripts/pbqp_latent_orders.py) · [Replay](../../../../scripts/pbqp_schedule_transfer.py)
 
 ## Result

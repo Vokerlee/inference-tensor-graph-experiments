@@ -1,5 +1,7 @@
 # Parallel PBQP Search with Squared Residuals
 
+[Two seven-worker schedules and a three-graph obstruction](../reports/statistics/2026-12-28-pbqp-geometry/latent/protection.md)
+
 [Does the five-worker advantage transfer?](../reports/statistics/2026-12-28-pbqp-geometry/latent/README.md)
 
 [An order that defeats the volume score](../reports/statistics/2026-12-28-pbqp-geometry/contrast/README.md) · [Exact check](../scripts/pbqp_cube.py)
