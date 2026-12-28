@@ -81,6 +81,7 @@ the worst modeled excess under two profiles, and the later measurements.
 The physical replay check recomputes routes and checks the recorded
 comparison results. It does not execute neural networks or remeasure costs.""",
     (
+        ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
         ("All legal replies", "layout_release_test"),
         ("Physical replay records", "layout_replay_records"),
@@ -90,11 +91,12 @@ comparison results. It does not execute neural networks or remeasure costs.""",
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
-            "advance", "budgets", "chronology", "compatibility", "controllers",
+            "advance", "budgets", "calendar", "chronology", "compatibility", "controllers",
             "cuts", "hidden", "lookahead", "release", "table",
         )),
         "docs/layout-flag.html", "scripts/pbqp_kernel_plan.py",
         f"{REPLAY}/*-?-?.json", f"{DISPATCH}/chronology/*-?.json",
+        f"{DISPATCH}/launch/launch.json",
         f"{DISPATCH}/hidden/hidden.json", f"{DISPATCH}/mixtures/mixtures.json",
         f"{DISPATCH}/advance/execution/*-?-?.json",
     ),
