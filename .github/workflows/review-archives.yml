@@ -7,6 +7,8 @@ on:
             - 'scripts/review_verify.py'
             - 'scripts/layout_replay_records.py'
             - 'scripts/layout_message_records.py'
+            - 'scripts/layout_loss_check.py'
+            - 'scripts/layout_message_*.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/advice/**'
             - 'scripts/layout_drift.py'
             - 'scripts/layout_ceiling.py'
