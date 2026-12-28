@@ -9,7 +9,7 @@ from pbqp_cover_check import possible
 from pbqp_tape_check import load
 
 
-def pack(rows, core, workers, *, restarts):
+def pack(rows, core, workers, *, restarts, repeat_limit=None):
     """Enumerate assignments to orders and earliest-due-date lane packings."""
     cases = []
     for name in core:
@@ -44,6 +44,14 @@ def pack(rows, core, workers, *, restarts):
 
     @cache
     def can(i, state):
+        if repeat_limit is not None:
+            longest = {}
+            total = 0
+            for order, length, _ in state:
+                total += length
+                longest[order] = max(longest.get(order, 0), length)
+            if total - sum(longest.values()) > repeat_limit:
+                return False
         if not packable(state):
             return False
         if i == len(cases):
