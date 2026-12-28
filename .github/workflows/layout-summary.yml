@@ -5,6 +5,7 @@ on:
             - 'reports/statistics/2026-12-28-layout-dispatch/**'
             - 'scripts/layout_summary.py'
             - 'scripts/layout_hidden_check.py'
+            - 'scripts/layout_weight_check.py'
             - '.github/workflows/layout-summary.yml'
 permissions:
     contents: read
@@ -20,7 +21,9 @@ jobs:
                   sparse-checkout: |
                       /scripts/layout_summary.py
                       /scripts/layout_hidden_check.py
-                      /reports/statistics/2026-12-28-layout-lookahead/replay/axis-2-*.json
+                      /scripts/layout_weight_check.py
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/axis-*.json
                       /reports/statistics/2026-12-28-layout-dispatch/
             - run: python3 -B scripts/layout_summary.py reports/statistics/2026-12-28-layout-dispatch
             - run: python3 -B scripts/layout_hidden_check.py
+            - run: python3 -B scripts/layout_weight_check.py
