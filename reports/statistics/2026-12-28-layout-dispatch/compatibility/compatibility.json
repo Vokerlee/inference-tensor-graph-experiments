@@ -1,0 +1,309 @@
+{
+  "enumerations": 250,
+  "profiles": {
+    "mobile-1": {
+      "layout": {
+        "words": 4294967296,
+        "conflicts": 0,
+        "maximum_ns": 0,
+        "minimum_ns": 0,
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prices_ns": [
+          4887233,
+          5556778,
+          10444011
+        ],
+        "peak_states": 3
+      },
+      "kernel": {
+        "words": 4294967296,
+        "conflicts": 4227858432,
+        "maximum_ns": 6326,
+        "minimum_ns": 0,
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prices_ns": [
+          4887233,
+          5556778,
+          10450337
+        ],
+        "peak_states": 3
+      },
+      "recorded": {
+        "0": {
+          "layout_ns": 0,
+          "kernel_ns": 6326
+        },
+        "25": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        },
+        "50": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        },
+        "100": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        }
+      }
+    },
+    "mobile-2": {
+      "layout": {
+        "words": 4294967296,
+        "conflicts": 0,
+        "maximum_ns": 0,
+        "minimum_ns": 0,
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prices_ns": [
+          3146611,
+          3739500,
+          6886111
+        ],
+        "peak_states": 3
+      },
+      "kernel": {
+        "words": 4294967296,
+        "conflicts": 4160749568,
+        "maximum_ns": 5995,
+        "minimum_ns": 0,
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prices_ns": [
+          3146611,
+          3739500,
+          6892106
+        ],
+        "peak_states": 3
+      },
+      "recorded": {
+        "0": {
+          "layout_ns": 0,
+          "kernel_ns": 5995
+        },
+        "25": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        },
+        "50": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        },
+        "100": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        }
+      }
+    },
+    "axis-1": {
+      "layout": {
+        "words": 68719476736,
+        "conflicts": 12348030976,
+        "maximum_ns": 212487,
+        "minimum_ns": 0,
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prices_ns": [
+          34045951,
+          33572755,
+          67831193
+        ],
+        "peak_states": 6
+      },
+      "kernel": {
+        "words": 68719476736,
+        "conflicts": 47580184576,
+        "maximum_ns": 596934,
+        "minimum_ns": 0,
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        "prices_ns": [
+          31574113,
+          31188971,
+          63360018
+        ],
+        "peak_states": 6
+      },
+      "recorded": {
+        "0": {
+          "layout_ns": 162333,
+          "kernel_ns": 438166
+        },
+        "25": {
+          "layout_ns": 0,
+          "kernel_ns": 134608
+        },
+        "50": {
+          "layout_ns": 0,
+          "kernel_ns": 134608
+        },
+        "100": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        }
+      }
+    },
+    "axis-2": {
+      "layout": {
+        "words": 68719476736,
+        "conflicts": 13263156330,
+        "maximum_ns": 95117,
+        "minimum_ns": 0,
+        "witness": [
+          0,
+          6,
+          0,
+          2,
+          1,
+          2,
+          0,
+          6,
+          3,
+          0,
+          0,
+          0
+        ],
+        "prices_ns": [
+          17249612,
+          17742359,
+          35087088
+        ],
+        "peak_states": 15
+      },
+      "kernel": {
+        "words": 68719476736,
+        "conflicts": 40488907476,
+        "maximum_ns": 349894,
+        "minimum_ns": 0,
+        "witness": [
+          0,
+          5,
+          0,
+          2,
+          1,
+          0,
+          2,
+          6,
+          3,
+          0,
+          0,
+          0
+        ],
+        "prices_ns": [
+          17935176,
+          18178309,
+          36463379
+        ],
+        "peak_states": 15
+      },
+      "recorded": {
+        "0": {
+          "layout_ns": 21560,
+          "kernel_ns": 21560
+        },
+        "25": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        },
+        "50": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        },
+        "100": {
+          "layout_ns": 0,
+          "kernel_ns": 0
+        }
+      }
+    }
+  }
+}

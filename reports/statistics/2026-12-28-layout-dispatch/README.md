@@ -104,3 +104,55 @@ The original runs contain the commands in their workflows.
 - [Cut checker](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52199155526)
 - [Prefix census](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52200508359)
 - [Native dispatch](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52199899262)
+
+## Can two measurements use the same decisions?
+
+Fix the request sequence and compare the two captures on one host at
+one thread count. For a common route, the sum of its two excesses over
+the two separate offline optima is nonnegative. Its minimum is the
+shortest path under the sum of prices minus the two separate shortest
+path costs. This gap is zero exactly when a common optimum exists,
+including ties. A positive gap rules out a common optimum even with
+unlimited preview. At least one profile must then pay at least half the
+gap. The test treats both measured tables as given, not as ground truth
+about future runtimes.
+
+We tested two interfaces. A shared layout path allows the runtime to
+pick a different kernel per capture on each edge. Add the two prices
+after minimizing over kernels within that edge. For fully shared kernel
+choices add the raw prices first. Discarding nonwinning kernels before
+this addition could remove the best compromise. If every word has a
+common optimum, an optimum for the summed table is automatically
+optimal in both captures. Apply the original preview test to that table.
+
+For each of the three plans we subtract the lowest reachable price from
+its two prefix prices. The triple of resulting vectors determines the
+next transition. A shift in the summed planner minus the other two
+shifts contributes to the final gap. Keep both extremes of cumulative
+gap per state, the multiplicity of the minimum and one maximizing word.
+At the exit, only a minimum of zero counts as compatible. At most 15
+triples were live at a cut in these runs. This is data dependent.
+
+| Paired captures | Words | Shared layout impossible | Max gap, ns | Shared kernels impossible | Max gap, ns |
+|---|---:|---:|---:|---:|---:|
+| MobileNetV2, 1 thread | 4,294,967,296 | 0 | 0 | 4,227,858,432 | 6,326 |
+| MobileNetV2, 2 threads | 4,294,967,296 | 0 | 0 | 4,160,749,568 | 5,995 |
+| ResMLP, 1 thread | 68,719,476,736 | 12,348,030,976 | 212,487 | 47,580,184,576 | 596,934 |
+| ResMLP, 2 threads | 68,719,476,736 | 13,263,156,330 | 95,117 | 40,488,907,476 | 349,894 |
+
+These are combinatorial counts. They give no frequency estimate for a
+specific workload. A common layout exists on MobileNetV2 even though
+most words lack an identical optimal kernel sequence. Its largest summed
+penalty stays below 6.4 microseconds. The four recorded requests also
+include a real conflict on ResMLP. For budget label 0, sharing layouts
+costs a combined 162,333 or 21,560 ns on one or two threads respectively.
+For the other three labels the layout gap is zero.
+
+[Exact counts and witnesses](compatibility/compatibility.json) ·
+[Environment](compatibility/environment.txt) ·
+[Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52205754576) ·
+[Source](https://github.com/Vokerlee/tensor-inference-experiments/blob/571848bb1987f2a83548b2129b747c2b3261a9a9/scripts/layout_compatibility.py)
+
+Run `python3 -B scripts/layout_compatibility.py reports/statistics/2026-12-28-layout-lookahead/replay`
+from the experiment repository root. The program checks 250 small pairs
+by direct path and request enumeration, then analyzes the archived tables.
