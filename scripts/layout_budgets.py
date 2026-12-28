@@ -57,7 +57,7 @@ def offline(layers, terminal, start, word):
     return price(final, (-lo, -hi)), (lo, hi), len(final)
 
 
-def game(layers, terminal, start, h, *, close_gap=False):
+def game(layers, terminal, start, h, *, close_gap=False, emit=None):
     """Use one normalized prefix DP for each of the two offline baselines."""
     n = len(layers)
     alphabet = range(len(layers[0][0]))
@@ -139,6 +139,8 @@ def game(layers, terminal, start, h, *, close_gap=False):
         assert offline(layers, terminal, start, full["word"])[0] == full["lower"]
         if full["lower"] == full["upper"] < value:
             full["extension"] = extension(layers, start, h, full["lower"], advance, worst)
+    if emit is not None:
+        emit(source, choices, worst, value)
     states = worst.cache_info().currsize
     worst.cache_clear()
     advance.cache_clear()
