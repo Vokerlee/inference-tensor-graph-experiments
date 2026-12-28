@@ -71,7 +71,8 @@ Check 20 assigns a fixed quota of proofs to each layer and measures
 how much of the remaining integer cost gap these calls could remove.
 Check 21 verifies discovery times and the frontier bounds at five limits.
 Check 22 verifies mandatory prefix counts. The native sample replay
-recomputes the perfect child order and its matching threshold count.""",
+recomputes the perfect child order and its matching threshold count.
+Check 23 retains the volume order inside every measured race.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -98,9 +99,11 @@ recomputes the perfect child order and its matching threshold count.""",
         ("Fixed proof quotas", "pbqp_proof_quota"),
         ("Discovery and proof", "pbqp_discovery_check"),
         ("Perfect child order", "pbqp_child_check"),
+        ("Matched races", "pbqp_matched_check"),
     ),
     (
         f"{RACES}/schedules/switches.json",
+        f"{RACES}/matched/*/matched.json", f"{RACES}/matched/README.md",
         f"{RACES}/children/work.json", "scripts/pbqp_child_orders.cpp", "scripts/pbqp_child_orders.py",
         f"{EXPORT}/consensus/README.md", f"{EXPORT}/consensus/*/*.txt",
         f"{EXPORT}/discovery/README.md", f"{EXPORT}/discovery/*/*.txt",
