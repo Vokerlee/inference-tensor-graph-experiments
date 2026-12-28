@@ -1,0 +1,42 @@
+name: Check the minimum price horizon for blockwise mixtures
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_advance.py'
+            - 'scripts/layout_cuts.py'
+            - 'scripts/layout_lookahead.py'
+            - 'scripts/layout_price_mixtures.py'
+            - 'scripts/pbqp_kernel_plan.py'
+            - 'reports/statistics/2026-12-28-layout-lookahead/replay/*.json'
+            - 'reports/statistics/2026-12-28-layout-dispatch/chronology/*.json'
+            - '.github/workflows/layout-price-mixtures.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    price-mixtures:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_advance.py
+                      /scripts/layout_cuts.py
+                      /scripts/layout_lookahead.py
+                      /scripts/layout_price_mixtures.py
+                      /scripts/pbqp_kernel_plan.py
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/*.json
+                      /reports/statistics/2026-12-28-layout-dispatch/chronology/*.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B -S scripts/layout_price_mixtures.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: price-mixtures
+                  path: |
+                      mixtures.json
+                  retention-days: 7
