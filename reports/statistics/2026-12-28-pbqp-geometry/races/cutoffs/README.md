@@ -2,7 +2,7 @@
 
 [Original counts](../README.md) · [Disjoint sets](../coverage/README.md) · [Capacity proof](../schedules/README.md) · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52232982329)
 
-One common timetable meets every twofold deadline on 4,224 image decoder
+Without restarts, one common timetable meets every twofold deadline on 4,224 image decoder
 graphs. It attains all three minima together. The reference is the best of
 the **same 32 fixed orders on each graph**. One worker follows volume
 throughout, counted as one rule and one state. Its permutation depends on
@@ -52,6 +52,55 @@ When a partial assignment cannot fit, no extension can fit because
 lengths only grow and latest starts only decrease.
 [Eleven graphs](cutoffs.json) exclude five uninterrupted backups in
 191 assignment states. The full replay needs no optimizer.
+
+## Can recomputation save storage?
+
+[Restart schedule and lower witness](restarts.json) · [Construction](../../../../../scripts/pbqp_restarts.py) · [Independent replay](../../../../../scripts/pbqp_joint_check.py) · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52243461549)
+
+Count every attempt from its root. A search may discard its state
+and later repeat the work. The dedicated volume worker stays active
+in every case. The reference and all 4,224 deadlines are unchanged.
+
+| Allowed behavior | Minimum total live states with enough workers | One schedule attaining this peak |
+|---|---:|---|
+| Pause, keep progress, no repeated runs | 7 | 5 workers with migration |
+| Discard and start again | **6** | 6 workers without pauses |
+
+The interval argument applies separately to each attempt. A restarted
+attempt can win only on its own work. If two copies of one order overlap,
+their union starting at the earlier time provides every required prefix
+at least as soon. Thus overlapping copies cannot reduce the number of
+slots required.
+
+The earlier eleven-graph obstruction becomes feasible on five backup
+lanes. For a lower bound, use the fourteen inputs in the `5.core`
+record. For each input choose an eligible order and either assign the
+proof to one of its existing attempts or create a fresh one. An unused
+attempt serves no purpose. The finite enumeration therefore covers
+arbitrarily many allowed restarts. Apply the same deadline packing
+test to each partial assignment. All branches fail on four backup
+lanes after 11,874 distinct assignment states. This proof uses only
+integer arithmetic. It does not rely on an optimizer status.
+
+For the matching upper bound, `6.jobs` lists twelve uninterrupted
+attempts as [start, order, length]. Order 14 receives 267 steps at
+time zero. At time 2,187 it starts over and receives 97,840 more.
+The second attempt can finish a graph requiring 97,840 steps but
+cannot use the discarded 267 to finish one requiring 97,841.
+The checker reconstructs each finish time from a single attempt,
+checks the peak at every start and verifies every deadline.
+
+The two rows make **different** commitments about the worker count.
+[An additional search](../../../../../scripts/pbqp_recompute.py)
+tested [twelve restricted patterns](recompute.json) for combining
+five workers with six states. Each specifies a succession of live
+orders with variable handoff times up to round 8,500. Inside a phase,
+divide at deadlines and assign each live attempt at most the interval
+length, with at most four times that length in total. Progress resets
+after discard. Previously completed proofs stay valid. All twelve
+patterns were infeasible. [The check](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52244626382)
+replayed the two feasible endpoints. Joint feasibility beyond the
+restricted patterns is open.
 
 ## Is migration required?
 

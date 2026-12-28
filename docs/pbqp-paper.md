@@ -2,6 +2,8 @@
 
 [An order that defeats the volume score](../reports/statistics/2026-12-28-pbqp-geometry/contrast/README.md) · [Exact check](../scripts/pbqp_cube.py)
 
+[When discarding work saves one live state](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#can-recomputation-save-storage) · [Restart intervals](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/restarts.json)
+
 [One schedule attains three minima](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md) · [Check the proof](../scripts/pbqp_joint_check.py)
 
 [Fallback guarantee with eight workers](../reports/statistics/2026-12-28-pbqp-geometry/races/fallback/README.md) · [Verify the schedule](../scripts/pbqp_frame_check.py)
