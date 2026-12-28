@@ -5,6 +5,8 @@
 [Cut witnesses](cuts.json) · [Delay counts](earliest.json) ·
 [Native timings](native) · [Tables](native/tables.json)
 
+[Pending outputs and restricted controllers](#how-much-work-can-remain-in-the-queue)
+
 ## Finding
 
 For binary layouts a correct dispatcher can commit as soon as one
@@ -242,3 +244,70 @@ random chains, and on chains up to 100 blocks where no decision can
 be made until the last mask. The all-FP32 word reached peak waits of
 two and three on profiles 2 A and 2 B. The other three recorded budget
 words required no wait. These are checks of decisions, not timings.
+
+## How much work can remain in the queue?
+
+A small change budget can concentrate long waits. On ResMLP 2 B,
+134,217,728 out of 68,719,476,736 unrestricted words require a peak
+delay of three (about 0.195%). If the controller is allowed at most
+one changed bit from all FP32, **28 out of 37** admissible words
+still require three future requests. For the same budget around
+all INT8, **none of the 37** requires any preview. Profile 2 A has
+28 words with delay two and none with delay three around FP32.
+The counts describe possible requests, not their measured probabilities.
+Each dispatcher knows its own constraint and is optimal for its domain.
+
+### Derivation
+
+After reading request j, compute the shortest prefix price for each of
+the two layouts. Subtract the smallest finite price. Record the set
+of optimal parent layouts of each destination, including ties. Use the
+attainable minimum and maximum suffix premiums to check whether some
+continuations force one destination and others force the opposite one.
+A tie at either endpoint alone does not force opposite destinations.
+
+- Without a strict reversal, the queue empties. A common optimal
+  destination fixes a shortest path to it that works on every suffix.
+- With a reversal, at least the current output is unresolved. If the
+  parent sets intersect, the shared parent resolves all earlier cuts.
+  Exactly one output remains pending.
+- Otherwise the parent sets are distinct singletons. The two forced
+  outputs require opposite parents. Continue back through every such
+  permutation up to the nearest common parent. All earlier unresolved
+  decisions survive, and the queue grows by one.
+
+The last case follows because, conditional on the optimal destination,
+every shortest prefix to it can be used. Distinct parents transmit the
+same ambiguity one cut back. This accounts for ties between different
+kernels with the same parent. The queue length after a read is the
+delay that the oldest pending output will have incurred by the next
+read. Its maximum is precisely the least achievable peak delay.
+
+[The census](../../../scripts/layout_backlog.py) merges prefixes with
+equal normalized prices, remaining budget, current queue size and peak.
+It sums their multiplicities. For a restricted controller, suffix
+endpoints are tabulated by remaining budget before the forward pass.
+There is no request-window key. The number of different prices can
+still grow exponentially.
+
+### Checks and reproduction
+
+[Recorded counts](backlog/backlog.json) and [host](backlog/environment.txt)
+come from [run 52210948964](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52210948964).
+The unrestricted two-thread ResMLP cases used at most 35 and 33
+simultaneous states, respectively, and 1,800 and 2,256 state-mask
+transitions. The counters exclude construction of suffix bounds.
+For all eight profiles both the delay histograms and total waits
+agree with the original forward policy enumeration. The bounded
+cases match the independently computed first failing budgets.
+
+On 350 small cases we compared the histogram and the sum of queue
+lengths at each read against exhaustive optimal cut intersections.
+As a complexity check, a 1,024-block binary chain that preserves
+the first layout until the last request has delay 1,023 for every
+word. One state per layer and 2,048 transitions suffice. This is
+an analytic stress case, not a network.
+
+```sh
+python3 -B scripts/layout_backlog.py reports/statistics/2026-12-28-layout-lookahead/replay
+```
