@@ -20,6 +20,10 @@ but the added exact candidates were not needed for this decision.
 compares five pilots on identical saved graphs, including unsuccessful
 recentering and work donation. It separates setup and exact traversal.
 
+[Complete writer comparisons](../2026-12-28-pbqp-export/README.md)
+check the two parallel stages separately from vertex order. Each comparison
+requires matching graph tables, assignments and file contents.
+
 ## Recheck the headline results
 
 From the experiment repository root, run
