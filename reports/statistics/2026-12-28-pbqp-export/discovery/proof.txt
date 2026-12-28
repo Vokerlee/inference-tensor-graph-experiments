@@ -1,0 +1,76 @@
+taesd3 fit-0.json
+ordered 256 miss 85 proofs 102 recovered 0.21528 work 0.02035
+ordered 1024 miss 80 proofs 424 recovered 0.34409 work 0.07421
+ordered 4096 miss 66 proofs 1002 recovered 0.40988 work 0.23407
+ordered 16384 miss 31 proofs 1665 recovered 0.59538 work 0.56292
+ordered 50000000 miss 0 proofs 2112 recovered 1.0 work 1.0
+initial 91 2315768012 work to reach best / proof 1391308 26123217
+plain 256 miss 90 proofs 102 recovered 0.05828 work 0.02024
+plain 1024 miss 85 proofs 424 recovered 0.08332 work 0.0738
+plain 4096 miss 80 proofs 1002 recovered 0.24681 work 0.23279
+plain 16384 miss 40 proofs 1662 recovered 0.52871 work 0.56057
+plain 50000000 miss 0 proofs 2112 recovered 1.0 work 1.0
+initial 91 2315768012 work to reach best / proof 2015777 26266161
+pair ms 27.61 reference over stage 25.9995 31.83 32.4981
+exact ms 879.17 reference over stage 1.0 1.0 1.0
+ordered ms 638.61 reference over stage 1.357 1.3766 1.4028
+plain ms 619.8 reference over stage 1.4101 1.4206 1.4404
+ordered_full ms 878.49 reference over stage 0.9902 1.0012 1.0147
+plain_full ms 805.01 reference over stage 1.0816 1.0924 1.1103
+taesd3 fit-1.json
+ordered 256 miss 94 proofs 96 recovered 0.05538 work 0.02193
+ordered 1024 miss 85 proofs 443 recovered 0.18018 work 0.08025
+ordered 4096 miss 70 proofs 1039 recovered 0.35279 work 0.24856
+ordered 16384 miss 30 proofs 1715 recovered 0.69062 work 0.57692
+ordered 50000000 miss 0 proofs 2112 recovered 1.0 work 1.0
+initial 99 3194875798 work to reach best / proof 1926727 24257436
+plain 256 miss 95 proofs 96 recovered 0.00496 work 0.02183
+plain 1024 miss 95 proofs 443 recovered 0.00537 work 0.07991
+plain 4096 miss 71 proofs 1039 recovered 0.32771 work 0.24752
+plain 16384 miss 30 proofs 1715 recovered 0.64132 work 0.57479
+plain 50000000 miss 0 proofs 2112 recovered 1.0 work 1.0
+initial 99 3194875798 work to reach best / proof 1824342 24362032
+pair ms 27.72 reference over stage 28.5948 30.6797 31.1786
+exact ms 853.54 reference over stage 1.0 1.0 1.0
+ordered ms 631.08 reference over stage 1.3385 1.3508 1.3679
+plain ms 612.48 reference over stage 1.3809 1.3948 1.406
+ordered_full ms 853.54 reference over stage 0.9841 1.0011 1.0113
+plain_full ms 791.0 reference over stage 1.0612 1.0783 1.0941
+taef1 fit-0.json
+ordered 256 miss 84 proofs 159 recovered 0.17603 work 0.03113
+ordered 1024 miss 76 proofs 567 recovered 0.3172 work 0.11106
+ordered 4096 miss 58 proofs 1296 recovered 0.37554 work 0.31446
+ordered 16384 miss 20 proofs 1841 recovered 0.6412 work 0.65147
+ordered 50000000 miss 0 proofs 2112 recovered 1.0 work 1.0
+initial 89 1335655845 work to reach best / proof 1053253 16716917
+plain 256 miss 87 proofs 159 recovered 0.00278 work 0.03078
+plain 1024 miss 80 proofs 567 recovered 0.09666 work 0.10983
+plain 4096 miss 65 proofs 1296 recovered 0.1638 work 0.31095
+plain 16384 miss 31 proofs 1842 recovered 0.46994 work 0.64497
+plain 50000000 miss 0 proofs 2112 recovered 1.0 work 1.0
+initial 89 1335655845 work to reach best / proof 1592301 16904904
+pair ms 21.11 reference over stage 18.9208 26.1863 26.8991
+exact ms 552.83 reference over stage 1.0 1.0 1.0
+ordered ms 458.91 reference over stage 1.1529 1.1997 1.2208
+plain ms 445.97 reference over stage 1.1949 1.2372 1.2707
+ordered_full ms 570.42 reference over stage 0.9459 0.9646 0.983
+plain_full ms 531.92 reference over stage 1.0134 1.0333 1.0564
+taef1 fit-1.json
+ordered 256 miss 79 proofs 156 recovered 0.11013 work 0.03308
+ordered 1024 miss 72 proofs 559 recovered 0.21617 work 0.11714
+ordered 4096 miss 51 proofs 1311 recovered 0.56689 work 0.33351
+ordered 16384 miss 16 proofs 1863 recovered 0.80987 work 0.67617
+ordered 50000000 miss 0 proofs 2112 recovered 1.0 work 1.0
+initial 85 1850272378 work to reach best / proof 953888 15786906
+plain 256 miss 84 proofs 156 recovered 0.02607 work 0.03293
+plain 1024 miss 79 proofs 560 recovered 0.07268 work 0.11662
+plain 4096 miss 70 proofs 1311 recovered 0.19879 work 0.33217
+plain 16384 miss 22 proofs 1862 recovered 0.90441 work 0.67459
+plain 50000000 miss 0 proofs 2112 recovered 1.0 work 1.0
+initial 85 1850272378 work to reach best / proof 1368647 15854837
+pair ms 21.02 reference over stage 18.3424 24.4234 25.0384
+exact ms 506.34 reference over stage 1.0 1.0 1.0
+ordered ms 436.89 reference over stage 1.1398 1.16 1.1893
+plain ms 424.28 reference over stage 1.1751 1.1889 1.2141
+ordered_full ms 527.13 reference over stage 0.9448 0.9602 0.9755
+plain_full ms 492.51 reference over stage 1.0098 1.0263 1.0343
