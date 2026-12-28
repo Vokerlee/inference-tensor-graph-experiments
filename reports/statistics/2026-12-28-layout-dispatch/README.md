@@ -65,6 +65,37 @@ Counts of reads in the compressed implementation are separate from the
 earliest possible commitment times. The profiler's thread count labels
 the input cost table. All dispatch timings use one thread.
 
+## Price of limiting lookahead
+
+For a fixed delay h, [the minimax program](../../../scripts/layout_regret.py)
+minimizes the largest additive excess over any allowed request word.
+The state contains the current layout, the revealed masks still needed
+and the two offline prefix costs normalized by subtracting their minimum.
+The adversary extends the visible buffer. The dispatcher takes a cheapest
+action including the worst value of its successor. At each step subtract
+the change in the offline minimum. At the end subtract the normalized
+offline terminal cost. The subtractions telescope to the complete optimum.
+
+| ResMLP profile | Greedy | h=0 | h=1 | h=2 | h=3 |
+|---|---:|---:|---:|---:|---:|
+| One thread A | 0 | 0 | 0 | 0 | 0 |
+| One thread B | 3,689 | 3,689 | 0 | 0 | 0 |
+| Two threads A | 217,016 | 183,677 | 34,032 | 16,857 | 0 |
+| Two threads B | 188,798 | 170,780 | 12,540 | 5,048 | 0 |
+
+All entries are worst excess costs in the measured **tables**, in ns.
+All four MobileNetV2 profiles give zero. After reaching zero, any larger
+delay can use the same policy. At depth two the two conflicting pairs
+already attain the minimax lower bound. At depth zero the largest
+single-cut margins of 37,335 and 36,770 ns understate the actual
+worst losses because decisions at several blocks can accumulate costs.
+One cannot infer the minimax price directly from a single pair.
+
+The [raw results](regret/regret.json) include one adversarial word and
+both routes at each tested horizon. An exhaustive game tree independently
+checks all 700 horizon choices on 200 short chains.
+[Run and software](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52202433310).
+
 ## Reproduction
 
 From the repository root run `python3 -B scripts/layout_summary.py reports/statistics/2026-12-28-layout-dispatch`.
