@@ -34,7 +34,19 @@ The checks reconstruct coverage, assign expansion slots and verify
 capacity inequalities, including the eight-worker fallback. They also
 recompute paired export statistics and check a family of search trees.
 The count matrices and timing records are inputs. Replaying a schedule
-does not measure wall time or rerun the calibration and export.""",
+does not measure wall time or rerun the calibration and export.
+
+## Optional native search
+
+In a Linux x86-64 environment with Python 3.12, GCC 13, OpenMP and
+NumPy 2.5.4, run `python -B scripts/pbqp_replay_sample.py`. This compiles
+the C++20 solver in a new temporary directory. It recomputes 66
+development graphs, each in 32 fixed and two data-dependent orders,
+and independently reprices 594 recorded assignments. All 30 output
+fields for the three solutions must match. Differences in work counts
+are listed separately because factorization can vary across platforms.
+These 66 graphs are distinct from the 4,224 used for scheduling.
+The scheduling checks use the larger recorded matrices directly.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -44,6 +56,11 @@ does not measure wall time or rerun the calibration and export.""",
         ("Exact arithmetic", "pbqp_separation"),
     ),
     (
+        "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
+        "scripts/pbqp_order_race.py", "scripts/pbqp_gram.py", "scripts/pbqp_pivot.py",
+        "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",
+        DATA+"pbqp-geometry/compact/*/sample.npz",
+        DATA+"pbqp-geometry/compact/single/*/single.json", f"{RACES}/*/race.json",
         "docs/pbqp-witness.html", "docs/pbqp-portfolio.html",
         "scripts/pbqp_cutoff_check.py", f"{RACES}/cutoffs/*.json",
         f"{RACES}/*/races.json", f"{EXPORT}/**/*.json",

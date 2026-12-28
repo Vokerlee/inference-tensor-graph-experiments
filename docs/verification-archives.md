@@ -1,0 +1,30 @@
+# Offline checks for the two graph studies
+
+Each archive can be built separately. Check out the revision used in
+the study. From the repository root, use Python 3.12 with assertions
+enabled. No neural network weights, network access or GPU are needed
+for the standard checks.
+
+| Question | Build and test | First evidence after extraction |
+|---|---|---|
+| [How much parallel search is necessary?](pbqp-paper.md) | `python3 -B scripts/review_archives.py pbqp out` | `python verify.py 1` checks the three simultaneous minima. Open `docs/pbqp-portfolio.html` to change the order set. |
+| [Which precision flags must arrive early?](../reports/statistics/2026-12-28-layout-dispatch/advance/README.md) | `python3 -B scripts/review_archives.py layout out` | Open `docs/layout-flag.html` to choose a layout. Run `python verify.py` to audit the scheduled decisions. |
+
+Unzip the selected `out/*-verification.zip` and follow its README.
+The manifest records the checkout revision, individual file digests
+and commands. Build from a clean checkout so the revision describes
+the inputs. Digests detect accidental changes within an archive.
+A trusted source revision is required to authenticate the contents.
+
+The [optional solver replay](../scripts/pbqp_replay_sample.py) requires
+GCC with OpenMP and NumPy as specified in the PBQP archive. It builds
+the solver and solves 66 development graphs from public integer
+tables. The independent graph controls use stored assignments.
+The 4,224 inputs used to fit search schedules are represented by
+their work counts. Recomputing those matrices from the original
+decoders requires the separate [full experiment](pbqp-paper.md).
+The layout archive recalculates kernel choices from prices and checks
+the paired inference records. To repeat the physical network runs,
+follow the [model procedure](../reports/statistics/2026-12-28-layout-dispatch/advance/execution/README.md).
+
+[Build and verification workflow](../.github/workflows/review-archives.yml)

@@ -6,6 +6,10 @@ on:
             - 'scripts/review_archives.py'
             - 'scripts/review_verify.py'
             - 'scripts/layout_replay_records.py'
+            - 'scripts/pbqp_replay_sample.py'
+            - 'scripts/pbqp_pivot.cpp'
+            - 'scripts/pbqp_folded.cpp'
+            - 'scripts/pbqp_recombine.cpp'
             - 'scripts/pbqp_joint_check.py'
             - 'scripts/pbqp_cutoff_check.py'
             - 'reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/*.json'
@@ -28,6 +32,8 @@ jobs:
                       /scripts/review_*.py
                       /scripts/layout_*.py
                       /scripts/pbqp_*.py
+                      /scripts/pbqp_*.cpp
+                      /reports/statistics/2026-12-28-pbqp-geometry/compact/
                       /reports/statistics/2026-12-28-pbqp-geometry/races/
                       /reports/statistics/2026-12-28-pbqp-export/
                       /reports/statistics/2026-12-28-layout-dispatch/
@@ -39,6 +45,12 @@ jobs:
               run: python -I -S scripts/review_archives.py pbqp out
             - name: Verify the extracted dispatch archive
               run: python -I -S scripts/review_archives.py layout out
+            - name: Rebuild and run the solver from the extracted archive
+              run: |
+                  python -m pip install --only-binary=:all: numpy==2.5.4
+                  d=$(mktemp -d)
+                  python -m zipfile -e out/pbqp-verification.zip "$d"
+                  python -B "$d/scripts/pbqp_replay_sample.py"
             - uses: actions/upload-artifact@v4
               with:
                   name: certificates
