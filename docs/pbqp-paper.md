@@ -1,32 +1,47 @@
 # Parallel PBQP Search with Squared Residuals
 
-[Perfect child ordering against vertex choice](../reports/statistics/2026-12-28-pbqp-geometry/races/children/README.md) · [Discovery and proof](../reports/statistics/2026-12-28-pbqp-export/discovery/README.md) · [Which local results need verification](../reports/statistics/2026-12-28-pbqp-export/consensus/README.md)
+A filter contributes one graph with nine vertices and nine proposals per
+vertex. Exact search certifies the optimum of the rounded filter objective.
+The following comparisons answer different questions.
 
-[Scheduling charges and the effect of repeated dispatch](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/service.md)
+| Question | Result | Reproduction |
+|---|---|---|
+| Can vertex order matter even with optimal labels tried first? | Over 66 graphs the volume order used fewer expansions than any one of the 32 fixed orders under that control. | [Oracle comparison](../reports/statistics/2026-12-28-pbqp-geometry/races/children/README.md), check 22 |
+| Can a suspended search stay on one worker? | On 4,224 inputs the five-worker worst ratios are 2.486 for static orders, 1.999 with pauses on the same worker and 1.975 with migration. | [Schedules and CPU timings](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/ownership/README.md), checks 25–26 |
+| Does less work to the first proof reduce batch time? | On both development batches, assigning each worker a separate graph was faster than running several orders per graph. | [Matched CPU races](../reports/statistics/2026-12-28-pbqp-geometry/races/matched/README.md), check 23 |
+| Does the bound reduce export time? | At equal worker counts, 5.64× and 4.64× over reduced triple search with identical files per paired trial. | [Full export](#run-the-application) |
+| Does exact search improve image quality? | The effect changed sign. The image reference is the published RGB image. | [Limits](#check-the-limits), [reference calculation](../scripts/pbqp_reference_check.py), check 24 |
 
-[When a finite beam misses the optimal cost](../reports/statistics/2026-12-28-pbqp-geometry/races/beams/README.md)
+Check numbers refer to the [offline verification archive](verification-archives.md).
+Open its included `docs/pbqp-stopping.html` to inspect the first proof on
+each graph. The analytical schedules count expansion rounds.
 
-[Individual and joint delays](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md#individual-and-joint-losses) · [Check 16](../scripts/pbqp_individual_check.py)
+## Proofs and controls
 
-[Exact worst-case ratios and the cost of protecting individual deadlines](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md)
+**Search order and local alternatives**
 
-[How much delay is unavoidable with fewer workers?](../reports/statistics/2026-12-28-pbqp-geometry/latent/protected/README.md)
+- [An order that defeats the volume score](../reports/statistics/2026-12-28-pbqp-geometry/contrast/README.md) · [Exact check](../scripts/pbqp_cube.py)
+- [Perfect child ordering against vertex choice](../reports/statistics/2026-12-28-pbqp-geometry/races/children/README.md) · [Discovery and proof](../reports/statistics/2026-12-28-pbqp-export/discovery/README.md) · [Which local results need verification](../reports/statistics/2026-12-28-pbqp-export/consensus/README.md)
+- [When a finite beam misses the optimal cost](../reports/statistics/2026-12-28-pbqp-geometry/races/beams/README.md)
 
-[Two seven-worker schedules and a three-graph obstruction](../reports/statistics/2026-12-28-pbqp-geometry/latent/protection.md)
+**Number of workers, live states and restarts**
 
-[Does the five-worker advantage transfer?](../reports/statistics/2026-12-28-pbqp-geometry/latent/README.md)
+- [One schedule attains three minima](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md) · [Check the proof](../scripts/pbqp_joint_check.py)
+- [When discarding work saves one live state](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#can-recomputation-save-storage) · [Restart intervals](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/restarts.json)
+- [The exact cost of reducing seven states to six](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#meeting-all-three-minima-with-restarts) · [Check 11](../scripts/pbqp_eviction_check.py)
+- [First proof delays with identical slots](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#when-does-restarting-actually-delay-a-proof) · [Check 12](../scripts/pbqp_stopping.py)
+- [Scheduling charges and the effect of repeated dispatch](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/service.md)
 
-[An order that defeats the volume score](../reports/statistics/2026-12-28-pbqp-geometry/contrast/README.md) · [Exact check](../scripts/pbqp_cube.py)
+**Worst ratio, individual deadlines and transfer**
 
-[First proof delays with identical slots](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#when-does-restarting-actually-delay-a-proof) · [Check 12](../scripts/pbqp_stopping.py)
+- [Exact worst-case ratios and the cost of protecting individual deadlines](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md)
+- [Individual and joint delays](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md#individual-and-joint-losses) · [Check 16](../scripts/pbqp_individual_check.py)
+- [Does the five-worker advantage transfer?](../reports/statistics/2026-12-28-pbqp-geometry/latent/README.md)
+- [How much delay is unavoidable with fewer workers?](../reports/statistics/2026-12-28-pbqp-geometry/latent/protected/README.md)
+- [Two seven-worker schedules and a three-graph obstruction](../reports/statistics/2026-12-28-pbqp-geometry/latent/protection.md)
+- [Fallback guarantee with eight workers](../reports/statistics/2026-12-28-pbqp-geometry/races/fallback/README.md) · [Verify the schedule](../scripts/pbqp_frame_check.py)
 
-[The exact cost of reducing seven states to six](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#meeting-all-three-minima-with-restarts) · [Check 11](../scripts/pbqp_eviction_check.py)
-
-[When discarding work saves one live state](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#can-recomputation-save-storage) · [Restart intervals](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/restarts.json)
-
-[One schedule attains three minima](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md) · [Check the proof](../scripts/pbqp_joint_check.py)
-
-[Fallback guarantee with eight workers](../reports/statistics/2026-12-28-pbqp-geometry/races/fallback/README.md) · [Verify the schedule](../scripts/pbqp_frame_check.py)
+## Interactive examples
 
 [Explore two real filter graphs](pbqp-witness.html). Download the HTML
 file and open it locally. Try the last change, then remove any position
