@@ -1,5 +1,7 @@
 # Which order information can a solver reuse?
 
+[Exact search versus coordinate beams on a fresh fit](beams/README.md)
+
 [Joint minima for orders, live states and workers](cutoffs/README.md) ·
 [Protection on unseen counts](fallback/README.md) ·
 [Minimum worker counts with pause and resume](schedules/README.md) ·

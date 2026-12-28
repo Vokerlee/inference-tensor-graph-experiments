@@ -58,7 +58,8 @@ and eight rules. Check 12 uses the original expansion slots to measure
 which proofs are delayed when the searches restart.
 Check 13 verifies both exact worst ratios for four, five and six workers.
 Check 14 replays the second five-worker schedule. Its lower bound on
-the number of losses requires a separate CP-SAT run with --exclude.""",
+the number of losses requires a separate CP-SAT run with --exclude.
+Check 15 audits the gaps and paired stage times on a separate fit.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -76,6 +77,7 @@ the number of losses requires a separate CP-SAT run with --exclude.""",
         ("Minimax ratios", "pbqp_minimax_check", f"{RACES}/schedules/minimax.json",
          f"{RACES}/schedules/ratios.json"),
         ("Static deadlines", "pbqp_preserve_check", f"{RACES}/schedules/preserve.json"),
+        ("Coordinate beams", "pbqp_beam_check"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
@@ -85,7 +87,7 @@ the number of losses requires a separate CP-SAT run with --exclude.""",
         DATA+"pbqp-geometry/compact/single/*/single.json", f"{RACES}/*/race.json",
         "docs/pbqp-witness.html", "docs/pbqp-portfolio.html",
         "scripts/pbqp_cutoff_check.py", "scripts/pbqp_joint_cuts.py", f"{RACES}/cutoffs/*.json",
-        f"{RACES}/*/races.json", f"{EXPORT}/**/*.json",
+        f"{RACES}/*/races.json", f"{EXPORT}/**/*.json", f"{RACES}/beams/*/beam.json",
     ),
 )
 
