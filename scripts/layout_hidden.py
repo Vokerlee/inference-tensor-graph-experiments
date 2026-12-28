@@ -84,8 +84,11 @@ def check():
                         for k in range(rng.randrange(1, 4))]
             args = ([[[actions(), actions()] for _ in range(2)] for _ in range(n)],
                     [(rng.randrange(8), rng.randrange(8)) for _ in range(2)], rng.randrange(2))
+            exact = direct(*args, n-1)
             for h in range(n):
-                observed = game(*args, h)
+                observed = game(*args, h, close_gap=True)
+                match = observed["clairvoyant"]
+                assert match["lower"] == match["upper"] == exact
                 assert observed["value"] == direct(*args, h)
                 assert price(observed["frontier"]) == observed["value"]
                 if h == n-1:
@@ -110,11 +113,15 @@ def main(folder):
                 row = dict(full_lower=lower, witness=seed, horizons=[])
                 report["profiles"][stem+"-"+mode] = row
                 for h in range(4):
-                    result = game(*args, h)
+                    result = game(*args, h, close_gap=(h == 2))
                     if row["horizons"]:
                         assert result["value"] <= row["horizons"][-1]["value"]
                     if result["full_lower"] > row["full_lower"]:
                         row.update(full_lower=result["full_lower"], witness=result["witness"])
+                    if proof := result["clairvoyant"]:
+                        if proof["lower"] > row["full_lower"]:
+                            row.update(full_lower=proof["lower"], witness=proof["word"])
+                        print(stem, mode, "clairvoyant", proof, flush=True)
                     row["horizons"].append(result)
                     print(stem, mode, h, "optimal", result["value"], "full lower",
                           row["full_lower"], "peak", result["peak"], flush=True)

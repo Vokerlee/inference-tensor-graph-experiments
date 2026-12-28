@@ -57,7 +57,7 @@ def offline(layers, terminal, start, word):
     return price(final, (-lo, -hi)), (lo, hi), len(final)
 
 
-def game(layers, terminal, start, h):
+def game(layers, terminal, start, h, *, close_gap=False):
     """Use one normalized prefix DP for each of the two offline baselines."""
     n = len(layers)
     alphabet = range(len(layers[0][0]))
@@ -130,8 +130,57 @@ def game(layers, terminal, start, h):
         costs[1] += b
     excess = [costs[k]+terminal[p][k]-reference[k] for k in range(2)]
     assert max(excess) == value and min(excess) >= 0 and value >= floor
+    # A fully informed planner can use ANY prefix route, then a suffix
+    # policy that ignores any extra requests beyond h. Each such pair
+    # upper-bounds even the hardest continuation of a revealed prefix.
+    full = None
+    if close_gap:
+        full = clairvoyant(layers, start, source, advance, worst, floor, word, value)
+        assert offline(layers, terminal, start, full["word"])[0] == full["lower"]
     states = worst.cache_info().currsize
     worst.cache_clear()
     advance.cache_clear()
     return dict(value=value, frontier=points, states=states, peak=peak, witness=word,
-                route=route, excess=excess, full_lower=floor, witness_width=width)
+                route=route, excess=excess, full_lower=floor, witness_width=width, clairvoyant=full)
+
+def clairvoyant(layers, start, source, advance, worst, lower, word, upper, limit=120000):
+    """Bound the hardest word when all requests, but not prices, are known."""
+    witness, visits, leaves, skipped = tuple(word), 0, 0, lower
+    n = len(layers)
+
+    def visit(i, u, paths, prefix, bound):
+        nonlocal lower, witness, visits, leaves, skipped
+        if bound <= lower:
+            return
+        if i == n:
+            # Suffix consists of the terminal cost only: this bound is exact.
+            lower, witness = bound, prefix
+            leaves += 1
+            return
+        if visits >= limit:
+            skipped = max(skipped, bound)
+            return
+        visits += 1
+        children = []
+        for m in range(len(layers[i][0])):
+            v, left, right = advance(i, u, m)
+            candidates = {}
+            for p, points in paths.items():
+                for a, b, f, _ in layers[i][p][m]:
+                    candidates.setdefault(f, []).extend((x+a-left, y+b-right) for x, y in points)
+            next_paths = {f: frontier(raw) for f, raw in candidates.items()}
+            child = min(price(worst(i+1, f, v, ()), paid)
+                        for f, points in next_paths.items() for paid in points)
+            # At the last token store the exact value. At other nodes
+            # inherit the parent's upper bound if it is tighter.
+            if i+1 == n:
+                assert child <= bound
+            children.append((min(bound, child), m, v, next_paths))
+        for cost, m, v, new in sorted(children, reverse=True):
+            visit(i+1, v, new, prefix+(m,), cost)
+            if lower == upper:
+                break
+
+    visit(0, source, {start: ((0, 0),)}, (), upper)
+    return dict(lower=lower, upper=max(lower, skipped), word=witness,
+                expanded=visits, improved=leaves)
