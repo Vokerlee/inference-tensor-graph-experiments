@@ -1,0 +1,36 @@
+name: Check order portfolios against every measured graph
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_cover.py'
+            - 'scripts/pbqp_cover_check.py'
+            - '.github/workflows/pbqp-order-cover.yml'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/races/**'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    covers:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_cover.py
+                      /scripts/pbqp_cover_check.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/
+            - run: |
+                  python3 -VV > environment.txt
+                  lscpu >> environment.txt
+                  python3 -B scripts/pbqp_cover.py
+                  python3 -B scripts/pbqp_cover_check.py covers.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: covers
+                  path: |
+                      environment.txt
+                      covers.json
+                  retention-days: 7
