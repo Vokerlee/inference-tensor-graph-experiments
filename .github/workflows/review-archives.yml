@@ -20,6 +20,8 @@ on:
             - 'scripts/pbqp_joint_check.py'
             - 'scripts/pbqp_schedule_transfer.py'
             - 'scripts/pbqp_protected.py'
+            - 'scripts/pbqp_protection_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/latent/protected/**'
             - 'reports/statistics/2026-12-28-pbqp-geometry/latent/latent.json'
             - 'scripts/pbqp_export_check.py'
             - 'reports/statistics/2026-12-28-pbqp-export/**'
@@ -47,7 +49,7 @@ jobs:
                       /scripts/pbqp_*.cpp
                       /reports/statistics/2026-12-28-pbqp-geometry/compact/
                       /reports/statistics/2026-12-28-pbqp-geometry/races/
-                      /reports/statistics/2026-12-28-pbqp-geometry/latent/latent.json
+                      /reports/statistics/2026-12-28-pbqp-geometry/latent/
                       /reports/statistics/2026-12-28-pbqp-export/
                       /reports/statistics/2026-12-28-layout-dispatch/
                       /reports/statistics/2026-12-28-layout-lookahead/replay/
