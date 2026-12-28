@@ -33,6 +33,8 @@ on:
             - 'reports/statistics/2026-12-28-pbqp-geometry/latent/protected/**'
             - 'reports/statistics/2026-12-28-pbqp-geometry/latent/latent.json'
             - 'scripts/pbqp_export_check.py'
+            - 'scripts/pbqp_beam_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/races/beams/**'
             - 'reports/statistics/2026-12-28-pbqp-export/**'
             - 'scripts/pbqp_cutoff_check.py'
             - 'reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/*.json'
