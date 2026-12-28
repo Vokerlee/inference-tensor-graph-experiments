@@ -192,6 +192,8 @@ See reports/statistics/2026-12-28-layout-dispatch/immediate/README.md
 for the independent path bound, live executions and changing prices.
 Checks 41 to 43 compare prefix-dependent menus and verify FP32 recovery.
 Check 44 distinguishes individual and common budgets for recovery.
+Check 45 validates the ImageNet labels, reproduces the selected routes
+and summarizes paired inference measurements on Imagenette.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
@@ -244,6 +246,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Recovery paths", "layout_recovery", f"{DISPATCH}/recovery/recovery.json"),
         ("Packed dispatch", "layout_guard_test", f"{DISPATCH}/recovery/guard.json"),
         ("Individual and common budgets", "layout_union", f"{DISPATCH}/recovery/union.json"),
+        ("Labeled activation feedback", "layout_guard_check"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -264,6 +267,8 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         "scripts/layout_price_mixtures.py", "scripts/layout_alphabets.py",
         f"{DISPATCH}/alphabets.json", f"{DISPATCH}/alphabets.md",
         "scripts/layout_guard.py", f"{DISPATCH}/recovery/README.md",
+        f"{DISPATCH}/labeled/README.md", f"{DISPATCH}/labeled/**/*.json",
+        f"{DISPATCH}/labeled/**/*.txt", f"{DISPATCH}/labeled/**/*.gz",
         "scripts/layout_immediate.py", f"{DISPATCH}/immediate/*",
         f"{DISPATCH}/feedback.json", f"{DISPATCH}/synthesis.json",
         f"{DISPATCH}/advice/source/README.md", f"{DISPATCH}/advice/source/calendar.md",

@@ -6,6 +6,7 @@ precision plan. Accuracy of the precision choice is outside this objective.
 
 | Situation | Finding | Evidence |
 |---|---|---|
+| A measured activation may veto INT8. | Compare costs on each realized plan and validation accuracy across controllers. | [Labeled decisions and wall times](labeled/README.md), check 45 |
 | FP32 must remain available after every choice. | Conditional menus preserve both uniform plans on all 20 fixed profiles. Five profiles rule out that combination with independent menus. | [Worked example and packed tables](recovery/README.md), checks 41–44 |
 | The next activation is unavailable. | Dependencies within blocks admit 2,418,647,040 plans with immediate optimal dispatch. Independent precision flags admit at most 33,554,432. | [Optimal sets and 200 paired executions](immediate/README.md), checks 36–40 |
 | The controller can supply two future requests. | With both uniform masks mandatory, the largest common ResMLP set is 0, 3, 5 and 7. | [Five conflicting pairs and a feasible policy](alphabets.md), check 35 |
