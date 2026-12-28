@@ -5,6 +5,8 @@
 [Input problems](../2026-12-27-pbqp-squares/README.md) ·
 [Application map](../2026-12-27-pbqp-applications/README.md)
 
+[Why the entire local spectrum can still be insufficient](contrast/README.md)
+
 ## Result
 
 Vertex order can change the work of exact search by two orders of magnitude
