@@ -194,6 +194,9 @@ Checks 41 to 43 compare prefix-dependent menus and verify FP32 recovery.
 Check 44 distinguishes individual and common budgets for recovery.
 Check 45 validates the ImageNet labels, reproduces the selected routes
 and summarizes paired inference measurements on Imagenette.
+Check 46 compares worst additional FP32 work. Check 47 compiles the
+largest common request language for known launch profiles. Check 48
+audits pointwise schedules over all 4,096 binary veto streams.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
@@ -247,6 +250,9 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Packed dispatch", "layout_guard_test", f"{DISPATCH}/recovery/guard.json"),
         ("Individual and common budgets", "layout_union", f"{DISPATCH}/recovery/union.json"),
         ("Labeled activation feedback", "layout_guard_check"),
+        ("Worst extra FP32 work", "layout_service", f"{DISPATCH}/recovery/service.json"),
+        ("Portable precision menus", "layout_portable", f"{DISPATCH}/recovery/portable.json"),
+        ("Pointwise upgrades", "layout_upgrade", f"{DISPATCH}/recovery/upgrade.json"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
