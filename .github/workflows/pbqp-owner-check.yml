@@ -1,0 +1,43 @@
+name: Enumerate PBQP schedules with worker-local state
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_owner_check.py'
+            - '.github/workflows/pbqp-owner-check.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    ownership:
+        strategy:
+            fail-fast: false
+            matrix:
+                workers: [4, 5, 6]
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_owner_check.py
+                      /scripts/pbqp_tape_check.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python3 -m pip install ortools==9.14.6206
+                  python3 -VV > environment.txt
+                  python3 -m pip freeze >> environment.txt
+                  python3 -B scripts/pbqp_owner_check.py ${{ matrix.workers }}
+              shell: bash
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: lower-${{ matrix.workers }}
+                  if-no-files-found: error
+                  path: |
+                      environment.txt
+                      lower-${{ matrix.workers }}.json
+                  retention-days: 7
