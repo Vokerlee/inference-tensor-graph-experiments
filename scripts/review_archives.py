@@ -86,7 +86,9 @@ the next token precision. Replay the two requests from this directory.
 Compare implementation 22 with 18 at block four. Check the scheduled bits,
 the worst modeled excess under two profiles, and the later measurements.
 The physical replay check recomputes routes and checks the recorded
-comparison results. It does not execute neural networks or remeasure costs.""",
+comparison results. It does not execute neural networks or remeasure costs.
+Checks 10 to 13 verify the one-shot message count, preview tradeoff, packed
+dispatcher and one physical replay record per message.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -98,17 +100,21 @@ comparison results. It does not execute neural networks or remeasure costs.""",
         ("Timing margins", "layout_drift", f"{DISPATCH}/drift/drift.json"),
         ("Full-preview ceiling", "layout_ceiling", f"{DISPATCH}/drift/drift.json",
          f"{DISPATCH}/drift/ceiling.json"),
+        ("Minimum messages", "layout_advice_test", f"{DISPATCH}/advice/advice.json"),
+        ("Preview tradeoff", "layout_message_windows", f"{DISPATCH}/advice/windows.json"),
+        ("Packed table", "layout_message_table", f"{DISPATCH}/advice/packed.json"),
+        ("Message replay", "layout_message_records", f"{DISPATCH}/advice/execution"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
-            "advance", "budgets", "calendar", "chronology", "compatibility", "controllers",
+            "advice", "advance", "budgets", "calendar", "chronology", "compatibility", "controllers",
             "cuts", "hidden", "lookahead", "release", "table",
         )),
         "docs/layout-flag.html", "scripts/pbqp_kernel_plan.py",
         f"{REPLAY}/*-?-?.json", f"{DISPATCH}/chronology/*-?.json",
         f"{DISPATCH}/launch/launch.json", f"{DISPATCH}/controllers/controllers.json",
         f"{DISPATCH}/hidden/hidden.json", f"{DISPATCH}/mixtures/mixtures.json",
-        f"{DISPATCH}/advance/execution/*-?-?.json",
+        f"{DISPATCH}/advance/execution/*-?-?.json", f"{DISPATCH}/advice/execution/*-?-?.json",
     ),
 )
 

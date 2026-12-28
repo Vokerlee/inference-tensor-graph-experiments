@@ -1,0 +1,52 @@
+{
+  "source": "52e3aa231ac95655ce56c8e84b7af29de550acde8e48bb5bfaaa03efda84b426",
+  "decoder": "8c9593a2705cef87e195fbe07e086df44f4fe1ed3e6bccb8a0a95ca43d7e944f",
+  "records": [
+    {
+      "word": "000000000000",
+      "message": 0,
+      "price_ns": 33865455,
+      "emitted": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "offline": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "max_absolute_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "digest": "e03adfb2b8de8f1bba18e8d4146f1ac3562955af51129d484683f5c1805555b3"
+    }
+  ]
+}
