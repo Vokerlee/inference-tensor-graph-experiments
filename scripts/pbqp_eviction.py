@@ -37,21 +37,22 @@ def materialize(segments, solver):
     return lanes
 
 
-def seek(rows, cap, seconds, *, copies=2):
+def seek(rows, cap, seconds, *, copies=2, orders=ORDERS):
     due = defaultdict(list)
     for work, volume in rows.values():
         deadline = 2 * min(work)
         if volume > deadline:
             due[deadline].append(work)
-    grid = {0, 18, 108, 267, 462, 851, 1474, 1920, 2187, 2586}
+    grid = {0, 18, 31, 108, 137, 267, 285, 404, 462, 851, 1474, 1741,
+            1759, 1878, 1920, 2187, 2586}
     events = sorted(set(due) | grid)
     m = cp_model.CpModel()
-    attempts = [(j, k) for j in ORDERS for k in range(copies)]
+    attempts = [(j, k) for j in orders for k in range(copies)]
     # Put all runs for an order on its own virtual time axis.
     # A presence interval can include pauses but never crosses
     # another attempt of this order. A zero-length interval is idle.
     live = defaultdict(list)
-    stop = dict.fromkeys(ORDERS, 0)
+    stop = dict.fromkeys(orders, 0)
     for job in attempts:
         j, k = job
         start = m.new_int_var(0, len(events)-1, "")
@@ -93,7 +94,7 @@ def seek(rows, cap, seconds, *, copies=2):
                     m.add(count >= target).only_enforce_if(hit)
                     hits.append(hit)
             m.add_bool_or(hits)
-    for j in ORDERS:
+    for j in orders:
         for k in range(copies-1):
             m.add(totals[j, k] <= totals[j, k+1])
     lost = sum(v for (_, k), v in totals.items() if k != copies-1)
@@ -124,14 +125,36 @@ def lower(rows, core):
     return lo + 1
 
 
+def portfolios(data):
+    """Cover each of seven disjoint sets with one qualifying order."""
+    from itertools import product
+
+    hard = [w for w, v in data.values() if v > 2*min(w)]
+    groups = []
+    for channel in (299, 460, 750, 808, 761, 105, 1892):
+        work, vol = data[f"taef1/{channel}"]
+        assert vol > 2*min(work)
+        group = [j for j, w in enumerate(work) if w <= 2*min(work)]
+        assert all(set(group).isdisjoint(x) for x in groups)
+        groups.append(group)
+    return [sorted(orders) for orders in product(*groups)
+            if all(min(w[j] for j in orders) <= 2*min(w) for w in hard)]
+
+
 if __name__ == "__main__":
     data = load()
     cases = json.loads((ROOT / "cutoffs.json").read_text())["combined"]
     core = next(x["core"] for x in cases if x["workers"] == 6)
     record = dict(core=core, lower=lower(data, core))
-    for cap in sorted({record["lower"], 600, 3000}):
-        plan = seek(data, cap, 36)
-        if plan:
-            record.update(plan)
+    menus = portfolios(data)
+    print("minimum menus", menus, flush=True)
+    for cap in (267, 1741):
+        for orders in menus:
+            print("trying", orders, flush=True)
+            plan = seek(data, cap, 16, orders=orders)
+            if plan:
+                record.update(plan)
+                break
+        if "lanes" in record:
             break
     Path("eviction.json").write_text(json.dumps(record, indent=2) + "\n")
