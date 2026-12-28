@@ -83,6 +83,8 @@ To enumerate the lower certificates for check 25 in the extracted folder:
     g++ -std=c++20 -O3 scripts/pbqp_owner_proof.cpp -o proof
     python -B scripts/pbqp_owner_proof.py
 No integer optimizer is needed. The six-worker bounds differ.
+Checks 27 and 28 compare stopping at saved checkpoints with pruning
+against a relative loss target. Read the tolerance report for scope.
 """,
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
@@ -114,6 +116,8 @@ No integer optimizer is needed. The six-worker bounds differ.
         ("RGB and FP32 references", "pbqp_reference_check"),
         ("Worker-local schedules", "pbqp_owner_proof", "--replay"),
         ("Interrupted searches", "pbqp_continuation_check"),
+        ("Certified layer gain", "pbqp_progress", f"{EXPORT}/tolerance/checkpoints.json"),
+        ("Relative filter loss", "pbqp_tolerance_check"),
     ),
     (
         f"{RACES}/schedules/switches.json",
@@ -126,6 +130,8 @@ No integer optimizer is needed. The six-worker bounds differ.
           for shard in ("third", "domain") for file in ("test", "primary", "inputs")),
         f"{RACES}/matched/*/matched.json", f"{RACES}/matched/README.md",
         f"{RACES}/children/work.json", "scripts/pbqp_child_orders.cpp", "scripts/pbqp_child_orders.py",
+        f"{EXPORT}/tolerance/README.md", f"{EXPORT}/tolerance/*/*.txt",
+        "scripts/pbqp_tolerance.py", "scripts/pbqp_discovery.cpp",
         f"{EXPORT}/consensus/README.md", f"{EXPORT}/consensus/*/*.txt",
         f"{EXPORT}/discovery/README.md", f"{EXPORT}/discovery/*/*.txt",
         "scripts/pbqp_loss_bound.py", "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",

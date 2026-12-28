@@ -1,0 +1,30 @@
+name: Check transferable PBQP cost guarantees on frozen inputs
+on:
+    pull_request:
+        paths:
+            - '.github/workflows/pbqp-tolerance-check.yml'
+            - 'scripts/pbqp_tolerance_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-export/tolerance/**'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    certificates:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 3
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_tolerance_check.py
+                      /scripts/pbqp_progress.py
+                      /reports/statistics/2026-12-28-pbqp-export/discovery/*/fit-*.json
+                      /reports/statistics/2026-12-28-pbqp-export/tolerance/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -B -S scripts/pbqp_tolerance_check.py
+                  python -B -S scripts/pbqp_progress.py reports/statistics/2026-12-28-pbqp-export/tolerance/checkpoints.json

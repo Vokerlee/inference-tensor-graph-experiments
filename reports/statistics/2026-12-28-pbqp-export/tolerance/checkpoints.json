@@ -1,0 +1,2079 @@
+{
+  "quotas": [
+    256,
+    1024,
+    4096,
+    16384,
+    50000000
+  ],
+  "records": {
+    "taef1/fit-0": {
+      "digest": "886ece66cdf80f646d99190f2dfaa8d2584f2cea1ca9c7e0d97bd80f5e8cb282",
+      "results": [
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 50,
+          "possible": 662480236064,
+          "complete": 16716917,
+          "floor": 1769458,
+          "each": {
+            "work": 15349823,
+            "loss": 29506779,
+            "unresolved": 205,
+            "rounds": 116
+          },
+          "uniform": {
+            "work": 9098881,
+            "loss": 462720329,
+            "unresolved": 678,
+            "rounds": 66
+          },
+          "width": {
+            "work": 4529981,
+            "loss": 395213142,
+            "unresolved": 1467,
+            "rounds": 325
+          },
+          "density": {
+            "work": 5193566,
+            "loss": 675328886,
+            "unresolved": 1285,
+            "rounds": 616
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 90,
+          "possible": 662480236064,
+          "complete": 16716917,
+          "floor": 9214263,
+          "each": {
+            "work": 16715570,
+            "loss": 0,
+            "unresolved": 7,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16589709,
+            "loss": 348765697,
+            "unresolved": 9,
+            "rounds": 111
+          },
+          "width": {
+            "work": 12768205,
+            "loss": 34137103,
+            "unresolved": 450,
+            "rounds": 914
+          },
+          "density": {
+            "work": 14283918,
+            "loss": 361248671,
+            "unresolved": 199,
+            "rounds": 1096
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 99,
+          "possible": 662480236064,
+          "complete": 16716917,
+          "floor": 14508602,
+          "each": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 15514626,
+            "loss": 805137,
+            "unresolved": 69,
+            "rounds": 1123
+          },
+          "density": {
+            "work": 16406801,
+            "loss": 768079,
+            "unresolved": 24,
+            "rounds": 1148
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 100,
+          "possible": 662480236064,
+          "complete": 16716917,
+          "floor": 16716917,
+          "each": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1172
+          },
+          "density": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1159
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 50,
+          "possible": 1335655845,
+          "complete": 16716917,
+          "floor": 15384545,
+          "each": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16411153,
+            "loss": 274070,
+            "unresolved": 20,
+            "rounds": 1153
+          },
+          "density": {
+            "work": 16620119,
+            "loss": 0,
+            "unresolved": 6,
+            "rounds": 1155
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 90,
+          "possible": 1335655845,
+          "complete": 16716917,
+          "floor": 16459532,
+          "each": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1172
+          },
+          "density": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1159
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 99,
+          "possible": 1335655845,
+          "complete": 16716917,
+          "floor": 16693548,
+          "each": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1172
+          },
+          "density": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1159
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 100,
+          "possible": 1335655845,
+          "complete": 16716917,
+          "floor": 16716917,
+          "each": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1172
+          },
+          "density": {
+            "work": 16716917,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1159
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 50,
+          "possible": 662480236064,
+          "complete": 16904904,
+          "floor": 1841128,
+          "each": {
+            "work": 15623419,
+            "loss": 124741923,
+            "unresolved": 185,
+            "rounds": 116
+          },
+          "uniform": {
+            "work": 9404703,
+            "loss": 598692858,
+            "unresolved": 646,
+            "rounds": 68
+          },
+          "width": {
+            "work": 4681466,
+            "loss": 516525771,
+            "unresolved": 1431,
+            "rounds": 332
+          },
+          "density": {
+            "work": 5441222,
+            "loss": 812743501,
+            "unresolved": 1245,
+            "rounds": 634
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 90,
+          "possible": 662480236064,
+          "complete": 16904904,
+          "floor": 9364609,
+          "each": {
+            "work": 16904328,
+            "loss": 0,
+            "unresolved": 5,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16738047,
+            "loss": 307448987,
+            "unresolved": 9,
+            "rounds": 111
+          },
+          "width": {
+            "work": 12776099,
+            "loss": 51421080,
+            "unresolved": 438,
+            "rounds": 913
+          },
+          "density": {
+            "work": 14343900,
+            "loss": 348257972,
+            "unresolved": 195,
+            "rounds": 1097
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 99,
+          "possible": 662480236064,
+          "complete": 16904904,
+          "floor": 14661259,
+          "each": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 15669624,
+            "loss": 805137,
+            "unresolved": 65,
+            "rounds": 1127
+          },
+          "density": {
+            "work": 16616064,
+            "loss": 79732,
+            "unresolved": 23,
+            "rounds": 1148
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 100,
+          "possible": 662480236064,
+          "complete": 16904904,
+          "floor": 16904904,
+          "each": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1177
+          },
+          "density": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1159
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 50,
+          "possible": 1335655845,
+          "complete": 16904904,
+          "floor": 15555137,
+          "each": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16020972,
+            "loss": 274070,
+            "unresolved": 23,
+            "rounds": 1156
+          },
+          "density": {
+            "work": 16788153,
+            "loss": 0,
+            "unresolved": 8,
+            "rounds": 1154
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 90,
+          "possible": 1335655845,
+          "complete": 16904904,
+          "floor": 16647106,
+          "each": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1177
+          },
+          "density": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1159
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 99,
+          "possible": 1335655845,
+          "complete": 16904904,
+          "floor": 16881490,
+          "each": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1177
+          },
+          "density": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1159
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 100,
+          "possible": 1335655845,
+          "complete": 16904904,
+          "floor": 16904904,
+          "each": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 118
+          },
+          "width": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1177
+          },
+          "density": {
+            "work": 16904904,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1159
+          }
+        }
+      ]
+    },
+    "taef1/fit-1": {
+      "digest": "0ad88a04c004217d2de1404cbfeafd60adc5d8420f8d9714931f00c93318b648",
+      "results": [
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 50,
+          "possible": 685152269659,
+          "complete": 15786906,
+          "floor": 1653887,
+          "each": {
+            "work": 14440169,
+            "loss": 397409392,
+            "unresolved": 208,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 8912101,
+            "loss": 525207170,
+            "unresolved": 766,
+            "rounds": 65
+          },
+          "width": {
+            "work": 4406117,
+            "loss": 516885288,
+            "unresolved": 1485,
+            "rounds": 303
+          },
+          "density": {
+            "work": 5097052,
+            "loss": 699150510,
+            "unresolved": 1346,
+            "rounds": 610
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 90,
+          "possible": 685152269659,
+          "complete": 15786906,
+          "floor": 9391988,
+          "each": {
+            "work": 15776089,
+            "loss": 0,
+            "unresolved": 5,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15535349,
+            "loss": 17433332,
+            "unresolved": 33,
+            "rounds": 109
+          },
+          "width": {
+            "work": 12908276,
+            "loss": 45510110,
+            "unresolved": 466,
+            "rounds": 906
+          },
+          "density": {
+            "work": 13876814,
+            "loss": 45293502,
+            "unresolved": 211,
+            "rounds": 1077
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 99,
+          "possible": 685152269659,
+          "complete": 15786906,
+          "floor": 14292979,
+          "each": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15437290,
+            "loss": 0,
+            "unresolved": 73,
+            "rounds": 1116
+          },
+          "density": {
+            "work": 15754315,
+            "loss": 0,
+            "unresolved": 6,
+            "rounds": 1149
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 100,
+          "possible": 685152269659,
+          "complete": 15786906,
+          "floor": 15786906,
+          "each": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1166
+          },
+          "density": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1152
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 50,
+          "possible": 1850272378,
+          "complete": 15786906,
+          "floor": 14740941,
+          "each": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15641474,
+            "loss": 0,
+            "unresolved": 19,
+            "rounds": 1147
+          },
+          "density": {
+            "work": 15785414,
+            "loss": 0,
+            "unresolved": 1,
+            "rounds": 1151
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 90,
+          "possible": 1850272378,
+          "complete": 15786906,
+          "floor": 15651870,
+          "each": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15784756,
+            "loss": 0,
+            "unresolved": 1,
+            "rounds": 1165
+          },
+          "density": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1152
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 99,
+          "possible": 1850272378,
+          "complete": 15786906,
+          "floor": 15774630,
+          "each": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1166
+          },
+          "density": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1152
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 100,
+          "possible": 1850272378,
+          "complete": 15786906,
+          "floor": 15786906,
+          "each": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1166
+          },
+          "density": {
+            "work": 15786906,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1152
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 50,
+          "possible": 685152269659,
+          "complete": 15854837,
+          "floor": 1725978,
+          "each": {
+            "work": 14679140,
+            "loss": 404495310,
+            "unresolved": 189,
+            "rounds": 118
+          },
+          "uniform": {
+            "work": 9291596,
+            "loss": 459164985,
+            "unresolved": 690,
+            "rounds": 67
+          },
+          "width": {
+            "work": 4427302,
+            "loss": 669635711,
+            "unresolved": 1466,
+            "rounds": 312
+          },
+          "density": {
+            "work": 5392643,
+            "loss": 762833597,
+            "unresolved": 1302,
+            "rounds": 629
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 90,
+          "possible": 685152269659,
+          "complete": 15854837,
+          "floor": 9496153,
+          "each": {
+            "work": 15844020,
+            "loss": 0,
+            "unresolved": 5,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15597880,
+            "loss": 54058541,
+            "unresolved": 31,
+            "rounds": 110
+          },
+          "width": {
+            "work": 12922061,
+            "loss": 57980135,
+            "unresolved": 457,
+            "rounds": 908
+          },
+          "density": {
+            "work": 14012532,
+            "loss": 197938655,
+            "unresolved": 200,
+            "rounds": 1081
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 99,
+          "possible": 685152269659,
+          "complete": 15854837,
+          "floor": 14377033,
+          "each": {
+            "work": 15854832,
+            "loss": 0,
+            "unresolved": 1,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15496635,
+            "loss": 453606,
+            "unresolved": 64,
+            "rounds": 1121
+          },
+          "density": {
+            "work": 15775713,
+            "loss": 0,
+            "unresolved": 7,
+            "rounds": 1148
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 100,
+          "possible": 685152269659,
+          "complete": 15854837,
+          "floor": 15854837,
+          "each": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1168
+          },
+          "density": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1152
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 50,
+          "possible": 1850272378,
+          "complete": 15854837,
+          "floor": 14823258,
+          "each": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15700428,
+            "loss": 453606,
+            "unresolved": 22,
+            "rounds": 1148
+          },
+          "density": {
+            "work": 15777854,
+            "loss": 0,
+            "unresolved": 4,
+            "rounds": 1150
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 90,
+          "possible": 1850272378,
+          "complete": 15854837,
+          "floor": 15722021,
+          "each": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15852687,
+            "loss": 0,
+            "unresolved": 1,
+            "rounds": 1167
+          },
+          "density": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1152
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 99,
+          "possible": 1850272378,
+          "complete": 15854837,
+          "floor": 15842755,
+          "each": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1168
+          },
+          "density": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1152
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 100,
+          "possible": 1850272378,
+          "complete": 15854837,
+          "floor": 15854837,
+          "each": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "uniform": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 122
+          },
+          "width": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1168
+          },
+          "density": {
+            "work": 15854837,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1152
+          }
+        }
+      ]
+    },
+    "taesd3/fit-0": {
+      "digest": "5c2a8e3dabdfde132b00fe0790bd49f97b545747e085d3899f87b79f5e5cc5a7",
+      "results": [
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 50,
+          "possible": 721794137671,
+          "complete": 26123217,
+          "floor": 7837836,
+          "each": {
+            "work": 25582347,
+            "loss": 91622692,
+            "unresolved": 103,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 21223274,
+            "loss": 450529833,
+            "unresolved": 255,
+            "rounds": 93
+          },
+          "width": {
+            "work": 14821393,
+            "loss": 397134959,
+            "unresolved": 918,
+            "rounds": 779
+          },
+          "density": {
+            "work": 16039842,
+            "loss": 892898501,
+            "unresolved": 734,
+            "rounds": 1096
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 90,
+          "possible": 721794137671,
+          "complete": 26123217,
+          "floor": 19415880,
+          "each": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26094383,
+            "loss": 0,
+            "unresolved": 6,
+            "rounds": 114
+          },
+          "width": {
+            "work": 22785687,
+            "loss": 69335772,
+            "unresolved": 178,
+            "rounds": 1214
+          },
+          "density": {
+            "work": 23825526,
+            "loss": 7115798,
+            "unresolved": 98,
+            "rounds": 1290
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 99,
+          "possible": 721794137671,
+          "complete": 26123217,
+          "floor": 24530460,
+          "each": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 25388055,
+            "loss": 5453649,
+            "unresolved": 23,
+            "rounds": 1326
+          },
+          "density": {
+            "work": 25603827,
+            "loss": 0,
+            "unresolved": 7,
+            "rounds": 1321
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 100,
+          "possible": 721794137671,
+          "complete": 26123217,
+          "floor": 26123217,
+          "each": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1351
+          },
+          "density": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1324
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 50,
+          "possible": 2315768012,
+          "complete": 26123217,
+          "floor": 25048188,
+          "each": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 25578355,
+            "loss": 0,
+            "unresolved": 9,
+            "rounds": 1341
+          },
+          "density": {
+            "work": 25988770,
+            "loss": 0,
+            "unresolved": 2,
+            "rounds": 1323
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 90,
+          "possible": 2315768012,
+          "complete": 26123217,
+          "floor": 25972530,
+          "each": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1351
+          },
+          "density": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1324
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 99,
+          "possible": 2315768012,
+          "complete": 26123217,
+          "floor": 26109540,
+          "each": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1351
+          },
+          "density": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1324
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 100,
+          "possible": 2315768012,
+          "complete": 26123217,
+          "floor": 26123217,
+          "each": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1351
+          },
+          "density": {
+            "work": 26123217,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1324
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 50,
+          "possible": 721794137671,
+          "complete": 26266161,
+          "floor": 8014219,
+          "each": {
+            "work": 25727280,
+            "loss": 90324884,
+            "unresolved": 89,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 21321522,
+            "loss": 691406501,
+            "unresolved": 256,
+            "rounds": 93
+          },
+          "width": {
+            "work": 15021709,
+            "loss": 618807924,
+            "unresolved": 898,
+            "rounds": 782
+          },
+          "density": {
+            "work": 16136647,
+            "loss": 960478474,
+            "unresolved": 709,
+            "rounds": 1103
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 90,
+          "possible": 721794137671,
+          "complete": 26266161,
+          "floor": 19572003,
+          "each": {
+            "work": 26266105,
+            "loss": 0,
+            "unresolved": 1,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26237327,
+            "loss": 0,
+            "unresolved": 6,
+            "rounds": 114
+          },
+          "width": {
+            "work": 22824983,
+            "loss": 64644575,
+            "unresolved": 173,
+            "rounds": 1214
+          },
+          "density": {
+            "work": 24181946,
+            "loss": 41312873,
+            "unresolved": 93,
+            "rounds": 1292
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 99,
+          "possible": 721794137671,
+          "complete": 26266161,
+          "floor": 24680473,
+          "each": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 25557203,
+            "loss": 4968903,
+            "unresolved": 18,
+            "rounds": 1328
+          },
+          "density": {
+            "work": 25746698,
+            "loss": 0,
+            "unresolved": 7,
+            "rounds": 1323
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 100,
+          "possible": 721794137671,
+          "complete": 26266161,
+          "floor": 26266161,
+          "each": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1347
+          },
+          "density": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1326
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 50,
+          "possible": 2315768012,
+          "complete": 26266161,
+          "floor": 25186136,
+          "each": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 25738545,
+            "loss": 0,
+            "unresolved": 8,
+            "rounds": 1338
+          },
+          "density": {
+            "work": 26131636,
+            "loss": 0,
+            "unresolved": 3,
+            "rounds": 1324
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 90,
+          "possible": 2315768012,
+          "complete": 26266161,
+          "floor": 26115112,
+          "each": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1347
+          },
+          "density": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1326
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 99,
+          "possible": 2315768012,
+          "complete": 26266161,
+          "floor": 26252449,
+          "each": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1347
+          },
+          "density": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1326
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 100,
+          "possible": 2315768012,
+          "complete": 26266161,
+          "floor": 26266161,
+          "each": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "uniform": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 117
+          },
+          "width": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1347
+          },
+          "density": {
+            "work": 26266161,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1326
+          }
+        }
+      ]
+    },
+    "taesd3/fit-1": {
+      "digest": "8a1ee333bc89c905fbe1f74e3c83945427016a98ba6671ad3cda5848cc37abcd",
+      "results": [
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 50,
+          "possible": 786676616057,
+          "complete": 24257436,
+          "floor": 5566781,
+          "each": {
+            "work": 22899596,
+            "loss": 205654149,
+            "unresolved": 134,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 20996567,
+            "loss": 356915379,
+            "unresolved": 266,
+            "rounds": 93
+          },
+          "width": {
+            "work": 12419529,
+            "loss": 917479624,
+            "unresolved": 1012,
+            "rounds": 692
+          },
+          "density": {
+            "work": 13488672,
+            "loss": 956557023,
+            "unresolved": 777,
+            "rounds": 1067
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 90,
+          "possible": 786676616057,
+          "complete": 24257436,
+          "floor": 17232894,
+          "each": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24215283,
+            "loss": 0,
+            "unresolved": 8,
+            "rounds": 112
+          },
+          "width": {
+            "work": 21466857,
+            "loss": 82185893,
+            "unresolved": 197,
+            "rounds": 1179
+          },
+          "density": {
+            "work": 22535724,
+            "loss": 3551507,
+            "unresolved": 108,
+            "rounds": 1263
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 99,
+          "possible": 786676616057,
+          "complete": 24257436,
+          "floor": 22923957,
+          "each": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 23717797,
+            "loss": 0,
+            "unresolved": 19,
+            "rounds": 1298
+          },
+          "density": {
+            "work": 23854876,
+            "loss": 0,
+            "unresolved": 13,
+            "rounds": 1294
+          }
+        },
+        {
+          "reference": "first",
+          "method": "ordered",
+          "percent": 100,
+          "possible": 786676616057,
+          "complete": 24257436,
+          "floor": 24257436,
+          "each": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1317
+          },
+          "density": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1301
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 50,
+          "possible": 3194875798,
+          "complete": 24257436,
+          "floor": 23105097,
+          "each": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 23730163,
+            "loss": 0,
+            "unresolved": 15,
+            "rounds": 1302
+          },
+          "density": {
+            "work": 24082060,
+            "loss": 0,
+            "unresolved": 6,
+            "rounds": 1299
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 90,
+          "possible": 3194875798,
+          "complete": 24257436,
+          "floor": 24024265,
+          "each": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 24226636,
+            "loss": 0,
+            "unresolved": 2,
+            "rounds": 1314
+          },
+          "density": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1301
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 99,
+          "possible": 3194875798,
+          "complete": 24257436,
+          "floor": 24234571,
+          "each": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1317
+          },
+          "density": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1301
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "ordered",
+          "percent": 100,
+          "possible": 3194875798,
+          "complete": 24257436,
+          "floor": 24257436,
+          "each": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1317
+          },
+          "density": {
+            "work": 24257436,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1301
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 50,
+          "possible": 786676616057,
+          "complete": 24362032,
+          "floor": 5708339,
+          "each": {
+            "work": 23086224,
+            "loss": 136915046,
+            "unresolved": 111,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 21190241,
+            "loss": 487503982,
+            "unresolved": 247,
+            "rounds": 94
+          },
+          "width": {
+            "work": 12515197,
+            "loss": 940158729,
+            "unresolved": 986,
+            "rounds": 694
+          },
+          "density": {
+            "work": 13686591,
+            "loss": 1055846667,
+            "unresolved": 756,
+            "rounds": 1075
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 90,
+          "possible": 786676616057,
+          "complete": 24362032,
+          "floor": 17332650,
+          "each": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24323403,
+            "loss": 18222188,
+            "unresolved": 6,
+            "rounds": 113
+          },
+          "width": {
+            "work": 21529235,
+            "loss": 83899991,
+            "unresolved": 194,
+            "rounds": 1177
+          },
+          "density": {
+            "work": 22668475,
+            "loss": 19067146,
+            "unresolved": 103,
+            "rounds": 1265
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 99,
+          "possible": 786676616057,
+          "complete": 24362032,
+          "floor": 23044653,
+          "each": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 23794754,
+            "loss": 27095513,
+            "unresolved": 23,
+            "rounds": 1296
+          },
+          "density": {
+            "work": 23959579,
+            "loss": 0,
+            "unresolved": 11,
+            "rounds": 1296
+          }
+        },
+        {
+          "reference": "first",
+          "method": "plain",
+          "percent": 100,
+          "possible": 786676616057,
+          "complete": 24362032,
+          "floor": 24362032,
+          "each": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1320
+          },
+          "density": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1302
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 50,
+          "possible": 3194875798,
+          "complete": 24362032,
+          "floor": 23201920,
+          "each": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 23883016,
+            "loss": 0,
+            "unresolved": 13,
+            "rounds": 1307
+          },
+          "density": {
+            "work": 24174790,
+            "loss": 0,
+            "unresolved": 6,
+            "rounds": 1300
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 90,
+          "possible": 3194875798,
+          "complete": 24362032,
+          "floor": 24130844,
+          "each": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 24331232,
+            "loss": 0,
+            "unresolved": 2,
+            "rounds": 1317
+          },
+          "density": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1302
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 99,
+          "possible": 3194875798,
+          "complete": 24362032,
+          "floor": 24339377,
+          "each": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1320
+          },
+          "density": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1302
+          }
+        },
+        {
+          "reference": "pair",
+          "method": "plain",
+          "percent": 100,
+          "possible": 3194875798,
+          "complete": 24362032,
+          "floor": 24362032,
+          "each": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "uniform": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 119
+          },
+          "width": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1320
+          },
+          "density": {
+            "work": 24362032,
+            "loss": 0,
+            "unresolved": 0,
+            "rounds": 1302
+          }
+        }
+      ]
+    }
+  }
+}
