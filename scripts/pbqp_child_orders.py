@@ -44,8 +44,8 @@ def count(table, metric, field, order, target):
     return out[:, 30], lower
 
 
-def collect(name):
-    path = ROOT/name/"sample.npz"
+def collect(name, directory=ROOT):
+    path = directory/name/"sample.npz"
     with np.load(path, allow_pickle=False) as data:
         table = np.ascontiguousarray(data["tables"])
         target = np.ascontiguousarray(data["target"])

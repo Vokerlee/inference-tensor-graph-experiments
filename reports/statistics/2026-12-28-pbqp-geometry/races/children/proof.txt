@@ -1,0 +1,14 @@
+taesd3 fewer using oracle 120 of 1089
+physical 2304545 2206847 mandatory share 0.957606
+volume 456468 441676 mandatory share 0.967595
+best rule per graph 599383 564848 mandatory share 0.942382
+all fixed orders 80369271 77310460 mandatory share 0.961941
+best fixed order with perfect children 1177732
+volume beats perfect children on physical 29
+taef1 fewer using oracle 229 of 1089
+physical 844055 799792 mandatory share 0.947559
+volume 363104 335290 mandatory share 0.923399
+best rule per graph 293044 278077 mandatory share 0.948926
+all fixed orders 42096643 39706158 mandatory share 0.943214
+best fixed order with perfect children 609968
+volume beats perfect children on physical 31

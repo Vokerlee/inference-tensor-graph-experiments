@@ -1,5 +1,7 @@
 # Parallel PBQP Search with Squared Residuals
 
+[Perfect child ordering against vertex choice](../reports/statistics/2026-12-28-pbqp-geometry/races/children/README.md) · [Discovery and proof](../reports/statistics/2026-12-28-pbqp-export/discovery/README.md) · [Which local results need verification](../reports/statistics/2026-12-28-pbqp-export/consensus/README.md)
+
 [Scheduling charges and the effect of repeated dispatch](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/service.md)
 
 [When a finite beam misses the optimal cost](../reports/statistics/2026-12-28-pbqp-geometry/races/beams/README.md)
