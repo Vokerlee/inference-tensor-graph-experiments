@@ -58,6 +58,7 @@ matrices before replaying another 2,112 generated-calibration graphs.""",
         ("Exact arithmetic", "pbqp_separation"),
         ("Equal spectra", "pbqp_cube"),
         ("Calibration transfer", "pbqp_schedule_transfer", DATA+"pbqp-geometry/latent/latent.json"),
+        ("Protect static races", "pbqp_protected"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
