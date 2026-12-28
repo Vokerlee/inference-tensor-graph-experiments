@@ -7,6 +7,8 @@
 
 [Pending outputs and restricted controllers](#how-much-work-can-remain-in-the-queue)
 
+[When to launch the first kernel](#when-to-launch-the-first-kernel)
+
 ## Finding
 
 For binary layouts a correct dispatcher can commit as soon as one
@@ -339,3 +341,76 @@ including each unchanged plan, all individual bit changes, every read
 and every final cost. A separate check verifies state preservation after
 rejecting an inadmissible change. [Run 52213384893](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52213384893)
 uses the Python standard library.
+
+## When to launch the first kernel
+
+Allow at most one precision bit to change from a known nominal word.
+Requests arrive at nondecreasing times a(0),...,a(n−1), with a(0) = 0.
+The final request must arrive no later than the shortest eligible
+first-block duration. The controller runs independently of the network.
+There is no interference or extra dispatch cost in this model. The
+first kernel thus covers any remaining releases even if it starts
+immediately. Compare completion time to the additive optimum with
+all requests known at zero.
+
+For every j let S(j) contain words agreeing with the nominal plan
+through request j (zero based). Compute each word's excess for each
+first layout using the cheapest continuation after that layout. Write
+r(j) for the smallest worst excess over S(j) when a single layout must
+be chosen. The minimax excess including waiting is exactly
+
+```text
+min over j of a(j) + r(j).
+```
+
+On the nominal path any deterministic rule first launches after some
+number j of additional requests. Every word in S(j) follows that same
+path up to launch, which proves the lower bound. Conversely, if the
+change occurs before or at j, the word is completely determined, so
+the first kernel can be chosen optimally as soon as the change appears.
+Otherwise use the minimizing layout at j. In either case all subsequent
+kernels can use the offline-optimal continuation for the chosen layout.
+Waiting between two consecutive arrivals adds cost without information.
+This argument uses the one-change promise. It need not hold for two.
+
+### Example from measured kernel costs
+
+Let the interval between consecutive requests be t nanoseconds. In
+ResMLP 2 B, at most one change from all FP32 gives three relevant
+choices. Waiting for two additional requests costs more than waiting
+for one at positive t and leaves the same residual penalty.
+
+| Maximum additional requests before launch | Excess including waiting (ns) | Layout if still nominal |
+|---:|---:|---:|
+| 0 | 19,805 | 0 |
+| 1 | t + 5,048 | 0 |
+| 3 | 3t | 1 |
+
+Thus wait for up to three requests below 2,524 ns, one between 2,524
+and 14,757 ns, and none above 14,757 ns. Both adjacent options minimize
+at each breakpoint. The first-block lower bound is 830,232 ns, so this
+example permits t up to 830,232 / 11 ns. These are exact breakpoints
+for the recorded price table. They are not measured controller speeds.
+At t = 10,000 ns the best worst excess is 15,048 ns, below both immediate
+launch (19,805 ns) and waiting for an exact decision (30,000 ns).
+
+On 2 A the corresponding envelope is the smaller of t and 33,094 ns.
+The first-block lower bound there is 823,456 ns. On both captures the
+three other nominal plans have zero worst launch penalty. All MobileNetV2
+and one-thread ResMLP profiles also admit immediate optimal launch under
+each tested one-bit constraint. A later cut can still require preview
+because the first kernel has time to cover those arrivals.
+
+[Implementation](../../../scripts/layout_launch.py)
+· [Recorded lines and exact rational breakpoints](launch/launch.json)
+· [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52215052978)
+
+The finite-game control branches on every admissible next mask and
+compares launching each legal first kernel with waiting for the next
+release. It agrees at the reported breakpoints, half the maximum interval
+and the maximum interval for all 32 profile-plan combinations. An additional
+420 small chains use nonuniform arrival times. Reproduce from the root with
+
+```sh
+python3 -B scripts/layout_launch.py reports/statistics/2026-12-28-layout-lookahead/replay
+```
