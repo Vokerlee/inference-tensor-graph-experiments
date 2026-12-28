@@ -1,8 +1,9 @@
-name: Verify the exact PBQP export and rounding audit
+name: Verify PBQP export, rounding and minimum improving moves
 on:
     pull_request:
         paths:
             - 'scripts/pbqp_certified_export.py'
+            - 'scripts/pbqp_radius.*'
             - '.github/workflows/pbqp-audit.yml'
     workflow_dispatch:
 permissions:
@@ -54,6 +55,7 @@ jobs:
                       /scripts/pbqp_pivot.cpp
                       /scripts/pbqp_volume.py
                       /scripts/pbqp_certified_export.py
+                      /scripts/pbqp_radius.*
                       /scripts/pbqp_recombine.py
                       /scripts/pbqp_squares.py
                       /scripts/pbqp_parallel_fits.py
@@ -85,7 +87,7 @@ jobs:
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
-            - name: Check the packet and both perturbation models
+            - name: Check export, both perturbation models and strict improvements
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
@@ -103,7 +105,8 @@ jobs:
                   g++ -std=c++20 -O3 -march=native -ffp-contract=off -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_quartet.cpp -o solve
                   g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -fPIC -ffp-contract=off -shared scripts/pbqp_pivot.cpp -o orders.so
                   g++ -std=c++20 -O3 -march=native -ffp-contract=off -Wall -Wextra -Werror -fopenmp -Iengine/include -fPIC -shared scripts/pbqp_quartet.cpp -o libquartet.so
-                  python -B scripts/pbqp_certified_export.py inputs out ${{ matrix.checkpoint }}
+                  g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -fPIC -shared scripts/pbqp_radius.cpp -o radius.so
+                  python -B scripts/pbqp_radius.py inputs out ${{ matrix.checkpoint }}
                   g++ --version | head -1 > out/compiler.txt
                   lscpu > out/cpu.txt
                   python -m pip freeze > out/environment.txt
@@ -113,5 +116,6 @@ jobs:
                   name: pbqp-audit-${{ matrix.checkpoint }}
                   path: |
                       out/audit.json
+                      out/radii.json
                       out/*.txt
                   retention-days: 7
