@@ -9,7 +9,7 @@ from pbqp_cover_check import possible
 from pbqp_tape_check import load
 
 
-def impossible(rows, core, workers):
+def pack(rows, core, workers, *, restarts):
     """Enumerate assignments to orders and earliest-due-date lane packings."""
     cases = []
     for name in core:
@@ -48,17 +48,32 @@ def impossible(rows, core, workers):
             return False
         if i == len(cases):
             return True
-        tasks = {j: (w, s) for j, w, s in state}
         for j, w, s in cases[i]:
-            length, latest = tasks.get(j, (0, s))
-            updated = {**tasks, j: (max(w, length), min(s, latest))}
-            new = tuple(sorted((k, l, t) for k, (l, t) in updated.items()))
-            if can(i+1, new):
-                return True
+            # One proof is enough per graph. Reuse an attempt if its
+            # length and latest start can accommodate the new obligation.
+            existing = False
+            for index, (order, length, latest) in enumerate(state):
+                if order != j:
+                    continue
+                existing = True
+                update = (order, max(length, w), min(latest, s))
+                merged = state[:index]+(update,)+state[index+1:]
+                if can(i+1, tuple(sorted(merged))):
+                    return True
+            # A fresh run may discard all earlier progress. Distinct
+            # attempts may overlap, which only relaxes the lower bound.
+            if restarts or not existing:
+                if can(i+1, tuple(sorted(state+((j, w, s),)))):
+                    return True
         return False
 
-    assert not can(0, ())
-    print(len(core), "graphs exclude", workers, "workers in", can.cache_info().misses, "states")
+    return can(0, ()), can.cache_info().misses
+
+
+def impossible(rows, core, workers):
+    feasible, visited = pack(rows, core, workers, restarts=False)
+    assert not feasible
+    print(len(core), "graphs exclude", workers, "workers in", visited, "states")
 
 
 def check(rows, result, pinned=False):

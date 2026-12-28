@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from pbqp_cutoff_check import check, check_resident, impossible
+from pbqp_cutoff_check import check, check_resident, impossible, pack
 from pbqp_tape_check import charge, load
 
 
@@ -29,6 +29,14 @@ def check_joint(root):
     core = next(x["core"] for x in cases if x["workers"] == 6)
     assert len(set(core)) == len(core) == 11
     impossible(rows, core, 6)
+    # A two-order control: run order 0 for one step, order 1 for two,
+    # then start order 0 from scratch for four. One interval each fails.
+    example = {"a": ([1, 9], 10), "b": ([9, 2], 10), "c": ([4, 9], 10)}
+    assert not pack(example, example, 2, restarts=False)[0]
+    assert pack(example, example, 2, restarts=True)[0]
+    feasible, visited = pack(rows, core, 6, restarts=True)
+    print("Eleven graphs with unrestricted restarts on five backup lanes:",
+          "feasible" if feasible else "infeasible", visited, "states")
     upper = next(x for x in cases if x["workers"] == 7)
     check(rows, upper)
 
