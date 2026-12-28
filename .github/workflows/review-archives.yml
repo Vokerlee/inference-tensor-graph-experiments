@@ -11,6 +11,8 @@ on:
             - 'scripts/pbqp_folded.cpp'
             - 'scripts/pbqp_recombine.cpp'
             - 'scripts/pbqp_joint_check.py'
+            - 'scripts/pbqp_export_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-export/**'
             - 'scripts/pbqp_cutoff_check.py'
             - 'reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/*.json'
     workflow_dispatch:

@@ -219,6 +219,7 @@ one for both. In each model trace had a smaller maximum nonpilot graph
 than volume. Changing the residual representation and changing the
 order alone answer different questions.
 
-These repeated rounds characterize within-session variability. There
-are only two hosts, each running a different decoder. Rounds do not
-provide independent samples of architectures, machines or image sets.
+These twelve rounds per decoder describe variation within each original
+session. A [two-host replay](crossover/README.md) runs both decoders
+on each host. The direction of the gain persists. The digests of the
+regenerated tables, assignments and files differ between hosts.

@@ -1,0 +1,132 @@
+[
+  {
+    "volume": {
+      "total": 22223210006,
+      "setup": 864864751,
+      "solve": 532987200,
+      "allocation": 1397851951,
+      "proposals": 6762614438,
+      "tables": 524777887,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6",
+      "nonpilot": 24154737,
+      "peak": 518437
+    },
+    "reduced": {
+      "total": 112380639932,
+      "setup": 0,
+      "solve": 92441484070,
+      "allocation": 92441484070,
+      "proposals": 6610535482,
+      "tables": 503987195,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6"
+    }
+  },
+  {
+    "volume": {
+      "total": 20509280415,
+      "setup": 796802789,
+      "solve": 523193239,
+      "allocation": 1319996028,
+      "proposals": 6444565417,
+      "tables": 477043261,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6",
+      "nonpilot": 24154737,
+      "peak": 518437
+    },
+    "reduced": {
+      "total": 111635315345,
+      "setup": 0,
+      "solve": 92459562269,
+      "allocation": 92459562269,
+      "proposals": 6450390509,
+      "tables": 486887383,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6"
+    }
+  },
+  {
+    "reduced": {
+      "total": 111837629179,
+      "setup": 0,
+      "solve": 92539032453,
+      "allocation": 92539032453,
+      "proposals": 6485174572,
+      "tables": 486163304,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6"
+    },
+    "volume": {
+      "total": 20322528371,
+      "setup": 779304514,
+      "solve": 519748846,
+      "allocation": 1299053360,
+      "proposals": 6274211510,
+      "tables": 486493802,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6",
+      "nonpilot": 24154737,
+      "peak": 518437
+    }
+  },
+  {
+    "reduced": {
+      "total": 111181355908,
+      "setup": 0,
+      "solve": 92378066037,
+      "allocation": 92378066037,
+      "proposals": 6398161574,
+      "tables": 470172081,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6"
+    },
+    "volume": {
+      "total": 20477041807,
+      "setup": 775903087,
+      "solve": 513833202,
+      "allocation": 1289736289,
+      "proposals": 6520764948,
+      "tables": 481273306,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6",
+      "nonpilot": 24154737,
+      "peak": 518437
+    }
+  },
+  {
+    "volume": {
+      "total": 20043137692,
+      "setup": 763854734,
+      "solve": 514257284,
+      "allocation": 1278112018,
+      "proposals": 6339015673,
+      "tables": 472673950,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6",
+      "nonpilot": 24154737,
+      "peak": 518437
+    },
+    "reduced": {
+      "total": 112305443406,
+      "setup": 0,
+      "solve": 92614051878,
+      "allocation": 92614051878,
+      "proposals": 6750995547,
+      "tables": 493980596,
+      "hash": "481ec8fdf6980737bc24f68bf77602427e301c6ff3f6eb913d94f7afb69ff25c",
+      "assignments": "abc8e6f43e7a1567df3bd6a2aece339d61b93f2158269c5eb65b253525f48637",
+      "costs": "36d6afeca0fe0ad45ec9a3b8dc160a25a9a2af3ff60daf148455442619bc6aa6"
+    }
+  }
+]

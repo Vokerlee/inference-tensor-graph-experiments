@@ -33,26 +33,27 @@ def check(model, root, filename, reference, methods, rounds=5):
             assert len(remaining) == 2079 and len(values["pilot"]) == 33
             assert all(t[key]["nonpilot"] == sum(remaining) for t in trials)
             assert all(t[key]["peak"] == max(remaining) for t in trials)
-        fixed = census["fixed"]["remaining"]
-        for key, counts in sorted(census.items()):
-            v = counts["remaining"]
-            if rounds == 12:
-                full = v + counts["pilot"]
-                fixed_all = fixed + census["fixed"]["pilot"]
-                pairs = zip(full, fixed_all, strict=True)
-                wins = sum(a < b for a, b in pairs)
-                changes = [counts["pilot"][i] + sum(v[i*63:i*63+63])
-                           - census["fixed"]["pilot"][i] - sum(fixed[i*63:i*63+63])
-                           for i in range(33)]
-                print(model, key, "full", sum(full), max(full), wins,
-                      "layer wins", sum(d < 0 for d in changes))
-                continue
-            groups = [sum(v[i:i+63]) for i in range(0, len(v), 63)]
-            control = [sum(fixed[i:i+63]) for i in range(0, len(v), 63)]
-            wins = sum(x < y for x, y in zip(v, fixed, strict=True))
-            losses = sum(x > y for x, y in zip(v, fixed, strict=True))
-            print(model, key, "visits", sum(v), max(v), "row wins/losses", wins, losses,
-                  "layer wins", sum(x < y for x, y in zip(groups, control, strict=True)))
+        if "fixed" in census:
+            fixed = census["fixed"]["remaining"]
+            for key, counts in sorted(census.items()):
+                v = counts["remaining"]
+                if rounds == 12:
+                    full = v + counts["pilot"]
+                    fixed_all = fixed + census["fixed"]["pilot"]
+                    pairs = zip(full, fixed_all, strict=True)
+                    wins = sum(a < b for a, b in pairs)
+                    changes = [counts["pilot"][i] + sum(v[i*63:i*63+63])
+                               - census["fixed"]["pilot"][i] - sum(fixed[i*63:i*63+63])
+                               for i in range(33)]
+                    print(model, key, "full", sum(full), max(full), wins,
+                          "layer wins", sum(d < 0 for d in changes))
+                    continue
+                groups = [sum(v[i:i+63]) for i in range(0, len(v), 63)]
+                control = [sum(fixed[i:i+63]) for i in range(0, len(v), 63)]
+                wins = sum(x < y for x, y in zip(v, fixed, strict=True))
+                losses = sum(x > y for x, y in zip(v, fixed, strict=True))
+                print(model, key, "visits", sum(v), max(v), "row wins/losses", wins, losses,
+                      "layer wins", sum(x < y for x, y in zip(groups, control, strict=True)))
     measured = trials[1:]
     for key in methods:
         medians = [median(t[key][field] for t in measured)/1e9
@@ -64,6 +65,23 @@ def check(model, root, filename, reference, methods, rounds=5):
             if rounds == 12 and field == "total":
                 print(model, key, "faster than volume", sum(x < 1 for x in ratios),
                       "paired middle eight", *(round(x, 4) for x in sorted(ratios)[2:10:7]))
+
+
+def crossover(base, model):
+    hashes = []
+    for first in ("taesd3", "taef1"):
+        root = base/"crossover"/first
+        data = root/model
+        assert load(data/"images.json") == load(base/"confirm"/model/"images.json")
+        trials = load(data/"volume.json")
+        sequence = [next(iter(t)) for t in trials[1:]]
+        a, b = ("volume", "reduced") if model == "taesd3" else ("reduced", "volume")
+        assert sequence == [a, b, b, a]
+        print("starting with", first, "solving", model)
+        check(model, root, "volume.json", "volume", ("volume", "reduced"), rounds=4)
+        hashes.append(tuple(trials[0]["volume"][key] for key in ("costs", "assignments", "hash")))
+    print(model, "same tables, assignments, file across sessions:",
+          *(a == b for a, b in zip(*hashes, strict=True)))
 
 
 def audit(model, root):
@@ -224,6 +242,7 @@ if __name__ == "__main__":
         audit(name, base/"audit")
         radius(name, base/"radii")
         premium(name, base/"premium")
+        crossover(base, name)
         original = load(base/"ordering"/"images.json")
         confirm = load(base/"confirm"/name/"images.json")
         assert len(original) == len(confirm) == 8
