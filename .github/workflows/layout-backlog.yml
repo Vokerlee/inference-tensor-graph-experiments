@@ -6,7 +6,11 @@ on:
             - 'scripts/layout_cuts.py'
             - 'scripts/layout_backlog.py'
             - 'reports/statistics/2026-12-28-layout-lookahead/replay/*.json'
-            - '.github/workflows/layout-exceptions.yml'
+            - 'scripts/layout_stream.py'
+            - 'scripts/layout_controller_test.py'
+            - 'reports/statistics/2026-12-28-layout-dispatch/earliest.json'
+            - 'reports/statistics/2026-12-28-layout-dispatch/exceptions/exceptions.json'
+            - '.github/workflows/layout-backlog.yml'
     workflow_dispatch:
 permissions:
     contents: read
@@ -23,6 +27,8 @@ jobs:
                       /scripts/layout_lookahead.py
                       /scripts/layout_cuts.py
                       /scripts/layout_backlog.py
+                      /scripts/layout_stream.py
+                      /scripts/layout_controller_test.py
                       /reports/statistics/2026-12-28-layout-lookahead/replay/*.json
                       /reports/statistics/2026-12-28-layout-dispatch/earliest.json
                       /reports/statistics/2026-12-28-layout-dispatch/exceptions/exceptions.json
@@ -33,10 +39,14 @@ jobs:
                   python3 -VV > environment.txt
                   lscpu >> environment.txt
                   python3 -B scripts/layout_backlog.py reports/statistics/2026-12-28-layout-lookahead/replay
+                  d=reports/statistics/2026-12-28-layout-lookahead/replay
+                  python3 -B scripts/layout_controller_test.py "$d"
+                  printf '0\n0\n0\n4\n0\n0\n0\n0\n0\n0\n0\n0\n' | python3 -B scripts/layout_stream.py "$d/axis-2-1.json" --model axis --nominal 0 --budget 1
             - uses: actions/upload-artifact@v4
               with:
                   name: backlog
                   path: |
                       environment.txt
                       backlog.json
+                      controller.json
                   retention-days: 7

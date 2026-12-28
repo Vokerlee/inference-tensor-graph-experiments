@@ -69,14 +69,33 @@ class Decision:
 class Dispatcher:
     """Build once per profile. After reset, feed() sees only the next mask."""
 
-    def __init__(self, layers, terminal, start):
+    def __init__(self, layers, terminal, start, *, nominal=None, budget=None):
         self.layers = layers
         self.terminal = terminal
         self.start = start
-        self.bounds = extrema(layers, terminal)
+        if (nominal is None) != (budget is None):
+            raise ValueError("specify both nominal masks and a change budget")
+        self.nominal = None if nominal is None else tuple(nominal)
+        self.budget = budget
+        if nominal is None:
+            self.bounds = extrema(layers, terminal)
+        else:
+            from layout_backlog import budget_bounds
+
+            if len(self.nominal) != len(layers):
+                raise ValueError("expected one nominal mask per block")
+            capacity = 0
+            for m, table in zip(self.nominal, layers, strict=True):
+                if type(m) is not int or not 0 <= m < len(table[0]):
+                    raise ValueError("invalid nominal request")
+                capacity += (len(table[0])-1).bit_length()
+            if type(budget) is not int or not 0 <= budget <= capacity:
+                raise ValueError(f"expected a change budget from 0 to {capacity}")
+            self.bounds = budget_bounds(layers, terminal, self.nominal, budget)
         self.reset()
 
     def reset(self):
+        self.remaining = self.budget
         self.layout = self.start
         self.read = self.block = 0
         self.current = None
@@ -89,14 +108,22 @@ class Dispatcher:
         table = self.layers[self.read]
         if type(mask) is not int or not 0 <= mask < len(table[0]):
             raise ValueError(f"invalid request at block {self.read+1}")
+        if self.nominal is not None:
+            changes = (mask ^ self.nominal[self.read]).bit_count()
+            if changes > self.remaining:
+                raise ValueError(f"change budget exceeded at block {self.read+1}")
+            self.remaining -= changes
         self.read += 1
         if self.current is None:
             self.current = mask
         else:
             self.future.push(mask, matrix(table, mask))
+        bounds = self.bounds[self.read]
+        if self.nominal is not None:
+            bounds = bounds[self.remaining]
         actions = []
         while self.current is not None:
-            extremes = self.future.endpoints(self.bounds[self.read])
+            extremes = self.future.endpoints(bounds)
             choices = self.layers[self.block][self.layout][self.current]
             for c, f, k in choices:
                 if all(c+f*d <= t+g*d for t, g, _ in choices for d in extremes):
@@ -121,11 +148,14 @@ def main():
     parser.add_argument("profile", type=Path)
     parser.add_argument("--model", choices=("axis", "mobile"), required=True)
     parser.add_argument("--recorded", choices=("0", "25", "50", "100", "stress"))
+    parser.add_argument("--nominal", choices=("0", "25", "50", "100"))
+    parser.add_argument("--budget", type=int, help="maximum number of changed precision bits")
     args = parser.parse_args()
     capture = json.loads(args.profile.read_bytes())
     layers, terminal, start, _, options = transitions(
         args.model, capture["rows"], capture["final_ns"])
-    controller = Dispatcher(layers, terminal, start)
+    nominal = capture["words"].get(args.nominal)
+    controller = Dispatcher(layers, terminal, start, nominal=nominal, budget=args.budget)
     masks = (capture["words"][args.recorded] if args.recorded is not None
              else (int(line.strip()) for line in sys.stdin))
     for mask in masks:
