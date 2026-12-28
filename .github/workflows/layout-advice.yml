@@ -4,6 +4,7 @@ on:
         paths:
             - 'scripts/layout_advice.py'
             - 'scripts/layout_advice_test.py'
+            - 'scripts/layout_message_windows.py'
             - '.github/workflows/layout-advice.yml'
             - 'reports/statistics/2026-12-28-layout-lookahead/replay/*.json'
     workflow_dispatch:
@@ -21,6 +22,7 @@ jobs:
                   sparse-checkout: |
                       /scripts/layout_advice.py
                       /scripts/layout_advice_test.py
+                      /scripts/layout_message_windows.py
                       /scripts/layout_lookahead.py
                       /scripts/pbqp_kernel_plan.py
                       /reports/statistics/2026-12-28-layout-lookahead/replay/*.json
@@ -28,8 +30,11 @@ jobs:
               with:
                   python-version: "3.12.16"
             - run: python -B -S scripts/layout_advice_test.py
+            - run: python -B -S scripts/layout_message_windows.py
             - uses: actions/upload-artifact@v4
               with:
                   name: advice
-                  path: advice.json
+                  path: |
+                      advice.json
+                      windows.json
                   retention-days: 7
