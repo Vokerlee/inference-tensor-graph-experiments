@@ -1,17 +1,17 @@
 """Evaluate the frozen ordering rule on all rows, with matched export costs."""
 
 from concurrent.futures import ThreadPoolExecutor
+import argparse
 import hashlib
 import json
 from pathlib import Path
 import random
 from statistics import median
-import sys
 import time
 
 import torch
 
-from pbqp_decoder import CALIBRATION, inputs
+from pbqp_decoder import CALIBRATION, HELD_OUT, inputs
 from pbqp_direct import SelectCodes
 from pbqp_order_writer import Planner, write
 from pbqp_parallel_fits import route
@@ -21,7 +21,9 @@ from pbqp_volume import build, run
 
 # "serial" varies only search threads. All schedules use the same
 # parallel proposal loop. "split" is an independent table-only control.
-METHODS = {"volume": 4, "fixed": 4, "serial": 1, "spread": 4, "split": 4}
+METHODS = {"volume": 4, "fixed": 4, "serial": 1, "spread": 4, "split": 4, "reduced": 4}
+DEVELOPMENT = ("volume", "fixed", "serial", "spread", "split")
+CONFIRMATION = ("volume", "fixed", "spread", "reduced")
 
 
 class Ordered:
@@ -33,7 +35,7 @@ class Ordered:
         self.timers = []
         self.remaining = []
         self.pilot = []
-        self.control = Planner(mode) if mode == "split" else None
+        self.control = Planner(mode) if mode in {"split", "reduced"} else None
 
     def __call__(self, codes, steps, gram, cross, tables, probe):
         self.costs.update(tables)
@@ -55,21 +57,30 @@ class Ordered:
 
 
 @torch.inference_mode()
-def main(models, dest, name):
+def main(models, dest, name, confirm=False):
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
     dest.mkdir(exist_ok=True)
     arch = architecture(models, name)
     net = arch.TAESD(str(models/f"{name}_encoder.pth"), str(models/f"{name}_decoder.pth")).eval()
-    z = net.encoder(inputs(models, CALIBRATION))
+    names = " ".join(HELD_OUT.split()[:8]) if confirm else CALIBRATION
+    methods = CONFIRMATION if confirm else DEVELOPMENT
+    rounds = 12 if confirm else 5
+    manifest = {f: hashlib.sha256((models/f).read_bytes()).hexdigest() for f in names.split()}
+    assert len(set(manifest.values())) == 8
+    if confirm:
+        original = {hashlib.sha256((models/f).read_bytes()).hexdigest() for f in CALIBRATION.split()}
+        assert original.isdisjoint(manifest.values())
+    (dest/"images.json").write_text(json.dumps(manifest, indent=2)+"\n")
+    z = net.encoder(inputs(models, names))
     direct = {n:SelectCodes("libquartet.so", method="ball", threads=n) for n in (1, 4)}
-    rng = random.Random(4218)
+    rng = random.Random(28419 if confirm else 4218)
     trials, checked, census = [], set(), {}
     with ThreadPoolExecutor(max_workers=4, initializer=torch.set_num_threads, initargs=(1,)) as pool:
         method = route("orders", direct, pool)
-        for i in range(6):
-            order = list(METHODS)
+        for i in range(rounds+1):
+            order = list(methods)
             rng.shuffle(order)
             trial = {}
             for key in order:
@@ -79,7 +90,7 @@ def main(models, dest, name):
                 row["costs"] = plan.costs.hexdigest()
                 checked.add((row["hash"], row["assignments"], row["costs"]))
                 assert len(checked) == 1, (key, checked)
-                if key != "split":
+                if plan.control is None:
                     assert len(plan.remaining) == 2079 and len(plan.pilot) == 33
                     data = dict(remaining=plan.remaining, pilot=plan.pilot)
                     assert census.setdefault(plan.order, data) == data
@@ -89,7 +100,7 @@ def main(models, dest, name):
             trials.append(trial)
             (dest/"counts.json").write_text(json.dumps(census)+"\n")
             (dest/"volume.json").write_text(json.dumps(trials, indent=2)+"\n")
-    for key in METHODS:
+    for key in methods:
         for field in ("solve", "allocation", "total"):
             values = [trial[key][field] for trial in trials[1:]]
             ratios = [trial[key][field]/trial["volume"][field] for trial in trials[1:]]
@@ -99,4 +110,9 @@ def main(models, dest, name):
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:3]), sys.argv[3])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("models", type=Path)
+    parser.add_argument("dest", type=Path)
+    parser.add_argument("name", choices=("taesd3", "taef1"))
+    parser.add_argument("--confirm", action="store_true")
+    main(**vars(parser.parse_args()))
