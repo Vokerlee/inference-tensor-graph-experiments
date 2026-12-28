@@ -1,5 +1,9 @@
 # Packet delivery when a controller reveals requests sequentially
 
+[Updated 37-bit codes](clustered/README.md) meet the three-request
+lower bound and retain the minimum initial reads on both profiles.
+The comparisons below record earlier constructions.
+
 [Problem and cost tables](../README.md) · [Sender check](../../../../../../scripts/layout_source.py) · [Paired records](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52282569694)
 
 The receiver chooses a kernel for the next block from the packets
@@ -11,14 +15,13 @@ Packet sizes are fixed. Both endpoints know the cost table.
 
 **The initial packet length and the sender's lookahead are separate
 resource limits.** The previous 37-bit codes require up to nine and
-ten future requests in the sender. The same packet sizes admit a
+ten future requests in the sender. The first packing heuristic attained a
 lookahead of four. One more bit at the end permits three. The first
 packet still contains six bits in ResMLP 2 A and seven in 2 B.
 The sender has to see at least three future requests in the worst
 case, even with unlimited transmission. Composing sender and receiver
 would otherwise contradict the [opposite layout witnesses](../../README.md).
-The construction proves sufficiency at 37 bits, without ruling out
-a different three-request solution at that size.
+A subsequent packing attained three at 37 bits on both tables.
 
 | Two-thread profile | Total bits | Before block one | Original sender lookahead | Reassigned ranks | New ranks | Sender bytes | Receiver bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|

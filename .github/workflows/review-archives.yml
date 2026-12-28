@@ -14,6 +14,8 @@ on:
             - 'scripts/layout_suite*.py'
             - 'scripts/layout_sender*.py'
             - 'scripts/layout_bounded.py'
+            - 'scripts/layout_cluster*.py'
+            - 'scripts/layout_hint_cut.py'
             - 'scripts/layout_source*'
             - 'scripts/layout_regrouped.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/advice/suites/**'
