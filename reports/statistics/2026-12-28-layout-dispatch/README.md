@@ -311,3 +311,31 @@ an analytic stress case, not a network.
 ```sh
 python3 -B scripts/layout_backlog.py reports/statistics/2026-12-28-layout-lookahead/replay
 ```
+
+### Live controller under a precision-change constraint
+
+Use the [streaming implementation](../../../scripts/layout_stream.py)
+with a declared nominal word and an upper bound on the number of bits
+that will change. Both are known before the first mask. Feed the word
+that changes only the projection in block four in profile 2 B.
+
+```sh
+d=reports/statistics/2026-12-28-layout-lookahead/replay
+printf '0\n0\n0\n4\n0\n0\n0\n0\n0\n0\n0\n0\n' |
+    python3 -B scripts/layout_stream.py "$d/axis-2-1.json" --model axis --nominal 0 --budget 1
+python3 -B scripts/layout_controller_test.py "$d"
+```
+
+The first three lines contain no actions. After mask four the controller
+knows the remaining requests must equal their nominal values. A second
+changed bit raises an exception before advancing the state. If the
+precision source cannot honor its promise, omit both switches from
+the start. Previous actions may be incompatible with a later violation.
+
+[Every event](backlog/controller.json) was checked by intersecting
+optimal layout sets across the entire admissible input set, independently
+of the streaming rule. The check covers four nominal words per profile,
+including each unchanged plan, all individual bit changes, every read
+and every final cost. A separate check verifies state preservation after
+rejecting an inadmissible change. [Run 52213384893](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52213384893)
+uses the Python standard library.
