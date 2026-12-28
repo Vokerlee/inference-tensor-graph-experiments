@@ -113,7 +113,8 @@ Checks 15 to 17 test jointly encoded precision words, calendar feasibility
 and the packed bitstream decoder. These use the same cost tables.
 Check 18 verifies a sharp first-read guarantee independent of the tables.
 Checks 19 and 20 verify byte packets and a measured counterexample to
-all fixed placements of the raw flags with arbitrary auxiliary bits.""",
+all fixed placements of the raw flags with arbitrary auxiliary bits.
+Check 21 verifies minimum complete path suites, including the cut witnesses.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -137,18 +138,20 @@ all fixed placements of the raw flags with arbitrary auxiliary bits.""",
         ("Uniform first-read bound", "layout_joint_bound"),
         ("Byte capacity", "layout_joint_bytes", f"{DISPATCH}/advice/bytes.json"),
         ("Raw flags", "layout_byte_conflicts", f"{DISPATCH}/advice/cubes.json"),
+        ("Complete test suites", "layout_suite_records", f"{DISPATCH}/advice/suites"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
             "advice", "advance", "budgets", "calendar", "chronology", "compatibility", "controllers",
             "cuts", "hidden", "lookahead", "release", "table",
-            "message_loss", "message_game", "message_sets", "joint_stream",
+            "message_loss", "message_game", "message_sets", "joint_stream", "suite",
         )),
         "docs/layout-flag.html", "scripts/pbqp_kernel_plan.py",
         f"{REPLAY}/*-?-?.json", f"{DISPATCH}/chronology/*-?.json",
         f"{DISPATCH}/launch/launch.json", f"{DISPATCH}/controllers/controllers.json",
         f"{DISPATCH}/hidden/hidden.json", f"{DISPATCH}/mixtures/mixtures.json",
         f"{DISPATCH}/advance/execution/*-?-?.json", f"{DISPATCH}/advice/execution/*-?-?.json",
+        f"{DISPATCH}/advice/suites/*-?-?.json",
     ),
 )
 
