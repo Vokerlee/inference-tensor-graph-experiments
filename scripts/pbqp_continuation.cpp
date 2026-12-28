@@ -8,6 +8,7 @@ namespace {
 struct Frame {
     Site cost;
     int next;
+    Cost fixed;
 };
 
 // A suspended task keeps one frame per visited level, never the search tree.
@@ -80,6 +81,75 @@ struct Continuation {
         }
         return true;
     }
+    // Copy a frame only on a real interruption. The recursive call owns
+    // all subsequent work below label a, so the parent resumes at a+1.
+    template<bool Resume, bool Poll>
+    bool descend(const Permuted& p, int i, Cost fixed, Cost stop, const std::atomic<int>* proof)
+    {
+        Site extra;
+        int first = 0;
+        if constexpr (Resume) {
+            extra = stack[i].cost;
+            first = stack[i].next;
+            fixed = stack[i].fixed;
+        } else {
+            if (path.nodes == stop) {
+                level = i;
+                base = fixed;
+                return false;
+            }
+            if constexpr (Poll) {
+                if ((path.nodes & 127) == 0 && proof->load(std::memory_order_relaxed) >= 0)
+                    return false;
+            }
+            ++path.nodes;
+            auto acc = p.origin[i];
+            extra = p.linear[i];
+            for (int j = 0; j < i; ++j) {
+                int b = path.x[j];
+                for (int k = 0; k < Permuted::Width; ++k)
+                    acc[k] += p.vectors[j][b][i][k];
+                for (int a = 0; a < L; ++a)
+                    extra[a] += p.pair[j][i][b][a];
+            }
+            fixed += p.inner(acc, acc);
+        }
+        for (int a = first; a < L; ++a) {
+            if (!(p.active[i] & (1 << a)))
+                continue;
+            const Cost bound = fixed + extra[a];
+            if (bound > p.scale * path.best.cost || bound == p.scale * p.incumbent)
+                continue;
+            path.x[i] = a;
+            if (i+1 < T) {
+                if (!descend<false, Poll>(p, i+1, bound, stop, proof)) {
+                    stack[i] = {extra, a+1, fixed};
+                    return false;
+                }
+                continue;
+            }
+            Labels x{};
+            for (int j = 0; j < T; ++j)
+                x[p.order[j]] = path.x[j];
+            if (bound < p.scale * path.best.cost || x < path.best.choice)
+                path.best = {x, bound/p.scale};
+        }
+        return true;
+    }
+
+    template<bool Poll = false>
+    [[gnu::noinline]] bool resume(const Permuted& p, Cost allowance,
+                                 const std::atomic<int>* proof = nullptr)
+    {
+        Cost stop = path.nodes + allowance;
+        if (!descend<false, Poll>(p, level, base, stop, proof))
+            return false;
+        while (--level >= 0)
+            if (!descend<true, Poll>(p, level, 0, stop, proof))
+                return false;
+        return true;
+    }
+
 };
 
 struct Search {
@@ -116,7 +186,7 @@ struct Visit {
 
 using Program = std::array<std::vector<Visit>, 4>;
 
-int race(Bank& jobs, const Program& plan)
+int race(Bank& jobs, const Program& plan, bool lazy)
 {
     std::atomic<int> proof{-1};
 #pragma omp parallel for schedule(static, 1) num_threads(4)
@@ -124,8 +194,10 @@ int race(Bank& jobs, const Program& plan)
         for (auto [j, amount] : plan[lane]) {
             auto& job = *jobs[j];
             while (amount > 0 && proof.load(std::memory_order_relaxed) < 0) {
-                Cost slice = std::min<Cost>(128, amount);
-                if (job.state.advance(job.problem, slice)) {
+                Cost slice = lazy ? amount : std::min<Cost>(128, amount);
+                bool finished = lazy ? job.state.resume<true>(job.problem, slice, &proof)
+                                     : job.state.advance(job.problem, slice);
+                if (finished) {
                     int unset = -1;
                     proof.compare_exchange_strong(unset, j, std::memory_order_relaxed);
                     break;
@@ -151,11 +223,14 @@ bool report(const Search& job, const Row& original, Cost* record)
 
 } // namespace
 
-// Modes 0..3 finish every order on one thread. Modes 4 and 5 stop
-// at one proof, respectively a single search and four active workers.
+// Modes 0..3 finish every order on one thread. Modes 4 and 5 stop at
+// one proof. Add 10 to the mode to use suspension-only copies.
 extern "C" int run_visits(const Cost* data, const Cost* guides, const Cost* orders,
     const Cost* tape, Cost* records, Cost* metrics, int count, int visits, int mode)
 {
+    bool lazy = mode >= 10;
+    if (lazy)
+        mode -= 10;
     if (count < 1 || count > 33 || mode < 0 || mode > 5 || visits < 0)
         return 1;
     Program program;
@@ -201,7 +276,7 @@ extern "C" int run_visits(const Cost* data, const Cost* guides, const Cost* orde
     int winner = 0;
     Cost changes = 0;
     if (mode == 5) {
-        winner = race(jobs, program);
+        winner = race(jobs, program, lazy);
     } else if (mode == 3) {
         // Exactly the same 128-prefix calls as mode 2, interleaved by order.
         int pending = count;
@@ -209,7 +284,8 @@ extern "C" int run_visits(const Cost* data, const Cost* guides, const Cost* orde
             for (auto& job : jobs) {
                 if (job->state.level < 0)
                     continue;
-                if (job->state.advance(job->problem, 128))
+                if (lazy ? job->state.resume(job->problem, 128)
+                         : job->state.advance(job->problem, 128))
                     --pending;
                 ++changes;
             }
@@ -223,7 +299,8 @@ extern "C" int run_visits(const Cost* data, const Cost* guides, const Cost* orde
                 Cost quota = mode == 2 ? 128 : Infinity;
                 do {
                     ++changes;
-                } while (!job->state.advance(job->problem, quota));
+                } while (!(lazy ? job->state.resume(job->problem, quota)
+                                : job->state.advance(job->problem, quota)));
             }
         }
     }

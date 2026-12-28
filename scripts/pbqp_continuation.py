@@ -54,6 +54,7 @@ def measure(solver, mode, tape, row, matrix, factors, expected, steps):
     error = solver(*(x.ctypes.data for x in args), count, len(tape), mode)
     native = time.perf_counter_ns() - start
     assert error == 0
+    mode %= 10
     elapsed, winner, calls, size = metrics.tolist()
     assert 0 < elapsed <= native and 0 <= winner < count
     assert np.all(output[:, 0] <= steps)
@@ -106,6 +107,10 @@ def main(model):
     single = {name: (i, "pinned") for i, name in enumerate(
         ("recursive", "stack", "sliced", "rotating"))}
     teams = {"volume": (4, "volume"), "fixed": (5, "fixed"), "pinned": (5, "pinned")}
+    single.update({f"lazy_{name}": (mode+10, key)
+                   for name, (mode, key) in single.items() if mode})
+    teams.update({f"lazy_{name}": (mode+10, key)
+                  for name, (mode, key) in teams.items()})
     groups = {"pinned": program(lanes),
               "fixed": program([[(j, 400000000)] for j in baseline]),
               "volume": program([])}
