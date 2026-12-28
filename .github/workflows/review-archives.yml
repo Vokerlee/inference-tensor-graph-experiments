@@ -50,6 +50,8 @@ on:
             - 'scripts/pbqp_proof_quota.py'
             - 'scripts/pbqp_discovery_check.py'
             - 'scripts/pbqp_child*'
+            - 'scripts/pbqp_matched_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/races/matched/**'
             - 'scripts/pbqp_loss_bound.py'
             - 'scripts/pbqp_individual_check.py'
             - 'scripts/pbqp_batched_service_check.py'
