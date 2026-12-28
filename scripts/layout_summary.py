@@ -39,6 +39,15 @@ def main(root):
     assert len(records) == 8
     for name in sorted(records):
         summarize(root/f"native/{name}.csv", records[name], census[name], cuts[name])
+        results = read("regret/regret.json")[name]
+        prices = [v["excess_ns"] for v in results]
+        assert len(prices) == records[name]["h"] + 1 and prices[-1] == 0
+        assert prices == sorted(prices, reverse=True)
+        for lower, loss in zip(cuts[name]["conflicts"], prices[:-1], strict=True):
+            assert 0 < lower["margin_ns"] <= loss
+        for row in results:
+            assert row["cost_ns"]-row["minimum_ns"] == row["excess_ns"]
+        print("deadline losses in ns", prices)
 
 
 if __name__ == "__main__":
