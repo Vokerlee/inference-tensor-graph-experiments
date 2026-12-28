@@ -92,6 +92,8 @@ No integer optimizer is needed. The six-worker bounds differ.
 Checks 27 and 28 compare stopping at saved checkpoints with pruning
 against a relative loss target. Read the tolerance report for scope.
 Check 29 tests arbitrary channel subsets and unknown channel weights.
+Check 30 verifies compact guide reconstruction on complete exports.
+See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
 """,
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
@@ -126,6 +128,7 @@ Check 29 tests arbitrary channel subsets and unknown channel weights.
         ("Certified layer gain", "pbqp_progress", f"{EXPORT}/tolerance/checkpoints.json"),
         ("Relative filter loss", "pbqp_tolerance_check"),
         ("Arbitrary channel groups", "pbqp_group_loss"),
+        ("Compact worker reconstruction", "pbqp_compact_check"),
     ),
     (
         f"{RACES}/schedules/switches.json",
@@ -144,6 +147,7 @@ Check 29 tests arbitrary channel subsets and unknown channel weights.
         f"{EXPORT}/discovery/README.md", f"{EXPORT}/discovery/*/*.txt",
         "scripts/pbqp_loss_bound.py", "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
         "scripts/pbqp_order_race.py", "scripts/pbqp_gram.py", "scripts/pbqp_pivot.py",
+        f"{EXPORT}/compact/README.md", f"{EXPORT}/compact/*/*.txt",
         "scripts/pbqp_compact.cpp", "scripts/pbqp_fit.py", "docs/pbqp-fitting.md",
         "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",
         DATA+"pbqp-geometry/compact/*/sample.npz",

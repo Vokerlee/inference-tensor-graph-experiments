@@ -1,0 +1,108 @@
+{
+  "0": [
+    {
+      "times": {
+        "activation": 159531809,
+        "correlated": 2659326005,
+        "aligned": 1677149927,
+        "encode": 14749389,
+        "decode": 11930192,
+        "byte_grid": 28297361,
+        "proposals": 4835876624,
+        "tables": 346704247,
+        "setup": 65979768,
+        "solve": 442752940,
+        "other": 5327166919
+      },
+      "file": "c5736a40696d8768e67238c9d8a69f2ccd43f7906fd10c13bc759fb57f8acb40",
+      "assignments": "cc408d78559f8c6dbfd6074335eb1b39f8d13d6da2b7e79f728131a09c07f30d"
+    },
+    {
+      "times": {
+        "activation": 135006001,
+        "correlated": 2632105533,
+        "aligned": 1620705371,
+        "encode": 15105093,
+        "decode": 11905278,
+        "byte_grid": 28209535,
+        "proposals": 4712153107,
+        "tables": 319747345,
+        "setup": 65089306,
+        "solve": 439436297,
+        "other": 5114376754
+      },
+      "file": "c5736a40696d8768e67238c9d8a69f2ccd43f7906fd10c13bc759fb57f8acb40",
+      "assignments": "cc408d78559f8c6dbfd6074335eb1b39f8d13d6da2b7e79f728131a09c07f30d"
+    },
+    {
+      "times": {
+        "activation": 158106734,
+        "correlated": 2649585468,
+        "aligned": 1580429343,
+        "encode": 15382386,
+        "decode": 14673671,
+        "byte_grid": 31526109,
+        "proposals": 4731817719,
+        "tables": 325530081,
+        "setup": 69140941,
+        "solve": 440487593,
+        "other": 5335757850
+      },
+      "file": "c5736a40696d8768e67238c9d8a69f2ccd43f7906fd10c13bc759fb57f8acb40",
+      "assignments": "cc408d78559f8c6dbfd6074335eb1b39f8d13d6da2b7e79f728131a09c07f30d"
+    }
+  ],
+  "1": [
+    {
+      "times": {
+        "activation": 161965701,
+        "correlated": 2604807625,
+        "aligned": 1587071250,
+        "encode": 15059036,
+        "decode": 13082228,
+        "byte_grid": 28000497,
+        "proposals": 4720742992,
+        "tables": 325094161,
+        "setup": 66143242,
+        "solve": 388195470,
+        "other": 5233215040
+      },
+      "file": "597dd15cba640b170e5d696cb7bb99058d2232031976c7ef10abf741cf87115a",
+      "assignments": "71bcd09deaf917118119778cce45992d164a384931ca3d41e6f5c48c02f158df"
+    },
+    {
+      "times": {
+        "activation": 177640724,
+        "correlated": 2606937333,
+        "aligned": 1605452634,
+        "encode": 14887772,
+        "decode": 11781249,
+        "byte_grid": 28116884,
+        "proposals": 4703776413,
+        "tables": 325019297,
+        "setup": 64926724,
+        "solve": 384350507,
+        "other": 5336111137
+      },
+      "file": "597dd15cba640b170e5d696cb7bb99058d2232031976c7ef10abf741cf87115a",
+      "assignments": "71bcd09deaf917118119778cce45992d164a384931ca3d41e6f5c48c02f158df"
+    },
+    {
+      "times": {
+        "activation": 132738673,
+        "correlated": 2608200322,
+        "aligned": 1618582115,
+        "encode": 14925766,
+        "decode": 11885469,
+        "byte_grid": 28008639,
+        "proposals": 4660471635,
+        "tables": 318758408,
+        "setup": 64280759,
+        "solve": 389209377,
+        "other": 5111730439
+      },
+      "file": "597dd15cba640b170e5d696cb7bb99058d2232031976c7ef10abf741cf87115a",
+      "assignments": "71bcd09deaf917118119778cce45992d164a384931ca3d41e6f5c48c02f158df"
+    }
+  ]
+}
