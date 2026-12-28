@@ -1,0 +1,53 @@
+name: Check mandatory expansions under perfect label ordering
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_child_orders.py'
+            - 'scripts/pbqp_child_orders.cpp'
+            - '.github/workflows/pbqp-child-orders.yml'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/compact/*/sample.npz'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    child-orders:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 12
+        env:
+            OPENBLAS_NUM_THREADS: '1'
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_child_orders.py
+                      /scripts/pbqp_child_orders.cpp
+                      /scripts/pbqp_gram.py
+                      /scripts/pbqp_order_race.py
+                      /scripts/pbqp_pivot.py
+                      /scripts/pbqp_pivot.cpp
+                      /scripts/pbqp_folded.cpp
+                      /scripts/pbqp_recombine.cpp
+                      /reports/statistics/2026-12-28-pbqp-geometry/compact/*/sample.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install --only-binary=:all: numpy==2.5.4
+                  g++-13 -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -fPIC -ffp-contract=off -shared scripts/pbqp_child_orders.cpp -o orders.so
+                  python -B scripts/pbqp_child_orders.py work.json | tee proof.txt
+                  lscpu > cpu.txt
+                  g++-13 --version | head -1 > compiler.txt
+                  python -m pip freeze > environment.txt
+              shell: bash
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: child-orders
+                  path: |
+                      proof.txt
+                      work.json
+                      cpu.txt
+                      compiler.txt
+                      environment.txt
+                  retention-days: 7
