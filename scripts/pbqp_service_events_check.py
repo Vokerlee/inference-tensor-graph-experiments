@@ -109,7 +109,7 @@ def from_grid(data, size, item):
             yield lane, j, size
 
 
-def assess(jobs, data, fee):
+def assess(jobs, data, fee, charge_first=False, charge_repeat=False):
     lanes, release, last = [0]*4, [0]*32, [None]*4
     visits = [[] for _ in range(32)]
     changes = 0
@@ -117,7 +117,8 @@ def assess(jobs, data, fee):
         assert 0 <= lane < 4 and 0 <= j < 32 and work > 0
         switch = last[lane] is not None and last[lane] != j
         changes += switch
-        start = max(lanes[lane], release[j])+fee*switch
+        pay = switch or (charge_first if last[lane] is None else charge_repeat)
+        start = max(lanes[lane], release[j])+fee*pay
         lanes[lane] = release[j] = start+work
         last[lane] = j
         timeline = visits[j]
@@ -139,19 +140,19 @@ def assess(jobs, data, fee):
     return changes, misses
 
 
-def tolerance(jobs, data):
+def tolerance(jobs, data, **policy):
     lo, hi = 0, 1
-    assert not assess(jobs, data, 0)[1]
-    while not assess(jobs, data, hi)[1]:
+    assert not assess(jobs, data, 0, **policy)[1]
+    while not assess(jobs, data, hi, **policy)[1]:
         hi *= 2
         assert hi <= 2**30
     while hi-lo > 1:
         mid = (lo+hi)//2
-        if assess(jobs, data, mid)[1]:
+        if assess(jobs, data, mid, **policy)[1]:
             hi = mid
         else:
             lo = mid
-    changes, misses = assess(jobs, data, hi)
+    changes, misses = assess(jobs, data, hi, **policy)
     return dict(fee=lo, changes=changes, misses_at_next=len(misses), first=misses[0])
 
 
@@ -174,6 +175,12 @@ def audit(root):
         jobs = list(from_grid(data, int(q), item))
         result = tolerance(jobs, data)
         assert result["fee"] >= item["fee"]
+        if q == "128":
+            report["same_jobs"] = {
+                "all": tolerance(jobs, data, charge_first=True, charge_repeat=True),
+                "except_first": tolerance(jobs, data, charge_repeat=True),
+                "except_repeat": tolerance(jobs, data, charge_first=True),
+            }
         report[q] = result
     return report
 
