@@ -44,6 +44,7 @@ on:
             - 'scripts/pbqp_export_check.py'
             - 'scripts/pbqp_beam_check.py'
             - 'scripts/pbqp_consensus_check.py'
+            - 'scripts/pbqp_proof_quota.py'
             - 'scripts/pbqp_loss_bound.py'
             - 'scripts/pbqp_individual_check.py'
             - 'scripts/pbqp_batched_service_check.py'

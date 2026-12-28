@@ -66,7 +66,9 @@ Check 17 verifies periodic batch deadlines at 14 sizes. Check 18 prices
 search changes with fixed worker and state sequences.
 Check 19 audits agreement of all nine local starts against exact search
 on four separate fits. It replays the reported decisions and timing
-statistics from the logs, without regenerating the convolution data.""",
+statistics from the logs, without regenerating the convolution data.
+Check 20 assigns a fixed quota of proofs to each layer and measures
+how much of the remaining integer cost gap these calls could remove.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -90,6 +92,7 @@ statistics from the logs, without regenerating the convolution data.""",
          f"{RACES}/schedules/service.json"),
         ("Search changes", "pbqp_service_events_check", RACES, f"{RACES}/schedules/event.json"),
         ("Agreement of local starts", "pbqp_consensus_check"),
+        ("Fixed proof quotas", "pbqp_proof_quota"),
     ),
     (
         f"{RACES}/schedules/switches.json",
