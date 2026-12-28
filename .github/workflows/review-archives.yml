@@ -11,6 +11,7 @@ on:
             - 'scripts/layout_loss_check.py'
             - 'scripts/layout_joint_*.py'
             - 'scripts/layout_byte_conflicts.py'
+            - 'scripts/layout_byte_sender.py'
             - 'scripts/layout_suite*.py'
             - 'scripts/layout_sender*.py'
             - 'scripts/layout_bounded.py'
