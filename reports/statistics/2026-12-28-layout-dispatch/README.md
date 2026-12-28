@@ -1,5 +1,6 @@
 # When must the dispatcher wait?
 
+[Live controller and change budgets](#when-does-a-small-number-of-precision-changes-force-a-wait) ·
 [Profiles and replay](../2026-12-28-layout-lookahead/README.md) ·
 [Cut witnesses](cuts.json) · [Delay counts](earliest.json) ·
 [Native timings](native) · [Tables](native/tables.json)
@@ -156,3 +157,88 @@ For the other three labels the layout gap is zero.
 Run `python3 -B scripts/layout_compatibility.py reports/statistics/2026-12-28-layout-lookahead/replay`
 from the experiment repository root. The program checks 250 small pairs
 by direct path and request enumeration, then analyzes the archived tables.
+
+## When does a small number of precision changes force a wait?
+
+[Stream one mask at a time](../../../scripts/layout_stream.py) ·
+[Streaming tests](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52208620964) ·
+[Minimum change counts](exceptions/exceptions.json) ·
+[Reproduction](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52209020458)
+
+A known fixed precision word needs no future requests. Now permit an
+external controller to change at most B individual product precisions
+from a known nominal word. It can choose any positions. This models
+a known limit on deviations without assuming where they occur. The
+budget is a count of bits in the XOR with the nominal masks. It is
+different from the calibration score used to select the nominal words.
+
+For each horizon h we find the least B admitting two words with a common
+prefix of length i+h and opposite forced layouts after block i.
+Equivalently minimize the larger distance of the two words from the
+nominal one, over all such conflicts. Monotonicity in B follows from
+inclusion of the sets of allowed words. If no pair exists, the binary
+intersection argument applies at every admissible prefix. It therefore
+suffices to compute distances to conflicting pairs.
+
+Keep the nearest prefix and suffix for each normalized pair of layout
+prices. Equal pairs have identical effects on the sign of the difference
+at the cut. For each cut, prefix pair and common visible window, keep
+the nearest suffix giving each strict sign. Both words pay the same
+distance through the visible window. The more distant suffix determines
+the required B. The [program](../../../scripts/layout_exceptions.py)
+checks 480 small cases by enumeration and verifies the stored witnesses
+by direct path prices.
+
+| ResMLP profile | Nominal record | h = 0 | h = 1 | h = 2 |
+|---|---|---:|---:|---:|
+| 2 A | 0 | 1 | 1 | 2 |
+| 2 B | 0 | 1 | 1 | 1 |
+| 2 A | 25 | 3 | 5 | 9 |
+| 2 B | 25 | 3 | 5 | 10 |
+| 2 A | 50 | 3 | 6 | 9 |
+| 2 B | 50 | 3 | 6 | 10 |
+| 2 A or B | 100 | 4 | 7 | 10 |
+
+Each entry is the **first** budget at which the stated delay fails.
+For one thread only capture B has a conflict, at h = 0. Its thresholds
+are 2, 3, 3 and 3. No MobileNetV2 capture has such a conflict.
+
+For profile 2 B compare all FP32 with the word changing only the channel
+projection in block 4. The first three masks agree. At cut 1 the two
+complete paths constrained to layout 0 or 1 cost 20,453,765 and 20,448,717
+ns for all FP32. With the single change they cost 20,173,188 and
+20,206,943 ns. The respective penalties for a wrong layout are 5,048
+and 33,755 ns. A dispatcher restricted to two future masks must lose
+at least 5,048 ns on one word. The unrestricted minimax policy already
+guarantees this amount, so the loss is tight even at B = 1. This is
+a property of prices in two different precision requests. No comparison
+of classification quality between these requests is intended.
+
+### Reproduce a live decision
+
+The following commands require the Python standard library only. Run
+from the repository root.
+
+```sh
+d=reports/statistics/2026-12-28-layout-lookahead/replay
+python3 -B scripts/layout_exceptions.py "$d"
+python3 -B scripts/layout_stream_test.py "$d"
+python3 -B scripts/layout_stream.py "$d/axis-2-1.json" --model axis --recorded 0
+printf '0\n0\n0\n4\n0\n0\n0\n0\n0\n0\n0\n0\n' | python3 -B scripts/layout_stream.py "$d/axis-2-1.json" --model axis
+```
+
+The streaming controller guarantees optimality for **all** words. It
+does not use a deviation budget. It consumes one mask per line and
+prints one JSON object per arrival. An empty actions array means that
+no exact decision is safe yet. The final price includes the return
+conversion. Blocks and arrivals start at 1. Kernel and layout indices
+start at 0. For ResMLP, the three bits indicate INT8 for token mixing,
+expansion and projection in order of increasing significance.
+
+The two-stack implementation matched the direct endpoint test at every
+decision, including the read position. It attained the offline price on
+the five examples and 512 seeded words in each capture, on 300 small
+random chains, and on chains up to 100 blocks where no decision can
+be made until the last mask. The all-FP32 word reached peak waits of
+two and three on profiles 2 A and 2 B. The other three recorded budget
+words required no wait. These are checks of decisions, not timings.
