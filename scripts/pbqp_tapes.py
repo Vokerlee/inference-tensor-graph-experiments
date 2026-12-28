@@ -72,7 +72,7 @@ def pressure(needed, cuts=None):
     return (best.numerator + best.denominator - 1) // best.denominator, proof
 
 
-def integral_blocks(times, ids, lanes, winners):
+def integral_blocks(times, ids, lanes, winners, per_order):
     """For the chosen winners reconstruct integer service by an interval flow."""
     source, sink = 0, 1
     intervals = {t: 2+i for i, t in enumerate(times)}
@@ -90,9 +90,9 @@ def integral_blocks(times, ids, lanes, winners):
             if want > target[j]:
                 arcs[source, node] = want-target[j]
                 target[j] = want
-            arcs[node, intervals[t]] = t-previous
+            arcs[node, intervals[t]] = per_order*(t-previous)
             if previous:
-                arcs[node, ids_at_time[previous, j]] = times[-1]
+                arcs[node, ids_at_time[previous, j]] = per_order*times[-1]
         previous = t
     ii, jj = zip(*arcs)
     capacities = coo_array((list(arcs.values()), (ii, jj)), shape=(n, n))
@@ -105,11 +105,11 @@ def integral_blocks(times, ids, lanes, winners):
     return blocks
 
 
-def schedule(needed, minimum):
+def schedule(needed, minimum, *, per_order=1, capacity_limit=None, protected=0):
     """Use one cumulative service variable per useful order and deadline."""
     times = sorted(set(d for d, _ in needed.values()))
-    ids = sorted({k for _, choices in needed.values() for k in choices})
-    limits = [len(ids)]
+    ids = sorted(set(range(protected)) | {k for _, choices in needed.values() for k in choices})
+    limits = [capacity_limit if capacity_limit is not None else len(ids)*per_order]
     service = {}
     matrix = []
     lo, hi = [], []
@@ -125,13 +125,15 @@ def schedule(needed, minimum):
         capacity = {0: -width}
         for j in ids:
             service[t, j] = col = len(limits)
-            limits.append(t)
+            limits.append(t*per_order)
             diff = {col: 1}
             if previous:
                 diff[service[previous, j]] = -1
-            constrain(diff, 0, width)
+            constrain(diff, 0, width*per_order)
             capacity.update(diff)
         constrain(capacity, -np.inf, 0)
+        if protected:
+            constrain({service[t, j]: 1 for j in ids}, 0, t*capacity_limit)
         previous = t
 
     indicators = []
@@ -155,18 +157,27 @@ def schedule(needed, minimum):
     integer[1:start] = 0
     lb = np.zeros(len(limits))
     lb[0] = minimum
+    if protected:
+        for t in times:
+            for j in range(protected):
+                lb[service[t, j]] = t
     result = milp(objective, integrality=integer,
                   bounds=Bounds(lb, limits),
                   constraints=LinearConstraint(coefficients.tocsr(), lo, hi),
-                  options={"time_limit": 40, "mip_rel_gap": 0.0})
+                  options={"time_limit": 12 if protected else 40, "mip_rel_gap": 0.0})
+    if result.status == 2 and capacity_limit is not None:
+        return None
+    if result.x is None and protected and result.status == 1:
+        print("No schedule before time limit", flush=True)
+        return None
     if result.x is None:
         raise RuntimeError(result.message)
     lanes = round(result.x[0])
-    winners = {}
+    winners = {(t, j): t for t in times for j in range(protected)}
     for value, (d, j, cost) in zip(result.x[start:], indicators, strict=True):
         if value > 0.5:
             winners[d, j] = max(winners.get((d, j), 0), cost)
-    return lanes, integral_blocks(times, ids, lanes, winners)
+    return lanes, integral_blocks(times, ids, lanes, winners, per_order)
 
 
 def pack(blocks, lanes):
