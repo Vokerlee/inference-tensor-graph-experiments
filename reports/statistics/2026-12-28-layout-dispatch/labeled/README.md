@@ -2,6 +2,8 @@
 
 [Dispatch guide](../README.md) · [Fallback theorem and example](../recovery/README.md) · [Capture](../../../../scripts/layout_guard_images.py) · [Replay](../../../../scripts/layout_guard_check.py)
 
+[Portable policies with live and matched approvals](policies/README.md)
+
 ## Intended use
 
 A controller can veto INT8 after observing an activation. If it may

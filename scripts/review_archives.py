@@ -209,7 +209,11 @@ Check 46 compares worst additional FP32 work. Check 47 compiles the
 largest common request language for known launch profiles. Check 48
 audits pointwise schedules over all 4,096 binary veto streams.
 Checks 49 to 51 test single replacements, optimize the set of streams
-with a price-safe change and audit the cheapest fixed schedules.
+with a price-safe change and audit the cheapest fixed schedules. Run `python -B -S scripts/layout_deploy.py`
+to compile the byte tables and print a trace. Use --votes 100001111000
+to change the approval stream. Check 52 verifies the deployed schedules,
+replays matched votes and reports predictions and physical timing.
+See reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
@@ -269,6 +273,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Price of a replacement", "layout_price_guard", f"{DISPATCH}/recovery/price-check.json"),
         ("Viable first changes", "layout_dominance", f"{DISPATCH}/recovery/dominance.json"),
         ("Minimum price fixed schedules", "layout_cheapest", f"{DISPATCH}/recovery/cheapest.json"),
+        ("Deployed schedules", "layout_veto_check"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -289,6 +294,8 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         "scripts/layout_price_mixtures.py", "scripts/layout_alphabets.py",
         f"{DISPATCH}/alphabets.json", f"{DISPATCH}/alphabets.md",
         "scripts/layout_guard.py", f"{DISPATCH}/recovery/README.md", f"{DISPATCH}/recovery/prices.md",
+        "scripts/layout_veto.py", "scripts/layout_deploy.py",
+        f"{DISPATCH}/labeled/policies/README.md",
         f"{DISPATCH}/labeled/README.md", f"{DISPATCH}/labeled/**/*.json",
         f"{DISPATCH}/labeled/**/*.txt", f"{DISPATCH}/labeled/**/*.gz",
         "scripts/layout_immediate.py", f"{DISPATCH}/immediate/*",
