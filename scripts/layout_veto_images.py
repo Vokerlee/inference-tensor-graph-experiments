@@ -30,7 +30,7 @@ from pbqp_axis_runtime import AxisGraph, CHANNEL, OPTIONS, SHA, TOKEN, convert, 
 OUT = Path("out")
 
 
-def pick(images):
+def pick(images, skip=10):
     counts = Counter()
     paths = sorted(range(len(images)), key=lambda i: str(images._samples[i][0]))
     calibration, test = [], []
@@ -42,7 +42,7 @@ def pick(images):
         entry = (i, TARGETS[wnid], Path(path).name)
         if counts[wnid] <= 10:
             calibration.append(entry)
-        elif counts[wnid] <= 110:
+        elif skip < counts[wnid] <= skip+100:
             test.append(entry)
     assert len(calibration) == 100 and len(test) == 1000
     random.Random(1903).shuffle(test)
@@ -63,6 +63,28 @@ def run(graph, image, blob, levels):
         x = block.run(convert(x, p, TOKEN[opt[0]]), opt)
         p = CHANNEL[opt[2]]
     return graph.classify(convert(x, p, 0)), votes
+
+
+def paired(graph, image, game, bundle, timed, pairs, rng):
+    jobs = [(key, mode) for key in pairs for mode in ("fixed", "safe")]
+    rng.shuffle(jobs)
+    results = {k: {} for k in pairs}
+    for k, mode in jobs:
+        _, votes, _ = timed[k]
+        blob = bundle[k.removesuffix("safe")+mode]
+        start = perf_counter_ns()
+        masks, route = replay(blob, votes)
+        y = graph.run(image, [OPTIONS[o] for o in route])
+        ns = perf_counter_ns()-start
+        assert torch.isfinite(y).all()
+        best, _ = offline(*game, masks)
+        assert evaluate(*game, masks, route) == best
+        if mode == "safe":
+            assert torch.equal(timed[k][0], y)
+        results[k][mode] = [int(y.argmax()), best, ns]
+    for row in results.values():
+        assert row["safe"][1] <= row["fixed"][1]
+    return results
 
 
 def bench(graph, levels, images, calibration, order, threads, game, bundle):
@@ -108,6 +130,11 @@ def bench(graph, levels, images, calibration, order, threads, game, bundle):
                 top = int(scores.argmax())
                 data[mode] = [votes, top, best, ns]
                 summary[mode].append((int(label == top), sum(map(units, masks)), ns))
+            # Keep paired replay separate from live execution. Both methods
+            # read the same recorded approvals without calculating a statistic.
+            pairs = [k for k in timed if k.endswith("_safe")]
+            if pairs:
+                data["paired"] = paired(graph, image, game, bundle, timed, pairs, rng)
             stream.write((json.dumps([name, label, data], separators=(",", ":"))+"\n").encode())
             if index % 250 == 0:
                 print(threads, "image", index, flush=True)
@@ -117,7 +144,7 @@ def bench(graph, levels, images, calibration, order, threads, game, bundle):
 
 
 @torch.inference_mode()
-def main():
+def main(make_programs=programs, skip=10):
     validate_targets()
     OUT.mkdir(exist_ok=True)
     torch.manual_seed(173)
@@ -131,13 +158,13 @@ def main():
     transform = ImageClassification(crop_size=224, resize_size=256,
                                     interpolation=InterpolationMode.BICUBIC)
     images = Imagenette("pictures", "train", "320px", download=True, transform=transform)
-    calibration, order = pick(images)
+    calibration, order = pick(images, skip)
     metadata = json.loads((ROOT/"labeled"/"training.json").read_bytes())
     assert metadata["classes"] == TARGETS and metadata["sha256"] == SHA
     assert [entry[1:] for entry in metadata["calibration"]] == [list(t[1:]) for t in calibration]
     levels = [sorted(col)[74] for col in zip(*metadata["statistics"], strict=True)]
     (OUT/"heldout.json").write_text(json.dumps(order, indent=2)+"\n")
-    for args in reversed(list(programs())):
+    for args in reversed(list(make_programs())):
         bench(graph, levels, images, calibration, order, *args)
 
 
