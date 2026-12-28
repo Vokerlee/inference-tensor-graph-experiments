@@ -3,6 +3,8 @@
 [Geometry study](../README.md) · [Capture and replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/e4c626e99a148e7a5b7dccaeaf83dd0c55ec20f8/.github/workflows/pbqp-gram.yml) ·
 [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52208449664) · [TAESD3](taesd3/search.json) · [TAEF1](taef1/search.json)
 
+[Check on all channels](#transfer-on-every-channel-with-replacement-inputs)
+
 ## Finding
 
 For each decoder a new fit retains channel (23j) mod 64 of each
@@ -82,3 +84,37 @@ as a cost and nine labels, followed by the reference prefix count.
 Wall times in the JSON are single executions, not a timing study.
 Different factorizations can change prefix counts. The replay verifies
 exact decisions, independently of timing and traversal counts.
+
+## Transfer on every channel with replacement inputs
+
+The [producer](../../../../scripts/pbqp_transfer.py) had filters and
+calibration data. It formed only the nine diagonal Gram blocks after
+pricing the graph. The consumer had the integer tables and 324 additional
+signed integers. It reconstructed both the volume order and the search
+guide. The direct computation used the full unrounded metric from
+the same fit and independently chose its volume order. Both searches
+used four workers. In each of 33 layers the two routes agreed on three
+costs and 27 labels for every channel. The consumer result propagated to
+the next layer. All three assignments were repriced from the integer tables.
+The emitted 524,108-byte file was reloaded and matched the calibration output.
+
+| Decoder | Direct prefixes | Reconstructed | Graphs with more / fewer prefixes | Largest rise / fall |
+|---|---:|---:|---:|---:|
+| [TAESD3](transfer/taesd3/transfer.json) | 25,026,070 | 25,026,082 | 45 / 27 | 3 / 3 |
+| [TAEF1](transfer/taef1/transfer.json) | 16,265,432 | 16,265,266 | 53 / 89 | 5 / 36 |
+
+Each row covers 2,112 graphs. Neither model needed an extra guard for the center.
+The aggregate changes are small in both directions. These are work counts.
+No transmission speed, execution speed or file compression follows from them.
+In particular, the receiver still creates the working matrix and factor.
+
+The eight replacement photographs match the earlier confirmation protocol.
+Their hashes differ from the original calibration set. This checks every
+channel under changed calibration, including the 66 development positions.
+It is not a new decoder architecture or a second split independent of the
+confirmation. Layer arrays are in channel order. Each digest covers the
+first 30 signed 64-bit entries per channel, excluding work counts.
+
+[Workflow](https://github.com/Vokerlee/tensor-inference-experiments/blob/a4ff59f56f9436c95172eab035b88ef865f4d99a/.github/workflows/pbqp-transfer.yml)
+· [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52211467656)
+· [TAESD3 host](transfer/taesd3/cpu.txt) · [TAEF1 host](transfer/taef1/cpu.txt)
