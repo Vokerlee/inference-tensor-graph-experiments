@@ -5,7 +5,7 @@ policy can satisfy. Each profile is fixed over the whole word. Costs and
 profile identity are never observed. No probabilities are assumed.
 """
 
-from functools import cache
+from functools import cache, lru_cache
 from itertools import product
 
 
@@ -137,6 +137,8 @@ def game(layers, terminal, start, h, *, close_gap=False):
     if close_gap:
         full = clairvoyant(layers, start, source, advance, worst, floor, word, value)
         assert offline(layers, terminal, start, full["word"])[0] == full["lower"]
+        if full["lower"] == full["upper"] < value:
+            full["extension"] = extension(layers, start, h, full["lower"], advance, worst)
     states = worst.cache_info().currsize
     worst.cache_clear()
     advance.cache_clear()
@@ -184,3 +186,65 @@ def clairvoyant(layers, start, source, advance, worst, lower, word, upper, limit
     visit(0, source, {start: ((0, 0),)}, (), upper)
     return dict(lower=lower, upper=max(lower, skipped), word=witness,
                 expanded=visits, improved=leaves)
+
+
+def extension(layers, start, baseline, target, advance, worst, limit=160000):
+    """Test extra preview against the proven full-word floor.
+
+    Use a smaller-preview policy to settle easy prefixes. For a failed
+    test, retain a finite set of request sequences forcing the failure.
+    """
+    n = len(layers)
+    source = ((0, 0), None) if start == 0 else (None, (0, 0))
+
+    @lru_cache(maxsize=24000)
+    def fallback(i, p, u, pending):
+        if len(pending) <= baseline:
+            return worst(i, p, u, pending)
+        v, left, right = advance(i, u, pending[0])
+        return frontier((x+a-left, y+b-right)
+                        for a, b, f, _ in layers[i][p][pending[0]]
+                        for x, y in fallback(i+1, f, v, pending[1:]))
+
+    class BudgetExceeded(Exception):
+        pass
+
+    def fails(i, p, u, visible, paid):
+        nonlocal visits
+        visits += 1
+        if visits > limit:
+            raise BudgetExceeded
+        if price(fallback(i, p, u, visible), paid) <= target:
+            return set()
+        if i == n:
+            return {()}
+        if len(visible) < min(n-i, delay+1):
+            for m in range(len(layers[i][0])):
+                conflict = fails(i, p, u, visible+(m,), paid)
+                if conflict:
+                    return conflict
+            return set()
+        v, left, right = advance(i, u, visible[0])
+        proof = set()
+        for a, b, f, _ in layers[i][p][visible[0]]:
+            moved = paid[0]+a-left, paid[1]+b-right
+            conflict = fails(i+1, f, v, visible[1:], moved)
+            if not conflict:
+                return set()
+            proof.update((visible[0],)+tail for tail in conflict)
+        return proof
+
+    results = []
+    for delay in range(baseline+1, n):
+        visits = 0
+        try:
+            proof = fails(0, start, source, (), (0, 0))
+        except BudgetExceeded:
+            results.append(dict(delay=delay, visits=visits, status="open"))
+            break
+        results.append(dict(delay=delay, visits=visits, status="conflict" if proof else "met",
+                            words=sorted(proof)))
+        if not proof:
+            break
+    fallback.cache_clear()
+    return results

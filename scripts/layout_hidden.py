@@ -1,5 +1,6 @@
 """Separate future information from the identity of a measured price table."""
 
+from functools import cache
 from itertools import product
 import json
 from pathlib import Path
@@ -68,7 +69,53 @@ def direct(layers, terminal, start, h):
     return visit(0, start, 0, 0, ())
 
 
+def restricted(args, h, words):
+    """Recheck a counterexample without normalized pairs or prefix pruning."""
+    layers, terminal, start = args
+    costs = [offline(*args, word)[1] for word in words]
+
+    @cache
+    def worst(i, p, left, right, active):
+        if i == len(layers):
+            assert len(active) == 1
+            a, b = costs[active[0]]
+            return max(left+terminal[p][0]-a, right+terminal[p][1]-b)
+        groups = {}
+        for j in active:
+            groups.setdefault(tuple(words[j][:i+h+1]), []).append(j)
+        return max(min(worst(i+1, f, left+a, right+b, tuple(indices))
+                       for a, b, f, _ in layers[i][p][prefix[i]])
+                   for prefix, indices in groups.items())
+
+    value = worst(0, start, 0, 0, tuple(range(len(words))))
+    worst.cache_clear()
+    return value
+
+
+def verify_extension(args, proof):
+    for record in proof.get("extension", []):
+        if record["status"] == "conflict":
+            cost = restricted(args, record["delay"], record["words"])
+            assert cost > proof["lower"]
+            record["subset_lower"] = cost
+
+
+def forced_preview(n):
+    """A single layout suffices to force a delay of n-1 under hidden prices."""
+    first = [(0, 1, 0, 0), (1, 0, 0, 1)]
+    middle = [(0, 0, 0, 0)]
+    last = [[(0, 2, 0, 0), (1, 0, 0, 1)], [(2, 0, 0, 0), (0, 1, 0, 1)]]
+    layers = [[[first]*2]*2]+[[[middle]*2]*2]*(n-2)+[[last]*2]
+    return layers, [(0, 0)]*2, 0
+
+
 def check():
+    for n in range(2, 9):
+        args = forced_preview(n)
+        proof = game(*args, 0, close_gap=True)["clairvoyant"]
+        assert proof["lower"] == proof["upper"] == 1
+        verify_extension(args, proof)
+        assert [x["status"] for x in proof["extension"]] == ["conflict"]*(n-2)+["met"]
     rng = random.Random(8804)
     for _ in range(500):
         def points():
@@ -89,6 +136,9 @@ def check():
                 observed = game(*args, h, close_gap=True)
                 match = observed["clairvoyant"]
                 assert match["lower"] == match["upper"] == exact
+                verify_extension(args, match)
+                for record in match.get("extension", []):
+                    assert (record["status"] == "met") == (direct(*args, record["delay"]) == exact)
                 assert observed["value"] == direct(*args, h)
                 assert price(observed["frontier"]) == observed["value"]
                 if h == n-1:
@@ -121,6 +171,7 @@ def main(folder):
                     if proof := result["clairvoyant"]:
                         if proof["lower"] > row["full_lower"]:
                             row.update(full_lower=proof["lower"], witness=proof["word"])
+                        verify_extension(args, proof)
                         print(stem, mode, "clairvoyant", proof, flush=True)
                     row["horizons"].append(result)
                     print(stem, mode, h, "optimal", result["value"], "full lower",
