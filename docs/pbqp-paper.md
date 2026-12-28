@@ -1,5 +1,7 @@
 # Parallel PBQP Search with Squared Residuals
 
+[How much delay is unavoidable with fewer workers?](../reports/statistics/2026-12-28-pbqp-geometry/latent/protected/README.md)
+
 [Two seven-worker schedules and a three-graph obstruction](../reports/statistics/2026-12-28-pbqp-geometry/latent/protection.md)
 
 [Does the five-worker advantage transfer?](../reports/statistics/2026-12-28-pbqp-geometry/latent/README.md)

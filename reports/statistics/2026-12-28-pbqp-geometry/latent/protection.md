@@ -1,5 +1,7 @@
 # What does it cost to protect a successful fixed race?
 
+[Exact factors with five or six workers](protected/README.md)
+
 [Original comparison](README.md) · [Verifier](../../../../scripts/pbqp_protected.py) · [Hosted replay](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52247060182) · [Original matrices](../races/README.md)
 
 ## Two policies that fit on one line each

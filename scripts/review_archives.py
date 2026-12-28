@@ -50,7 +50,8 @@ The scheduling checks use the larger recorded matrices directly.
 Check 8 freezes the schedules and chooses static orders on these same
 matrices before replaying another 2,112 generated-calibration graphs.
 Check 9 adds two short schedules motivated by this comparison. Their
-generated-input counts are retrospective, not a second validation set.""",
+generated-input counts are retrospective, not a second validation set.
+Check 10 constructs and verifies the sharp five- and six-worker bounds.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -61,6 +62,7 @@ generated-input counts are retrospective, not a second validation set.""",
         ("Equal spectra", "pbqp_cube"),
         ("Calibration transfer", "pbqp_schedule_transfer", DATA+"pbqp-geometry/latent/latent.json"),
         ("Protect static races", "pbqp_protected", DATA+"pbqp-geometry/latent/latent.json"),
+        ("Slowdown frontier", "pbqp_protection_check", DATA+"pbqp-geometry/latent/protected/protection.json"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
