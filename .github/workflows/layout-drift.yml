@@ -3,8 +3,9 @@ on:
     pull_request:
         paths:
             - 'scripts/layout_drift.py'
+            - 'scripts/layout_ceiling.py'
             - '.github/workflows/layout-drift.yml'
-            - 'reports/statistics/2026-12-28-layout-dispatch/drift/drift.json'
+            - 'reports/statistics/2026-12-28-layout-dispatch/drift/*.json'
     workflow_dispatch:
 permissions:
     contents: read
@@ -22,17 +23,23 @@ jobs:
                       /scripts/pbqp_kernel_plan.py
                       /reports/statistics/2026-12-28-layout-dispatch/controllers/controllers.json
                       /reports/statistics/2026-12-28-layout-dispatch/mixtures/mixtures.json
-                      /reports/statistics/2026-12-28-layout-dispatch/drift/drift.json
+                      /reports/statistics/2026-12-28-layout-dispatch/drift/*.json
                       /reports/statistics/2026-12-28-layout-lookahead/replay/axis-*.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
             - run: |
                   python -B -S scripts/layout_drift.py
-                  saved=reports/statistics/2026-12-28-layout-dispatch/drift/drift.json
-                  if test -f "$saved"; then cmp drift.json "$saved"; fi
+                  python -B -S scripts/layout_ceiling.py drift.json
+                  saved=reports/statistics/2026-12-28-layout-dispatch/drift
+                  if test -d "$saved"; then
+                      cmp drift.json "$saved/drift.json"
+                      cmp ceiling.json "$saved/ceiling.json"
+                  fi
             - uses: actions/upload-artifact@v4
               with:
                   name: drift
-                  path: drift.json
+                  path: |
+                      drift.json
+                      ceiling.json
                   retention-days: 7
