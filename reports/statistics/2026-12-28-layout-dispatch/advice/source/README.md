@@ -1,5 +1,7 @@
 # Packet delivery when a controller reveals requests sequentially
 
+[Five freely placed byte transfers](calendar.md) · Exact sender lookahead and a control with no gain.
+
 [Updated 37-bit codes](clustered/README.md) meet the three-request
 lower bound and retain the minimum initial reads on both profiles.
 The comparisons below record earlier constructions.
