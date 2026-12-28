@@ -64,22 +64,64 @@ test allows different allocations at different rounds without enforcing
 consistency between rounds. This relaxation favors the scheduler. Even
 there, a second CP-SAT formulation returns the same integer lower bound.
 It permits multiple winners instead of selecting exactly one. Both
-formulations use OR-Tools 9.14.6206. Only the upper replay and the two
-primary ratio columns are verified independently of CP-SAT.
+formulations use OR-Tools 9.14.6206. The independent lower check below uses the service
+limits of real schedules, including the unit rate of each order.
 
 This limit is relative to the specified static orders. It does not imply
 that every choice tied on the first objective has identical behavior.
 Optimizing worst completion can delay many individual proofs.
 
+## Individual and joint losses
+
+Among the 1,020 targets, **526 cannot be attained individually** at
+the five-worker minimax ratio. The remaining 494 can each be attained.
+At most 442 of them can be attained together. Thus at least 52 losses
+result from competition between individually attainable deadlines.
+Each test uses a common timetable for all 4,224 inputs. Timetables may
+differ between tests. Selecting a schedule using the identity of the
+current graph is outside this model.
+
+1. Enumerate the service that the 172 hard deadlines force at round
+   7,266. The 17 graphs in the ratio witness determine the initial
+   branching order. Use the non-strict deadlines for every graph.
+   If a graph is already covered at the cut, no increase is necessary.
+   Otherwise branch on each potential winner and raise its service to
+   the required minimum. Reject total service above 29,064. Every valid
+   timetable dominates at least one of the resulting 43 vectors.
+2. At all 18 cuts bound each order by the remaining capacity after
+   serving the other orders at their lower bounds. Service never
+   decreases and grows by at most one per round. Remove winners that
+   cannot meet their demands at every cut. A sole remaining winner
+   for a hard deadline forces its complete demand vector. Repeat until
+   stable. Eight cases survive. Their union excludes 522 targets.
+   Testing each remaining candidate with a forced winner excludes one more.
+3. To exclude a solution retaining 443 targets, let S be the number
+   still possible minus 443. Reject negative S. For each order take
+   the optional targets that only it can meet. Their (S+1)st largest
+   demand at each cut is compulsory when the set has at least S+1
+   elements. Propagate again. For an undecided target try omission and
+   each possible winner. Required targets have no omission branch.
+   All branches fail. The stored 442 guide search order only.
+4. Force each of the three outstanding deadlines in turn using
+   [50 cuts](individual.json) and enumerate unpaid hard deadlines.
+   All assignments fail. [Five additional schedules](individual.json)
+   meet disjoint lists of 36, 8, 4, 2 and 2 requested targets while
+   meeting every hard deadline. These counts refer to the lists assigned
+   for verification. A schedule can meet other targets incidentally.
+   No minimum number of schedules is asserted.
+
+[Lower test](../../../../../scripts/pbqp_loss_bound.py) · [Construction](../../../../../scripts/pbqp_individual.py) · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52277763183) · [Environment](individual-environment.txt) · [Independent test](../../../../../scripts/pbqp_individual_check.py) · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52278045705)
+
 ## Reproduction
 
-Run at repository root with Python 3.12. The first two commands use
+Run at repository root with Python 3.12. The first three commands use
 only the standard library. The last additionally requires OR-Tools.
 
 ```sh
 d=reports/statistics/2026-12-28-pbqp-geometry/races/schedules
 python3 -B scripts/pbqp_minimax_check.py "$d/minimax.json" "$d/ratios.json"
 python3 -B scripts/pbqp_preserve_check.py "$d/preserve.json"
+python3 -B scripts/pbqp_individual_check.py "$d/individual.json"
 python3 -B scripts/pbqp_preserve_check.py "$d/preserve.json" --exclude
 ```
 

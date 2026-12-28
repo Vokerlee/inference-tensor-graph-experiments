@@ -2,6 +2,8 @@
 
 [When a finite beam misses the optimal cost](../reports/statistics/2026-12-28-pbqp-geometry/races/beams/README.md)
 
+[Individual and joint delays](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md#individual-and-joint-losses) · [Check 16](../scripts/pbqp_individual_check.py)
+
 [Exact worst-case ratios and the cost of protecting individual deadlines](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md)
 
 [How much delay is unavoidable with fewer workers?](../reports/statistics/2026-12-28-pbqp-geometry/latent/protected/README.md)
