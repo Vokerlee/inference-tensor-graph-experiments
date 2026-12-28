@@ -44,11 +44,28 @@ def allocations(pool, edges, budget, need):
             yield x, y
 
 
+def prune(levels, budget):
+    """For the same successor keep only componentwise harder requests."""
+    for layer in levels:
+        for u, row in layer.items():
+            kept = []
+            for v, edges in row:
+                valid = {k: c for k, (c, _) in edges.items() if c <= budget}
+                def harder(a, b):
+                    return all(k in b and c >= b[k] for k, c in a.items())
+                if any(v == w and harder(prev, valid) for w, _, prev in kept):
+                    continue
+                kept = [it for it in kept if it[0] != v or not harder(valid, it[2])]
+                kept.append((v, edges, valid))
+            layer[u] = [(v, edges) for v, edges, valid in kept]
+
+
 def feasible(game, messages, budget, *, until=None):
     exact = Advice(game)
     relaxed = Advice(game)
     levels, final = prices(game, exact)
     relax(relaxed, (levels, final), [budget]*(len(levels)+1))
+    prune(levels, budget)
     steps = 0
 
     @lru_cache(maxsize=60000)
@@ -63,10 +80,27 @@ def feasible(game, messages, budget, *, until=None):
             return True
         if i == len(levels):
             return any(x+final[u][p] <= budget for p in (0, 1) for x in pool[p])
+        # Tight branches with few legal exits usually reject earliest.
+        plan = []
         for v, edges in levels[i][u]:
+            if fits(pool, exact.needs[i+1][v]) and all(
+                    (p, p) in edges and edges[p, p][0] == 0
+                    for p in (0, 1) if pool[p]):
+                continue
+            cost = [[edges[p, f][0] for f in (0, 1) if (p, f) in edges]
+                    for p in (0, 1)]
+            room = sum(sum(x+c <= budget for c in cost[p]) for p in (0, 1)
+                       for x in pool[p])
+            plan.append((room, v, edges))
+        for _, v, edges in sorted(plan, key=lambda a: a[0]):
             need = relaxed.needs[i+1][v]
             choices = allocations(pool, edges, budget, need)
-            if not any(visit(i+1, v, new) for new in choices):
+            target = exact.needs[i+1][v]
+            def preference(pair):
+                a, b = map(len, pair)
+                return (max(0, target.left-a)+max(0, target.right-b),
+                        -a-b, sum(map(sum, pair)))
+            if not any(visit(i+1, v, new) for new in sorted(choices, key=preference)):
                 return False
         return True
 
@@ -81,7 +115,7 @@ def solve(game, bits, low, high, seconds):
     trials = []
     left, right = low-1, high
     while right-left > 1:
-        mid = left+1 if left == low-1 else (left+right)//2
+        mid = right-1 if left == low-1 and not trials else (left+right)//2
         try:
             ok, visited = feasible(game, 2**bits, mid, until=stop)
         except TimeoutError:
@@ -104,6 +138,6 @@ if __name__ == "__main__":
         data = json.loads((REPLAY/(name+".json")).read_bytes())
         game = transitions("axis", data["rows"], data["final_ns"])[:3]
         print(name, flush=True)
-        report[name] = [solve(game, r["bits"], r["lower"], r["upper"], 8)
+        report[name] = [solve(game, r["bits"], r["lower"], r["upper"], 10)
                         for r in initial[name] if r["bits"] < 6]
         Path("game.json").write_text(json.dumps(report, indent=2)+"\n")

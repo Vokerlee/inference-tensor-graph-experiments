@@ -4,6 +4,7 @@ on:
         paths:
             - 'scripts/layout_message_loss.py'
             - 'scripts/layout_message_game.py'
+            - 'scripts/layout_message_sets.py'
             - 'scripts/layout_advice_test.py'
             - 'scripts/layout_advice.py'
             - '.github/workflows/layout-penalties.yml'
@@ -24,6 +25,7 @@ jobs:
                       /scripts/layout_advice.py
                       /scripts/layout_message_loss.py
                       /scripts/layout_message_game.py
+                      /scripts/layout_message_sets.py
                       /scripts/layout_advice_test.py
                       /scripts/layout_lookahead.py
                       /scripts/pbqp_kernel_plan.py
@@ -31,6 +33,7 @@ jobs:
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
+            - run: python -B -S scripts/layout_message_sets.py
             - run: python -B -S scripts/layout_message_loss.py
             - run: python -B -S scripts/layout_message_game.py
             - uses: actions/upload-artifact@v4
