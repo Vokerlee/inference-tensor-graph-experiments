@@ -51,7 +51,9 @@ Check 8 freezes the schedules and chooses static orders on these same
 matrices before replaying another 2,112 generated-calibration graphs.
 Check 9 adds two short schedules motivated by this comparison. Their
 generated-input counts are retrospective, not a second validation set.
-Check 10 constructs and verifies the sharp five- and six-worker bounds.""",
+Check 10 constructs and verifies the sharp five- and six-worker bounds.
+Check 11 proves the sharp cost of saving one live state with five workers
+and eight rules.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -63,6 +65,8 @@ Check 10 constructs and verifies the sharp five- and six-worker bounds.""",
         ("Calibration transfer", "pbqp_schedule_transfer", DATA+"pbqp-geometry/latent/latent.json"),
         ("Protect static races", "pbqp_protected", DATA+"pbqp-geometry/latent/latent.json"),
         ("Slowdown frontier", "pbqp_protection_check", DATA+"pbqp-geometry/latent/protected/protection.json"),
+        ("Recomputation cost", "pbqp_eviction_check", f"{RACES}/cutoffs/eviction.json",
+         f"{RACES}/cutoffs/joint-lower.json"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
@@ -71,7 +75,7 @@ Check 10 constructs and verifies the sharp five- and six-worker bounds.""",
         DATA+"pbqp-geometry/compact/*/sample.npz",
         DATA+"pbqp-geometry/compact/single/*/single.json", f"{RACES}/*/race.json",
         "docs/pbqp-witness.html", "docs/pbqp-portfolio.html",
-        "scripts/pbqp_cutoff_check.py", f"{RACES}/cutoffs/*.json",
+        "scripts/pbqp_cutoff_check.py", "scripts/pbqp_joint_cuts.py", f"{RACES}/cutoffs/*.json",
         f"{RACES}/*/races.json", f"{EXPORT}/**/*.json",
     ),
 )

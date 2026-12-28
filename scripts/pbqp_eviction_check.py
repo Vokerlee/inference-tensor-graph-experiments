@@ -54,7 +54,27 @@ def lower_bound(rows):
     print("Twelve graphs require 267 repeated expansions.", visited, "states")
 
 
+def joint_price(rows, path, cost):
+    from pbqp_joint_cuts import cover, menus, obligations
+
+    proofs = json.loads(path.read_bytes())
+    choices = menus(rows)
+    assert len(choices) == 4 and [tuple(x["menu"]) for x in proofs] == choices
+    for menu, case in zip(choices, proofs, strict=True):
+        assert case["cap"] == cost-1
+        table = obligations(rows, menu)
+        tasks = {g: table[g] for g in case["cases"]}
+        assert json.loads(json.dumps(tasks)) == case["cases"]
+        solution, visited = cover(tasks, cost-1)
+        assert solution is None and visited == case["visited"]
+        print(menu, len(tasks), "graphs exclude", cost-1, "in", visited, "states")
+
+
 if __name__ == "__main__":
     data = load()
+    assert len(data) == 4224
     lower_bound(data)
-    eviction(data, json.loads(Path(sys.argv[1]).read_text()))
+    schedule = json.loads(Path(sys.argv[1]).read_text())
+    eviction(data, schedule)
+    if len(sys.argv) > 2:
+        joint_price(data, Path(sys.argv[2]), schedule["repeated"])

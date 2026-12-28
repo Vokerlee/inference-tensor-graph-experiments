@@ -8,6 +8,8 @@
 
 [An order that defeats the volume score](../reports/statistics/2026-12-28-pbqp-geometry/contrast/README.md) · [Exact check](../scripts/pbqp_cube.py)
 
+[The exact cost of reducing seven states to six](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#meeting-all-three-minima-with-restarts) · [Check 11](../scripts/pbqp_eviction_check.py)
+
 [When discarding work saves one live state](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md#can-recomputation-save-storage) · [Restart intervals](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/restarts.json)
 
 [One schedule attains three minima](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md) · [Check the proof](../scripts/pbqp_joint_check.py)

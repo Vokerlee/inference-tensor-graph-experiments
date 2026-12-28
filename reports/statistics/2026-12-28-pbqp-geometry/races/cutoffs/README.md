@@ -64,7 +64,7 @@ in every case. The reference and all 4,224 deadlines are unchanged.
 | Allowed behavior | Minimum total live states with enough workers | One schedule attaining this peak |
 |---|---:|---|
 | Pause, keep progress, no repeated runs | 7 | 5 workers with migration |
-| Discard and start again | **6** | 6 workers without pauses |
+| Discard and start again | **6** | 5 workers with pauses or 6 without pauses |
 
 The interval argument applies separately to each attempt. A restarted
 attempt can win only on its own work. If two copies of one order overlap,
@@ -90,7 +90,7 @@ cannot use the discarded 267 to finish one requiring 97,841.
 The checker reconstructs each finish time from a single attempt,
 checks the peak at every start and verifies every deadline.
 
-The two rows make **different** commitments about the worker count.
+Those two constructions use different worker counts.
 [An additional search](../../../../../scripts/pbqp_recompute.py)
 tested [twelve restricted patterns](recompute.json) for combining
 five workers with six states. Each specifies a succession of live
@@ -99,8 +99,109 @@ divide at deadlines and assign each live attempt at most the interval
 length, with at most four times that length in total. Progress resets
 after discard. Previously completed proofs stay valid. All twelve
 patterns were infeasible. [The check](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52244626382)
-replayed the two feasible endpoints. Joint feasibility beyond the
-restricted patterns is open.
+replayed the two feasible endpoints. The next construction allows a different succession.
+
+### Meeting all three minima with restarts
+
+[Five-worker timetable](eviction.json) · [Independent replay](../../../../../scripts/pbqp_eviction_check.py) · [Hosted verification](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52254352345)
+
+The following construction closes the gap left by those twelve patterns.
+The common timetable has four backup workers, free migration and at most
+five simultaneously live backup states. As before volume occupies one
+extra worker and state throughout. Thus **eight rules, six live states and
+five workers** suffice simultaneously with restarts. The lower bounds apply to every schedule with the specified library and
+dedicated volume worker.
+The earlier proofs of the rule and worker bounds survive restarts.
+Combining every repeated prefix of an order into uninterrupted progress
+only improves its cumulative service on the worker relaxation.
+
+A segment [start, end, order, attempt] gives that attempt one expansion
+per round after start through end. All segments of the same attempt share
+a state across worker changes and pauses. A new attempt starts at zero.
+
+| Fixed backup | First live interval | Steps | Second live interval | Steps |
+|---|---:|---:|---:|---:|
+| 0 | 0–20,280 | 17,371 | | |
+| 3 | 492–2,187 | 1,474 | 20,504–42,048 | 21,024 |
+| 5 | 0–36 | 35 | | |
+| 6 | 0–74,204 | 56,168 | | |
+| 14 | 36–471 | 267 | 2,187–134,598 | 97,840 |
+| 17 | 25–134,598 | 81,936 | | |
+| 20 | 0–66,268 | 33,134 | | |
+
+Read these intervals with excluded left endpoints and included right
+endpoints, consistent with the segment definition. At round 2,187 order 3
+has just delivered its 1,474th expansion. Its slot can serve order 14
+from round 2,188. The old 267 steps of order 14 and the old 1,474 of
+order 3 cannot count toward either new proof. Order 3 starts again after
+order 0 retires. There is no assumption that a graph runs to the end of
+the timetable.
+
+### How much work must be repeated?
+
+Measure duplication on the whole timetable, before stopping individual
+graphs. For each order take the sum of its attempt lengths minus their
+maximum and sum across orders. This counts repeated prefix expansions
+under deterministic identical traversals. It does not count bytes or
+predict the average work before the first proof. The timetable above
+repeats **1,741** expansions.
+
+Even with no limit on workers or fixed orders, five backup slots require
+at least 267 repeats. Take the twelve graphs in the checker. The same
+interval packing enumeration as above considers every assignment to root
+attempts. A partial assignment with more than 266 repeated steps cannot
+extend to a solution since enlarging an attempt or adding another never
+decreases the total minus the maximum. All branches fail in 253 states.
+The verification uses the complete 32-order library for this bound.
+
+### Why 1,740 cannot suffice at the three minima
+
+[Four small obstructions](joint-lower.json) · [Enumeration](../../../../../scripts/pbqp_joint_cuts.py) · [Discovery run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52256189042)
+
+Now impose **all three limits together**. Seven disjoint eligibility sets
+force one fixed order from each set. Requiring coverage of the entire
+collection leaves exactly four menus. For each menu the archive gives
+a short list of graphs. On the list, assign one winner per graph.
+Choose any eligible order and any one of its existing attempts or start
+a new one. There is no prescribed number of attempts. Eliminate a
+dominated obligation only within a single attempt. A longer prefix due
+no later implies the shorter one.
+
+| Seven backups | Partial assignments checked with a budget of 1,740 |
+|---|---:|
+| 0, 3, 5, 6, 14, 17, 20 | 130 |
+| 0, 3, 5, 11, 14, 17, 20 | 32 |
+| 0, 3, 6, 14, 15, 17, 20 | 256 |
+| 0, 3, 6, 14, 17, 20, 22 | 224 |
+
+For each partial assignment apply three necessary conditions.
+
+1. Charge duplicate steps as above after trimming each attempt to its
+   longest assigned prefix. This can only decrease repeated work.
+2. Compact the attempts into five storage lanes and test packing in
+   deadline order. Pauses can be removed within each live interval.
+3. At each assigned deadline T, an obligation for w steps by d forces
+   at least max(0, w − max(0, d − T)) steps by T. Take the maximum per
+   attempt and sum over attempts, including discarded ones. This must
+   fit in 4T backup slots.
+
+Every branch violates at least one test. No sufficiency assumption is
+needed. The same assignments must pass all tests. The 1,741-step upper
+bound therefore matches. More workers or a larger library could change
+the price. No claim concerns allocation overhead or end-to-end speedup.
+
+Run check 11 of the offline archive or from the repository root run
+
+```sh
+d=reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs
+python3 -B -S scripts/pbqp_eviction_check.py "$d/eviction.json" "$d/joint-lower.json"
+```
+
+The constructors are separate. The [timetable search](../../../../../scripts/pbqp_eviction.py)
+uses two attempt slots per order and a restricted grid of switching times.
+The [witness search](../../../../../scripts/pbqp_longest.py) relaxes storage
+for shorter attempts. These restrictions do not enter the replay.
+A timeout or failure of a particular grid is inconclusive.
 
 ## Is migration required?
 
