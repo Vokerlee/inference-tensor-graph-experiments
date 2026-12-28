@@ -1,0 +1,45 @@
+name: Check deadlines for early precision flags
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_lookahead.py'
+            - 'scripts/layout_cuts.py'
+            - 'scripts/layout_advance.py'
+            - 'scripts/layout_advance_check.py'
+            - 'scripts/pbqp_kernel_plan.py'
+            - 'reports/statistics/2026-12-28-layout-dispatch/chronology/*.json'
+            - 'reports/statistics/2026-12-28-layout-lookahead/replay/*.json'
+            - '.github/workflows/layout-advance.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    advance:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_lookahead.py
+                      /scripts/layout_cuts.py
+                      /scripts/layout_advance.py
+                      /scripts/layout_advance_check.py
+                      /reports/statistics/2026-12-28-layout-dispatch/chronology/*.json
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/*.json
+                      /scripts/pbqp_kernel_plan.py
+            - run: |
+                  python3 -VV > environment.txt
+                  lscpu >> environment.txt
+                  python3 -B scripts/layout_advance.py
+                  python3 -B scripts/layout_advance_check.py advance.json > verify.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: advance
+                  path: |
+                      environment.txt
+                      advance.json
+                      verify.txt
+                  retention-days: 7
