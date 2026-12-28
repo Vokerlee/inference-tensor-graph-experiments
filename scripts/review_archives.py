@@ -146,7 +146,8 @@ Checks 28 to 31 verify three-request senders at the minimum initial
 lengths for 37 bits. Check 30 prices 86 triplets excluding a systematic
 code at those budgets. Check 31 also reads the paired timing records.
 See reports/statistics/2026-12-28-layout-dispatch/advice/source/clustered/README.md for details.
-Check 32 verifies the exact sender lookahead over all five-byte calendars.""",
+Check 32 verifies the exact sender lookahead over all five-byte calendars.
+Check 33 separates future kernel prices from unread precision requests.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -184,11 +185,13 @@ Check 32 verifies the exact sender lookahead over all five-byte calendars.""",
         ("Systematic lower bound", "layout_hint_cut", f"{DISPATCH}/advice/source/clustered/triangles.json"),
         ("Joint optimality", "layout_cluster_check", f"{DISPATCH}/advice/source/clustered"),
         ("Five free byte times", "layout_byte_sender", f"{DISPATCH}/advice/source/calendar.json"),
+        ("Future prices", "layout_price_check", f"{DISPATCH}/backlog/horizon.json",
+         f"{DISPATCH}/backlog/local.json"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
             "advice", "advance", "budgets", "calendar", "chronology", "compatibility", "controllers",
-            "cuts", "hidden", "lookahead", "release", "table",
+            "backlog", "price_horizon", "local_prices", "cuts", "hidden", "lookahead", "release", "table",
             "message_loss", "message_game", "message_sets", "joint_stream", "suite",
         )),
         "docs/layout-flag.html", "scripts/pbqp_kernel_plan.py",
@@ -200,6 +203,7 @@ Check 32 verifies the exact sender lookahead over all five-byte calendars.""",
         "scripts/layout_sender_cells.py", "scripts/layout_compile.py",
         "scripts/layout_source_input.py", "scripts/layout_source_time.cpp",
         f"{DISPATCH}/advice/source/*.csv", f"{DISPATCH}/advice/source/environment.txt",
+        f"{DISPATCH}/backlog/prices.md",
         f"{DISPATCH}/advice/source/README.md", f"{DISPATCH}/advice/source/calendar.md",
         f"{DISPATCH}/advice/source/clustered/*.csv",
         f"{DISPATCH}/advice/source/clustered/environment.txt",

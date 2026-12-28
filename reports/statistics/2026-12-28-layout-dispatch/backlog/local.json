@@ -1,0 +1,1822 @@
+{
+  "enumerated_cases": 1000,
+  "profiles": {
+    "axis-1-0": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 256,
+        "single": 256
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 16384,
+        "single": 16384
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 1048576,
+        "single": 1048576
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 67108864,
+        "single": 67108864
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "axis-1-1": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 256,
+        "single": 256
+      },
+      {
+        "release": 1536,
+        "single": 2048,
+        "wait": 512
+      },
+      {
+        "release": 16384,
+        "single": 16384
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 1048576,
+        "single": 1048576
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 67108864,
+        "single": 67108864
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "axis-2-0": [
+      {
+        "release": 3,
+        "single": 4,
+        "wait": 1
+      },
+      {
+        "release": 24,
+        "single": 32,
+        "wait": 8
+      },
+      {
+        "release": 200,
+        "single": 256,
+        "wait": 56
+      },
+      {
+        "release": 1664,
+        "single": 2048,
+        "wait": 384
+      },
+      {
+        "release": 13312,
+        "single": 16384,
+        "wait": 3072
+      },
+      {
+        "release": 106496,
+        "single": 131072,
+        "wait": 24576
+      },
+      {
+        "release": 827392,
+        "single": 1048576,
+        "wait": 221184
+      },
+      {
+        "release": 7864320,
+        "single": 8388608,
+        "wait": 524288
+      },
+      {
+        "release": 52756480,
+        "single": 67108864,
+        "wait": 14352384
+      },
+      {
+        "release": 422051840,
+        "single": 536870912,
+        "wait": 114819072
+      },
+      {
+        "release": 3388997632,
+        "single": 4294967296,
+        "wait": 905969664
+      }
+    ],
+    "axis-2-1": [
+      {
+        "release": 3,
+        "single": 4,
+        "wait": 1
+      },
+      {
+        "release": 30,
+        "single": 32,
+        "wait": 2
+      },
+      {
+        "release": 201,
+        "single": 256,
+        "wait": 55
+      },
+      {
+        "release": 1610,
+        "single": 2048,
+        "wait": 438
+      },
+      {
+        "release": 13312,
+        "single": 16384,
+        "wait": 3072
+      },
+      {
+        "release": 106496,
+        "single": 131072,
+        "wait": 24576
+      },
+      {
+        "release": 851968,
+        "single": 1048576,
+        "wait": 196608
+      },
+      {
+        "release": 6815744,
+        "single": 8388608,
+        "wait": 1572864
+      },
+      {
+        "release": 54525952,
+        "single": 67108864,
+        "wait": 12582912
+      },
+      {
+        "release": 436207616,
+        "single": 536870912,
+        "wait": 100663296
+      },
+      {
+        "release": 3388997632,
+        "single": 4294967296,
+        "wait": 905969664
+      }
+    ],
+    "later-axis-1-0": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 256,
+        "single": 256
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 16384,
+        "single": 16384
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 1048576,
+        "single": 1048576
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 67108864,
+        "single": 67108864
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "later-axis-1-1": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 256,
+        "single": 256
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 16384,
+        "single": 16384
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 1048576,
+        "single": 1048576
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 67108864,
+        "single": 67108864
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "later-axis-1-2": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 256,
+        "single": 256
+      },
+      {
+        "release": 1536,
+        "single": 2048,
+        "wait": 512
+      },
+      {
+        "release": 16384,
+        "single": 16384
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 1048576,
+        "single": 1048576
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 67108864,
+        "single": 67108864
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "later-axis-1-3": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 256,
+        "single": 256
+      },
+      {
+        "release": 1536,
+        "single": 2048,
+        "wait": 512
+      },
+      {
+        "release": 16384,
+        "single": 16384
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 1048576,
+        "single": 1048576
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 67108864,
+        "single": 67108864
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "later-axis-1-4": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 256,
+        "single": 256
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 16384,
+        "single": 16384
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 1048576,
+        "single": 1048576
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 67108864,
+        "single": 67108864
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "later-axis-1-5": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 256,
+        "single": 256
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 16384,
+        "single": 16384
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 1048576,
+        "single": 1048576
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 67108864,
+        "single": 67108864
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "later-axis-2-0": [
+      {
+        "release": 3,
+        "single": 4,
+        "wait": 1
+      },
+      {
+        "release": 23,
+        "single": 32,
+        "wait": 9
+      },
+      {
+        "release": 184,
+        "single": 256,
+        "wait": 72
+      },
+      {
+        "release": 1472,
+        "single": 2048,
+        "wait": 576
+      },
+      {
+        "release": 11776,
+        "single": 16384,
+        "wait": 4608
+      },
+      {
+        "release": 98304,
+        "single": 131072,
+        "wait": 32768
+      },
+      {
+        "release": 753664,
+        "single": 1048576,
+        "wait": 294912
+      },
+      {
+        "release": 6029312,
+        "single": 8388608,
+        "wait": 2359296
+      },
+      {
+        "release": 50331648,
+        "single": 67108864,
+        "wait": 16777216
+      },
+      {
+        "release": 385875968,
+        "single": 536870912,
+        "wait": 150994944
+      },
+      {
+        "release": 3087007744,
+        "single": 4294967296,
+        "wait": 1207959552
+      }
+    ],
+    "later-axis-2-1": [
+      {
+        "release": 3,
+        "single": 4,
+        "wait": 1
+      },
+      {
+        "release": 24,
+        "single": 32,
+        "wait": 8
+      },
+      {
+        "release": 184,
+        "single": 256,
+        "wait": 72
+      },
+      {
+        "release": 1472,
+        "single": 2048,
+        "wait": 576
+      },
+      {
+        "release": 11776,
+        "single": 16384,
+        "wait": 4608
+      },
+      {
+        "release": 93696,
+        "single": 131072,
+        "wait": 37376
+      },
+      {
+        "release": 749568,
+        "single": 1048576,
+        "wait": 299008
+      },
+      {
+        "release": 6029312,
+        "single": 8388608,
+        "wait": 2359296
+      },
+      {
+        "release": 50331648,
+        "single": 67108864,
+        "wait": 16777216
+      },
+      {
+        "release": 385875968,
+        "single": 536870912,
+        "wait": 150994944
+      },
+      {
+        "release": 3087007744,
+        "single": 4294967296,
+        "wait": 1207959552
+      }
+    ],
+    "later-axis-2-2": [
+      {
+        "release": 3,
+        "single": 4,
+        "wait": 1
+      },
+      {
+        "release": 23,
+        "single": 32,
+        "wait": 9
+      },
+      {
+        "release": 184,
+        "single": 256,
+        "wait": 72
+      },
+      {
+        "release": 1464,
+        "single": 2048,
+        "wait": 584
+      },
+      {
+        "release": 11712,
+        "single": 16384,
+        "wait": 4672
+      },
+      {
+        "release": 94208,
+        "single": 131072,
+        "wait": 36864
+      },
+      {
+        "release": 1015808,
+        "single": 1048576,
+        "wait": 32768
+      },
+      {
+        "release": 6029312,
+        "single": 8388608,
+        "wait": 2359296
+      },
+      {
+        "release": 50331648,
+        "single": 67108864,
+        "wait": 16777216
+      },
+      {
+        "release": 402653184,
+        "single": 536870912,
+        "wait": 134217728
+      },
+      {
+        "release": 3087007744,
+        "single": 4294967296,
+        "wait": 1207959552
+      }
+    ],
+    "later-axis-2-3": [
+      {
+        "release": 4,
+        "single": 4
+      },
+      {
+        "release": 23,
+        "single": 32,
+        "wait": 9
+      },
+      {
+        "release": 183,
+        "single": 256,
+        "wait": 73
+      },
+      {
+        "release": 1024,
+        "single": 2048,
+        "wait": 1024
+      },
+      {
+        "release": 12288,
+        "single": 16384,
+        "wait": 4096
+      },
+      {
+        "release": 94208,
+        "single": 131072,
+        "wait": 36864
+      },
+      {
+        "release": 753664,
+        "single": 1048576,
+        "wait": 294912
+      },
+      {
+        "release": 6029312,
+        "single": 8388608,
+        "wait": 2359296
+      },
+      {
+        "release": 50331648,
+        "single": 67108864,
+        "wait": 16777216
+      },
+      {
+        "release": 385875968,
+        "single": 536870912,
+        "wait": 150994944
+      },
+      {
+        "release": 4294967296,
+        "single": 4294967296
+      }
+    ],
+    "later-axis-2-4": [
+      {
+        "release": 3,
+        "single": 4,
+        "wait": 1
+      },
+      {
+        "release": 23,
+        "single": 32,
+        "wait": 9
+      },
+      {
+        "release": 184,
+        "single": 256,
+        "wait": 72
+      },
+      {
+        "release": 1536,
+        "single": 2048,
+        "wait": 512
+      },
+      {
+        "release": 11776,
+        "single": 16384,
+        "wait": 4608
+      },
+      {
+        "release": 93696,
+        "single": 131072,
+        "wait": 37376
+      },
+      {
+        "release": 786432,
+        "single": 1048576,
+        "wait": 262144
+      },
+      {
+        "release": 6291456,
+        "single": 8388608,
+        "wait": 2097152
+      },
+      {
+        "release": 48234496,
+        "single": 67108864,
+        "wait": 18874368
+      },
+      {
+        "release": 385875968,
+        "single": 536870912,
+        "wait": 150994944
+      },
+      {
+        "release": 3087007744,
+        "single": 4294967296,
+        "wait": 1207959552
+      }
+    ],
+    "later-axis-2-5": [
+      {
+        "release": 3,
+        "single": 4,
+        "wait": 1
+      },
+      {
+        "release": 23,
+        "single": 32,
+        "wait": 9
+      },
+      {
+        "release": 184,
+        "single": 256,
+        "wait": 72
+      },
+      {
+        "release": 1472,
+        "single": 2048,
+        "wait": 576
+      },
+      {
+        "release": 11776,
+        "single": 16384,
+        "wait": 4608
+      },
+      {
+        "release": 65536,
+        "single": 131072,
+        "wait": 65536
+      },
+      {
+        "release": 1015808,
+        "single": 1048576,
+        "wait": 32768
+      },
+      {
+        "release": 6029312,
+        "single": 8388608,
+        "wait": 2359296
+      },
+      {
+        "release": 33554432,
+        "single": 67108864,
+        "wait": 33554432
+      },
+      {
+        "release": 385875968,
+        "single": 536870912,
+        "wait": 150994944
+      },
+      {
+        "release": 3087007744,
+        "single": 4294967296,
+        "wait": 1207959552
+      }
+    ],
+    "mobile-1-0": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "mobile-1-1": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "mobile-2-0": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "mobile-2-1": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-1-0": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-1-1": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-1-2": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-1-3": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-1-4": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-1-5": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-2-0": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-2-1": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-2-2": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-2-3": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-2-4": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ],
+    "later-mobile-2-5": [
+      {
+        "release": 2,
+        "single": 2
+      },
+      {
+        "release": 8,
+        "single": 8
+      },
+      {
+        "release": 32,
+        "single": 32
+      },
+      {
+        "release": 128,
+        "single": 128
+      },
+      {
+        "release": 512,
+        "single": 512
+      },
+      {
+        "release": 2048,
+        "single": 2048
+      },
+      {
+        "release": 8192,
+        "single": 8192
+      },
+      {
+        "release": 32768,
+        "single": 32768
+      },
+      {
+        "release": 131072,
+        "single": 131072
+      },
+      {
+        "release": 524288,
+        "single": 524288
+      },
+      {
+        "release": 2097152,
+        "single": 2097152
+      },
+      {
+        "release": 8388608,
+        "single": 8388608
+      },
+      {
+        "release": 33554432,
+        "single": 33554432
+      },
+      {
+        "release": 134217728,
+        "single": 134217728
+      },
+      {
+        "release": 536870912,
+        "single": 536870912
+      }
+    ]
+  }
+}
