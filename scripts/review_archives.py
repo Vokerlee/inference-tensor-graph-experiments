@@ -148,7 +148,11 @@ against a relative loss target. Read the tolerance report for scope.
 
 LAYOUT = Kit(
     "Optimal Kernel Dispatch for Neural Networks with Streaming Precision Requests",
-    """Open docs/layout-stream.html to edit the precision plan, decode its 37 bits
+    """Open docs/layout-recovery.html and inspect an unavailable precision mask.
+The excess compares the same completed plan before and after commitment.
+Use Restart to test a different prefix. No model or internet connection is needed.
+
+Open docs/layout-stream.html to edit the precision plan, decode its 37 bits
 one packet at a time and compare the selected route with the offline optimum.
 Open docs/layout-flag.html locally to choose a layout before revealing
 the next token precision. Replay the two requests from this directory.
@@ -294,6 +298,10 @@ def write_kit(name, kit, output, revision):
             view = Path(scratch)/"layout-stream.html"
             subprocess.run([sys.executable, "-B", "-E", "-S",
                             str(BASE/"scripts/layout_joint_view.py"), str(view)], check=True)
+            files["docs/"+view.name] = view.read_bytes()
+            view = Path(scratch)/"layout-recovery.html"
+            subprocess.run([sys.executable, "-B", "-E", "-S",
+                            str(BASE/"scripts/layout_guard_view.py"), str(view)], check=True)
             files["docs/"+view.name] = view.read_bytes()
     files["verify.py"] = (BASE/"scripts/review_verify.py").read_bytes()
     help_text = f"""# {kit.title}

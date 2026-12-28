@@ -4,6 +4,8 @@ on:
         paths:
             - '.github/workflows/review-archives.yml'
             - 'scripts/review_archives.py'
+            - 'scripts/layout_guard_view.py'
+            - 'scripts/layout_guard_view.html'
             - 'scripts/review_stops.*'
             - 'scripts/review_verify.py'
             - 'scripts/layout_replay_records.py'
@@ -102,6 +104,7 @@ jobs:
                       /scripts/layout_*.py
                       /scripts/layout_source_time.cpp
                       /scripts/layout_joint_view.html
+                      /scripts/layout_guard_view.html
                       /scripts/pbqp_*.py
                       /scripts/pbqp_*.cpp
                       /reports/statistics/2026-12-27-pbqp-third/*.json
@@ -132,6 +135,8 @@ jobs:
                   retention-days: 7
             - name: Verify the interactive kernel stream
               run: |
+                  python -B -E -S scripts/layout_guard_view.py out/layout-recovery.html --check
+                  unzip -p out/layout-verification.zip docs/layout-recovery.html | cmp out/layout-recovery.html -
                   python -B -E -S scripts/layout_joint_view.py out/layout-stream.html --check
                   unzip -p out/layout-verification.zip docs/layout-stream.html | cmp out/layout-stream.html -
             - uses: actions/upload-artifact@v4
@@ -139,6 +144,8 @@ jobs:
                   name: stream-view
                   path: |
                       out/layout-stream.html
+                      out/layout-recovery.html
+                      out/guard-*.png
                       out/stream-*.png
                   retention-days: 7
             - name: Rebuild and run the solver from the extracted archive
