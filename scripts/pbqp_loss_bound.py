@@ -42,7 +42,7 @@ class Certificate:
         self.hard = (1 << len(hard))-1
         self.soft = ((1 << len(soft))-1) << len(hard)
         self.cuts = tuple(cuts)
-        assert len(cuts) == 18 and sorted(set(cuts)) == list(cuts) and 7266 in cuts
+        assert min(cuts) > 0 and sorted(set(cuts)) == list(cuts) and 7266 in cuts
         self.jobs = []
         for deadline, options in (*hard.values(), *soft.values()):
             self.jobs.append({j: tuple(max(0, min(w, t+w-deadline)) for t in cuts)
@@ -250,6 +250,7 @@ def verify(path):
     record = json.loads(path.read_bytes())
     hard, soft = requirements(load(), record)
     core = json.loads(path.with_name("minimax.json").read_bytes())["5"]["core"]
+    assert len(record["history"][-1][0]) == 18
     proof = Certificate(hard, soft, record["history"][-1][0])
     proof.seed(hard, core["graphs"])
     return proof.verify(record["preserved"])

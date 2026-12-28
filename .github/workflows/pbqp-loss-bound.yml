@@ -3,6 +3,8 @@ on:
     pull_request:
         paths:
             - 'scripts/pbqp_loss_bound.py'
+            - 'scripts/pbqp_individual_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/races/schedules/individual.json'
             - '.github/workflows/pbqp-loss-bound.yml'
     workflow_dispatch:
 permissions:
@@ -18,13 +20,15 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /scripts/pbqp_loss_bound.py
+                      /scripts/pbqp_individual_check.py
                       /scripts/pbqp_preserve_check.py
                       /scripts/pbqp_minimax_check.py
                       /scripts/pbqp_tape_check.py
                       /reports/statistics/2026-12-28-pbqp-geometry/races/*/races.json
                       /reports/statistics/2026-12-28-pbqp-geometry/races/schedules/preserve.json
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/schedules/individual.json
                       /reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
-            - run: python -B -S scripts/pbqp_loss_bound.py reports/statistics/2026-12-28-pbqp-geometry/races/schedules/preserve.json
+            - run: python -B -S scripts/pbqp_individual_check.py reports/statistics/2026-12-28-pbqp-geometry/races/schedules/individual.json
