@@ -1,0 +1,35 @@
+name: Replay identical PBQP search slots up to first proof
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_stopping.py'
+            - '.github/workflows/pbqp-stops.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    stops:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 4
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_stopping.py
+                      /scripts/pbqp_tape_check.py
+                      /scripts/pbqp_joint_cuts.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/joint-lower.json
+                      /reports/statistics/2026-12-28-pbqp-geometry/latent/latent.json
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/eviction.json
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/*/races.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B -S scripts/pbqp_stopping.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: stops
+                  path: stops.json
+                  retention-days: 7
