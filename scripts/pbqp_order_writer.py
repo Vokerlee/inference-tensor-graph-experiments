@@ -60,9 +60,10 @@ class Planner:
         return result
 
 
-def write(mode, net, arch, z, dest, name, *, verify=False, fit_method=fit):
+def write(mode, net, arch, z, dest, name, *, verify=False, fit_method=fit, plan=None):
     """Include scale selection, candidate creation, binding and file writing."""
-    plan = Planner(mode)
+    if plan is None:
+        plan = Planner(mode)
     path = dest/(mode+".bin")
     selector = partial(fit_method, "descent" if mode == "descent" else "exact",
                        probes=[], planner=plan, audit=verify)
