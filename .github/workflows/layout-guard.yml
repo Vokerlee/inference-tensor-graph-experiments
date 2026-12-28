@@ -1,0 +1,71 @@
+name: Compile recoverable kernel policies and audit all accepted routes
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_advice.py'
+            - 'scripts/layout_advice_test.py'
+            - 'scripts/layout_message_windows.py'
+            - 'scripts/layout_alphabets.py'
+            - 'scripts/layout_switching.py'
+            - 'scripts/layout_branches.py'
+            - 'scripts/layout_guard.py'
+            - 'scripts/layout_guard_test.py'
+            - 'scripts/layout_recovery.py'
+            - 'scripts/layout_synthesis.py'
+            - 'scripts/layout_immediate_check.py'
+            - 'scripts/layout_immediate.py'
+            - 'reports/statistics/2026-12-28-layout-dispatch/immediate/replay.json'
+            - '.github/workflows/layout-guard.yml'
+            - 'scripts/layout_conflict_bound.py'
+            - 'scripts/layout_feedback.py'
+            - 'scripts/layout_lookahead.py'
+            - 'reports/statistics/2026-12-28-layout-dispatch/synthesis.json'
+            - 'reports/statistics/2026-12-28-layout-dispatch/feedback.json'
+            - 'reports/statistics/2026-12-28-layout-lookahead/replay/*.json'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    guard:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_advice.py
+                      /scripts/layout_advice_test.py
+                      /scripts/layout_message_windows.py
+                      /scripts/layout_alphabets.py
+                      /scripts/layout_synthesis.py
+                      /scripts/layout_switching.py
+                      /scripts/layout_branches.py
+                      /scripts/layout_guard.py
+                      /scripts/layout_guard_test.py
+                      /scripts/layout_recovery.py
+                      /scripts/layout_immediate_check.py
+                      /scripts/layout_immediate.py
+                      /reports/statistics/2026-12-28-layout-dispatch/immediate/replay.json
+                      /scripts/layout_feedback.py
+                      /scripts/layout_conflict_bound.py
+                      /reports/statistics/2026-12-28-layout-dispatch/synthesis.json
+                      /reports/statistics/2026-12-28-layout-dispatch/feedback.json
+                      /scripts/layout_backlog.py
+                      /scripts/layout_cuts.py
+                      /scripts/layout_lookahead.py
+                      /reports/statistics/2026-12-28-layout-dispatch/chronology/*.json
+                      /scripts/pbqp_kernel_plan.py
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/*.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  ulimit -v 2000000
+                  python -B -S scripts/layout_guard_test.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: guard
+                  path: guard.json
+                  retention-days: 7
