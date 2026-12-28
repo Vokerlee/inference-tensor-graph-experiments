@@ -43,3 +43,37 @@ the prefix count divided by that of complete search in the same child
 order. Timing ratios compare with the original exact solver, using
 the same random round index across layers. The two fits are separate
 from the [quota study](../consensus/README.md).
+
+## Outcomes
+
+[Verified output](proof.txt) · [Verification run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52296970027)
+
+The 4,096-prefix cap proves the same number of optima with either child
+order in each capture. Lower-bound order recovers more total residual
+cost than index order at this cap. The gap fractions concern only
+the difference between the pair-descent and exact integer costs.
+Even finding an optimum is distinct from recognizing it. For example,
+in the first TAESD3 fit 66 returned costs miss the optimum, but only
+1,002 of the 2,112 have an equality certificate.
+
+| Decoder, set | Pair misses | Remaining ordered / plain | Proved | Gap recovered ordered / plain | Ordered work vs full |
+|---|---:|---:|---:|---:|---:|
+| TAESD3, 0 | 91 | 66 / 80 | 1,002 | 40.99% / 24.68% | 23.41% |
+| TAESD3, 1 | 99 | 70 / 71 | 1,039 | 35.28% / 32.77% | 24.86% |
+| TAEF1, 0 | 89 | 58 / 65 | 1,296 | 37.55% / 16.38% | 31.45% |
+| TAEF1, 1 | 85 | 51 / 70 | 1,311 | 56.69% / 19.88% | 33.35% |
+
+| Decoder, set | Original exact ms | Ordered capped ms | Plain capped ms | Pair only ms |
+|---|---:|---:|---:|---:|
+| TAESD3, 0 | 879.17 | 638.61 | 619.80 | 27.61 |
+| TAESD3, 1 | 853.54 | 631.08 | 612.48 | 27.72 |
+| TAEF1, 0 | 552.83 | 458.91 | 445.97 | 21.11 |
+| TAEF1, 1 | 506.34 | 436.89 | 424.28 | 21.02 |
+
+Setup and the local fits still cost time. Across the four captures
+the median paired ratio of the original exact time to the capped
+ordered time ranges from 1.16 to 1.38. The local search alone was
+much faster. Full child sorting was also slower than plain traversal
+on these four sets by median time. Each logged method includes its
+own initialization costs. Equal integer objective values do not
+guarantee byte-identical filters.

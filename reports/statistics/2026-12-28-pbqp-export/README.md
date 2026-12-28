@@ -2,6 +2,7 @@
 
 [Disjoint calibration check](#recheck-against-elimination-on-disjoint-calibration-images) ·
 [Cost of exactness over pair descent](premium/README.md) ·
+[Stopping before the proof](discovery/README.md) ·
 [Agreement of local starts](consensus/README.md) ·
 [Minimum improving moves](radii/README.md) ·
 [Application map](../2026-12-27-pbqp-applications/README.md) ·
