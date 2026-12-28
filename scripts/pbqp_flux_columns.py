@@ -47,7 +47,7 @@ def third_shard():
     return fetch_columns(URL.replace("00000.parquet", "00002.parquet"), 669717551)
 
 
-def fetch_columns(url, size):
+def fetch_columns(url, size, columns=COLUMNS):
     with TemporaryDirectory() as tmp:
         path = Path(tmp)/"selected.parquet"
         path.write_bytes(b"PAR1")
@@ -58,13 +58,13 @@ def fetch_columns(url, size):
                 group = meta.row_group(index)
                 for k in range(group.num_columns):
                     entry = group.column(k)
-                    if entry.path_in_schema.split(".")[0] not in COLUMNS:
+                    if entry.path_in_schema.split(".")[0] not in columns:
                         continue
                     offset = entry.dictionary_page_offset or entry.data_page_offset
                     spans.append(fetch(path, offset, offset+entry.total_compressed_size, url, size))
                     assert sum(row["end"]-row["start"] for row in spans) < 160*1024**2
         with ParquetFile(path) as reader:
-            table = reader.read(columns=COLUMNS)
+            table = reader.read(columns=columns)
     assert table.num_rows >= 72
     return table, dict(ranges=spans, revision=REVISION, rows=table.num_rows, url=url)
 
