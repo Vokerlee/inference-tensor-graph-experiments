@@ -4,6 +4,8 @@ on:
         paths:
             - 'scripts/layout_joint_stream.py'
             - 'scripts/layout_joint_check.py'
+            - 'scripts/layout_joint_table.py'
+            - 'scripts/layout_joint_brute.py'
             - 'scripts/layout_advice_test.py'
             - 'scripts/layout_advice.py'
             - '.github/workflows/layout-joint-stream.yml'
@@ -24,6 +26,9 @@ jobs:
                       /scripts/layout_advice.py
                       /scripts/layout_joint_stream.py
                       /scripts/layout_joint_check.py
+                      /scripts/layout_joint_table.py
+                      /scripts/layout_joint_brute.py
+                      /reports/statistics/2026-12-28-layout-dispatch/advice/execution/*-?-?.json
                       /scripts/layout_advice_test.py
                       /scripts/layout_lookahead.py
                       /scripts/pbqp_kernel_plan.py
@@ -31,9 +36,13 @@ jobs:
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
+            - run: python -B -S scripts/layout_joint_brute.py
             - run: python -B -S scripts/layout_joint_check.py
+            - run: python -B -S scripts/layout_joint_table.py joint.json
             - uses: actions/upload-artifact@v4
               with:
                   name: joint
-                  path: joint.json
+                  path: |
+                      joint.json
+                      joint-table.json
                   retention-days: 7
