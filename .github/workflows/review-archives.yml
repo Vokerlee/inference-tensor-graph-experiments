@@ -4,6 +4,7 @@ on:
         paths:
             - '.github/workflows/review-archives.yml'
             - 'scripts/review_archives.py'
+            - 'scripts/review_stops.*'
             - 'scripts/review_verify.py'
             - 'scripts/layout_replay_records.py'
             - 'scripts/layout_message_records.py'
@@ -49,6 +50,7 @@ jobs:
                       /docs/pbqp-*.html
                       /docs/layout-flag.html
                       /scripts/review_*.py
+                      /scripts/review_stops.html
                       /scripts/layout_*.py
                       /scripts/pbqp_*.py
                       /scripts/pbqp_*.cpp
@@ -65,6 +67,17 @@ jobs:
               run: python -I -S scripts/review_archives.py pbqp out
             - name: Verify the extracted dispatch archive
               run: python -I -S scripts/review_archives.py layout out
+            - name: Verify the interactive first proof replay
+              run: |
+                  python -I -S scripts/review_stops.py out/pbqp-stopping.html --check
+                  unzip -p out/pbqp-verification.zip docs/pbqp-stopping.html | cmp out/pbqp-stopping.html -
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: stopping-view
+                  path: |
+                      out/pbqp-stopping.html
+                      out/proof-*.png
+                  retention-days: 7
             - name: Rebuild and run the solver from the extracted archive
               run: |
                   python -m pip install --only-binary=:all: numpy==2.5.4

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which proof finishes later? · Parallel PBQP search</title>
+<style>
+:root { --ink:#142e40; --quiet:#466070; --green:#036454; --line:#c6d6db; --rust:#a23a0d }
+* { box-sizing:border-box }
+body { margin:auto; max-width:1100px; background:#f6f8f8; padding:24px;
+    color:var(--ink); font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+h1,h2,p { margin:0 0 10px }
+h1 { font:600 clamp(30px,5vw,47px)/1.1 Georgia,serif; letter-spacing:-.7px }
+h2 { font-size:19px; line-height:1.28 }
+header p { max-width:82ch }
+.eyebrow { color:var(--green); font-size:12px; font-weight:750; letter-spacing:1.25px; text-transform:uppercase }
+section { margin:16px auto; padding:20px; background:white; border:1px solid var(--line); border-radius:12px }
+.controls, .picker { display:flex; flex-wrap:wrap; gap:7px; align-items:center }
+button, select, input { padding:8px 13px; font:inherit; font-size:15px; color:inherit;
+    border-radius:7px; background:white; border:1px solid #9db4bd; max-width:100% }
+button, select { cursor:pointer }
+button:hover { background:#e9f4f3 }
+button[aria-pressed=true] { color:white; background:var(--green); border-color:var(--green) }
+:focus-visible { outline:3px solid #286bc1; outline-offset:3px }
+input { width:95px }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 }
+.stats div { background:#f0f5f6; padding:14px; border-radius:7px; font-size:14px }
+.stats b { display:block; font-size:27px; line-height:1.23 }
+.stats div:last-child { background:#def1eb; color:#005644 }
+.small, footer { font-size:14px; color:var(--quiet) }
+.picker { margin:12px 0 }
+#story { padding:12px 14px; margin:14px auto; border-left:4px solid var(--green); background:#f1f8f5 }
+#story.same { background:#f5f6f7; border-color:#758996 }
+.chart { display:grid; grid-template-columns:100px 1fr 85px 85px; align-items:center; gap:8px; margin:12px 0; font-size:14px }
+.num { text-align:right }
+.track { background:#edf2f4; position:relative; border-radius:2px }
+.strip { height:9px; background:var(--ink); border-radius:2px; min-width:1px }
+.alt { background:var(--green); margin-top:3px }
+.charged { color:var(--rust); font-weight:700 }
+.key { font-weight:680; color:var(--green) }
+table { width:100%; border-collapse:collapse; font-size:14px; margin:12px 0 }
+th,td { text-align:right; padding:6px; border-bottom:1px solid var(--line) }
+th:first-child,td:first-child { text-align:left }
+td:first-child { font-weight:650 }
+tr.active { background:#e6f4ee }
+footer { margin:0 2px 15px }
+@media(max-width:670px) {
+    body { padding:12px; font-size:15px }
+    section { padding:13px }
+    .stats { grid-template-columns:repeat(2,1fr) }
+    .stats div { padding:9px }
+    .stats b { font-size:24px }
+    .chart { grid-template-columns:64px 1fr 55px 55px; font-size:12px; gap:5px }
+    th,td { padding:4px; font-size:12px }
+    button,select,input { font-size:14px; padding:8px }
+}
+</style>
+<body>
+<header>
+<p class="eyebrow">Parallel PBQP search · First proof replay</p>
+<h1>Which proof finishes later?</h1>
+<p>Five workers explore one graph using several vertex orders.
+The first proof of optimality ends the race. With six state slots, the
+schedule discards two searches and later starts them over. A seventh
+slot can preserve their progress. Try keeping one or both.</p>
+</header>
+<section>
+<h2>1. Change what the extra slot retains</h2>
+<div class="controls" id="options" role="group" aria-label="Retained searches">
+<button data-mask="0">Neither</button>
+<button data-mask="1">Order 3</button>
+<button data-mask="2">Order 14</button>
+<button data-mask="3">Both</button>
+</div>
+<div class="stats" aria-live="polite">
+<div><b id="states"></b>Peak live states</div>
+<div><b id="moved"></b>Earlier proofs / 4,224</div>
+<div><b id="total"></b>Total rounds saved</div>
+<div><b id="largest"></b>Largest saving</div>
+</div>
+<p class="small">Every option uses the same worker assignments. Order 14 is absent from rounds
+472–2,187. Order 3 is absent from rounds 2,188–20,504. One slot covers both gaps.</p>
+<table>
+<thead><tr><th>Retain</th><th>Earlier</th><th>Total saved</th><th>Most saved</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+<p id="interpret"></p>
+</section>
+<section>
+<h2>2. Inspect one of the 4,224 graphs</h2>
+<div class="picker">
+<select id="model" aria-label="Decoder"><option>TAEF1</option><option>TAESD3</option></select>
+<label>Output <input id="index" type="number" min="0" max="2111" value="1022"></label>
+<button id="worst">Largest saving</button><button id="next">Next earlier proof</button>
+<button id="hidden">Repeated work hidden</button>
+</div>
+<p id="story" aria-live="polite"></p>
+<div id="bars" class="chart"></div>
+<p class="small">Each bar shows progress at the first proof in that race.
+The upper bar shows the six-state schedule. The lower bar shows your selection.
+A discarded prefix cannot contribute to a new attempt. Each row
+reports the longest such prefix, which can differ from total expansions.
+The volume order has a dedicated worker.</p>
+</section>
+<section>
+<h2>3. Why one delayed proof is unavoidable</h2>
+<p>To meet all deadlines using eight rules, six states and five workers,
+some order must repeat at least 1,474 expansions before its last necessary
+win. Keeping that order advances a proof by at least 1,474 rounds.
+The displayed schedule attains this lower bound. On TAEF1 output 1,022,
+order 3 finishes in 40,574 rounds with progress kept and 42,048 with resets.</p>
+<p class="small">The four obstructions and their enumeration are in checks 11 and 12 of
+the verification archive. The reference deadline is twice the smallest expansion
+count among 32 fixed orders on the current graph. The seventh state comparison
+keeps the original slots. A redesigned seven-state schedule may differ.</p>
+</section>
+<footer>Replay of recorded expansion counts on TAESD3 and TAEF1.
+Each worker can advance one search by one step per round. Pauses and
+migration are free. The differences are ideal parallel rounds, with no
+conversion to wall time or memory bytes.</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const {orders, traces, rows} = JSON.parse(byId("data").textContent);
+const names = ["Neither","Order 3","Order 14","Both"];
+const n = 2112;
+let mask = 3;
+let selected = 1022;
+
+function split(trace, save) {
+    const groups = new Map();
+    for (const [a,b,r] of trace) {
+        const job = save ? 0 : r;
+        if (!groups.has(job)) groups.set(job, []);
+        groups.get(job).push([a,b]);
+    }
+    return [...groups.values()];
+}
+const jobs = names.map((_,m) => traces.map((trace,i) => split(trace,
+    (orders[i] === 3 && (m & 1)) || (orders[i] === 14 && (m & 2)))));
+
+function finish(row, m) {
+    let end = row[0];
+    for (const [i,paths] of jobs[m].entries()) for (const steps of paths) {
+        let need = row[2+i];
+        for (const [a,b] of steps) {
+            if (a >= end) break;
+            if (need <= b-a) {
+                end = Math.min(end,a+need);
+                break;
+            }
+            need -= b-a;
+        }
+    }
+    return end;
+}
+function progress(row, m, end) {
+    const output = [["Volume",end,row[0]]];
+    let repeated = 0;
+    for (const [i,paths] of jobs[m].entries()) {
+        const prefix = paths.map(steps => steps.reduce((sum,[a,b]) =>
+            sum+Math.max(0,Math.min(end,b)-a),0));
+        const count = Math.max(...prefix);
+        repeated += prefix.reduce((a,b) => a+b,0)-count;
+        output.push(["Order "+orders[i],count,row[2+i]]);
+    }
+    return {output,repeated};
+}
+const finishes = names.map((_,m) => rows.map(row => finish(row,m)));
+const gains = finishes.map(run => run.map((t,i) => finishes[0][i]-t));
+const values = gains.map(v => [v.filter(x => x>0).length,
+    v.reduce((a,b) => a+b,0),Math.max(...v)]);
+const worst = gains.map((v,m) => m ? v.indexOf(values[m][2]) : 1022);
+function update(m) {
+    mask = m;
+    for (const button of byId("options").children)
+        button.setAttribute("aria-pressed",Number(button.dataset.mask)===m);
+    byId("states").textContent = m ? 7 : 6;
+    for (const [i,id] of ["moved","total","largest"].entries())
+        byId(id).textContent = fmt(values[m][i]);
+    byId("totals").innerHTML=values.map((entry,i) =>
+        '<tr class="'+(m===i?'active':'')+'"><td>'+names[i]+'</td>'+
+        entry.map(x=>'<td>'+fmt(x)+'</td>').join("")+'</tr>').join("");
+    byId("interpret").textContent = [
+        "Both searches lose progress. Every graph meets its deadline with six live states.",
+        "Keeping order 3 helps just one graph, which suffers the largest individual delay.",
+        "Keeping order 14 helps more graphs and saves more rounds in total.",
+        "Both gaps fit in the extra slot. Only 35 first proofs move, although 2,525 graphs reach repeated work."
+    ][m];
+    byId("worst").disabled = byId("next").disabled = m===0;
+    display(worst[m]);
+}
+function display(i) {
+    selected = i;
+    byId("model").selectedIndex = Math.floor(i/n);
+    byId("index").value = i%n;
+    const row = rows[i], a = finishes[0][i], b = finishes[mask][i];
+    const base=progress(row,0,a), alt=progress(row,mask,b);
+    const winners = run => run.output.filter(x=>x[1]===x[2]).map(x=>x[0]).join(" and ");
+    const saved = a-b;
+    byId("story").className = saved ? "" : "same";
+    byId("story").textContent = "Deadline "+fmt(row[1])+" rounds. First proof with resets by "+winners(base)+
+        " at "+fmt(a)+" after "+fmt(base.repeated)+" repeated steps. "+
+        (saved ? "First proof with progress kept by "+winners(alt)+" at "+fmt(b)+
+          ", saving "+fmt(saved)+" rounds." : "The first proof round is unchanged.");
+    const bar = count => (100*count/a).toFixed(2)+"%";
+    let view='<b>Rule</b><span>Longest prefix</span><b class="num">Reset</b><b class="num key">Selected</b>';
+    for (const [j,[label,x,need]] of base.output.entries()) {
+        const y = alt.output[j][1];
+        view += '<span>'+label+'</span><div class="track">'+
+            '<div class="strip" style="width:'+bar(x)+'"></div><div class="strip alt" style="width:'+bar(y)+'"></div></div>'+
+            '<span class="num '+(x===need?'charged':'')+'">'+fmt(x)+'</span>'+
+            '<span class="num '+(y===need?'key':'')+'">'+fmt(y)+'</span>';
+    }
+    byId("bars").innerHTML=view;
+}
+function next(predicate) {
+    for(let d=1;d<=rows.length;d++){
+        const j=(selected+d)%rows.length;
+        if(predicate(j)){ display(j); return; }
+    }
+}
+for(const btn of byId("options").children) btn.onclick=()=>update(Number(btn.dataset.mask));
+byId("next").onclick=()=>next(j=>gains[mask][j]>0);
+byId("worst").onclick=()=>display(worst[mask]);
+byId("hidden").onclick=()=>next(j=>!gains[3][j] && progress(rows[j],0,finishes[0][j]).repeated>0);
+for(const id of ["index","model"]) byId(id).onchange=()=>{
+    const index=Number(byId("index").value);
+    display(n*byId("model").selectedIndex+(Number.isInteger(index)&&index>=0&&index<n ? index : 0));
+};
+update(3);
+</script>
+</body>
+</html>
