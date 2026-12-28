@@ -1,0 +1,84 @@
+# Parallel PBQP Search with Squared Residuals
+
+Reproduce the two main comparisons separately. The first starts
+with integer graph costs. The second starts with floating-point
+decoder weights and ends at file close. In the first comparison
+we can test an independent solver on every archived input. In the
+second we include the cost of generating the choices.
+
+## Start with the graph checks
+
+Run from the repository root. The following three commands require
+Python 3.12 and NumPy 2.5.4. No model downloads, GPU, submodules or
+ToulBar2 installation are needed to check the stored assignments.
+Use Python with assertions enabled.
+
+```sh
+python3 -B scripts/pbqp_separation.py
+python3 -B scripts/pbqp_check_single.py
+python3 -B scripts/pbqp_export_check.py reports/statistics/2026-12-28-pbqp-export
+```
+
+1. [Exact bound](../scripts/pbqp_separation.py) eliminates real suffixes
+   using rational arithmetic. At twelve vertices the deterministic
+   worst case is 4,095 expansion rounds with one worker and no hint,
+   or 16 with four workers or a two-bit hint. The constructed family
+   is a proof check. It is not part of the decoder timings.
+2. [Independent validation](../reports/statistics/2026-12-28-pbqp-geometry/compact/README.md)
+   reads the 66 compact instances, recomputes 594 assignment costs
+   and reports both wins and losses. To repeat the external solver
+   runs, use the [single-core workflow](../.github/workflows/pbqp-single-core.yml).
+3. [Export checks](../reports/statistics/2026-12-28-pbqp-export/README.md)
+   verify reported hashes, work counts and matched timing ratios.
+   Recorded elapsed times should not be expected on another host.
+
+## Solve the archived graphs again
+
+With GCC 13 and OpenMP on Linux, build the shared library in a
+disposable checkout. The driver writes results in the working directory.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+g++ -std=c++20 -O3 -march=native -ffp-contract=off -fopenmp -fPIC -shared \
+    scripts/pbqp_pivot.cpp -o orders.so
+for model in taesd3 taef1; do
+    python3 -B scripts/pbqp_native_race.py "$model"
+    mv native.json "$model-native.json"
+done
+```
+
+The [worker comparison](../reports/statistics/2026-12-28-pbqp-geometry/races/README.md)
+includes the fixed library, pilot selection, all order counts, machine
+descriptions and cancellation timings. The median paired batch ratios
+of four racing orders to independent volume orders are 4.298 and
+3.297 on the development sample. The [full transfer](../.github/workflows/pbqp-order-transfer.yml)
+tests the rules on all 2,112 output-channel graphs per decoder with
+replacement calibration inputs. Rebuilding the guide requires 324
+extra signed integers per graph in addition to the 2,997 cost entries.
+These are solver inputs. They do not appear in the deployed file.
+
+## Run the application
+
+Follow the [decoder writer and reader](pbqp-certified-export.md) for a
+single file with a rounding audit. Use the [paired experiment](../.github/workflows/pbqp-volume.yml)
+to reproduce the complete export comparison. Its confirmation uses
+eight different images and twelve paired rounds per decoder. Both methods
+use four workers. Graph setup and search are timed separately from the
+whole export. The 5.64 and 4.64 ratios compare complete file preparation
+against exact search over triples after eliminating labels. They are
+neither inference speedups nor parallel scaling factors.
+
+## Check the limits
+
+- [Earlier controls](../reports/statistics/2026-12-27-pbqp-applications/README.md)
+  link the original data and procedures. The current paper uses filter
+  graphs. Older applications have separate protocols.
+- [Complete enumeration](../reports/statistics/2026-12-27-pbqp-distance/README.md)
+  explains why changing one or two labels can miss an improvement.
+- [First image study](../reports/statistics/2026-12-27-pbqp-third/README.md)
+  and [second image study](../reports/statistics/2026-12-27-pbqp-domain/README.md)
+  must be interpreted together. The sign of the final image effect
+  changed. The files and inputs changed across studies.
+- [Negative controls](../reports/statistics/2026-12-28-pbqp-geometry/README.md)
+  include recentering and static work donation. The first completed
+  proof need not give the lowest aggregate batch cost.
