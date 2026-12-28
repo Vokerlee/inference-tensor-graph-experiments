@@ -7,6 +7,10 @@ race bound. The explorer has no external assets or runtime dependencies.
 
 [Price of exactness](../reports/statistics/2026-12-28-pbqp-export/premium/README.md) compares complete exports with different files and checks local errors on new inputs.
 
+[Explore search order coverage](pbqp-portfolio.html) in the same way.
+Remove one order, inspect a layer and add a qualifying backup. The
+example starts from the minimum covering set for TAEF1 with volume.
+
 Reproduce the two main comparisons separately. The first starts
 with integer graph costs. The second starts with floating-point
 decoder weights and ends at file close. In the first comparison
