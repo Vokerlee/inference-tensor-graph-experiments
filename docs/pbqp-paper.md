@@ -1,5 +1,7 @@
 # Parallel PBQP Search with Squared Residuals
 
+[One schedule attains three minima](../reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/README.md) · [Check the proof](../scripts/pbqp_joint_check.py)
+
 [Fallback guarantee with eight workers](../reports/statistics/2026-12-28-pbqp-geometry/races/fallback/README.md) · [Verify the schedule](../scripts/pbqp_frame_check.py)
 
 [Explore two real filter graphs](pbqp-witness.html). Download the HTML

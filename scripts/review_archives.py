@@ -36,6 +36,7 @@ recompute paired export statistics and check a family of search trees.
 The count matrices and timing records are inputs. Replaying a schedule
 does not measure wall time or rerun the calibration and export.""",
     (
+        ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
         ("Resumable orders", "pbqp_tape_check", f"{RACES}/schedules/tapes.json"),
         ("Unseen counts", "pbqp_frame_check", f"{RACES}/fallback/frames.json"),
@@ -44,6 +45,7 @@ does not measure wall time or rerun the calibration and export.""",
     ),
     (
         "docs/pbqp-witness.html", "docs/pbqp-portfolio.html",
+        "scripts/pbqp_cutoff_check.py", f"{RACES}/cutoffs/*.json",
         f"{RACES}/*/races.json", f"{EXPORT}/**/*.json",
     ),
 )

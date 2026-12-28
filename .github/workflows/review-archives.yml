@@ -6,6 +6,9 @@ on:
             - 'scripts/review_archives.py'
             - 'scripts/review_verify.py'
             - 'scripts/layout_replay_records.py'
+            - 'scripts/pbqp_joint_check.py'
+            - 'scripts/pbqp_cutoff_check.py'
+            - 'reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs/*.json'
     workflow_dispatch:
 permissions:
     contents: read
