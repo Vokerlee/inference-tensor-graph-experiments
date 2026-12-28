@@ -6,6 +6,12 @@ on:
             - 'scripts/pbqp_volume.py'
             - '.github/workflows/pbqp-volume.yml'
     workflow_dispatch:
+        inputs:
+            study:
+                description: Run the original confirmation or a balanced two-model replay
+                type: choice
+                options: [original, paired]
+                default: original
 permissions:
     contents: read
 jobs:
@@ -15,9 +21,11 @@ jobs:
             fail-fast: false
             matrix:
                 checkpoint: [taesd3, taef1]
-        name: Verify new graphs on ${{ matrix.checkpoint }}
+        name: Verify graphs starting with ${{ matrix.checkpoint }}
         timeout-minutes: 55
         env:
+            STUDY: ${{ inputs.study || 'paired' }}
+            FIRST: ${{ matrix.checkpoint }}
             OMP_NUM_THREADS: "1"
             MKL_NUM_THREADS: "1"
             OPENBLAS_NUM_THREADS: "1"
@@ -86,14 +94,22 @@ jobs:
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
-            - name: Time twelve rounds and check the reloaded files
+            - name: Compare full exports and check the reloaded files
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
                   python -m pip install numpy==2.5.4 pillow==13.0.0
                   python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu
                   mkdir inputs
-                  for file in taesd.py ${{ matrix.checkpoint }}_{encoder,decoder}.pth; do
+                  checkpoints=("$FIRST")
+                  if [[ "$STUDY" == paired ]]; then
+                      if [[ "$FIRST" == taesd3 ]]; then checkpoints+=(taef1); else checkpoints+=(taesd3); fi
+                  fi
+                  files=(taesd.py)
+                  for name in "${checkpoints[@]}"; do
+                      files+=("${name}_encoder.pth" "${name}_decoder.pth")
+                  done
+                  for file in "${files[@]}"; do
                       echo "$file"
                       curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/madebyollin/taesd/contents/$file?ref=fdbae2df989db95761f482efb8977e1182fb68d2" > "inputs/$file"
                   done
@@ -105,7 +121,14 @@ jobs:
                   g++ -std=c++20 -O3 -march=native -ffp-contract=off -Wall -Wextra -Werror -fopenmp -Iengine/include scripts/pbqp_quartet.cpp -o solve
                   g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -fopenmp -fPIC -ffp-contract=off -shared scripts/pbqp_pivot.cpp -o orders.so
                   g++ -std=c++20 -O3 -march=native -ffp-contract=off -Wall -Wextra -Werror -fopenmp -Iengine/include -fPIC -shared scripts/pbqp_quartet.cpp -o libquartet.so
-                  python -B scripts/pbqp_volume_trial.py inputs out ${{ matrix.checkpoint }} --confirm
+                  mkdir out
+                  if [[ "$STUDY" == paired ]]; then
+                      for name in "${checkpoints[@]}"; do
+                          python -B scripts/pbqp_volume_trial.py inputs "out/$name" "$name" --confirm --paired
+                      done
+                  else
+                      python -B scripts/pbqp_volume_trial.py inputs out "$FIRST" --confirm
+                  fi
                   g++ --version | head -1 > out/compiler.txt
                   lscpu > out/cpu.txt
                   python -m pip freeze > out/environment.txt
@@ -117,5 +140,6 @@ jobs:
                       out/volume.json
                       out/counts.json
                       out/images.json
+                      out/*/*.json
                       out/*.txt
                   retention-days: 7
