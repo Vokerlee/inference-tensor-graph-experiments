@@ -41,7 +41,7 @@ does not measure wall time or rerun the calibration and export.
 In a Linux x86-64 environment with Python 3.12, GCC 13, OpenMP and
 NumPy 2.5.4, run `python -B scripts/pbqp_replay_sample.py`. This compiles
 the C++20 solver in a new temporary directory. It recomputes 66
-development graphs, each in 32 fixed and two data-dependent orders,
+development graphs, each in 32 fixed orders and two pairs of geometric orders,
 and independently reprices 594 recorded assignments. All 30 output
 fields for the three solutions must match. Differences in work counts
 are listed separately because factorization can vary across platforms.
@@ -54,6 +54,7 @@ The scheduling checks use the larger recorded matrices directly.""",
         ("Unseen counts", "pbqp_frame_check", f"{RACES}/fallback/frames.json"),
         ("Complete export", "pbqp_export_check", EXPORT),
         ("Exact arithmetic", "pbqp_separation"),
+        ("Equal spectra", "pbqp_cube"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
