@@ -1,0 +1,20 @@
+name: Check exact PBQP order separation
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_separation.py'
+            - '.github/workflows/pbqp-separation.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 2
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: /scripts/pbqp_separation.py
+            - run: python3 -B scripts/pbqp_separation.py
