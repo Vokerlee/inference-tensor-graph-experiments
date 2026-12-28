@@ -1,5 +1,7 @@
 # Parallel PBQP Search with Squared Residuals
 
+[Scheduling charges and the effect of repeated dispatch](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/service.md)
+
 [When a finite beam misses the optimal cost](../reports/statistics/2026-12-28-pbqp-geometry/races/beams/README.md)
 
 [Individual and joint delays](../reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md#individual-and-joint-losses) · [Check 16](../scripts/pbqp_individual_check.py)
