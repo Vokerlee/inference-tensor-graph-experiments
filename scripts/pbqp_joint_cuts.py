@@ -58,13 +58,17 @@ def can_pack(state):
     return answer
 
 
-def possible(state, budget):
+def possible(state, budget, individual=None):
     longest = {}
+    sums = {}
     total = 0
     for j, needs in state:
         n = max(w for w, d in needs)
         total += n
+        sums[j] = sums.get(j, 0) + n
         longest[j] = max(longest.get(j, 0), n)
+    if individual is not None and any(sums[j]-n > individual for j, n in longest.items()):
+        return False
     if total - sum(longest.values()) > budget:
         return False
     if not can_pack(state):
@@ -86,14 +90,14 @@ def extend(state, job):
     yield tuple(sorted((*state, (order, ((cost, due),)))))
 
 
-def cover(cases, budget, limit=12000):
+def cover(cases, budget, limit=12000, *, individual=None):
     choices = sorted(cases.values(), key=lambda c: (len(c), min(w for _, w, _ in c) <= budget, min(d-w for _, w, d in c), -c[0][2], c))
 
     @cache
     def search(state):
         if search.cache_info().misses > limit:
             raise TimeoutError
-        if not possible(state, budget):
+        if not possible(state, budget, individual):
             return None
         for group in choices:
             if any(w >= n and d <= deadline for j, n, deadline in group
