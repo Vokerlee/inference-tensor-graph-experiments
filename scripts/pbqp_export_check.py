@@ -156,6 +156,64 @@ def radius(model, root):
     print(model, histogram, recovered)
 
 
+def premium(model, root):
+    directory = root/model
+    record = load(directory/"premium.json")
+    assert record["model"] == model
+    pictures = record["images"]
+    assert all(len(pictures[p]) == 8 for p in ("train", "other"))
+    assert len({h for sample in pictures.values() for h in sample.values()}) == 16
+    warm, *trials = record["times"]
+    assert len(trials) == 12 and sum(next(iter(t)) == "pairs" for t in trials) == 6
+    assert warm["pairs"]["hash"] != warm["volume"]["hash"]
+    for row in [warm]+trials:
+        assert set(row) == {"pairs", "volume"}
+        for mode, data in row.items():
+            for field in ("assignments", "hash"):
+                assert len(data[field]) == 64 and data[field] == warm[mode][field]
+            assert data["allocation"] == data["setup"] + data["solve"]
+            assert data["total"] >= data["allocation"] + data["tables"] + data["proposals"]
+    times = [100*(t["volume"]["total"]/t["pairs"]["total"]-1) for t in trials]
+    print("premium", model, "overhead %", min(times), median(times), max(times))
+    for mode in ("pairs", "volume"):
+        totals = [median(t[mode][k] for t in trials)/1e9 for k in ("total", "allocation")]
+        print("premium", model, mode, "seconds", *totals)
+        data = load(directory/(mode+".json"))
+        assert len(data["train"]) == len(data["other"]) == 33
+        for phase in ("train", "other"):
+            gains, gaps, layers = [], [], []
+            per_image = [[] for _ in range(8)]
+            for row, fitted in zip(data[phase], data["train"], strict=True):
+                for key in ("misses", "gaps", "changed"):
+                    assert row[key] == fitted[key]
+                ids = row["misses"]
+                assert sorted(set(ids)) == ids and all(0 <= i < 64 for i in ids)
+                assert len(ids) == len(row["gaps"]) <= row["changed"] <= 64
+                for field in ("pair", "exact"):
+                    assert len(row[field]) == 8
+                    assert all(len(v) == len(ids) for v in row[field])
+                if not ids:
+                    continue
+                layer = []
+                for i, gap in enumerate(row["gaps"]):
+                    a, b = ([photo[i] for photo in row[field]] for field in ("pair", "exact"))
+                    assert min(a) > 0 and min(b) >= 0 and gap > 0
+                    delta = sum(x-y for x, y in zip(a, b))/8
+                    if phase == "train":
+                        assert abs(delta-gap/1e12) <= 1.45e-10 + gap/1e20
+                    for sample, x, y in zip(per_image, a, b, strict=True):
+                        sample.append(100*(1-y/x))
+                    layer.append(800*delta/sum(a))
+                    gaps.append(delta)
+                gains.extend(layer)
+                layers.append(median(layer))
+            print("premium", model, mode, phase, len(gains), "wins",
+                  sum(v > 0 for v in gains), "losses", sum(v < 0 for v in gains),
+                  "median %", median(gains), "median by layer", median(layers),
+                  "positive photos", sum(median(photo) > 0 for photo in per_image),
+                  "raw difference", median(gaps))
+
+
 if __name__ == "__main__":
     for name in ("taesd3", "taef1"):
         base = Path(sys.argv[1])
@@ -165,6 +223,7 @@ if __name__ == "__main__":
               ("split", "fixed", "volume", "serial", "spread"))
         audit(name, base/"audit")
         radius(name, base/"radii")
+        premium(name, base/"premium")
         original = load(base/"ordering"/"images.json")
         confirm = load(base/"confirm"/name/"images.json")
         assert len(original) == len(confirm) == 8

@@ -5,6 +5,8 @@ file and open it locally. Try the last change, then remove any position
 from the nine-site move. A separate control illustrates the fixed-order
 race bound. The explorer has no external assets or runtime dependencies.
 
+[Price of exactness](../reports/statistics/2026-12-28-pbqp-export/premium/README.md) compares complete exports with different files and checks local errors on new inputs.
+
 Reproduce the two main comparisons separately. The first starts
 with integer graph costs. The second starts with floating-point
 decoder weights and ends at file close. In the first comparison
