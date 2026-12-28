@@ -1,5 +1,6 @@
 # When must the dispatcher wait?
 
+[Can one weighted planner match both price profiles?](mixtures/README.md) ·
 [When can preview compensate for a hidden profile?](hidden/README.md) ·
 [Live controller and change budgets](#when-does-a-small-number-of-precision-changes-force-a-wait) ·
 [Profiles and replay](../2026-12-28-layout-lookahead/README.md) ·
