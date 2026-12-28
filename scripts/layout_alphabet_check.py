@@ -58,6 +58,11 @@ def verify():
         curve(restrict(game, (0, 1)), 1, 1 << (length//2))
         curve(restrict(game, (0, 2)), length-1, 2)
     archive = json.loads((ROOT/"alphabets.json").read_bytes())
+    # Each tuple identifies a forbidden letter, the capture where it
+    # fails beside mask 0, the forced exit cut and the differing block.
+    cuts = {"later-axis-2-1": [("01", 5, 8)],
+            "axis-2-0": [(pair, 7, 10) for pair in ("02", "04", "06")],
+            "axis-2-1": [("07", 10, 12)]}
     common = {}
     totals = Counter()
     seen = set()
@@ -89,6 +94,13 @@ def verify():
                 assert max(count(*reduced)["peak"]) == row["peak"]
             totals[kind] += 1
         if kind == "axis":
+            assert compile_policy(*restrict(game, (0, 3, 5, 7)), 2) is not None
+            for key, cut, block in cuts.get(name, []):
+                a, b = [tuple(map(int, x)) for x in rows[key]["conflict"]]
+                assert [i+1 for i, (x, y) in enumerate(zip(a, b)) if x != y] == [block]
+                f, g = (optima(game, w)[1][cut-1] for w in (a, b))
+                assert f.isdisjoint(g)
+                print("forced", name, key, cut, sorted(f), sorted(g), block)
             for key, value in rows.items():
                 prev = common.setdefault(key, dict(peak=0))
                 prev["peak"] = max(prev["peak"], value["peak"])
@@ -98,6 +110,9 @@ def verify():
             print(name, "04", rows["04"]["peak"], "07", rows["07"]["peak"],
                   "1..7", rows["1234567"]["peak"])
     assert seen == archive.keys() and totals == {"mobile": 240, "axis": 4080}
+    assert set(cuts) <= seen
+    assert list(limits(common)) == [(0, 0, []), (1, 0, []), (2, 4, ["0357"]),
+                                    (3, 8, ["01234567"])]
     print("Limits with 0 and 7", list(limits(common)))
     print("All repertoires", totals)
 

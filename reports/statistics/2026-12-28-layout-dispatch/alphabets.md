@@ -37,6 +37,28 @@ needed no preview for any of the 15 choices of mask set on 16 captures.
 These are finite counts, with no sampling distribution over precision
 plans and no claim about model accuracy.
 
+## A two-request budget
+
+Keep both 0 and 7. Use one fixed set of masks across the 16 known
+ResMLP captures, with a separate dispatcher for each price table.
+The unique largest set at delay two is **0, 3, 5, 7**. Retain all
+three precision bits in their original positions. A dense encoding
+of the admitted choices would require only two bits per block.
+
+The policy compiler supplies an upper certificate for each capture.
+For the converse, these conflicts use only 0 and the stated mask.
+
+| Capture | Other mask | Forced exit after block | Only differing block |
+|---|---:|---:|---:|
+| Second later two-thread capture | 1 | 5 | 8 |
+| 2 A | 2, 4 or 6 separately | 7 | 10 |
+| 2 B | 7 | 10 | 12 |
+
+The first two rows exclude every omitted mask. The last row proves
+that even the required pair cannot support delay one. A new profile
+requires another check. This controller limits legal precision choices,
+with no accuracy guarantee for the remaining words.
+
 ## Reproduction
 
 Use Python 3.12.16 with the standard library from the experiment root.
