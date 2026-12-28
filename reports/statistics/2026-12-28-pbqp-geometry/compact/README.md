@@ -5,6 +5,8 @@
 
 [Check on all channels](#transfer-on-every-channel-with-replacement-inputs)
 
+[One-core comparison with ToulBar2](#one-logical-processor-three-solvers)
+
 ## Finding
 
 For each decoder a new fit retains channel (23j) mod 64 of each
@@ -118,3 +120,49 @@ first 30 signed 64-bit entries per channel, excluding work counts.
 [Workflow](https://github.com/Vokerlee/tensor-inference-experiments/blob/a4ff59f56f9436c95172eab035b88ef865f4d99a/.github/workflows/pbqp-transfer.yml)
 · [Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52211467656)
 · [TAESD3 host](transfer/taesd3/cpu.txt) · [TAEF1 host](transfer/taef1/cpu.txt)
+
+## One logical processor, three solvers
+
+Each solver received the same 66 development graphs from the compact
+archive, one graph per call. Workers and child processes were restricted
+to one logical CPU. Each model ran on a separate hosted machine.
+Three rounds shuffled graphs and solver order. No search hit the
+90-second subprocess limit. Repricing all 594 answers in the original
+tables recovered the same minimum for each graph. Tied labels may differ.
+
+For each graph take the median of three setup-plus-solve intervals.
+The time column takes the median of these graph medians. Remaining
+columns count graph medians at or below each threshold, in milliseconds.
+
+| Decoder | Method | Time (ms) | 1 | 10 | 100 | 1000 | 5000 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [TAESD3](single/taesd3/single.json) | Reconstructed | 1.512 | 12 | 32 | 33 | 33 | 33 |
+| | Reduced triples | 82.025 | 0 | 5 | 21 | 33 | 33 |
+| | ToulBar2 | 3955.469 | 0 | 0 | 0 | 6 | 22 |
+| [TAEF1](single/taef1/single.json) | Reconstructed | 0.872 | 19 | 33 | 33 | 33 | 33 |
+| | Reduced triples | 60.183 | 0 | 4 | 23 | 33 | 33 |
+| | ToulBar2 | 3223.000 | 0 | 0 | 0 | 5 | 21 |
+
+The reconstructed search alone uses 324 extra integers per graph.
+Setup includes decoding, building and rounding the factor in physical
+order. It excludes producing both the data and the graph. The native
+search timers include descent. Triple elimination is inside the solve.
+ToulBar2 uses the Python binding with each constraint shifted by its
+minimum. It receives the feasible descent cost for free. Its interval
+includes Python model construction and solution, excluding interpreter
+launch, import and I/O. Each trial ran in a new child. Child wall time
+is also stored. These are measurements of three specific paths.
+The deadlines are descriptive, not service guarantees. Timing differences
+include different inputs, algorithms and implementations.
+
+[Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52210648486)
+· [Driver](../../../../scripts/pbqp_single_core.py)
+· [TAESD3 environment](single/taesd3/environment.txt)
+· [TAEF1 environment](single/taef1/environment.txt)
+
+Check recorded assignments and recompute the table with Python and NumPy
+using `python3 -B scripts/pbqp_check_single.py`. To repeat the measurement
+build `orders.so` as above and install `pytoulbar2==1.4.0.3`. Run
+`python3 -B scripts/pbqp_single_core.py taesd3` on Linux. Save
+`single.json` before repeating for `taef1`. The timing run requires
+no decoder, neural framework or GPU.
