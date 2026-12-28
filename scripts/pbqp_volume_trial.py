@@ -57,7 +57,7 @@ class Ordered:
 
 
 @torch.inference_mode()
-def main(models, dest, name, confirm=False):
+def main(models, dest, name, confirm=False, paired=False):
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -67,6 +67,11 @@ def main(models, dest, name, confirm=False):
     names = " ".join(HELD_OUT.split()[:8]) if confirm else CALIBRATION
     methods = CONFIRMATION if confirm else DEVELOPMENT
     rounds = 12 if confirm else 5
+    if paired:
+        if not confirm:
+            raise ValueError("A paired replay uses the confirmation images.")
+        methods = ("volume", "reduced")
+        rounds = 4
     manifest = {f: hashlib.sha256((models/f).read_bytes()).hexdigest() for f in names.split()}
     assert len(set(manifest.values())) == 8
     if confirm:
@@ -76,12 +81,18 @@ def main(models, dest, name, confirm=False):
     z = net.encoder(inputs(models, names))
     direct = {n:SelectCodes("libquartet.so", method="ball", threads=n) for n in (1, 4)}
     rng = random.Random(28419 if confirm else 4218)
+    # Each measured method is first twice. Reverse the sequence for the
+    # other decoder. The warm-up (index zero) is excluded from summaries.
     trials, checked, census = [], set(), {}
     with ThreadPoolExecutor(max_workers=4, initializer=torch.set_num_threads, initargs=(1,)) as pool:
         method = route("orders", direct, pool)
         for i in range(rounds+1):
             order = list(methods)
-            rng.shuffle(order)
+            if paired:
+                if (i in (2, 3)) != (name == "taef1"):
+                    order.reverse()
+            else:
+                rng.shuffle(order)
             trial = {}
             for key in order:
                 plan = Ordered(key)
@@ -115,4 +126,6 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("name", choices=("taesd3", "taef1"))
     parser.add_argument("--confirm", action="store_true")
+    parser.add_argument("--paired", action="store_true",
+                        help="four balanced pairs of volume and reduced on the same host")
     main(**vars(parser.parse_args()))
