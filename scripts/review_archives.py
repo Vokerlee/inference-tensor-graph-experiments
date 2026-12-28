@@ -109,7 +109,9 @@ dispatcher and one physical replay record per message. Check 14 verifies each po
 loss threshold and the adjacent infeasible budget one nanosecond lower.
 Checks 15 to 17 test jointly encoded precision words, calendar feasibility
 and the packed bitstream decoder. These use the same cost tables.
-Check 18 verifies a sharp first-read guarantee independent of the tables.""",
+Check 18 verifies a sharp first-read guarantee independent of the tables.
+Checks 19 and 20 verify byte packets and a measured counterexample to
+all fixed placements of the raw flags with arbitrary auxiliary bits.""",
     (
         ("Shared release barriers", "layout_calendar_test", f"{DISPATCH}/calendar/calendar.json"),
         ("Flag deadlines", "layout_advance_check", f"{DISPATCH}/advance/advance.json"),
@@ -131,6 +133,8 @@ Check 18 verifies a sharp first-read guarantee independent of the tables.""",
         ("Joint decoder", "layout_joint_table", f"{DISPATCH}/advice/joint.json",
          f"{DISPATCH}/advice/joint-table.json"),
         ("Uniform first-read bound", "layout_joint_bound"),
+        ("Byte capacity", "layout_joint_bytes", f"{DISPATCH}/advice/bytes.json"),
+        ("Raw flags", "layout_byte_conflicts", f"{DISPATCH}/advice/cubes.json"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (

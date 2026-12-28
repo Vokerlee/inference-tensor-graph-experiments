@@ -10,6 +10,7 @@ on:
             - 'scripts/layout_message_records.py'
             - 'scripts/layout_loss_check.py'
             - 'scripts/layout_joint_*.py'
+            - 'scripts/layout_byte_conflicts.py'
             - 'scripts/layout_joint_view.html'
             - 'scripts/layout_message_*.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/advice/**'

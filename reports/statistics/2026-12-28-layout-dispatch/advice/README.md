@@ -1,5 +1,7 @@
 # Can one short message replace waiting for future masks?
 
+[Five-byte dispatch and the limit of reordering raw flags](bytes.md)
+
 [Dispatcher results](../README.md) · [Request alphabet and prices](../../2026-12-28-layout-lookahead/README.md) · [Initial-message witnesses](advice.json) · [Window witnesses](windows.json) · [Decoder sizes](packed.json)
 
 [Shorter messages](#what-does-one-fewer-bit-cost) · [Joint bit streams](#can-the-message-share-its-bits-with-the-requests)
