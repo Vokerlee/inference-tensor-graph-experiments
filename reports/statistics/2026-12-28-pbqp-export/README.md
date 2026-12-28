@@ -1,5 +1,6 @@
 # Full PBQP export at identical graph costs and file bytes
 
+[Disjoint calibration check](#recheck-against-elimination-on-disjoint-calibration-images) ·
 [Application map](../2026-12-27-pbqp-applications/README.md) ·
 [Vertex-order development](../2026-12-28-pbqp-geometry/README.md) ·
 [Independent audit](../../../scripts/pbqp_export_check.py)
@@ -176,3 +177,46 @@ alternatives as unrelated loses this conclusion on 1,576 graphs.
 The uncertainty set covers conversion to integer costs at scale
 10^12. It does not include errors in constructing the floating-point
 tables, changed calibration inputs or final image quality.
+
+## Recheck against elimination on disjoint calibration images
+
+[Run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52204783206) ·
+[Workflow](https://github.com/Vokerlee/tensor-inference-experiments/blob/6f967968777a942145ed1514615c38a317b5f7c9/.github/workflows/pbqp-volume.yml) ·
+[TAESD3](confirm/taesd3/volume.json) · [TAEF1](confirm/taef1/volume.json)
+
+Use the first eight alternative OpenCV photographs, with hashes disjoint
+from the [original inputs](ordering/images.json). Some images have also
+been used in other studies. This is a new fit under the frozen rule, not
+an unseen architecture or a blind estimate of image quality. Use four
+workers in both stages. Each host performed one warm-up and 12 paired
+rounds, shuffling the four implementations within each. All trials on
+each host agreed on the digests of the integer graphs, assignments and
+complete files. Times below are medians, in seconds.
+
+| Model and host | Method | Search | Graph with setup | Full export |
+|---|---|---:|---:|---:|
+| TAESD3, Xeon 6975P-C | Elimination and split | 57.581 | 57.581 | 69.033 |
+| | Physical | 1.585 | 1.945 | 13.453 |
+| | Trace | 0.396 | 0.796 | 12.258 |
+| | Volume | 0.340 | 0.753 | 12.234 |
+| TAEF1, EPYC 9V74 | Elimination and split | 75.093 | 75.093 | 94.895 |
+| | Physical | 1.016 | 1.383 | 21.188 |
+| | Trace | 0.317 | 0.729 | 20.506 |
+| | Volume | 0.275 | 0.699 | 20.479 |
+
+Relative to elimination followed by split, volume reduced graph time
+including setup in every round. The median paired ratios were 76.49×
+and 107.37×, with ranges 75.46–77.32 and 105.93–108.04. For the entire
+export the ratios were 5.64× and 4.64×, with ranges 5.51–5.80 and
+4.57–4.73. These compare algorithms at the same worker count, not
+one versus four threads. No cross-host ratios are used.
+
+Against physical order, full export ratios fell to 1.104× and 1.035×.
+Against trace the ratios were 1.002× and 1.005×, with ranges spanning
+one for both. In each model trace had a smaller maximum nonpilot graph
+than volume. Changing the residual representation and changing the
+order alone answer different questions.
+
+These repeated rounds characterize within-session variability. There
+are only two hosts, each running a different decoder. Rounds do not
+provide independent samples of architectures, machines or image sets.
