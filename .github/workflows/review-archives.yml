@@ -43,6 +43,7 @@ on:
             - 'reports/statistics/2026-12-28-pbqp-geometry/latent/latent.json'
             - 'scripts/pbqp_export_check.py'
             - 'scripts/pbqp_beam_check.py'
+            - 'scripts/pbqp_consensus_check.py'
             - 'scripts/pbqp_loss_bound.py'
             - 'scripts/pbqp_individual_check.py'
             - 'scripts/pbqp_batched_service_check.py'

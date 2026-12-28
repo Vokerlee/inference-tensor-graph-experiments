@@ -63,7 +63,10 @@ Check 16 excludes a 443rd preserved deadline without an optimizer and
 separates 526 individually forced delays from 52 additional losses.
 It reconstructs five other schedules meeting the latter targets.
 Check 17 verifies periodic batch deadlines at 14 sizes. Check 18 prices
-search changes with fixed worker and state sequences.""",
+search changes with fixed worker and state sequences.
+Check 19 audits agreement of all nine local starts against exact search
+on four separate fits. It replays the reported decisions and timing
+statistics from the logs, without regenerating the convolution data.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -86,9 +89,11 @@ search changes with fixed worker and state sequences.""",
         ("Periodic charges", "pbqp_batched_service_check", f"{RACES}/schedules/frames.json",
          f"{RACES}/schedules/service.json"),
         ("Search changes", "pbqp_service_events_check", RACES, f"{RACES}/schedules/event.json"),
+        ("Agreement of local starts", "pbqp_consensus_check"),
     ),
     (
         f"{RACES}/schedules/switches.json",
+        f"{EXPORT}/consensus/README.md", f"{EXPORT}/consensus/*/*.txt",
         "scripts/pbqp_loss_bound.py", "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
         "scripts/pbqp_order_race.py", "scripts/pbqp_gram.py", "scripts/pbqp_pivot.py",
         "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",
