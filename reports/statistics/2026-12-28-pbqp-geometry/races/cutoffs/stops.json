@@ -1,0 +1,151 @@
+{
+  "original": {
+    "graphs": 4224,
+    "reset_misses": 0,
+    "saved_misses": 0,
+    "reset_rounds": 38853676,
+    "saved_rounds": 38842472,
+    "repeated": 1319483,
+    "paying": 2525,
+    "full": 428,
+    "delayed": 35,
+    "total_delay": 11204,
+    "worst": "taef1/1022",
+    "worst_delay": 1474,
+    "reset_at_worst": 42048,
+    "saved_at_worst": 40574,
+    "witnesses": [
+      {
+        "order": 3,
+        "graph": "taef1/1022",
+        "prefix": 1474,
+        "delay": 1474
+      },
+      {
+        "order": 14,
+        "graph": "taef1/925",
+        "prefix": 267,
+        "delay": 267
+      }
+    ],
+    "single": {
+      "3": {
+        "earlier": 1,
+        "total": 1474,
+        "worst": 1474
+      },
+      "14": {
+        "earlier": 34,
+        "total": 9730,
+        "worst": 925
+      }
+    }
+  },
+  "taesd3": {
+    "graphs": 2112,
+    "reset_misses": 0,
+    "saved_misses": 0,
+    "reset_rounds": 23670253,
+    "saved_rounds": 23665720,
+    "repeated": 757968,
+    "paying": 1372,
+    "full": 260,
+    "delayed": 17,
+    "total_delay": 4533,
+    "worst": "taesd3/481",
+    "worst_delay": 468,
+    "reset_at_worst": 4784,
+    "saved_at_worst": 4316,
+    "witnesses": [],
+    "single": {
+      "3": {
+        "earlier": 0,
+        "total": 0,
+        "worst": 0
+      },
+      "14": {
+        "earlier": 17,
+        "total": 4533,
+        "worst": 468
+      }
+    }
+  },
+  "taef1": {
+    "graphs": 2112,
+    "reset_misses": 0,
+    "saved_misses": 0,
+    "reset_rounds": 15183423,
+    "saved_rounds": 15176752,
+    "repeated": 561515,
+    "paying": 1153,
+    "full": 168,
+    "delayed": 18,
+    "total_delay": 6671,
+    "worst": "taef1/1022",
+    "worst_delay": 1474,
+    "reset_at_worst": 42048,
+    "saved_at_worst": 40574,
+    "witnesses": [
+      {
+        "order": 3,
+        "graph": "taef1/1022",
+        "prefix": 1474,
+        "delay": 1474
+      },
+      {
+        "order": 14,
+        "graph": "taef1/925",
+        "prefix": 267,
+        "delay": 267
+      }
+    ],
+    "single": {
+      "3": {
+        "earlier": 1,
+        "total": 1474,
+        "worst": 1474
+      },
+      "14": {
+        "earlier": 17,
+        "total": 5197,
+        "worst": 925
+      }
+    }
+  },
+  "retrospective": {
+    "graphs": 2112,
+    "reset_misses": 28,
+    "saved_misses": 28,
+    "reset_rounds": 14482484,
+    "saved_rounds": 14478053,
+    "repeated": 524107,
+    "paying": 1157,
+    "full": 146,
+    "delayed": 15,
+    "total_delay": 4431,
+    "worst": "generated/303",
+    "worst_delay": 1033,
+    "reset_at_worst": 18962,
+    "saved_at_worst": 17929,
+    "witnesses": [
+      {
+        "order": 14,
+        "graph": "generated/1000",
+        "prefix": 127,
+        "delay": 267
+      }
+    ],
+    "single": {
+      "3": {
+        "earlier": 0,
+        "total": 0,
+        "worst": 0
+      },
+      "14": {
+        "earlier": 15,
+        "total": 4431,
+        "worst": 1033
+      }
+    }
+  }
+}

@@ -22,6 +22,7 @@ on:
             - 'scripts/pbqp_joint_check.py'
             - 'scripts/pbqp_joint_cuts.py'
             - 'scripts/pbqp_eviction_check.py'
+            - 'scripts/pbqp_stopping.py'
             - 'scripts/pbqp_schedule_transfer.py'
             - 'scripts/pbqp_protected.py'
             - 'scripts/pbqp_protection_check.py'

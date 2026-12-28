@@ -53,7 +53,8 @@ Check 9 adds two short schedules motivated by this comparison. Their
 generated-input counts are retrospective, not a second validation set.
 Check 10 constructs and verifies the sharp five- and six-worker bounds.
 Check 11 proves the sharp cost of saving one live state with five workers
-and eight rules.""",
+and eight rules. Check 12 uses the original expansion slots to measure
+which proofs are delayed when the searches restart.""",
     (
         ("Joint minima", "pbqp_joint_check", f"{RACES}/cutoffs"),
         ("Dedicated orders", "pbqp_cover_check", f"{RACES}/coverage/covers.json"),
@@ -67,6 +68,7 @@ and eight rules.""",
         ("Slowdown frontier", "pbqp_protection_check", DATA+"pbqp-geometry/latent/protected/protection.json"),
         ("Recomputation cost", "pbqp_eviction_check", f"{RACES}/cutoffs/eviction.json",
          f"{RACES}/cutoffs/joint-lower.json"),
+        ("First proof delay", "pbqp_stopping", f"{RACES}/cutoffs/stops.json"),
     ),
     (
         "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
