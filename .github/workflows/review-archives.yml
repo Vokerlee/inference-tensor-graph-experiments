@@ -12,6 +12,10 @@ on:
             - 'scripts/layout_joint_*.py'
             - 'scripts/layout_byte_conflicts.py'
             - 'scripts/layout_suite*.py'
+            - 'scripts/layout_sender*.py'
+            - 'scripts/layout_bounded.py'
+            - 'scripts/layout_source*'
+            - 'scripts/layout_regrouped.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/advice/suites/**'
             - 'scripts/layout_joint_view.html'
             - 'scripts/layout_message_*.py'
@@ -61,6 +65,7 @@ jobs:
                       /scripts/review_*.py
                       /scripts/review_stops.html
                       /scripts/layout_*.py
+                      /scripts/layout_source_time.cpp
                       /scripts/layout_joint_view.html
                       /scripts/pbqp_*.py
                       /scripts/pbqp_*.cpp

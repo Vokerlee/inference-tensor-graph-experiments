@@ -1,5 +1,7 @@
 # Can one short message replace waiting for future masks?
 
+[Sender lookahead and the cost of both endpoints](source/README.md)
+
 [Minimum complete dispatch tests](suites/README.md)
 
 [Five-byte dispatch and the limit of reordering raw flags](bytes.md)
