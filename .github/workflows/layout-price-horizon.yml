@@ -7,6 +7,7 @@ on:
             - 'scripts/layout_cuts.py'
             - 'scripts/layout_lookahead.py'
             - 'scripts/layout_price_horizon.py'
+            - 'scripts/layout_local_prices.py'
             - 'scripts/pbqp_kernel_plan.py'
             - 'reports/statistics/2026-12-28-layout-lookahead/replay/*.json'
             - 'reports/statistics/2026-12-28-layout-dispatch/chronology/*.json'
@@ -29,6 +30,7 @@ jobs:
                       /scripts/layout_cuts.py
                       /scripts/layout_lookahead.py
                       /scripts/layout_price_horizon.py
+                      /scripts/layout_local_prices.py
                       /scripts/pbqp_kernel_plan.py
                       /reports/statistics/2026-12-28-layout-lookahead/replay/*.json
                       /reports/statistics/2026-12-28-layout-dispatch/chronology/*.json
@@ -36,8 +38,11 @@ jobs:
               with:
                   python-version: "3.12.16"
             - run: python -B -S scripts/layout_price_horizon.py
+            - run: python -B -S scripts/layout_local_prices.py
             - uses: actions/upload-artifact@v4
               with:
                   name: price-horizon
-                  path: horizon.json
+                  path: |
+                      horizon.json
+                      local.json
                   retention-days: 7
