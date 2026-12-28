@@ -1,5 +1,6 @@
 # When must the dispatcher wait?
 
+[How many initial bits can replace preview?](advice/README.md) ·
 [What timing drift can preview tolerate?](drift/README.md) ·
 [When can release barriers change the answer?](calendar/README.md) ·
 [Which precision flags must arrive early?](advance/README.md) ·
