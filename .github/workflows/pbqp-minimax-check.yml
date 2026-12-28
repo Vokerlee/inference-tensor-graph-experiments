@@ -1,0 +1,35 @@
+name: Verify the optimal PBQP completion ratios and static controls
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_minimax_check.py'
+            - '.github/workflows/pbqp-minimax-check.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    ratios:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_minimax_check.py
+                      /scripts/pbqp_tape_check.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python3 -B -S scripts/pbqp_minimax_check.py reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.json
+              shell: bash
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: ratios
+                  if-no-files-found: error
+                  path: |
+                      ratios.json
+                  retention-days: 7
