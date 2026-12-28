@@ -1,0 +1,47 @@
+{
+  "4": {
+    "pausable": "3780/1681",
+    "static": "53/18",
+    "earlier": 12,
+    "later": 953,
+    "ties": 3259,
+    "states": 144533,
+    "fixed": [
+      0,
+      17,
+      20
+    ],
+    "backups": 7
+  },
+  "5": {
+    "pausable": "4607/2333",
+    "static": "3645/1466",
+    "earlier": 30,
+    "later": 913,
+    "ties": 3281,
+    "states": 13211,
+    "fixed": [
+      0,
+      16,
+      17,
+      20
+    ],
+    "backups": 10
+  },
+  "6": {
+    "pausable": "9927/5354",
+    "static": "3121/1293",
+    "earlier": 88,
+    "later": 1051,
+    "ties": 3085,
+    "states": 13583,
+    "fixed": [
+      3,
+      5,
+      17,
+      20,
+      26
+    ],
+    "backups": 15
+  }
+}

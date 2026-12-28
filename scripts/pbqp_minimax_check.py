@@ -53,6 +53,11 @@ def reject(data, b, limit, core):
 def construct(data, picks, b, limit):
     """Generate an actual legal timetable. Its replay certifies the upper bound."""
     rows = dict(deadlines(data, limit))
+    return timetable(rows, picks, b)
+
+
+def timetable(rows, picks, b):
+    """Issue a single unit of each selected order per round until its last milestone."""
     assert picks.keys() == rows.keys()
     due = {}
     for g in sorted(rows, key=lambda g: rows[g][0]):
