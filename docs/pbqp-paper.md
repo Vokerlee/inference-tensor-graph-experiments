@@ -1,5 +1,7 @@
 # Parallel PBQP Search with Squared Residuals
 
+[Fallback guarantee with eight workers](../reports/statistics/2026-12-28-pbqp-geometry/races/fallback/README.md) · [Verify the schedule](../scripts/pbqp_frame_check.py)
+
 [Explore two real filter graphs](pbqp-witness.html). Download the HTML
 file and open it locally. Try the last change, then remove any position
 from the nine-site move. A separate control illustrates the fixed-order
