@@ -79,6 +79,22 @@ def compile_all():
 
 def check():
     game, tables = compile_all()
+    prior = {k: bytes.fromhex(v) for k, v in json.loads((SAMPLE/"tables.json").read_bytes()).items()}
+    assert (SAMPLE/"environment.txt").read_bytes() == (FOLDER/"environment.txt").read_bytes()
+    for key in ("fixed", "continued"):
+        assert prior[key] == tables[key]
+    # Two compilers can number states differently. Compare the decisions
+    # seen by the application, including which activation tests it pays for.
+    for key in ("fixed", "once", "continued"):
+        differences = Counter()
+        for word in range(1 << 12):
+            masks, route = replay(tables[key], word)
+            old_masks, old_route = replay(prior[key], word)
+            differences["masks"] += masks != old_masks
+            differences["route"] += route != old_route
+            differences["tests"] += requests(prior[key], word) != requests(tables[key], word)
+        print("budget programs", key, sorted(differences.items()))
+    agreement = Counter()
     repeats = Counter()
     drift = Counter()
     groups = {k: [] for k in (*tables, "fp32")}
@@ -104,10 +120,16 @@ def check():
                     repeats[key] += old[key][:-1] == row[key][:-1]
                     drift[key, "top"] += old[key][2] != prediction
                     drift[key, "votes"] += old[key][:2] != [votes, tests]
+                if key == "continued":
+                    old_masks, old_path = replay(prior[key], old[key][0])
+                    same = (old_masks, old_path) == (masks, path)
+                    agreement[same, old[key][2] == prediction] += 1
                 groups[key].append((prediction == label, prediction, masks, ns, price-optimum,
                                     tests.bit_count()))
     fixed = groups["fixed"]
     assert len(fixed) == 1369
+    assert sum(agreement.values()) == len(fixed)
+    print("budget transfer (same command sequence, same top prediction)", sorted(agreement.items()))
     print("budget overlap", sorted(repeats.items()), "differences", sorted(drift.items()))
     for key in map(str, ALLOWANCES[1:]):
         pairs = list(zip(groups["once"], groups[key], strict=True))
