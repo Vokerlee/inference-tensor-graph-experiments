@@ -1,4 +1,4 @@
-# Optimal Kernel Dispatch for Neural Networks with Streaming Precision Requests
+# Kernel Dispatch for Neural Network Inference with Limited Precision Lookahead
 
 Choose the information available to the runtime before reading the results.
 The dispatchers optimize the sum of measured prices for the realized

@@ -186,7 +186,7 @@ See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
 
 
 LAYOUT = Kit(
-    "Optimal Kernel Dispatch for Neural Networks with Streaming Precision Requests",
+    "Kernel Dispatch for Neural Network Inference with Limited Precision Lookahead",
     """Open docs/layout-recovery.html and inspect an unavailable precision mask.
 The excess compares the same completed plan before and after commitment.
 Use Restart to test a different prefix. No model or internet connection is needed.
