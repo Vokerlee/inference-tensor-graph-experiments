@@ -1,0 +1,282 @@
+{
+  "convnext": [
+    {
+      "inconclusive": 0,
+      "live_ns": [
+        -13769400,
+        0
+      ],
+      "needs_feedback": 0,
+      "observed_band_changes": 0,
+      "reversals": 0,
+      "shared_ns": [
+        -22077406,
+        0
+      ],
+      "shared_sufficient": 0,
+      "slower_on_reversal": 0,
+      "split_ns": [
+        -28373641,
+        27188307
+      ],
+      "worst_reversal": null
+    },
+    {
+      "inconclusive": 0,
+      "live_ns": [
+        -13634456,
+        0
+      ],
+      "needs_feedback": 0,
+      "observed_band_changes": 0,
+      "reversals": 0,
+      "shared_ns": [
+        -22008203,
+        0
+      ],
+      "shared_sufficient": 0,
+      "slower_on_reversal": 0,
+      "split_ns": [
+        -28513890,
+        27324607
+      ],
+      "worst_reversal": null
+    }
+  ],
+  "deit": [
+    {
+      "inconclusive": 0,
+      "live_ns": [
+        -15869899,
+        5508325
+      ],
+      "needs_feedback": 21,
+      "observed_band_changes": 21,
+      "reversals": 21,
+      "shared_ns": [
+        -19296549,
+        0
+      ],
+      "shared_sufficient": 0,
+      "slower_on_reversal": 20,
+      "split_ns": [
+        -26504363,
+        24582552
+      ],
+      "worst_reversal": {
+        "bands": [
+          1,
+          0
+        ],
+        "first_band_difference": 2,
+        "first_bf16": 1,
+        "gap_ns": 5508325,
+        "image": "n02102040_1782.JPEG",
+        "modes": [
+          2,
+          1
+        ],
+        "shared_replay_ns": [
+          -4198946,
+          -4198946
+        ],
+        "thresholds": [
+          21.802143096923828,
+          22.71675682067871,
+          23.478803634643555
+        ],
+        "values": [
+          21.82148551940918,
+          21.723817825317383
+        ]
+      }
+    },
+    {
+      "inconclusive": 0,
+      "live_ns": [
+        -16103327,
+        5728569
+      ],
+      "needs_feedback": 21,
+      "observed_band_changes": 21,
+      "reversals": 21,
+      "shared_ns": [
+        -19449486,
+        0
+      ],
+      "shared_sufficient": 0,
+      "slower_on_reversal": 20,
+      "split_ns": [
+        -26427799,
+        24630059
+      ],
+      "worst_reversal": {
+        "bands": [
+          1,
+          0
+        ],
+        "first_band_difference": 2,
+        "first_bf16": 1,
+        "gap_ns": 5728569,
+        "image": "n02102040_1782.JPEG",
+        "modes": [
+          2,
+          1
+        ],
+        "shared_replay_ns": [
+          -4255350,
+          -4255350
+        ],
+        "thresholds": [
+          21.802143096923828,
+          22.71675682067871,
+          23.478803634643555
+        ],
+        "values": [
+          21.82148551940918,
+          21.723817825317383
+        ]
+      }
+    }
+  ],
+  "mobile": [
+    {
+      "inconclusive": 0,
+      "live_ns": [
+        -139595,
+        35672
+      ],
+      "needs_feedback": 2,
+      "observed_band_changes": 2,
+      "reversals": 2,
+      "shared_ns": [
+        -160344,
+        0
+      ],
+      "shared_sufficient": 0,
+      "slower_on_reversal": 2,
+      "split_ns": [
+        -390056,
+        389114
+      ],
+      "worst_reversal": {
+        "bands": [
+          0,
+          1
+        ],
+        "first_band_difference": 11,
+        "first_bf16": 8,
+        "gap_ns": 35672,
+        "image": "n03417042_1271.JPEG",
+        "modes": [
+          1,
+          3
+        ],
+        "shared_replay_ns": [
+          -471,
+          -471
+        ],
+        "thresholds": [
+          5.87356424331665,
+          6.5042405128479,
+          7.136320114135742
+        ],
+        "values": [
+          5.8208699226379395,
+          5.877643585205078
+        ]
+      }
+    },
+    {
+      "inconclusive": 0,
+      "live_ns": [
+        -129690,
+        43103
+      ],
+      "needs_feedback": 2,
+      "observed_band_changes": 3,
+      "reversals": 25,
+      "shared_ns": [
+        -145225,
+        1784
+      ],
+      "shared_sufficient": 23,
+      "slower_on_reversal": 16,
+      "split_ns": [
+        -380552,
+        384119
+      ],
+      "worst_reversal": {
+        "bands": [
+          0,
+          1
+        ],
+        "first_band_difference": 11,
+        "first_bf16": 8,
+        "gap_ns": 43103,
+        "image": "n03417042_1271.JPEG",
+        "modes": [
+          1,
+          3
+        ],
+        "shared_replay_ns": [
+          1783,
+          1783
+        ],
+        "thresholds": [
+          5.87356424331665,
+          6.5042405128479,
+          7.136320114135742
+        ],
+        "values": [
+          5.8208699226379395,
+          5.877643585205078
+        ]
+      }
+    }
+  ],
+  "resmlp": [
+    {
+      "inconclusive": 0,
+      "live_ns": [
+        -5627508,
+        0
+      ],
+      "needs_feedback": 0,
+      "observed_band_changes": 0,
+      "reversals": 0,
+      "shared_ns": [
+        -12342450,
+        0
+      ],
+      "shared_sufficient": 0,
+      "slower_on_reversal": 0,
+      "split_ns": [
+        -17615146,
+        15397760
+      ],
+      "worst_reversal": null
+    },
+    {
+      "inconclusive": 0,
+      "live_ns": [
+        -5562004,
+        0
+      ],
+      "needs_feedback": 0,
+      "observed_band_changes": 0,
+      "reversals": 0,
+      "shared_ns": [
+        -12309691,
+        0
+      ],
+      "shared_sufficient": 0,
+      "slower_on_reversal": 0,
+      "split_ns": [
+        -17764826,
+        15515192
+      ],
+      "worst_reversal": null
+    }
+  ]
+}

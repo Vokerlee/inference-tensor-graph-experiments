@@ -147,6 +147,60 @@ the FP32 price in capture A. Repricing those same paths on B gave one
 exception in MobileNetV2. Its graded latency exceeded FP32 in the median
 even though the profiled price was bounded.
 
+## Can feedback reverse a BF16 saving?
+
+This follow-up uses the archived 300-image runs, without new timings,
+changed thresholds or refitted tables. Compare Partial (FP32 and two
+levels of INT8 coverage) with Graded (the same choices plus BF16).
+At each block a band is one of four intervals of peak divided by RMS.
+The new mode may alter band membership at later blocks.
+
+The [paired-table check](../../../../scripts/layout_band_comparison.py)
+computes Graded minus Partial in profiled nanoseconds, including final
+layout restoration and excluding observation. Propagate the smallest
+and largest accumulated differences per pair of table states and
+incoming layouts. Both policies receive the same band until the first
+kernel difference. Then compare two assumptions.
+
+- **Shared** keeps the bands identical throughout, including all possible
+  completions of any observations that Partial skipped.
+- **Split** allows separate bands after the first different kernel. It
+  bounds possible losses but may include sequences no actual input produces.
+
+For each fixed state pair, the next state and cost increment depend only
+on the selected bands. Retaining just the extrema is exact for these two
+models. A direct three-block enumeration checks both, including restricted
+bands. The verifier checks each timed path against the corresponding
+observations and both bounds. It also checks that the first different
+kernel uses BF16 and that common probes agree through that decision.
+
+| Primary prices | Largest shared increase (ns) | Live increases | Of those, slower in elapsed time | Largest live increase (ns) |
+| --- | ---: | ---: | ---: | ---: |
+| MobileNetV2 | 0 | 2 | 2 | 35,672 |
+| ConvNeXt-Tiny | 0 | 0 | 0 | 0 |
+| ResMLP-12 | 0 | 0 | 0 | 0 |
+| DeiT-Small | 0 | 21 | 20 | 5,508,325 |
+
+On the primary prices every increase required a different later band.
+Both traces recorded a disagreement in every such case. For DeiT,
+even though exact layout decisions required no preview, a shared-band
+comparison missed all 21 reversals. Neither test compares the two
+policies with the all-FP32 price. Both stayed within that separate bound.
+
+For the largest DeiT increase, image `n02102040_1782.JPEG`, Partial
+chose partial INT8 at block 1 and Graded chose BF16. At block 2 the
+ratios 21.8215 and 21.7238 straddled 21.8021. Partial again chose partial
+INT8, Graded chose full INT8. Replaying all original bands would save
+4,198,946 ns. The live route instead cost 5,508,325 ns more.
+These are sums of block prices, not measured inference latencies.
+
+[Detailed bounds](bands/replay.json) list the two price captures in order.
+Repricing the **same paths** on the second capture keeps the 21 DeiT
+reversals but gives 25 on MobileNetV2. Of those, 23 already have a
+strict increase for all completions of the Partial observations.
+Price changes can invalidate shared-band dominance. These two captures
+are not independent samples of inputs. Run check 64 or the audit below.
+
 ## Cost of a statistic at identical arithmetic
 
 On a fresh capture compare testing every nonfinal block with testing

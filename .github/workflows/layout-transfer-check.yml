@@ -3,6 +3,7 @@ on:
     pull_request:
         paths:
             - 'scripts/layout_transfer_check.py'
+            - 'scripts/layout_band_comparison.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/transfer/**'
             - '.github/workflows/layout-transfer-check.yml'
     workflow_dispatch:
@@ -33,7 +34,12 @@ jobs:
             - uses: actions/upload-artifact@v4
               with:
                   name: transfer-check
-                  path: summary.json
+                  path: |
+                      summary.json
+                      replay.json
                   retention-days: 7
             - name: Confirm the archived aggregate
-              run: cmp summary.json reports/statistics/2026-12-28-layout-dispatch/transfer/summary.json
+              run: |
+                  dir=reports/statistics/2026-12-28-layout-dispatch/transfer
+                  cmp summary.json "$dir/summary.json"
+                  cmp replay.json "$dir/bands/replay.json"
