@@ -1,0 +1,28 @@
+name: Check idle backup limits in archived PBQP batches
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_idle_backup.py'
+            - '.github/workflows/pbqp-idle-backup.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    bound:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 3
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_idle_backup.py
+                      /scripts/pbqp_tape_check.py
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/*/races.json
+            - run: python3 -B -S scripts/pbqp_idle_backup.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: idle-backup
+                  path: backup.json
+                  retention-days: 7
