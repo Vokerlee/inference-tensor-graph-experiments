@@ -59,6 +59,7 @@ on:
             - 'scripts/pbqp_fit.py'
             - 'scripts/pbqp_integer_check.py'
             - 'docs/pbqp-fitting.md'
+            - 'scripts/pbqp_layer_test.py'
             - 'scripts/pbqp_compact.cpp'
             - 'scripts/pbqp_pivot.cpp'
             - 'scripts/pbqp_cube.py'
@@ -184,6 +185,15 @@ jobs:
                   (cd "$d" && python -B scripts/pbqp_integer_check.py)
                   python -B "$d/scripts/pbqp_replay_sample.py"
                   python -B "$d/scripts/pbqp_fit.py"
+                  (
+                      cd "$d"
+                      export OPENBLAS_NUM_THREADS=1
+                      python -B scripts/pbqp_layer_test.py
+                      python -B scripts/pbqp_fit.py layer.npz --layer --workers 4 \
+                          --reciprocal 100 --save-tables graphs.npz > rows.json
+                      python -B scripts/pbqp_integer_check.py --input graphs.npz \
+                          --answer rows.json --reciprocal 100
+                  )
                   (cd "$d" && python -B scripts/pbqp_reference_check.py --bootstrap)
                   (cd "$d" && g++ -std=c++20 -O3 scripts/pbqp_owner_proof.cpp -o proof && python -B scripts/pbqp_owner_proof.py)
             - uses: actions/upload-artifact@v4

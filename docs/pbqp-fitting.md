@@ -80,6 +80,14 @@ on different scales or report an optimality claim for the output image.
 
 ## Process an entire layer in parallel
 
+To try both commands below without supplying new patches, run
+`python -B scripts/pbqp_layer_test.py` from the root of a fresh extraction.
+It checks that 1, 2, 3 and 4 workers return the same assignments, costs
+and expansion counts on 66 stored graphs. It then writes a four-channel
+`layer.npz` for an interface test. The four channels use the small
+example above with different targets. They are separate from the
+measured decoder results.
+
 For C output channels keep one array of input patches and one target
 column per output channel. Use the same calibration inputs for every
 candidate. The output filters must be independent at these inputs.

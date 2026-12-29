@@ -42,6 +42,10 @@ does not measure wall time or rerun the calibration and export.
 Read docs/pbqp-fitting.md and run `python -B scripts/pbqp_fit.py`. The
 example checks 19,683 choices and the reconstruction from patches.
 Use the same dependencies as for the native search below.
+For a four-channel input, run `python -B scripts/pbqp_layer_test.py` in
+a fresh extraction. It compares 1 to 4 workers on the stored graphs and
+writes layer.npz. Follow the layer commands in docs/pbqp-fitting.md to
+produce and independently verify the integer tables and assignment.
 
 ## Independent audit without a compiler
 
@@ -158,7 +162,7 @@ See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
         "scripts/pbqp_order_race.py", "scripts/pbqp_gram.py", "scripts/pbqp_pivot.py",
         f"{EXPORT}/compact/README.md", f"{EXPORT}/compact/*/*.txt",
         "scripts/pbqp_compact.cpp", "scripts/pbqp_fit.py", "scripts/pbqp_integer_check.py",
-        "docs/pbqp-fitting.md",
+        "docs/pbqp-fitting.md", "scripts/pbqp_layer_test.py",
         "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",
         DATA+"pbqp-geometry/compact/*/sample.npz",
         DATA+"pbqp-geometry/compact/single/*/single.json", f"{RACES}/*/race.json",
