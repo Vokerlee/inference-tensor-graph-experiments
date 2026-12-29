@@ -104,3 +104,43 @@ python3 -B scripts/pbqp_tape_check.py tapes.json
 [Constructor](../../../../../scripts/pbqp_tapes.py) ·
 [Verifier](../../../../../scripts/pbqp_tape_check.py) ·
 [Workflow](../../../../../.github/workflows/pbqp-order-tapes.yml)
+
+## Backup searches at the end of a queue
+
+[Per-layer bounds](backup.json) · [Hosted run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52413135084)
+
+An idle worker can try a different vertex order on a graph that is
+still running. This experiment bounds the opportunity before paying for
+extra setup or synchronization. Use it for an unchanged channel-order
+queue, with one volume search per filter, 64 filters per layer and no
+speculation before the first idle worker. Orders run independently.
+Subtree splitting and sharing a better incumbent are different policies.
+
+For each layer schedule every fresh graph on the first free worker.
+Break ties by worker index. Write F_i for the time at which worker i
+would finish its last graph, in prefix expansions. The first idle
+instant is T = min F_i. Let b_i be the fewest expansions among all 32
+backup orders on that graph. A backup starting at T cannot finish
+before T + b_i. The maximum over i of min(F_i, T + b_i) therefore
+lower-bounds the time of any such race. Unlimited spare workers and
+advance knowledge of the best order attain it. Targeting only one
+graph in hindsight gives a feasible upper bound on the best completion
+time with one spare. No such advance knowledge is assumed at deployment.
+
+| Workers | TAESD3 | TAEF1 |
+|---:|---:|---:|
+| 2 | 0.91% | 0.39% |
+| 4 | 3.11% | 1.52% |
+| 8 | 7.26% | 7.66% |
+| 16 | 12.40% | 21.04% |
+
+The entries are upper bounds on the fraction of total rounds saved by
+these extra orders, summing 33 layer makespans before dividing. On four
+workers, even the unlimited oracle helps on only 10 and 8 layers. One
+spare with advance knowledge attains the unlimited bound on all 66.
+This result explains why implementing more backup capacity for this queue
+would have little room to help at four workers. It says nothing about
+the time of a physical expansion. Check 31 also reports static cyclic
+assignment and an ideal division of the unchanged primary work.
+
+    python -B -S scripts/pbqp_idle_backup.py reports/statistics/2026-12-28-pbqp-geometry/races/schedules/backup.json

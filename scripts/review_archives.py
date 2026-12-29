@@ -93,6 +93,7 @@ Checks 27 and 28 compare stopping at saved checkpoints with pruning
 against a relative loss target. Read the tolerance report for scope.
 Check 29 tests arbitrary channel subsets and unknown channel weights.
 Check 30 verifies compact guide reconstruction on complete exports.
+Check 31 bounds the benefit of launching backup orders at first idleness.
 See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
 """,
     (
@@ -129,9 +130,10 @@ See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
         ("Relative filter loss", "pbqp_tolerance_check"),
         ("Arbitrary channel groups", "pbqp_group_loss"),
         ("Compact worker reconstruction", "pbqp_compact_check"),
+        ("Backups at first idleness", "pbqp_idle_backup", f"{RACES}/schedules/backup.json"),
     ),
     (
-        f"{RACES}/schedules/switches.json",
+        f"{RACES}/schedules/switches.json", f"{RACES}/schedules/README.md",
         f"{RACES}/schedules/ownership/*.json", f"{RACES}/schedules/ownership/*/*.json",
         f"{RACES}/schedules/ownership/*/environment.txt",
         "scripts/pbqp_owner_proof.cpp", "scripts/pbqp_owner_check.py",
