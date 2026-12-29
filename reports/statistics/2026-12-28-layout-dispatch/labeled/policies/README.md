@@ -187,3 +187,29 @@ each method includes the activation tests actually performed. A ratio
 of two such medians is different from the median of paired ratios.
 The number correct alone cannot establish equal predictions. Inspect
 both directions of disagreement before changing a production policy.
+
+## Independent reference votes after the first changed mask
+
+[Hosted capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52416057373) · [Programs](feedback/programs-2.json) · [Machine](feedback/cpu.txt)
+
+Choose `study=feedback` in the same validation workflow. Each controller
+reads its own tensor. This second capture uses the same order and voting
+rule on a different EPYC host. Compare within each row group, without
+dividing by a time from the preceding capture. Only the whole-block
+contract has a nontrivial feedback policy in this study.
+
+| Profiles | Policy | Median live ms | Correct of 3,925 |
+|---:|---|---:|---:|
+| 24 | Fixed | 39.07 | 3,210 |
+| 24 | Matched | 33.95 | 3,008 |
+| 24 | Feedback | 37.20 | 3,017 |
+| 2 | Fixed | 34.77 | 3,137 |
+| 2 | Matched | 32.43 | 2,882 |
+| 2 | Feedback | 34.47 | 2,887 |
+
+Check 52 compares the observed live reference price with the lower
+envelope over every reference suffix. Even when the bound holds,
+a change late in the network can alter many predictions. On the two
+profiles, **only the final block** can change under this guard.
+The net loss was 250 correct answers in that comparison alone.
+Preserving a price does not certify the use of INT8 in that block.
