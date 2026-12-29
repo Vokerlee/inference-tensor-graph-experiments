@@ -8,6 +8,7 @@ on:
             - 'docs/layout-prices.json'
             - 'docs/layout-apply.md'
             - 'scripts/layout_apply*.py'
+            - 'scripts/layout_greedy*.py'
             - 'scripts/layout_protect.py'
             - 'scripts/layout_protection_check.py'
             - 'scripts/layout_feedback_table.py'
@@ -150,6 +151,7 @@ jobs:
                   python -B -S scripts/layout_apply.py docs/layout-prices.json --profile demo --votes 10 --output guarded.bin
                   test -s guarded.bin
                   python -B -S scripts/layout_apply_test.py
+                  python -B -S scripts/layout_greedy.py docs/layout-prices.json --mask 1
                   python -B -S scripts/layout_feedback_table.py --mode mixed
             - name: Verify the interactive first proof replay
               run: |
