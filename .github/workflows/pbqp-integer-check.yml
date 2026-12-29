@@ -1,0 +1,51 @@
+name: Check PBQP bounds by independent integer elimination
+on:
+    pull_request:
+        paths:
+            - 'scripts/pbqp_integer_check.py'
+            - '.github/workflows/pbqp-integer-check.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    elimination:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 14
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/pbqp_*.py
+                      /scripts/pbqp_*.cpp
+                      /reports/statistics/2026-12-28-pbqp-geometry/compact/*/sample.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  python -m pip install --only-binary=:all: numpy==2.5.4
+            - name: Confirm 66 graph optima before building any native code
+              run: python -B scripts/pbqp_integer_check.py
+            - name: Check both user contracts and a false lower bound
+              run: |
+                  python -B -c 'import numpy as np; from scripts.pbqp_fit import example; r,z=example(); np.savez("demo.npz", residual=r, changes=z)'
+                  for r in 0 100; do
+                      python -B scripts/pbqp_fit.py demo.npz --reciprocal "$r" > answer.json
+                      python -B scripts/pbqp_integer_check.py --input demo.npz --answer answer.json --reciprocal "$r"
+                  done
+                  python -B -S - <<'PY'
+                  from scripts.pbqp_integer_check import verify
+                  graph, side, order = [0]*2997, [0]*324, list(range(9))
+                  graph[1] = 1
+                  try:
+                      verify(graph, side, order, [1]+[0]*8, 1)
+                  except ValueError as exc:
+                      assert "improving assignment" in str(exc)
+                  else:
+                      raise AssertionError("checker accepted a suboptimal answer")
+                  PY
