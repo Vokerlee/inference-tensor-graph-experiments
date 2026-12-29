@@ -19,7 +19,9 @@ def summary(name, before, after):
     """Report observed differences only. Images are not a population sample."""
     a, b = before, after
     paired = [x[3]/y[3] for x, y in zip(a, b, strict=True)]
-    batches = [median(paired[i:i+40]) for i in range(0, 1000, 40)]
+    assert len(paired) in (1000, 3925)
+    size = len(paired)//25
+    batches = [median(paired[i:i+size]) for i in range(0, len(paired), size)]
     assert len(batches) == 25
     print(name, "fixed-only", sum(x[0] and not y[0] for x, y in zip(a, b)),
           "new-only", sum(y[0] and not x[0] for x, y in zip(a, b)),
@@ -29,6 +31,24 @@ def summary(name, before, after):
           "time: median ratio", round(median(paired), 4),
           "batches", sum(r > 1 for r in batches), round(min(batches), 4), round(max(batches), 4))
 
+    # The multiset of live approvals can be different after a change.
+    # Check that a difference in prediction requires a changed mask.
+    for changed in (False, True):
+        group = [(x, y) for x, y in zip(a, b) if (x[1] != y[1]) == changed]
+        if not group:
+            continue
+        if not changed:
+            assert all(x[4] == y[4] for x, y in group)
+        print(name, "different" if changed else "same", len(group),
+              "prediction changes", sum(x[4] != y[4] for x, y in group),
+              "time ratio", round(median(x[3]/y[3] for x, y in group), 4))
+    if name.startswith("live "):
+        gaps = [y[2]-x[2] for x, y in zip(a, b)]
+        if max(gaps) > 0:
+            i = gaps.index(max(gaps))
+            print(name, "largest increase", gaps[i], "ns", "index", i,
+                  "masks", a[i][1], b[i][1])
+
 
 def audit(folder, items, threads, game, bundle, matched):
     print("study", folder.name, threads)
@@ -36,7 +56,7 @@ def audit(folder, items, threads, game, bundle, matched):
     assert {k: v.hex() for k, v in bundle.items()} == saved
     static = {"fp32": 0, "int8": 7}
     changes = {k for k in bundle if k.endswith("_safe" if matched else "_upgrade")}
-    assert len(changes) == 3
+    assert len(changes) == (2 if len(items) == 3925 else 3)
     live = {k: [] for k in list(bundle)+list(static)}
     pairs = {k: {"fixed": [], "safe": []} for k in changes}
 
@@ -116,6 +136,16 @@ def check():
         for key in a:
             print("across", key, "masks", sum(x[1] != y[1] for x, y in zip(a[key], b[key])),
                   "predictions", sum(x[4] != y[4] for x, y in zip(a[key], b[key])))
+
+    path = DATA/"validation"
+    rows = json.loads((path/"heldout.json").read_bytes())
+    assert len(rows) == len({n for _, _, n in rows}) == 3925
+    assert [(n, y) for _, y, n in rows] == [(n, TARGETS[w]) for n, w in source["validation"]]
+    threads, game, tables = list(checked())[1]
+    requested = ("full_block_fixed", "full_block_safe",
+                 "full_mixed_fixed", "full_mixed_safe", "primary_mixed_fixed")
+    bundle = {key: tables[key] for key in requested}
+    audit(path, rows, threads, game, bundle, True)
 
 
 if __name__ == "__main__":
