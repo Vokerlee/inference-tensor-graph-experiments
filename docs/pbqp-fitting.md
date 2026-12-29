@@ -169,3 +169,52 @@ variables gives a lower bound. The checker uses
 [integer-preserving elimination](https://doi.org/10.1090/S0025-5718-1968-0226829-0)
 to evaluate these bounds exactly. It discards a prefix only if no
 integer strictly below the claimed threshold can occur beneath it.
+
+## Keep admissible filters
+
+If a layer already has fitted filters, replacing every locally
+suboptimal assignment can cause unnecessary changes. Fix the input
+patches and the nine proposals per tap. With one independent squared
+loss per output channel, this tool keeps every incumbent within the
+requested tolerance. It returns an admissible replacement for each
+remaining channel.
+
+Check an example from the first affected layer of TAEF1 fit 0. No
+compiler or model is needed for this part. From the repository root or
+the extracted verification archive with NumPy installed, run
+
+```sh
+d=reports/statistics/2026-12-28-pbqp-export/compact/taef1
+python -B scripts/pbqp_retain.py "$d/layer.npz" --reciprocal 100 --check "$d/answer.json"
+```
+
+The six required replacements have zero-based indices 2, 12, 14, 19,
+20 and 33. The check verifies the certificate for every output channel.
+Recompute the repair on a host with g++ and OpenMP by omitting
+`--check`, adding `--workers 4` and redirecting the output to a new
+file. Supply this new filename with `--check` to audit that run.
+
+For a new layer, start from `graphs.npz` produced above. Let
+`incumbent` be the integer array of existing proposal indices with
+shape (C, 9) and values 0 through 8 in the original spatial order.
+
+```python
+with np.load("graphs.npz", allow_pickle=False) as data:
+    np.savez_compressed("repair.npz", **data, incumbent=incumbent)
+```
+
+```sh
+python -B scripts/pbqp_retain.py repair.npz --workers 4 --reciprocal 100 > repair.json
+python -B scripts/pbqp_retain.py repair.npz --reciprocal 100 --check repair.json
+```
+
+For each row with `replaced` true, read `labels` to select the new
+coefficients as in layer fitting. Its selected loss is strictly below
+`threshold_units`, which proves that keeping the old filter would fail.
+A row with `refined` true required an exact second search before making
+the decision. Set the reciprocal to 0 for an exact optimum.
+
+This minimizes the number of changed filters on the given layer input.
+It does not minimize changed taps or bytes. If applying changes to one
+layer alters the next layer's inputs, regenerate that layer's graphs.
+Check held-out task quality separately.

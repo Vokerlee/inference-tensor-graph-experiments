@@ -64,6 +64,9 @@ on:
             - 'scripts/pbqp_integer_check.py'
             - 'docs/pbqp-fitting.md'
             - 'scripts/pbqp_layer_test.py'
+            - 'scripts/pbqp_retain.py'
+            - 'scripts/pbqp_retain_test.py'
+            - 'scripts/pbqp_retain_check.py'
             - 'scripts/pbqp_compact.cpp'
             - 'scripts/pbqp_pivot.cpp'
             - 'scripts/pbqp_cube.py'
@@ -196,6 +199,7 @@ jobs:
                   (
                       cd "$d"
                       export OPENBLAS_NUM_THREADS=1
+                      python -B scripts/pbqp_retain_test.py
                       python -B scripts/pbqp_layer_test.py
                       python -B scripts/pbqp_fit.py layer.npz --layer --workers 4 \
                           --reciprocal 100 --save-tables graphs.npz > rows.json

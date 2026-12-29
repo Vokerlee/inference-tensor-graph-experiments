@@ -47,6 +47,14 @@ a fresh extraction. It compares 1 to 4 workers on the stored graphs and
 writes layer.npz. Follow the layer commands in docs/pbqp-fitting.md to
 produce and independently verify the integer tables and assignment.
 
+## Repair an existing layer
+
+To check a real layer with NumPy but no compiler, follow the two-line
+example in docs/pbqp-fitting.md under “Keep admissible filters”.
+The six required changes have witnesses. Use the same command on your
+own input and report. Check 32 replays the full four-fit comparison
+from the saved integer costs.
+
 ## Independent audit without a compiler
 
 With Python 3.12 and NumPy 2.5.4 run `python -B scripts/pbqp_integer_check.py`.
@@ -142,6 +150,7 @@ See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
         ("Arbitrary channel groups", "pbqp_group_loss"),
         ("Compact worker reconstruction", "pbqp_compact_check"),
         ("Backups at first idleness", "pbqp_idle_backup", f"{RACES}/schedules/backup.json"),
+        ("Minimum filter replacements", "pbqp_retain_check"),
     ),
     (
         f"{RACES}/schedules/switches.json", f"{RACES}/schedules/README.md",
@@ -163,6 +172,8 @@ See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
         f"{EXPORT}/compact/README.md", f"{EXPORT}/compact/*/*.txt",
         "scripts/pbqp_compact.cpp", "scripts/pbqp_fit.py", "scripts/pbqp_integer_check.py",
         "docs/pbqp-fitting.md", "scripts/pbqp_layer_test.py",
+        "scripts/pbqp_retain.py", "scripts/pbqp_retain_test.py",
+        f"{EXPORT}/compact/taef1/layer.npz",
         "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",
         DATA+"pbqp-geometry/compact/*/sample.npz",
         DATA+"pbqp-geometry/compact/single/*/single.json", f"{RACES}/*/race.json",
