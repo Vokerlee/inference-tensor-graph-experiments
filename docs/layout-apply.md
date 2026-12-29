@@ -171,3 +171,31 @@ Check 59 compares with unrestricted policy search on short chains and
 enumerates continuations of all feasible fixed whole-block plans in the
 two measured profile groups. This guarantee does not cover changing a
 mandatory mask to a larger one when a later approval arrives.
+
+### Price a change when earlier layouts are fixed
+
+```sh
+python -B -S scripts/layout_prefix_loss.py docs/layout-switch.json --mask 1
+```
+
+For each prefix through the last committed block, keep the incumbent
+kernels up to the insertion. For each optional position in the final
+FP32 segment compute the least cost of switching there and returning
+to FP32. The output shows two differences, maximized separately over
+the supplied profiles, in the same integer units as the input.
+
+- `excess` is the minimum allowance needed above the offline optimum for
+  the changed word. Use zero if every issued word must be optimal.
+- `increase` compares the same path with leaving the schedule unchanged.
+  Require a nonpositive value to protect the old price.
+
+The [two-block input](layout-switch.json) has an all-FP32 price of 6.
+At block 2 the best informed route would cost 1 using layout 1. The
+committed layout is 0. Switching still reduces the price to 4, with
+excess 3 and increase −2. An insertion at block 1 instead has zero
+excess but increases the price by 8. The two conditions are independent.
+
+Select positions meeting both requirements. On the first approval at
+a selected position, execute the listed `kernels` for the active profile
+from that block to the end. Use the fixed program until then. Applying
+two such suffixes to the same input is outside this calculation.

@@ -6,6 +6,8 @@ on:
             - 'scripts/review_archives.py'
             - 'scripts/layout_veto_check.py'
             - 'docs/layout-prices.json'
+            - 'docs/layout-switch.json'
+            - 'scripts/layout_prefix_loss*.py'
             - 'docs/layout-apply.md'
             - 'scripts/layout_apply*.py'
             - 'scripts/layout_greedy*.py'
@@ -125,6 +127,7 @@ jobs:
                       /docs/pbqp-fitting.md
                       /docs/layout-flag.html
                       /docs/layout-prices.json
+                      /docs/layout-switch.json
                       /docs/layout-apply.md
                       /scripts/review_*.py
                       /scripts/review_stops.html
@@ -162,6 +165,7 @@ jobs:
                   test -s guarded.bin
                   python -B -S scripts/layout_apply_test.py
                   python -B -S scripts/layout_greedy.py docs/layout-prices.json --mask 1
+                  python -B -S scripts/layout_prefix_loss.py docs/layout-switch.json --mask 1
                   python -B -S scripts/layout_tail.py docs/layout-prices.json --anywhere --profile demo --mask 1 --budget 1 --votes 10 --output insertion.bin
                   python -c 'import json; d=json.load(open("docs/layout-prices.json")); d["incumbent"]=[0,0]; json.dump(d,open("tail.json","x"))'
                   python -B -S scripts/layout_tail.py tail.json --profile demo --mask 1 --budget 1 --votes 01 --output once.bin
