@@ -1,0 +1,2958 @@
+{
+  "bands": {
+    "convnext": {
+      "binary": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 295,
+        "gains": 0,
+        "iqr": [
+          1.12949,
+          1.35387
+        ],
+        "losses": 0,
+        "median_ms": 50.663,
+        "modes": [
+          2998,
+          2402,
+          0,
+          0
+        ],
+        "ratio": 1.21279,
+        "words": 298
+      },
+      "binary75": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 300,
+        "gains": 0,
+        "iqr": [
+          1.35516,
+          1.62121
+        ],
+        "losses": 0,
+        "median_ms": 40.5792,
+        "modes": [
+          1627,
+          3773,
+          0,
+          0
+        ],
+        "ratio": 1.51093,
+        "words": 300
+      },
+      "fp32": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "median_ms": 61.2488,
+        "modes": [
+          5400,
+          0,
+          0,
+          0
+        ],
+        "ratio": 1.0,
+        "words": 0
+      },
+      "graded": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 300,
+        "gains": 0,
+        "iqr": [
+          1.44345,
+          1.62311
+        ],
+        "losses": 0,
+        "median_ms": 39.9189,
+        "modes": [
+          871,
+          2547,
+          0,
+          1982
+        ],
+        "ratio": 1.54107,
+        "words": 300
+      },
+      "graded_vs_binary": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 300,
+        "gains": 0,
+        "iqr": [
+          1.15788,
+          1.30698
+        ],
+        "losses": 0,
+        "median_ms": 39.9189,
+        "modes": [
+          871,
+          2547,
+          0,
+          1982
+        ],
+        "ratio": 1.24251,
+        "words": 299
+      },
+      "graded_vs_binary75": {
+        "above": [
+          105,
+          99
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 184,
+        "gains": 0,
+        "iqr": [
+          0.9742,
+          1.06701
+        ],
+        "losses": 0,
+        "median_ms": 39.9189,
+        "modes": [
+          871,
+          2547,
+          0,
+          1982
+        ],
+        "ratio": 1.02258,
+        "words": 299
+      },
+      "graded_vs_partial": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 298,
+        "gains": 0,
+        "iqr": [
+          1.07788,
+          1.17415
+        ],
+        "losses": 0,
+        "median_ms": 39.9189,
+        "modes": [
+          871,
+          2547,
+          0,
+          1982
+        ],
+        "ratio": 1.11446,
+        "words": 299
+      },
+      "graded_vs_unrestricted": {
+        "above": [
+          300,
+          300
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 1,
+        "gains": 0,
+        "iqr": [
+          0.73422,
+          0.82571
+        ],
+        "losses": 0,
+        "median_ms": 39.9189,
+        "modes": [
+          871,
+          2547,
+          0,
+          1982
+        ],
+        "ratio": 0.78062,
+        "words": 300
+      },
+      "greedy_ns": [
+        [
+          38266,
+          53500,
+          49553,
+          53500
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "minimax_ns": [
+        {
+          "all": [
+            52688,
+            1774,
+            0
+          ],
+          "bfloat": [
+            49553,
+            1774,
+            0
+          ],
+          "binary": [
+            38266,
+            1774,
+            0
+          ],
+          "partial": [
+            50975,
+            1774,
+            0
+          ]
+        },
+        {
+          "all": [
+            0
+          ],
+          "bfloat": [
+            0
+          ],
+          "binary": [
+            0
+          ],
+          "partial": [
+            0
+          ]
+        }
+      ],
+      "observations": {
+        "binary": {
+          "calls": 4829,
+          "fee_ns": 824680,
+          "paid_without_saving": 2,
+          "saving_ns": 3982380254
+        },
+        "binary75": {
+          "calls": 4994,
+          "fee_ns": 1274585,
+          "paid_without_saving": 0,
+          "saving_ns": 6365282177
+        },
+        "fp32": {
+          "calls": 0,
+          "fee_ns": null,
+          "paid_without_saving": 0,
+          "saving_ns": 0
+        },
+        "graded": {
+          "calls": 5058,
+          "fee_ns": 1335428,
+          "paid_without_saving": 0,
+          "saving_ns": 6754599250
+        },
+        "partial": {
+          "calls": 4988,
+          "fee_ns": 1062974,
+          "paid_without_saving": 0,
+          "saving_ns": 5302116071
+        },
+        "unrestricted": {
+          "calls": 0,
+          "fee_ns": null,
+          "paid_without_saving": 0,
+          "saving_ns": 8604568500
+        }
+      },
+      "partial": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 299,
+        "gains": 0,
+        "iqr": [
+          1.25359,
+          1.48145
+        ],
+        "losses": 0,
+        "median_ms": 45.5817,
+        "modes": [
+          1636,
+          2506,
+          1258,
+          0
+        ],
+        "ratio": 1.34979,
+        "words": 300
+      },
+      "peak": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "unrestricted": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 261,
+        "excess": 0,
+        "faster": 300,
+        "gains": 0,
+        "iqr": [
+          1.96741,
+          1.98624
+        ],
+        "losses": 0,
+        "median_ms": 31.0198,
+        "modes": [
+          300,
+          5100,
+          0,
+          0
+        ],
+        "ratio": 1.97554,
+        "words": 300
+      }
+    },
+    "deit": {
+      "binary": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 4,
+        "correct": 254,
+        "excess": 0,
+        "faster": 260,
+        "gains": 2,
+        "iqr": [
+          1.09099,
+          1.58565
+        ],
+        "losses": 1,
+        "median_ms": 42.8315,
+        "modes": [
+          2008,
+          1592,
+          0,
+          0
+        ],
+        "ratio": 1.34319,
+        "words": 260
+      },
+      "binary75": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 7,
+        "correct": 258,
+        "excess": 0,
+        "faster": 292,
+        "gains": 5,
+        "iqr": [
+          1.37331,
+          2.04954
+        ],
+        "losses": 0,
+        "median_ms": 31.4145,
+        "modes": [
+          1113,
+          2487,
+          0,
+          0
+        ],
+        "ratio": 1.85428,
+        "words": 292
+      },
+      "fp32": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 253,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "median_ms": 57.7866,
+        "modes": [
+          3600,
+          0,
+          0,
+          0
+        ],
+        "ratio": 1.0,
+        "words": 0
+      },
+      "graded": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 4,
+        "correct": 254,
+        "excess": 0,
+        "faster": 299,
+        "gains": 2,
+        "iqr": [
+          1.47558,
+          1.87674
+        ],
+        "losses": 1,
+        "median_ms": 33.7717,
+        "modes": [
+          688,
+          1582,
+          0,
+          1330
+        ],
+        "ratio": 1.72037,
+        "words": 299
+      },
+      "graded_vs_binary": {
+        "above": [
+          1,
+          1
+        ],
+        "changes": 0,
+        "correct": 254,
+        "excess": 0,
+        "faster": 281,
+        "gains": 0,
+        "iqr": [
+          1.10657,
+          1.34713
+        ],
+        "losses": 0,
+        "median_ms": 33.7717,
+        "modes": [
+          688,
+          1582,
+          0,
+          1330
+        ],
+        "ratio": 1.22334,
+        "words": 269
+      },
+      "graded_vs_binary75": {
+        "above": [
+          154,
+          153
+        ],
+        "changes": 7,
+        "correct": 254,
+        "excess": 0,
+        "faster": 125,
+        "gains": 1,
+        "iqr": [
+          0.916,
+          1.06434
+        ],
+        "losses": 5,
+        "median_ms": 33.7717,
+        "modes": [
+          688,
+          1582,
+          0,
+          1330
+        ],
+        "ratio": 0.9865,
+        "words": 269
+      },
+      "graded_vs_partial": {
+        "above": [
+          21,
+          21
+        ],
+        "changes": 9,
+        "correct": 254,
+        "excess": 0,
+        "faster": 235,
+        "gains": 4,
+        "iqr": [
+          1.00211,
+          1.1285
+        ],
+        "losses": 5,
+        "median_ms": 33.7717,
+        "modes": [
+          688,
+          1582,
+          0,
+          1330
+        ],
+        "ratio": 1.04223,
+        "words": 269
+      },
+      "graded_vs_unrestricted": {
+        "above": [
+          270,
+          270
+        ],
+        "changes": 8,
+        "correct": 254,
+        "excess": 0,
+        "faster": 1,
+        "gains": 1,
+        "iqr": [
+          0.70144,
+          0.89136
+        ],
+        "losses": 5,
+        "median_ms": 33.7717,
+        "modes": [
+          688,
+          1582,
+          0,
+          1330
+        ],
+        "ratio": 0.82066,
+        "words": 270
+      },
+      "greedy_ns": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "minimax_ns": [
+        {
+          "all": [
+            0
+          ],
+          "bfloat": [
+            0
+          ],
+          "binary": [
+            0
+          ],
+          "partial": [
+            0
+          ]
+        },
+        {
+          "all": [
+            0
+          ],
+          "bfloat": [
+            0
+          ],
+          "binary": [
+            0
+          ],
+          "partial": [
+            0
+          ]
+        }
+      ],
+      "observations": {
+        "binary": {
+          "calls": 3300,
+          "fee_ns": 1193020,
+          "paid_without_saving": 40,
+          "saving_ns": 3936969181
+        },
+        "binary75": {
+          "calls": 3300,
+          "fee_ns": 1864157,
+          "paid_without_saving": 8,
+          "saving_ns": 6151718806
+        },
+        "fp32": {
+          "calls": 0,
+          "fee_ns": null,
+          "paid_without_saving": 0,
+          "saving_ns": 0
+        },
+        "graded": {
+          "calls": 3300,
+          "fee_ns": 1892843,
+          "paid_without_saving": 1,
+          "saving_ns": 6246385113
+        },
+        "partial": {
+          "calls": 3300,
+          "fee_ns": 1651598,
+          "paid_without_saving": 8,
+          "saving_ns": 5450274148
+        },
+        "unrestricted": {
+          "calls": 0,
+          "fee_ns": null,
+          "paid_without_saving": 0,
+          "saving_ns": 8164437300
+        }
+      },
+      "partial": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 9,
+        "correct": 255,
+        "excess": 0,
+        "faster": 294,
+        "gains": 5,
+        "iqr": [
+          1.31202,
+          1.87011
+        ],
+        "losses": 3,
+        "median_ms": 36.5524,
+        "modes": [
+          1102,
+          1591,
+          907,
+          0
+        ],
+        "ratio": 1.58059,
+        "words": 292
+      },
+      "peak": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "unrestricted": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 8,
+        "correct": 258,
+        "excess": 0,
+        "faster": 300,
+        "gains": 5,
+        "iqr": [
+          2.09607,
+          2.11945
+        ],
+        "losses": 0,
+        "median_ms": 27.4219,
+        "modes": [
+          300,
+          3300,
+          0,
+          0
+        ],
+        "ratio": 2.10838,
+        "words": 300
+      }
+    },
+    "mobile": {
+      "binary": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 5,
+        "correct": 217,
+        "excess": 0,
+        "faster": 35,
+        "gains": 3,
+        "iqr": [
+          0.94355,
+          0.98143
+        ],
+        "losses": 2,
+        "median_ms": 7.8324,
+        "modes": [
+          3387,
+          1413,
+          0,
+          0
+        ],
+        "ratio": 0.95953,
+        "words": 288
+      },
+      "binary75": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 7,
+        "correct": 219,
+        "excess": 0,
+        "faster": 74,
+        "gains": 4,
+        "iqr": [
+          0.96135,
+          0.99939
+        ],
+        "losses": 1,
+        "median_ms": 7.6584,
+        "modes": [
+          2666,
+          2134,
+          0,
+          0
+        ],
+        "ratio": 0.98488,
+        "words": 296
+      },
+      "fp32": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 216,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "median_ms": 7.514,
+        "modes": [
+          4800,
+          0,
+          0,
+          0
+        ],
+        "ratio": 1.0,
+        "words": 0
+      },
+      "graded": {
+        "above": [
+          0,
+          1
+        ],
+        "changes": 6,
+        "correct": 218,
+        "excess": 0,
+        "faster": 27,
+        "gains": 4,
+        "iqr": [
+          0.95088,
+          0.98419
+        ],
+        "losses": 2,
+        "median_ms": 7.7804,
+        "modes": [
+          2593,
+          1416,
+          0,
+          791
+        ],
+        "ratio": 0.96597,
+        "words": 300
+      },
+      "graded_vs_binary": {
+        "above": [
+          1,
+          24
+        ],
+        "changes": 1,
+        "correct": 218,
+        "excess": 0,
+        "faster": 187,
+        "gains": 1,
+        "iqr": [
+          0.99081,
+          1.02013
+        ],
+        "losses": 0,
+        "median_ms": 7.7804,
+        "modes": [
+          2593,
+          1416,
+          0,
+          791
+        ],
+        "ratio": 1.0055,
+        "words": 276
+      },
+      "graded_vs_binary75": {
+        "above": [
+          243,
+          249
+        ],
+        "changes": 5,
+        "correct": 218,
+        "excess": 0,
+        "faster": 79,
+        "gains": 1,
+        "iqr": [
+          0.97171,
+          1.00095
+        ],
+        "losses": 2,
+        "median_ms": 7.7804,
+        "modes": [
+          2593,
+          1416,
+          0,
+          791
+        ],
+        "ratio": 0.98471,
+        "words": 283
+      },
+      "graded_vs_partial": {
+        "above": [
+          2,
+          25
+        ],
+        "changes": 3,
+        "correct": 218,
+        "excess": 0,
+        "faster": 165,
+        "gains": 1,
+        "iqr": [
+          0.98671,
+          1.01458
+        ],
+        "losses": 2,
+        "median_ms": 7.7804,
+        "modes": [
+          2593,
+          1416,
+          0,
+          791
+        ],
+        "ratio": 1.00231,
+        "words": 276
+      },
+      "graded_vs_unrestricted": {
+        "above": [
+          290,
+          290
+        ],
+        "changes": 5,
+        "correct": 218,
+        "excess": 0,
+        "faster": 1,
+        "gains": 1,
+        "iqr": [
+          0.8878,
+          0.91704
+        ],
+        "losses": 1,
+        "median_ms": 7.7804,
+        "modes": [
+          2593,
+          1416,
+          0,
+          791
+        ],
+        "ratio": 0.90182,
+        "words": 290
+      },
+      "greedy_ns": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "minimax_ns": [
+        {
+          "all": [
+            0
+          ],
+          "bfloat": [
+            0
+          ],
+          "binary": [
+            0
+          ],
+          "partial": [
+            0
+          ]
+        },
+        {
+          "all": [
+            0
+          ],
+          "bfloat": [
+            0
+          ],
+          "binary": [
+            0
+          ],
+          "partial": [
+            0
+          ]
+        }
+      ],
+      "observations": {
+        "binary": {
+          "calls": 2700,
+          "fee_ns": 22537,
+          "paid_without_saving": 12,
+          "saving_ns": 60851537
+        },
+        "binary75": {
+          "calls": 2700,
+          "fee_ns": 34290,
+          "paid_without_saving": 4,
+          "saving_ns": 92584252
+        },
+        "fp32": {
+          "calls": 0,
+          "fee_ns": null,
+          "paid_without_saving": 0,
+          "saving_ns": 0
+        },
+        "graded": {
+          "calls": 2700,
+          "fee_ns": 29433,
+          "paid_without_saving": 0,
+          "saving_ns": 79470645
+        },
+        "partial": {
+          "calls": 2700,
+          "fee_ns": 24877,
+          "paid_without_saving": 6,
+          "saving_ns": 67168748
+        },
+        "unrestricted": {
+          "calls": 0,
+          "fee_ns": null,
+          "paid_without_saving": 0,
+          "saving_ns": 118671900
+        }
+      },
+      "partial": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 5,
+        "correct": 219,
+        "excess": 0,
+        "faster": 31,
+        "gains": 4,
+        "iqr": [
+          0.94963,
+          0.98575
+        ],
+        "losses": 1,
+        "median_ms": 7.7941,
+        "modes": [
+          3057,
+          1408,
+          335,
+          0
+        ],
+        "ratio": 0.96605,
+        "words": 294
+      },
+      "peak": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "unrestricted": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 9,
+        "correct": 218,
+        "excess": 0,
+        "faster": 295,
+        "gains": 4,
+        "iqr": [
+          1.05958,
+          1.08628
+        ],
+        "losses": 2,
+        "median_ms": 7.0159,
+        "modes": [
+          2100,
+          2700,
+          0,
+          0
+        ],
+        "ratio": 1.07228,
+        "words": 300
+      }
+    },
+    "resmlp": {
+      "binary": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 22,
+        "correct": 234,
+        "excess": 0,
+        "faster": 298,
+        "gains": 4,
+        "iqr": [
+          1.22107,
+          1.4893
+        ],
+        "losses": 10,
+        "median_ms": 25.9522,
+        "modes": [
+          1896,
+          1704,
+          0,
+          0
+        ],
+        "ratio": 1.37705,
+        "words": 298
+      },
+      "binary75": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 30,
+        "correct": 234,
+        "excess": 0,
+        "faster": 300,
+        "gains": 9,
+        "iqr": [
+          1.50023,
+          1.90081
+        ],
+        "losses": 15,
+        "median_ms": 21.139,
+        "modes": [
+          1090,
+          2510,
+          0,
+          0
+        ],
+        "ratio": 1.69378,
+        "words": 300
+      },
+      "fp32": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 240,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "median_ms": 35.605,
+        "modes": [
+          3600,
+          0,
+          0,
+          0
+        ],
+        "ratio": 1.0,
+        "words": 0
+      },
+      "graded": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 30,
+        "correct": 235,
+        "excess": 0,
+        "faster": 300,
+        "gains": 9,
+        "iqr": [
+          1.71183,
+          2.04884
+        ],
+        "losses": 14,
+        "median_ms": 18.9804,
+        "modes": [
+          636,
+          0,
+          2524,
+          440
+        ],
+        "ratio": 1.8752,
+        "words": 300
+      },
+      "graded_vs_binary": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 27,
+        "correct": 235,
+        "excess": 0,
+        "faster": 299,
+        "gains": 9,
+        "iqr": [
+          1.24411,
+          1.45466
+        ],
+        "losses": 8,
+        "median_ms": 18.9804,
+        "modes": [
+          636,
+          0,
+          2524,
+          440
+        ],
+        "ratio": 1.34079,
+        "words": 300
+      },
+      "graded_vs_binary75": {
+        "above": [
+          7,
+          7
+        ],
+        "changes": 27,
+        "correct": 235,
+        "excess": 0,
+        "faster": 286,
+        "gains": 10,
+        "iqr": [
+          1.0408,
+          1.15152
+        ],
+        "losses": 9,
+        "median_ms": 18.9804,
+        "modes": [
+          636,
+          0,
+          2524,
+          440
+        ],
+        "ratio": 1.08136,
+        "words": 300
+      },
+      "graded_vs_partial": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 8,
+        "correct": 235,
+        "excess": 0,
+        "faster": 254,
+        "gains": 3,
+        "iqr": [
+          1.0374,
+          1.12981
+        ],
+        "losses": 2,
+        "median_ms": 18.9804,
+        "modes": [
+          636,
+          0,
+          2524,
+          440
+        ],
+        "ratio": 1.06509,
+        "words": 231
+      },
+      "graded_vs_unrestricted": {
+        "above": [
+          265,
+          265
+        ],
+        "changes": 23,
+        "correct": 235,
+        "excess": 0,
+        "faster": 0,
+        "gains": 13,
+        "iqr": [
+          0.76131,
+          0.9099
+        ],
+        "losses": 5,
+        "median_ms": 18.9804,
+        "modes": [
+          636,
+          0,
+          2524,
+          440
+        ],
+        "ratio": 0.83114,
+        "words": 265
+      },
+      "greedy_ns": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15272,
+          15272,
+          119096,
+          119096
+        ]
+      ],
+      "minimax_ns": [
+        {
+          "all": [
+            0
+          ],
+          "bfloat": [
+            0
+          ],
+          "binary": [
+            0
+          ],
+          "partial": [
+            0
+          ]
+        },
+        {
+          "all": [
+            119096,
+            0
+          ],
+          "bfloat": [
+            119096,
+            0
+          ],
+          "binary": [
+            15272,
+            0
+          ],
+          "partial": [
+            15272,
+            0
+          ]
+        }
+      ],
+      "observations": {
+        "binary": {
+          "calls": 3300,
+          "fee_ns": 838176,
+          "paid_without_saving": 2,
+          "saving_ns": 2765982584
+        },
+        "binary75": {
+          "calls": 3300,
+          "fee_ns": 1234473,
+          "paid_without_saving": 0,
+          "saving_ns": 4073761306
+        },
+        "fp32": {
+          "calls": 0,
+          "fee_ns": null,
+          "paid_without_saving": 0,
+          "saving_ns": 0
+        },
+        "graded": {
+          "calls": 3300,
+          "fee_ns": 1410949,
+          "paid_without_saving": 0,
+          "saving_ns": 4656134526
+        },
+        "partial": {
+          "calls": 3300,
+          "fee_ns": 1260183,
+          "paid_without_saving": 0,
+          "saving_ns": 4158604884
+        },
+        "unrestricted": {
+          "calls": 0,
+          "fee_ns": null,
+          "paid_without_saving": 0,
+          "saving_ns": 5442636600
+        }
+      },
+      "partial": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 30,
+        "correct": 234,
+        "excess": 0,
+        "faster": 300,
+        "gains": 8,
+        "iqr": [
+          1.5165,
+          1.9409
+        ],
+        "losses": 14,
+        "median_ms": 20.459,
+        "modes": [
+          1078,
+          0,
+          2522,
+          0
+        ],
+        "ratio": 1.75704,
+        "words": 300
+      },
+      "peak": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "unrestricted": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 38,
+        "correct": 227,
+        "excess": 0,
+        "faster": 300,
+        "gains": 7,
+        "iqr": [
+          2.23987,
+          2.26352
+        ],
+        "losses": 20,
+        "median_ms": 15.824,
+        "modes": [
+          300,
+          0,
+          3300,
+          0
+        ],
+        "ratio": 2.25099,
+        "words": 300
+      }
+    }
+  },
+  "binary": {
+    "convnext": {
+      "aggressive": {
+        "above": [
+          2,
+          2
+        ],
+        "changes": 1,
+        "correct": 423,
+        "excess": 134,
+        "faster": 462,
+        "gains": 0,
+        "iqr": [
+          1.04633,
+          1.11735
+        ],
+        "losses": 1,
+        "median_ms": 59.7743,
+        "modes": [
+          2523,
+          6477,
+          0,
+          0
+        ],
+        "ratio": 1.07956,
+        "words": 500
+      },
+      "always": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 0,
+        "faster": 478,
+        "gains": 0,
+        "iqr": [
+          1.01541,
+          1.0237
+        ],
+        "losses": 0,
+        "median_ms": 63.0301,
+        "modes": [
+          6500,
+          2500,
+          0,
+          0
+        ],
+        "ratio": 1.01949,
+        "words": 500
+      },
+      "compiled": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 0,
+        "faster": 382,
+        "gains": 0,
+        "iqr": [
+          1.00054,
+          1.01959
+        ],
+        "losses": 0,
+        "median_ms": 63.4748,
+        "modes": [
+          6635,
+          2365,
+          0,
+          0
+        ],
+        "ratio": 1.01375,
+        "words": 365
+      },
+      "compiled_vs_always": {
+        "above": [
+          135,
+          135
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 0,
+        "faster": 104,
+        "gains": 0,
+        "iqr": [
+          0.98337,
+          0.99879
+        ],
+        "losses": 0,
+        "median_ms": 63.4748,
+        "modes": [
+          6635,
+          2365,
+          0,
+          0
+        ],
+        "ratio": 0.9944,
+        "words": 135
+      },
+      "compiled_vs_extra": {
+        "above": [
+          135,
+          135
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 0,
+        "faster": 104,
+        "gains": 0,
+        "iqr": [
+          0.98298,
+          0.99941
+        ],
+        "losses": 0,
+        "median_ms": 63.4748,
+        "modes": [
+          6635,
+          2365,
+          0,
+          0
+        ],
+        "ratio": 0.99463,
+        "words": 135
+      },
+      "compiled_vs_local": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 0,
+        "faster": 201,
+        "gains": 0,
+        "iqr": [
+          0.99468,
+          1.00254
+        ],
+        "losses": 0,
+        "median_ms": 63.4748,
+        "modes": [
+          6635,
+          2365,
+          0,
+          0
+        ],
+        "ratio": 0.99887,
+        "words": 0
+      },
+      "extra": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 0,
+        "faster": 481,
+        "gains": 0,
+        "iqr": [
+          1.01514,
+          1.02346
+        ],
+        "losses": 0,
+        "median_ms": 63.0414,
+        "modes": [
+          6500,
+          2500,
+          0,
+          0
+        ],
+        "ratio": 1.01949,
+        "words": 500
+      },
+      "fixed": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "median_ms": 64.2969,
+        "modes": [
+          7000,
+          2000,
+          0,
+          0
+        ],
+        "ratio": 1.0,
+        "words": 0
+      },
+      "fp32": {
+        "above": [
+          500,
+          500
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          0.89658,
+          0.90457
+        ],
+        "losses": 0,
+        "median_ms": 71.3556,
+        "modes": [
+          9000,
+          0,
+          0,
+          0
+        ],
+        "ratio": 0.90063,
+        "words": 500
+      },
+      "greedy_ns": [
+        [
+          229424
+        ],
+        [
+          420817
+        ]
+      ],
+      "local": {
+        "above": [
+          135,
+          135
+        ],
+        "changes": 0,
+        "correct": 424,
+        "excess": 500,
+        "faster": 398,
+        "gains": 0,
+        "iqr": [
+          1.00386,
+          1.01986
+        ],
+        "losses": 0,
+        "median_ms": 63.4013,
+        "modes": [
+          6635,
+          2365,
+          0,
+          0
+        ],
+        "ratio": 1.01479,
+        "words": 365
+      },
+      "minimax_ns": [
+        {
+          "binary": [
+            107739,
+            25606,
+            0
+          ]
+        },
+        {
+          "binary": [
+            243998,
+            99116,
+            15099,
+            15099
+          ]
+        }
+      ],
+      "peak": [
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "site": 12
+    },
+    "deit": {
+      "aggressive": {
+        "above": [
+          37,
+          36
+        ],
+        "changes": 21,
+        "correct": 428,
+        "excess": 0,
+        "faster": 462,
+        "gains": 5,
+        "iqr": [
+          1.09525,
+          1.3059
+        ],
+        "losses": 11,
+        "median_ms": 47.2618,
+        "modes": [
+          1755,
+          4245,
+          0,
+          0
+        ],
+        "ratio": 1.25327,
+        "words": 500
+      },
+      "always": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 2,
+        "correct": 432,
+        "excess": 0,
+        "faster": 496,
+        "gains": 0,
+        "iqr": [
+          1.02701,
+          1.03434
+        ],
+        "losses": 2,
+        "median_ms": 57.0557,
+        "modes": [
+          4000,
+          2000,
+          0,
+          0
+        ],
+        "ratio": 1.03073,
+        "words": 500
+      },
+      "compiled": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 1,
+        "correct": 433,
+        "excess": 0,
+        "faster": 439,
+        "gains": 0,
+        "iqr": [
+          1.02084,
+          1.03099
+        ],
+        "losses": 1,
+        "median_ms": 57.2916,
+        "modes": [
+          4083,
+          1917,
+          0,
+          0
+        ],
+        "ratio": 1.02695,
+        "words": 417
+      },
+      "compiled_vs_always": {
+        "above": [
+          83,
+          83
+        ],
+        "changes": 1,
+        "correct": 433,
+        "excess": 0,
+        "faster": 133,
+        "gains": 1,
+        "iqr": [
+          0.99122,
+          1.00035
+        ],
+        "losses": 0,
+        "median_ms": 57.2916,
+        "modes": [
+          4083,
+          1917,
+          0,
+          0
+        ],
+        "ratio": 0.99668,
+        "words": 83
+      },
+      "compiled_vs_extra": {
+        "above": [
+          83,
+          83
+        ],
+        "changes": 1,
+        "correct": 433,
+        "excess": 0,
+        "faster": 145,
+        "gains": 1,
+        "iqr": [
+          0.99007,
+          1.0006
+        ],
+        "losses": 0,
+        "median_ms": 57.2916,
+        "modes": [
+          4083,
+          1917,
+          0,
+          0
+        ],
+        "ratio": 0.99656,
+        "words": 83
+      },
+      "compiled_vs_local": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 433,
+        "excess": 0,
+        "faster": 273,
+        "gains": 0,
+        "iqr": [
+          0.99684,
+          1.00402
+        ],
+        "losses": 0,
+        "median_ms": 57.2916,
+        "modes": [
+          4083,
+          1917,
+          0,
+          0
+        ],
+        "ratio": 1.0005,
+        "words": 0
+      },
+      "extra": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 2,
+        "correct": 432,
+        "excess": 0,
+        "faster": 492,
+        "gains": 0,
+        "iqr": [
+          1.02691,
+          1.03452
+        ],
+        "losses": 2,
+        "median_ms": 57.0576,
+        "modes": [
+          4000,
+          2000,
+          0,
+          0
+        ],
+        "ratio": 1.03066,
+        "words": 500
+      },
+      "fixed": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 434,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "median_ms": 58.7836,
+        "modes": [
+          4500,
+          1500,
+          0,
+          0
+        ],
+        "ratio": 1.0,
+        "words": 0
+      },
+      "fp32": {
+        "above": [
+          500,
+          500
+        ],
+        "changes": 18,
+        "correct": 435,
+        "excess": 0,
+        "faster": 0,
+        "gains": 6,
+        "iqr": [
+          0.91343,
+          0.92038
+        ],
+        "losses": 5,
+        "median_ms": 64.1156,
+        "modes": [
+          6000,
+          0,
+          0,
+          0
+        ],
+        "ratio": 0.91706,
+        "words": 500
+      },
+      "greedy_ns": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "local": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 1,
+        "correct": 433,
+        "excess": 0,
+        "faster": 447,
+        "gains": 0,
+        "iqr": [
+          1.0201,
+          1.03071
+        ],
+        "losses": 1,
+        "median_ms": 57.3154,
+        "modes": [
+          4083,
+          1917,
+          0,
+          0
+        ],
+        "ratio": 1.02644,
+        "words": 417
+      },
+      "minimax_ns": [
+        {
+          "binary": [
+            0
+          ]
+        },
+        {
+          "binary": [
+            0
+          ]
+        }
+      ],
+      "peak": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "site": 10
+    },
+    "mobile": {
+      "aggressive": {
+        "above": [
+          500,
+          500
+        ],
+        "changes": 12,
+        "correct": 378,
+        "excess": 0,
+        "faster": 0,
+        "gains": 3,
+        "iqr": [
+          0.75319,
+          0.78269
+        ],
+        "losses": 3,
+        "median_ms": 11.6818,
+        "modes": [
+          2311,
+          5689,
+          0,
+          0
+        ],
+        "ratio": 0.7634,
+        "words": 500
+      },
+      "always": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 378,
+        "excess": 0,
+        "faster": 239,
+        "gains": 0,
+        "iqr": [
+          0.99201,
+          1.00871
+        ],
+        "losses": 0,
+        "median_ms": 8.8919,
+        "modes": [
+          7000,
+          1000,
+          0,
+          0
+        ],
+        "ratio": 0.99961,
+        "words": 0
+      },
+      "compiled": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 378,
+        "excess": 0,
+        "faster": 212,
+        "gains": 0,
+        "iqr": [
+          0.98915,
+          1.00531
+        ],
+        "losses": 0,
+        "median_ms": 8.9152,
+        "modes": [
+          7000,
+          1000,
+          0,
+          0
+        ],
+        "ratio": 0.99801,
+        "words": 0
+      },
+      "compiled_vs_always": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 378,
+        "excess": 0,
+        "faster": 214,
+        "gains": 0,
+        "iqr": [
+          0.98937,
+          1.00603
+        ],
+        "losses": 0,
+        "median_ms": 8.9152,
+        "modes": [
+          7000,
+          1000,
+          0,
+          0
+        ],
+        "ratio": 0.99769,
+        "words": 0
+      },
+      "compiled_vs_extra": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 378,
+        "excess": 0,
+        "faster": 206,
+        "gains": 0,
+        "iqr": [
+          0.98925,
+          1.00553
+        ],
+        "losses": 0,
+        "median_ms": 8.9152,
+        "modes": [
+          7000,
+          1000,
+          0,
+          0
+        ],
+        "ratio": 0.99715,
+        "words": 0
+      },
+      "compiled_vs_local": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 378,
+        "excess": 0,
+        "faster": 236,
+        "gains": 0,
+        "iqr": [
+          0.99155,
+          1.00748
+        ],
+        "losses": 0,
+        "median_ms": 8.9152,
+        "modes": [
+          7000,
+          1000,
+          0,
+          0
+        ],
+        "ratio": 0.9991,
+        "words": 0
+      },
+      "extra": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 378,
+        "excess": 0,
+        "faster": 257,
+        "gains": 0,
+        "iqr": [
+          0.99115,
+          1.00908
+        ],
+        "losses": 0,
+        "median_ms": 8.8852,
+        "modes": [
+          7000,
+          1000,
+          0,
+          0
+        ],
+        "ratio": 1.00041,
+        "words": 0
+      },
+      "fixed": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 378,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "median_ms": 8.8929,
+        "modes": [
+          7000,
+          1000,
+          0,
+          0
+        ],
+        "ratio": 1.0,
+        "words": 0
+      },
+      "fp32": {
+        "above": [
+          500,
+          500
+        ],
+        "changes": 7,
+        "correct": 383,
+        "excess": 0,
+        "faster": 69,
+        "gains": 5,
+        "iqr": [
+          0.97908,
+          0.99441
+        ],
+        "losses": 0,
+        "median_ms": 9.004,
+        "modes": [
+          8000,
+          0,
+          0,
+          0
+        ],
+        "ratio": 0.98672,
+        "words": 500
+      },
+      "greedy_ns": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "local": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 378,
+        "excess": 0,
+        "faster": 241,
+        "gains": 0,
+        "iqr": [
+          0.98928,
+          1.00754
+        ],
+        "losses": 0,
+        "median_ms": 8.912,
+        "modes": [
+          7000,
+          1000,
+          0,
+          0
+        ],
+        "ratio": 0.99917,
+        "words": 0
+      },
+      "minimax_ns": [
+        {
+          "binary": [
+            0
+          ]
+        },
+        {
+          "binary": [
+            0
+          ]
+        }
+      ],
+      "peak": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "site": null
+    },
+    "resmlp": {
+      "aggressive": {
+        "above": [
+          8,
+          8
+        ],
+        "changes": 52,
+        "correct": 386,
+        "excess": 39,
+        "faster": 491,
+        "gains": 12,
+        "iqr": [
+          1.10501,
+          1.21992
+        ],
+        "losses": 19,
+        "median_ms": 31.6069,
+        "modes": [
+          1817,
+          4183,
+          0,
+          0
+        ],
+        "ratio": 1.1736,
+        "words": 500
+      },
+      "always": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 4,
+        "correct": 392,
+        "excess": 0,
+        "faster": 498,
+        "gains": 1,
+        "iqr": [
+          1.02786,
+          1.03384
+        ],
+        "losses": 2,
+        "median_ms": 36.0083,
+        "modes": [
+          4000,
+          2000,
+          0,
+          0
+        ],
+        "ratio": 1.031,
+        "words": 500
+      },
+      "compiled": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 3,
+        "correct": 393,
+        "excess": 0,
+        "faster": 404,
+        "gains": 1,
+        "iqr": [
+          1.01558,
+          1.0288
+        ],
+        "losses": 1,
+        "median_ms": 36.1896,
+        "modes": [
+          4121,
+          1879,
+          0,
+          0
+        ],
+        "ratio": 1.02534,
+        "words": 379
+      },
+      "compiled_vs_always": {
+        "above": [
+          121,
+          121
+        ],
+        "changes": 1,
+        "correct": 393,
+        "excess": 0,
+        "faster": 66,
+        "gains": 1,
+        "iqr": [
+          0.98362,
+          0.99829
+        ],
+        "losses": 0,
+        "median_ms": 36.1896,
+        "modes": [
+          4121,
+          1879,
+          0,
+          0
+        ],
+        "ratio": 0.99486,
+        "words": 121
+      },
+      "compiled_vs_extra": {
+        "above": [
+          121,
+          121
+        ],
+        "changes": 1,
+        "correct": 393,
+        "excess": 0,
+        "faster": 78,
+        "gains": 1,
+        "iqr": [
+          0.98597,
+          0.99831
+        ],
+        "losses": 0,
+        "median_ms": 36.1896,
+        "modes": [
+          4121,
+          1879,
+          0,
+          0
+        ],
+        "ratio": 0.99473,
+        "words": 121
+      },
+      "compiled_vs_local": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 393,
+        "excess": 0,
+        "faster": 260,
+        "gains": 0,
+        "iqr": [
+          0.9973,
+          1.00302
+        ],
+        "losses": 0,
+        "median_ms": 36.1896,
+        "modes": [
+          4121,
+          1879,
+          0,
+          0
+        ],
+        "ratio": 1.00021,
+        "words": 0
+      },
+      "extra": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 4,
+        "correct": 392,
+        "excess": 0,
+        "faster": 498,
+        "gains": 1,
+        "iqr": [
+          1.02748,
+          1.03343
+        ],
+        "losses": 2,
+        "median_ms": 36.0278,
+        "modes": [
+          4000,
+          2000,
+          0,
+          0
+        ],
+        "ratio": 1.03045,
+        "words": 500
+      },
+      "fixed": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 0,
+        "correct": 393,
+        "excess": 0,
+        "faster": 0,
+        "gains": 0,
+        "iqr": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "median_ms": 37.1136,
+        "modes": [
+          4500,
+          1500,
+          0,
+          0
+        ],
+        "ratio": 1.0,
+        "words": 0
+      },
+      "fp32": {
+        "above": [
+          500,
+          500
+        ],
+        "changes": 18,
+        "correct": 392,
+        "excess": 0,
+        "faster": 1,
+        "gains": 6,
+        "iqr": [
+          0.92049,
+          0.92581
+        ],
+        "losses": 7,
+        "median_ms": 40.2014,
+        "modes": [
+          6000,
+          0,
+          0,
+          0
+        ],
+        "ratio": 0.92337,
+        "words": 500
+      },
+      "greedy_ns": [
+        [
+          1704
+        ],
+        [
+          0
+        ]
+      ],
+      "local": {
+        "above": [
+          0,
+          0
+        ],
+        "changes": 3,
+        "correct": 393,
+        "excess": 0,
+        "faster": 400,
+        "gains": 1,
+        "iqr": [
+          1.0086,
+          1.02879
+        ],
+        "losses": 1,
+        "median_ms": 36.2041,
+        "modes": [
+          4121,
+          1879,
+          0,
+          0
+        ],
+        "ratio": 1.02484,
+        "words": 379
+      },
+      "minimax_ns": [
+        {
+          "binary": [
+            1704,
+            0
+          ]
+        },
+        {
+          "binary": [
+            0
+          ]
+        }
+      ],
+      "peak": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "site": 5
+    }
+  },
+  "control": {
+    "convnext": {
+      "eager": {
+        "changes": 0,
+        "correct": 84,
+        "modes": [
+          278,
+          60,
+          2,
+          1460
+        ],
+        "ms": 29.8701,
+        "price_ns": 24107740.0
+      },
+      "eager_over_live": {
+        "faster": 45,
+        "iqr": [
+          0.99334,
+          1.00348
+        ],
+        "ratio": 0.99897
+      },
+      "eligible": 1700,
+      "fp32": {
+        "changes": 0,
+        "correct": 84,
+        "modes": [
+          1800,
+          0,
+          0,
+          0
+        ],
+        "ms": 41.2792,
+        "price_ns": 37723704.0
+      },
+      "fp32_over_live": {
+        "faster": 100,
+        "iqr": [
+          1.33085,
+          1.44006
+        ],
+        "ratio": 1.37933
+      },
+      "fp32_over_static": {
+        "faster": 100,
+        "iqr": [
+          1.61175,
+          1.64015
+        ],
+        "ratio": 1.6254
+      },
+      "live": {
+        "changes": 0,
+        "correct": 84,
+        "modes": [
+          278,
+          60,
+          2,
+          1460
+        ],
+        "ms": 30.002,
+        "price_ns": 24107740.0
+      },
+      "live_calls": 1700,
+      "live_over_replay": {
+        "faster": 100,
+        "iqr": [
+          1.10814,
+          1.13102
+        ],
+        "ratio": 1.12013
+      },
+      "live_over_static": {
+        "faster": 100,
+        "iqr": [
+          1.13565,
+          1.22126
+        ],
+        "ratio": 1.17632
+      },
+      "replay": {
+        "changes": 0,
+        "correct": 84,
+        "modes": [
+          278,
+          60,
+          2,
+          1460
+        ],
+        "ms": 26.4281,
+        "price_ns": 24107740.0
+      },
+      "static": {
+        "changes": 0,
+        "correct": 84,
+        "modes": [
+          100,
+          100,
+          0,
+          1600
+        ],
+        "ms": 25.4251,
+        "price_ns": 22905140.0
+      }
+    },
+    "deit": {
+      "eager": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          222,
+          0,
+          0,
+          978
+        ],
+        "ms": 21.6317,
+        "price_ns": 18116026.0
+      },
+      "eager_over_live": {
+        "faster": 53,
+        "iqr": [
+          0.99224,
+          1.00685
+        ],
+        "ratio": 1.00108
+      },
+      "eligible": 1100,
+      "fp32": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          1200,
+          0,
+          0,
+          0
+        ],
+        "ms": 37.2565,
+        "price_ns": 34434215.0
+      },
+      "fp32_over_live": {
+        "faster": 100,
+        "iqr": [
+          1.5406,
+          1.75897
+        ],
+        "ratio": 1.73244
+      },
+      "fp32_over_static": {
+        "faster": 100,
+        "iqr": [
+          1.80645,
+          1.83802
+        ],
+        "ratio": 1.82077
+      },
+      "live": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          222,
+          0,
+          0,
+          978
+        ],
+        "ms": 21.6262,
+        "price_ns": 18116026.0
+      },
+      "live_calls": 1100,
+      "live_over_replay": {
+        "faster": 100,
+        "iqr": [
+          1.03416,
+          1.04877
+        ],
+        "ratio": 1.04226
+      },
+      "live_over_static": {
+        "faster": 100,
+        "iqr": [
+          1.04177,
+          1.17103
+        ],
+        "ratio": 1.05114
+      },
+      "replay": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          222,
+          0,
+          0,
+          978
+        ],
+        "ms": 20.7486,
+        "price_ns": 18116026.0
+      },
+      "static": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          100,
+          0,
+          0,
+          1100
+        ],
+        "ms": 20.4975,
+        "price_ns": 18116026.0
+      }
+    },
+    "mobile": {
+      "eager": {
+        "changes": 1,
+        "correct": 71,
+        "modes": [
+          1275,
+          50,
+          0,
+          275
+        ],
+        "ms": 7.0816,
+        "price_ns": 3853852.0
+      },
+      "eager_over_live": {
+        "faster": 100,
+        "iqr": [
+          1.14661,
+          1.15916
+        ],
+        "ratio": 1.15187
+      },
+      "eligible": 1500,
+      "fp32": {
+        "changes": 0,
+        "correct": 71,
+        "modes": [
+          1600,
+          0,
+          0,
+          0
+        ],
+        "ms": 5.8898,
+        "price_ns": 3884720.0
+      },
+      "fp32_over_live": {
+        "faster": 0,
+        "iqr": [
+          0.95257,
+          0.96408
+        ],
+        "ratio": 0.95754
+      },
+      "fp32_over_static": {
+        "faster": 13,
+        "iqr": [
+          0.97546,
+          0.99528
+        ],
+        "ratio": 0.98678
+      },
+      "live": {
+        "changes": 1,
+        "correct": 71,
+        "modes": [
+          1275,
+          50,
+          0,
+          275
+        ],
+        "ms": 6.1491,
+        "price_ns": 3853852.0
+      },
+      "live_calls": 400,
+      "live_over_replay": {
+        "faster": 99,
+        "iqr": [
+          1.03445,
+          1.04799
+        ],
+        "ratio": 1.04004
+      },
+      "live_over_static": {
+        "faster": 99,
+        "iqr": [
+          1.01833,
+          1.04007
+        ],
+        "ratio": 1.02775
+      },
+      "replay": {
+        "changes": 1,
+        "correct": 71,
+        "modes": [
+          1275,
+          50,
+          0,
+          275
+        ],
+        "ms": 5.9132,
+        "price_ns": 3853852.0
+      },
+      "static": {
+        "changes": 0,
+        "correct": 71,
+        "modes": [
+          1200,
+          100,
+          0,
+          300
+        ],
+        "ms": 5.9681,
+        "price_ns": 3853264.0
+      }
+    },
+    "resmlp": {
+      "eager": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          184,
+          0,
+          13,
+          1003
+        ],
+        "ms": 14.0493,
+        "price_ns": 11609328.0
+      },
+      "eager_over_live": {
+        "faster": 48,
+        "iqr": [
+          0.99125,
+          1.00637
+        ],
+        "ratio": 0.99932
+      },
+      "eligible": 1100,
+      "fp32": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          1200,
+          0,
+          0,
+          0
+        ],
+        "ms": 22.3988,
+        "price_ns": 20476775.0
+      },
+      "fp32_over_live": {
+        "faster": 100,
+        "iqr": [
+          1.51203,
+          1.63936
+        ],
+        "ratio": 1.59968
+      },
+      "fp32_over_static": {
+        "faster": 100,
+        "iqr": [
+          1.71882,
+          1.74477
+        ],
+        "ratio": 1.73212
+      },
+      "live": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          184,
+          0,
+          13,
+          1003
+        ],
+        "ms": 14.077,
+        "price_ns": 11609328.0
+      },
+      "live_calls": 1100,
+      "live_over_replay": {
+        "faster": 100,
+        "iqr": [
+          1.05015,
+          1.06644
+        ],
+        "ratio": 1.05976
+      },
+      "live_over_static": {
+        "faster": 100,
+        "iqr": [
+          1.06412,
+          1.14193
+        ],
+        "ratio": 1.079
+      },
+      "replay": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          184,
+          0,
+          13,
+          1003
+        ],
+        "ms": 13.1712,
+        "price_ns": 11609328.0
+      },
+      "static": {
+        "changes": 0,
+        "correct": 83,
+        "modes": [
+          100,
+          0,
+          0,
+          1100
+        ],
+        "ms": 12.9121,
+        "price_ns": 11609328.0
+      }
+    }
+  }
+}
