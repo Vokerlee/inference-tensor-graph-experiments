@@ -3,6 +3,8 @@ on:
     pull_request:
         paths:
             - 'scripts/pbqp_integer_check.py'
+            - 'scripts/pbqp_layer_test.py'
+            - 'scripts/pbqp_fit.py'
             - '.github/workflows/pbqp-integer-check.yml'
     workflow_dispatch:
 permissions:
@@ -49,3 +51,12 @@ jobs:
                   else:
                       raise AssertionError("checker accepted a suboptimal answer")
                   PY
+            - name: Verify the layer interface with one to four workers
+              run: |
+                  python -B scripts/pbqp_layer_test.py
+                  for r in 0 100; do
+                      python -B scripts/pbqp_fit.py layer.npz --layer --workers 4 \
+                          --reciprocal "$r" --save-tables "tables-$r.npz" > rows.json
+                      python -B scripts/pbqp_integer_check.py --input "tables-$r.npz" \
+                          --answer rows.json --reciprocal "$r"
+                  done

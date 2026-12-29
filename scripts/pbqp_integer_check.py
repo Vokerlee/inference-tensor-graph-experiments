@@ -139,17 +139,9 @@ def sample():
         print(name, "certified", len(counts), "expansions", sum(counts), max(counts), flush=True)
 
 
-def audit_input(path, answer, reciprocal):
-    import numpy as np
-    from pbqp_fit import encode
-
-    report = json.loads(answer.read_bytes())
-    with np.load(path, allow_pickle=False) as data:
-        if any(np.iscomplexobj(data[k]) for k in ("residual", "changes")):
-            raise ValueError("real residuals required")
-        cost, blocks, offset = encode(*(np.ascontiguousarray(data[k], dtype=np.float64)
-                                       for k in ("residual", "changes")))
-    d = int(offset[0])
+def audit_report(cost, blocks, d, report, reciprocal):
+    if any(type(report[k]) is not int for k in ("lower_units", "selected_units", "reference_units")):
+        raise ValueError("the report must use integer cost units")
     if report["reference_units"] != d:
         raise ValueError("reference offset differs")
     lower = report["lower_units"]-d
@@ -160,6 +152,27 @@ def audit_input(path, answer, reciprocal):
     if reciprocal < 0 or (upper != lower and
                           (not reciprocal or reciprocal*(upper-lower) > max(0, d+lower))):
         raise ValueError("interval does not imply the requested tolerance")
+    return result
+
+
+def audit_input(path, answer, reciprocal):
+    import numpy as np
+    from pbqp_fit import encode
+
+    report = json.loads(answer.read_bytes())
+    with np.load(path, allow_pickle=False) as data:
+        if isinstance(report, list):
+            costs, blocks, bases = (data[key] for key in ("tables", "blocks", "offsets"))
+            if not report or bases.shape != (len(report),) or bases.dtype != np.int64:
+                raise ValueError("expected one integer reference per reported channel")
+            rows = zip(costs, blocks, bases.tolist(), report, strict=True)
+            result = [audit_report(c, b, d, r, reciprocal) for c, b, d, r in rows]
+        else:
+            if any(np.iscomplexobj(data[k]) for k in ("residual", "changes")):
+                raise ValueError("real residuals required")
+            cost, blocks, offset = encode(*(np.ascontiguousarray(data[k], dtype=np.float64)
+                                           for k in ("residual", "changes")))
+            result = audit_report(cost, blocks, int(offset[0]), report, reciprocal)
     print(json.dumps(result))
 
 
