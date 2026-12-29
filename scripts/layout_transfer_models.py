@@ -1,5 +1,5 @@
 """Two physical layouts for each backbone. The final head remains FP32."""
-from copy import deepcopy
+from copy import copy, deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
 from itertools import product
@@ -35,7 +35,7 @@ def transpose(x, state):
 @dataclass
 class Network:
     blocks: list
-    options: list  # (binary request, exit, implementation)
+    options: list  # (request, exit, implementation)
     initial: int
     start: object
     finish: object
@@ -46,7 +46,32 @@ class Network:
     weights: str
 
 
-def mobile():
+class BFloatLinear:
+    """Precast weights once. Charge every input cast and FP32 output conversion."""
+    def __init__(self, layer):
+        weight = layer.weight if hasattr(layer, "weight") else layer.w
+        bias = layer.bias if hasattr(layer, "bias") else layer.b
+        self.weight = weight.bfloat16()
+        self.bias = bias.bfloat16()
+
+    def apply(self, x, variant, normal):
+        assert variant == 2
+        return F.linear(x.bfloat16(), self.weight, self.bias).float()
+
+    def __call__(self, x, variant):
+        assert variant == 4
+        n, c, h, w = x.shape
+        y = self.apply(x.permute(0, 2, 3, 1).view(-1, c), 2, 0)
+        return y.view(n, h, w, -1).permute(0, 3, 1, 2)
+
+
+def switch_kernel(regular, bfloat):
+    def run(x, opt):
+        return bfloat(x, opt[1:]) if opt[0] == "bf" else regular(x, opt)
+    return run
+
+
+def mobile(extended=False):
     weights = MobileNet_V2_Weights.IMAGENET1K_V2
     model = mobilenet_v2(weights=weights).eval()
     graph = Graph(model)
@@ -58,11 +83,21 @@ def mobile():
     def embed(image):
         return layout(graph.head(image), 1)
 
-    return Network([b.run for b in graph.blocks], options, 1, embed, classify, layout,
+    blocks = [b.run for b in graph.blocks]
+    if extended:
+        options.extend((2, FORMATS[o[-1]], o) for o in OPTIONS if mode(o) == 1)
+        options.extend((3, 1, ("bf", 4, d, 4)) for d in (0, 1))
+        for i, block in enumerate(graph.blocks):
+            alt = copy(block)
+            expand = BFloatLinear(block.expand)
+            alt.expand = lambda x, k, op=expand: F.relu6(op(x, k), inplace=True)
+            alt.project = BFloatLinear(block.project)
+            blocks[i] = switch_kernel(block.run, alt.run)
+    return Network(blocks, options, 1, embed, classify, layout,
                    lambda x, p: x, model, weights.transforms(), weights.url)
 
 
-def resmlp():
+def resmlp(extended=False):
     graph = AxisGraph(load_weights("resmlp.bin", SHA))
     choices = list(product((0, 1), repeat=3)) + [(2, 2, 2)]
     options = [(int(o[0] == 2), int(o[-1] == 1), o) for o in choices]
@@ -73,7 +108,16 @@ def resmlp():
             return block.run(convert(x, state, TOKEN[opt[0]]), opt)
         return run
 
-    return Network([kernel(b) for b in graph.blocks], options, 0, graph.embed,
+    blocks = [kernel(b) for b in graph.blocks]
+    if extended:
+        options.extend((2, 0, (a, 2, 2)) for a in (0, 1))
+        options.append((3, 0, ("bf", 2, 2, 2)))
+        for i, block in enumerate(graph.blocks):
+            alt = copy(block)
+            for attr in ("token", "expand", "project"):
+                setattr(alt, attr, BFloatLinear(getattr(block, attr)))
+            blocks[i] = switch_kernel(blocks[i], kernel(alt))
+    return Network(blocks, options, 0, graph.embed,
                    graph.classify, transpose, transpose, graph.reference,
                    ImageClassification(crop_size=224, resize_size=256,
                                        interpolation=InterpolationMode.BICUBIC), SHA)
@@ -88,19 +132,27 @@ def product_choices():
     return [(0, b, (a, b)) for a, b in product((0, 1), repeat=2)] + [(1, 0, (2, 2))]
 
 
-def conv_block(downsample, layer):
+def conv_block(downsample, layer, extended=False):
     dw = [deepcopy(layer.block[0]).to(memory_format=fmt) for fmt in STORAGE]
     norm, expand, project = layer.block[2], matrix(layer.block[3]), matrix(layer.block[5])
 
+    if extended:
+        bf = BFloatLinear(expand), BFloatLinear(project)
+
     def run(x, opt):
-        a, b = opt
+        if opt[0] == "bf":
+            first, last = bf
+            a, b = opt[1:]
+        else:
+            first, last = expand, project
+            a, b = opt
         x = downsample(x)
         n, c, h, w = x.shape
         y = dw[a % 2](layout(x, a % 2))
         u = norm(y.permute(0, 2, 3, 1)).reshape(h*w, c)
-        hidden = F.gelu(expand.apply(transpose(u, a == 1), a, 0))
+        hidden = F.gelu(first.apply(transpose(u, a == 1), a, 0))
         v = convert(hidden, a == 1, b == 1)
-        z = project.apply(v, b, 0)
+        z = last.apply(v, b, 0)
         if b == 1:
             z = z.reshape(n, c, h, w)
         else:
@@ -110,15 +162,18 @@ def conv_block(downsample, layer):
     return run
 
 
-def convnext():
+def convnext(extended=False):
     weights = ConvNeXt_Tiny_Weights.IMAGENET1K_V1
     model = convnext_tiny(weights=weights).eval()
     blocks = []
     for stage in range(1, 8, 2):
         for j, layer in enumerate(model.features[stage]):
             down = model.features[stage-1] if j == 0 and stage > 1 else torch.nn.Identity()
-            blocks.append(conv_block(down, layer))
+            blocks.append(conv_block(down, layer, extended))
     options = [(m, 1-f, opt) for m, f, opt in product_choices()]
+    if extended:
+        options.extend((2, 1, (a, 2)) for a in (0, 1))
+        options.append((3, 1, ("bf", 2, 2)))
     return Network(blocks, options, 1, lambda x: layout(model.features[0](x), 1),
                    lambda x: model.classifier(model.avgpool(x)), layout,
                    lambda x, p: x, model, weights.transforms(), weights.url)
@@ -145,40 +200,53 @@ def deit_reference(params):
     return net.eval()
 
 
-def deit_block(layer, state, prefix):
+def deit_block(layer, state, prefix, extended=False):
     qkv = Matrix(state, prefix+"attn.qkv")
     projection = matrix(layer.self_attention.out_proj)
     expand, contract = matrix(layer.mlp[0]), matrix(layer.mlp[3])
 
+    standard = qkv, projection, expand, contract
+    if extended:
+        bf = tuple(map(BFloatLinear, standard))
+
     def run(x, opt):
-        a, b = opt
+        if opt[0] == "bf":
+            first, attn, wide_in, wide_out = bf
+            a, b = opt[1:]
+        else:
+            first, attn, wide_in, wide_out = standard
+            a, b = opt
         logical = x if x.shape[1] == 384 else x.T
         variant = 2 if a == 2 else 0
-        packed = qkv.apply(layer.ln_1(logical), variant, 0)
+        packed = first.apply(layer.ln_1(logical), variant, 0)
         q, k, v = packed.view(197, 3, 6, 64).permute(1, 2, 0, 3).unbind(0)
         context = F.scaled_dot_product_attention(q[None], k[None], v[None])
         attended = context[0].transpose(0, 1).reshape(197, 384)
-        projected = projection.apply(transpose(attended, a == 1), a, 0)
+        projected = attn.apply(transpose(attended, a == 1), a, 0)
         middle = projected + (logical.T if a == 1 else logical)
         values = middle.T if a == 1 else middle
-        wide = F.gelu(expand.apply(layer.ln_2(values), variant, 0))
-        result = contract.apply(transpose(wide, b == 1), b, 0)
+        wide = F.gelu(wide_in.apply(layer.ln_2(values), 2 if b == 2 else 0, 0))
+        result = wide_out.apply(transpose(wide, b == 1), b, 0)
         return result + (values.T if b == 1 else values)
 
     return run
 
 
-def deit():
+def deit(extended=False):
     state = load_weights("deit.bin", DEIT_SHA)
     model = deit_reference(state)
-    blocks = [deit_block(layer, state, f"blocks.{i}.")
+    blocks = [deit_block(layer, state, f"blocks.{i}.", extended)
               for i, layer in enumerate(model.encoder.layers)]
 
     def embed(x):
         patches = model.conv_proj(x).flatten(2).transpose(1, 2)
         return (torch.cat((model.class_token, patches), dim=1) + model.encoder.pos_embedding)[0]
 
-    return Network(blocks, product_choices(), 0, embed,
+    options = product_choices()
+    if extended:
+        options.extend((2, 0, (a, 2)) for a in (0, 1))
+        options.append((3, 0, ("bf", 2, 2)))
+    return Network(blocks, options, 0, embed,
                    lambda x: model.heads(model.encoder.ln(x[0:1])),
                    transpose, transpose, model,
                    ImageClassification(crop_size=224, resize_size=248,

@@ -69,3 +69,40 @@ conclusion depends on price noise. Preserve failed transfers. Do not
 change the thresholds, budgets or candidate set to rescue a loss.
 Use python3 -B tests/test_layout_transfer.py for the small exhaustive
 check of the fixed and optional plans.
+
+## Additional precision menus
+
+A second test asks if a richer set of requests requires more preview on
+the very same prices. Adding options to a fixed request would change its
+price. Here the old requests and every realization of them stay fixed.
+Only the set of possible requests changes. Thus neither the worst required
+delay nor worst greedy regret can decrease. A strict increase in both
+captures would identify a persistent effect rather than a single timing
+boundary. A zero result is informative. Run once on four backbones.
+
+Add BF16 operands (precast weights, cast activation and return FP32 at
+each managed product) and partial INT8. The partial action quantizes the
+second pointwise product on both convolutional networks, the channel MLP
+on ResMLP and the feed-forward sublayer on DeiT. Keep the attention score
+and value products in floating point. A tensor dtype does not certify a
+particular instruction set. Charge actual execution including conversions.
+
+Use the same 100 calibration images and reserve validation filenames
+51–80 per class for this study. Compare six programs in two shuffled
+rounds per image. All retain FP32 as an available action and protect the
+last block. Unrestricted allows every action regardless of the statistic.
+The graded menu permits whole INT8 up to the 50th calibration value,
+partial INT8 up to the 75th and BF16 up to the 90th. Removing BF16 gives
+the partial menu. Binary admits only whole INT8 up to the 50th value.
+Also test binary at the 75th value and FP32 alone. These thresholds
+generate workloads and make no claim about accuracy.
+
+Use the selected recoverable dispatcher from the first profile for all
+programs. Among permitted entries select the one with least price if
+all later requests are FP32. Resolve ties by request index with FP32
+first. Skip the observation if all four ranges give the same action.
+Every prefix must still attain the optimum for its FP32 completion.
+The price of that completion never increases because FP32 was an option.
+Compare actual predictions, timings and route prices, including repricing
+the unchanged paths on the second capture. Do not select thresholds after
+seeing evaluation labels.
