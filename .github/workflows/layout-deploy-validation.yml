@@ -5,6 +5,11 @@ on:
             - 'scripts/layout_deploy_validation.py'
             - '.github/workflows/layout-deploy-validation.yml'
     workflow_dispatch:
+        inputs:
+            study:
+                type: choice
+                options: [feedback, matched]
+                default: feedback
 permissions:
     contents: read
 
@@ -14,6 +19,7 @@ jobs:
         timeout-minutes: 76
         env:
             OPENBLAS_NUM_THREADS: "1"
+            STUDY: ${{ inputs.study || 'feedback' }}
             OMP_NUM_THREADS: "1"
         steps:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -52,6 +58,8 @@ jobs:
                       /scripts/layout_guard_images.py
                       /scripts/layout_deploy.py
                       /scripts/layout_deploy_validation.py
+                      /scripts/layout_reactive.py
+                      /scripts/layout_feedback_table.py
                       /scripts/layout_price_guard.py
                       /scripts/layout_dominance.py
                       /scripts/layout_cheapest.py
@@ -76,12 +84,12 @@ jobs:
                   curl -fsSL --retry 3 --max-filesize 65000000 'https://huggingface.co/timm/resmlp_12_224.fb_in1k/resolve/59a4112ca93db165fd828bef7d47d758ad84295b/pytorch_model.bin' -o resmlp.bin
             - name: Compare both approval contracts on every validation image
               run: |
-                  python -B scripts/layout_deploy_validation.py
+                  python -B scripts/layout_deploy_validation.py --study "$STUDY"
                   lscpu > out/cpu.txt
                   python -m pip freeze > out/environment.txt
             - if: always()
               uses: actions/upload-artifact@v4
               with:
-                  name: price-validation
+                  name: ${{ env.STUDY }}-validation
                   path: out/
                   retention-days: 7

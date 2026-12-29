@@ -4,6 +4,7 @@ Same images as the earlier comparison of different controllers. The
 first application evidence used two disjoint subsets of the train split.
 There is no threshold selection or kernel remeasurement in this run.
 """
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -16,13 +17,33 @@ from torchvision.transforms._presets import ImageClassification
 
 from layout_advice_test import ROOT
 from layout_deploy import programs
+from layout_feedback_table import compile_study
 from layout_guard_images import TARGETS, samples, validate_targets
 from layout_veto_images import OUT, bench
 from pbqp_axis_runtime import SHA, AxisGraph
 
 
+def controllers(study):
+    if study == "feedback":
+        # Identical local kernels up to the first changed mask. No votes
+        # are replayed in this comparison. Both sides see their own tensors.
+        game, _, full = compile_study()
+        primary_game, _, primary = compile_study(scope="primary")
+        assert primary_game == game
+        _, _, mixed = compile_study(mode="mixed")
+        assert mixed["feedback"] == mixed["fixed"]
+        return 2, game, {scope+"_block_"+k: v
+                         for scope, rows in (("full", full), ("primary", primary))
+                         for k, v in rows.items()}
+    threads, game, tables = list(programs())[1]
+    assert threads == 2
+    requested = ("full_block_fixed", "full_block_safe",
+                 "full_mixed_fixed", "full_mixed_safe", "primary_mixed_fixed")
+    return threads, game, {key: tables[key] for key in requested}
+
+
 @torch.inference_mode()
-def main():
+def main(study):
     validate_targets()
     OUT.mkdir(exist_ok=True)
     torch.manual_seed(173)
@@ -47,11 +68,7 @@ def main():
                                      for i, _, name in order]
     levels = [sorted(col)[74] for col in zip(*source["statistics"], strict=True)]
     (OUT/"heldout.json").write_text(json.dumps(order, indent=2)+"\n")
-    threads, game, tables = list(programs())[1]
-    assert threads == 2
-    requested = ("full_block_fixed", "full_block_safe",
-                 "full_mixed_fixed", "full_mixed_safe", "primary_mixed_fixed")
-    bundle = {key: tables[key] for key in requested}
+    threads, game, bundle = controllers(study)
     # The benchmark warms on the first six items from its calibration
     # argument. Offset their indices into the appended training split.
     both = torch.utils.data.ConcatDataset([images, training])
@@ -60,4 +77,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--study", choices=("matched", "feedback"), default="matched")
+    main(parser.parse_args().study)
