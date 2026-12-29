@@ -4,6 +4,9 @@ Read one row, then the report behind it. The [day catalogue](../catalogue/README
 connects inputs and follow-ups. A file, a report and a replay can describe one
 experiment. Count independent captures only after checking their provenance.
 
+[Recover the two graph studies](graph-studies.md) for all PBQP and kernel
+dispatch experiments, including predecessors, checks and failed alternatives.
+
 ## What survives across cases?
 
 | Branch | Finding | Questions below it |

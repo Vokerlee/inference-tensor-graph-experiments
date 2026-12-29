@@ -1,0 +1,60 @@
+name: Restore graph studies
+on:
+    pull_request:
+        paths:
+            - '.github/workflows/restore-graph-studies.yml'
+            - 'reports/guide/graph-studies.md'
+            - 'scripts/restore_graph_studies.py'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    restore:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 12
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /reports/guide/graph-studies.md
+                      /scripts/restore_graph_studies.py
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  ref: e9eba2d583ccaa82d45fa530940be881c5edb778
+                  persist-credentials: false
+                  path: frozen
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /LICENSE
+                      /.gitmodules
+                      /requirements*.txt
+                      /data/pbqp-*/
+                      /docs/
+                      /scripts/layout_*
+                      /scripts/pbqp_*
+                      /scripts/review_*
+                      /.github/workflows/
+                      /reports/statistics/2026-12-27-pbqp-*/
+                      /reports/statistics/2026-12-28-pbqp-*/
+                      /reports/statistics/2026-12-28-layout-*/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Save and validate the study snapshot
+              run: |
+                  mkdir -p frozen/reports/guide
+                  cp reports/guide/graph-studies.md frozen/reports/guide/
+                  cp scripts/restore_graph_studies.py frozen/scripts/
+                  python -I -S frozen/scripts/restore_graph_studies.py --pack studies.zip
+                  python -m zipfile -e studies.zip "$RUNNER_TEMP/restored"
+            - name: Verify the extracted copy and rebuild both review archives
+              run: |
+                  cd "$RUNNER_TEMP/restored"
+                  python -I -S scripts/restore_graph_studies.py --replay
+                  printf 'changed' >> docs/layout-prices.json
+                  if python -I -S scripts/restore_graph_studies.py --verify 2> error.log; then
+                      exit 1
+                  fi
+                  grep -F 'Changed file: docs/layout-prices.json' error.log
