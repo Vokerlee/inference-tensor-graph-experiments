@@ -77,3 +77,43 @@ The solver refuses unsupported numerical ranges. A common rescaling of
 all residuals and changes preserves the minimizers before table rounding,
 but defines a new rounded problem. Do not silently compare certificates
 on different scales or report an optimality claim for the output image.
+
+## Audit a bound independently of native search
+
+Use the original arrays and the report saved above. Keep the same
+NumPy installation and BLAS settings for conversion of floating
+inputs to the integer problem. The verification itself needs no
+compiler. Run these commands from the archive root.
+
+    python -B scripts/pbqp_integer_check.py --input filter.npz --answer exact.json
+    python -B scripts/pbqp_integer_check.py --input filter.npz --answer bounded.json --reciprocal 100
+
+The checker reconstructs the integer graph, reprices the reported
+labels and tests the lower endpoint on the **whole** assignment
+space, including labels the native search may have discarded.
+Its printed bounds exclude the constant reference offset in the
+fitting report. No native prefix count or numerical factor is used.
+The comparison covers the rounded graph only. Keep the table, the
+324 within-site integers and the reference offset if the arrays
+may be converted by a different floating-point implementation later.
+
+For the 66 real development graphs already encoded in the archive run
+
+    python -B scripts/pbqp_integer_check.py
+
+The [independent replay](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52418410863)
+confirmed every stored minimum. Python integers avoid overflow. A
+nonpositive pivot, a nonexact division or exhausting the default limit
+of two million expanded prefixes per graph stops the check without a
+certificate. Large or ill-conditioned instances can exceed that budget.
+This check is intended for audits outside the timed export path.
+
+The verifier writes four times the integer energy as a quadratic
+form in a constant and the nonreference label indicators. Increasing
+a diagonal term and decreasing its linear coefficient by the same
+amount preserves every binary cost. Unassigned indicators are relaxed
+to real numbers. At each cut, minimizing this form over the remaining
+variables gives a lower bound. The checker uses
+[integer-preserving elimination](https://doi.org/10.1090/S0025-5718-1968-0226829-0)
+to evaluate these bounds exactly. It discards a prefix only if no
+integer strictly below the claimed threshold can occur beneath it.

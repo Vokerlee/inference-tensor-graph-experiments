@@ -52,6 +52,7 @@ on:
             - 'reports/statistics/2026-12-28-layout-dispatch/drift/*.json'
             - 'scripts/pbqp_replay_sample.py'
             - 'scripts/pbqp_fit.py'
+            - 'scripts/pbqp_integer_check.py'
             - 'docs/pbqp-fitting.md'
             - 'scripts/pbqp_compact.cpp'
             - 'scripts/pbqp_pivot.cpp'
@@ -95,7 +96,7 @@ permissions:
 jobs:
     certificates:
         runs-on: ubuntu-24.04
-        timeout-minutes: 10
+        timeout-minutes: 16
         steps:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
               with:
@@ -170,6 +171,7 @@ jobs:
                   python -m pip install --only-binary=:all: numpy==2.5.4
                   d=$(mktemp -d)
                   python -m zipfile -e out/pbqp-verification.zip "$d"
+                  (cd "$d" && python -B scripts/pbqp_integer_check.py)
                   python -B "$d/scripts/pbqp_replay_sample.py"
                   python -B "$d/scripts/pbqp_fit.py"
                   (cd "$d" && python -B scripts/pbqp_reference_check.py --bootstrap)
