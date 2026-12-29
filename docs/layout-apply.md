@@ -199,3 +199,15 @@ Select positions meeting both requirements. On the first approval at
 a selected position, execute the listed `kernels` for the active profile
 from that block to the end. Use the fixed program until then. Applying
 two such suffixes to the same input is outside this calculation.
+
+To compile the first admissible change under a given allowance, run
+
+```sh
+python -B -S scripts/layout_switch_table.py docs/layout-switch.json --profile demo --mask 1 --allowance 3 --votes 01 --output relaxed.bin
+```
+
+The example issues masks 0 and 1. With allowance 2 it issues two zeros.
+The output table keeps the same six-byte interface. The activation test
+fees are outside both price inequalities. This mode stops requesting
+changes after the first accepted insertion. For the real deployment
+comparison see [the repeated runs](../reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md).

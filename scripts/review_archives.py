@@ -253,6 +253,7 @@ Check 58 compares observation alone, a single change and continuation on the sam
 Check 59 admits optional tests throughout the chain and audits all fixed whole-block plans.
 Check 60 compares local and compiled choices on all remaining training images.
 Check 61 prices one insertion after earlier kernel choices have become irrevocable.
+Check 62 tests each resulting allowance and the paired execution records.
 See reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
@@ -323,6 +324,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Optional tests between mandatory commitments", "layout_insertions_check"),
         ("Local rules on separate images", "layout_hand_check"),
         ("Price of preserving an issued prefix", "layout_prefix_loss_check"),
+        ("Replaying all one-switch prices", "layout_switch_check"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -345,6 +347,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         "scripts/layout_guard.py", f"{DISPATCH}/recovery/README.md", f"{DISPATCH}/recovery/prices.md",
         "scripts/layout_veto.py", "scripts/layout_deploy.py", "scripts/layout_feedback_table.py",
         "scripts/layout_protect.py", "scripts/layout_apply.py", "scripts/layout_apply_test.py",
+        "scripts/layout_switch_table.py",
         "docs/layout-switch.json", "scripts/layout_prefix_loss.py",
         "scripts/layout_hand_rules.py",
         "scripts/layout_insertions.py", "scripts/layout_tail.py", "scripts/layout_onboard.py", "scripts/layout_greedy.py", "docs/layout-prices.json", "docs/layout-apply.md",
