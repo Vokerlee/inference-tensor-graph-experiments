@@ -282,3 +282,103 @@ difference between columns does not isolate thread scaling.
 | INT8 | 23.59 | 7.94 | 3,402 |
 
 For a different chain start with [the input format](../../../../../docs/layout-apply.md).
+
+## Test the greedy rule before compiling a common policy
+
+Check 55 runs [the greedy comparison](../../../../../docs/layout-apply.md#decide-whether-to-use-the-simple-rule)
+on each of the 24 archived prices. With both sides forced to FP32 at
+the last block, there are 2,048 possible mask words for either choice
+of an approval mask. A separate enumeration checks the maximum gap in
+each case. The counts below are profiles, not devices.
+
+| Approved mask | Zero gap, same word | Zero gap, common approvals | Zero gap, independent future votes |
+|---|---:|---:|---:|
+| 7 | 16 | 16 | 0 |
+| 6 | 17 | 17 | 0 |
+
+For mask 7 the worst same-word excess was 246,984 ns, for mask 6 it
+was 288,191 ns. These are table prices. Compare policies for a specific
+deployment, since a profile on which the rule succeeds cannot certify
+a different one. The independent-vote test admits a rival choosing any
+permitted subset. Failure does not exclude a safe improvement over one
+fixed reference.
+
+## Start from prices on one machine
+
+The [capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52425276274)
+uses a new EPYC 9V45 host for all stages. The
+[driver](../../../../../scripts/layout_onboard_images.py) collects
+the first 10 training files per class for calibration and reserves
+ranks 711 through 810 per class for assessment. It retains all 1,000
+classifier outputs. Rankings refer to filenames sorted within class.
+Check 56 verifies disjointness from the calibration, validation and
+previously used training filenames. This concerns controller selection,
+not model pretraining.
+
+We measured all 27 block choices, both transposes and the final handoff.
+One sample image provided inputs for 3 warm-ups and 21 timed calls per
+choice. The one-thread and two-thread tables are shared by all methods
+that use prices. We optimized a common fixed schedule over all binary
+approval streams first. Before running any dynamic method, we enforced
+the previously chosen veto at block 12 on all of them. The fixed method
+uses the resulting schedule as is. Feedback can add INT8 only at
+optional positions. The greedy methods take every approval at the
+first 11 blocks and minimize only current price including the incoming
+conversion and any terminal handoff. Mask 7 lowers all three products.
+Mask 6 keeps token mixing in FP32. Neither uniform control uses votes.
+
+| Policy | Median ms, one thread | Median ms, two threads | Correct in each capture |
+|---|---:|---:|---:|
+| FP32 | 54.69 | 29.07 | 828 |
+| Fixed | 26.29 | 14.93 | 802 |
+| Feedback | 26.30 | 14.97 | 802 |
+| Greedy, mask 7 | 26.29 | 14.97 | 802 |
+| Greedy, mask 6 | 26.95 | 15.06 | 801 |
+| INT8 | 11.88 | 7.63 | 698 |
+
+The fixed masks already request all permitted products on approval.
+No extension is possible under the same restriction. The difference
+from FP32 includes changes to arithmetic and a loss of 26 correct
+answers. It cannot be credited to feedback optimization.
+
+### What a new deployment pays
+
+The recorded calibration took 5.555 s on preloaded tensors. Collecting
+the two profiles took 26.641 s and 14.039 s, including correctness checks
+of FP32 variants. Conversion to transition tables, compilation of common
+menus, fixed selection and feedback synthesis took 1.06, 5.65, 0.29 and
+79.49 ms respectively in this capture. The last stage buys no extra
+INT8 opportunity here. A direct implementation of the greedy rule only
+needs prices for its own permitted masks. This run measures full profile
+collection and does not estimate a minimal profiling cost.
+
+Check 56 reports the total measured difference over the same 1,000
+inputs. For each thread count, it charges the entire common preparation
+against FP32, or only additional feedback synthesis against fixed.
+A positive uncharged difference D nanoseconds gives an illustrative
+break-even count ceil(1000 times preparation / D) if the same mean
+savings persist. This extrapolation is not an observed crossing. No
+count is reported for a nonpositive difference or identical programs. The measurement excludes
+downloads, decoding, model construction, output checks after inference
+and warm-up of the six policies. Each timed image includes the controller
+and classification. The [saved inputs](fresh/fresh.json) contain the
+profile prices, approval thresholds, tables, identities and setup times.
+Run [the capture workflow](../../../../../.github/workflows/layout-onboard.yml)
+to measure again. New prices may produce a different policy.
+
+Both fresh profiles gave **byte-identical fixed, feedback and greedy
+mask-7 programs**. Their predictions and masks also agree per image.
+Their small timing differences are repeat measurements of identical
+code. Use the simple rule in this case. Exhaustive comparison found zero
+same-word and matched excesses for both approval masks on both profiles.
+This does not certify price dominance against all independently diverging
+rivals.
+
+With the full two-profile cost charged once, setup took 46.32 s. The
+1,000 feedback executions saved 28.86 s at one thread and 14.22 s at
+two threads relative to FP32. Neither repaid setup. The corresponding
+same-mix estimates are 1,606 and 3,258 images if one uses just one of
+the two configurations throughout. FP32 was uniquely correct 47 times
+and the feedback policy 21 times. Apply the accuracy requirement before
+considering these estimates. If measurements are already available,
+exclude sunk profiling costs and compare the actual alternative tables.

@@ -235,6 +235,7 @@ Check 54 erases the last optional vote, verifies every resulting stream
 and checks the recorded predictions on 5000 other images.
 Check 55 tests the greedy rule before policy synthesis for a binary choice.
 Use `python -B -S scripts/layout_greedy.py docs/layout-prices.json --mask 1`.
+Check 56 charges the recorded setup time and compares fresh greedy policies.
 See reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
@@ -299,6 +300,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Feedback-dependent requests", "layout_reactive", f"{DISPATCH}/recovery/reactive.json"),
         ("Vetoes at protected positions", "layout_protection_check"),
         ("Greedy comparisons before synthesis", "layout_greedy_check"),
+        ("Calibration to execution on one host", "layout_onboard_check"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -321,7 +323,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         "scripts/layout_guard.py", f"{DISPATCH}/recovery/README.md", f"{DISPATCH}/recovery/prices.md",
         "scripts/layout_veto.py", "scripts/layout_deploy.py", "scripts/layout_feedback_table.py",
         "scripts/layout_protect.py", "scripts/layout_apply.py", "scripts/layout_apply_test.py",
-        "scripts/layout_greedy.py", "docs/layout-prices.json", "docs/layout-apply.md",
+        "scripts/layout_onboard.py", "scripts/layout_greedy.py", "docs/layout-prices.json", "docs/layout-apply.md",
         f"{DISPATCH}/labeled/policies/README.md",
         f"{DISPATCH}/labeled/README.md", f"{DISPATCH}/labeled/**/*.json",
         f"{DISPATCH}/labeled/**/*.txt", f"{DISPATCH}/labeled/**/*.gz",
