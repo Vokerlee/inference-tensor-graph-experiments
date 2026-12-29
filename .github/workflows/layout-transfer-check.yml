@@ -4,6 +4,7 @@ on:
         paths:
             - 'scripts/layout_transfer_check.py'
             - 'scripts/layout_band_comparison.py'
+            - 'scripts/layout_repeat_check.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/transfer/**'
             - '.github/workflows/layout-transfer-check.yml'
     workflow_dispatch:
@@ -31,15 +32,18 @@ jobs:
               run: |
                   dir=reports/statistics/2026-12-28-layout-dispatch/transfer
                   python -B -S scripts/layout_transfer_check.py "$dir" --save
+                  python -B -S scripts/layout_repeat_check.py "$dir" > repeats.json
             - uses: actions/upload-artifact@v4
               with:
                   name: transfer-check
                   path: |
                       summary.json
                       replay.json
+                      repeats.json
                   retention-days: 7
             - name: Confirm the archived aggregate
               run: |
                   dir=reports/statistics/2026-12-28-layout-dispatch/transfer
                   cmp summary.json "$dir/summary.json"
                   cmp replay.json "$dir/bands/replay.json"
+                  cmp repeats.json "$dir/repeats.json"
