@@ -1,0 +1,24 @@
+name: Check binary precision dispatch against exhaustive paths
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_transfer.py'
+            - 'tests/test_layout_transfer.py'
+            - '.github/workflows/layout-transfer.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    paths:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 4
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_*.py
+                      /scripts/pbqp_kernel_plan.py
+                      /tests/test_layout_transfer.py
+            - run: python3 -B tests/test_layout_transfer.py
