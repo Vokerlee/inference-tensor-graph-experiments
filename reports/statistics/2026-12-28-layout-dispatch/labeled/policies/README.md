@@ -461,3 +461,15 @@ The paired ratio on just the changed inputs is conditional. The sum
 ratio charges all three timed executions on every input. An increased
 number of permissible words need not yield a large time saving.
 For your own data see [the compiler](../../../../../docs/layout-apply.md#price-a-change-when-earlier-layouts-are-fixed).
+
+### Recheck the decisions after changing hosts
+
+Check 62 also compares the two saved program sets on all 4,096 vote
+streams, then matches images by filename, rank and class. For continued
+switching it cross-tabulates equality of the physical path (mask and
+kernel ID at every block) with equality of the top prediction. Both
+hosts use the same calibration record, model digest, package versions
+and continued-switching program. The kernel IDs specify the requested
+operations, not the instructions chosen by a native library. A mismatch
+does not identify the numerical cause. Keep output validation in the
+deployment test even if every recorded dispatch choice agrees.
