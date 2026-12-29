@@ -78,6 +78,50 @@ all residuals and changes preserves the minimizers before table rounding,
 but defines a new rounded problem. Do not silently compare certificates
 on different scales or report an optimality claim for the output image.
 
+## Process an entire layer in parallel
+
+For C output channels keep one array of input patches and one target
+column per output channel. Use the same calibration inputs for every
+candidate. The output filters must be independent at these inputs.
+Supply bias-corrected targets and account for shortcut differences before
+fitting. The targets refer to the sum before any nonlinear activation.
+
+```python
+# X[P, 9, 64], Y[P, C], W[C, 9, 9, 64].
+# W[c, i, a, :] is candidate a at tap i of output channel c.
+np.savez("layer.npz", patches=X, targets=Y, weights=W)
+```
+
+Set `OPENBLAS_NUM_THREADS=1` to avoid extra workers during preparation.
+Choose one to four worker threads for the independent searches. Use new
+paths for the integer archive and report.
+
+    python -B scripts/pbqp_fit.py layer.npz --layer --workers 4 \
+        --reciprocal 100 --save-tables graphs.npz > rows.json
+    python -B scripts/pbqp_integer_check.py --input graphs.npz \
+        --answer rows.json --reciprocal 100
+
+Use reciprocal 0 for exact graph minima. The output is a list in channel
+order. Reassemble the convolution using each returned label at its
+original position.
+
+```python
+rows = json.loads(Path("rows.json").read_text())
+labels = np.array([r["labels"] for r in rows])
+fitted = W[np.arange(len(rows))[:, None], np.arange(9), labels]
+# fitted[C, 9, 64], still in the original tap order
+```
+
+The example interface supports 1 to 4,096 outputs. It prepares each
+channel in sequence and submits the integer graphs together. The
+timed decoder pipeline also parallelizes proposal generation and uses
+shared patch statistics. The adapter is for integrating new inputs,
+not for replicating those full-export timings. Keep `graphs.npz` and
+`rows.json` together for independent replay on another machine.
+Checking these files certifies the discrete loss interval. It does
+not verify the upstream construction of the proposals or the direct
+floating-point MSE.
+
 ## Audit a bound independently of native search
 
 Use the original arrays and the report saved above. Keep the same
