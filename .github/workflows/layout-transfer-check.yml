@@ -1,0 +1,39 @@
+name: Check recorded precision choices across four classifiers
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_transfer_check.py'
+            - 'reports/statistics/2026-12-28-layout-dispatch/transfer/**'
+            - '.github/workflows/layout-transfer-check.yml'
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    records:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_*.py
+                      /scripts/pbqp_kernel_plan.py
+                      /scripts/pbqp_decoder.py
+                      /reports/statistics/2026-12-28-layout-dispatch/transfer/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Replay routes and check all activation bands
+              run: |
+                  dir=reports/statistics/2026-12-28-layout-dispatch/transfer
+                  python -B -S scripts/layout_transfer_check.py "$dir" --save
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: transfer-check
+                  path: summary.json
+                  retention-days: 7
+            - name: Confirm the archived aggregate
+              run: cmp summary.json reports/statistics/2026-12-28-layout-dispatch/transfer/summary.json

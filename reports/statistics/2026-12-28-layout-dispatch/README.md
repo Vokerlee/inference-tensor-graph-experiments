@@ -1,5 +1,11 @@
 # Kernel Dispatch for Neural Network Inference with Limited Precision Lookahead
 
+[**Four-network comparison**](transfer/README.md) · Test full and partial INT8,
+BF16 and FP32. More choices increased the cost of missing information
+on two profiles without changing the exact preview within a capture.
+Removing irrelevant tests helped on one of four backbones. Static
+execution was faster where per-input precision limits could be ignored.
+
 Choose the information available to the runtime before reading the results.
 The dispatchers optimize the sum of measured prices for the realized
 precision plan. Accuracy of the precision choice is outside this objective.

@@ -1,0 +1,4 @@
+52fa3d9d746c967a02a6765fa31368eb481d52cea269798a4a33c172f1c03242  deit.bin
+f1407a5c9dd2dc14f00affb075c3f46002e44e57f70ee1c9214b4448245869d5  resmlp.bin
+983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d  /home/runner/.cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth
+7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f  /home/runner/.cache/torch/hub/checkpoints/mobilenet_v2-7ebf99e0.pth
