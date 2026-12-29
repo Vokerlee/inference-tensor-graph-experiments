@@ -6,8 +6,10 @@ from statistics import median
 
 from layout_advice_test import ROOT
 from layout_deploy import programs as checked
+from layout_feedback_table import compile_study
 from layout_guard_check import TARGETS
 from layout_lookahead import evaluate, offline
+from layout_reactive import cheapest_reference, shared
 from layout_upgrade import units
 from layout_veto import programs as workload, replay
 
@@ -55,8 +57,13 @@ def audit(folder, items, threads, game, bundle, matched):
     saved = json.loads((folder/f"programs-{threads}.json").read_bytes())
     assert {k: v.hex() for k, v in bundle.items()} == saved
     static = {"fp32": 0, "int8": 7}
-    changes = {k for k in bundle if k.endswith("_safe" if matched else "_upgrade")}
-    assert len(changes) == (2 if len(items) == 3925 else 3)
+    if folder.name == "feedback":
+        assert not matched
+        changes = {k for k in bundle if k.endswith(("_matched", "_feedback"))}
+        assert len(changes) == 4
+    else:
+        changes = {k for k in bundle if k.endswith("_safe" if matched else "_upgrade")}
+        assert len(changes) == (2 if len(items) == 3925 else 3)
     live = {k: [] for k in list(bundle)+list(static)}
     pairs = {k: {"fixed": [], "safe": []} for k in changes}
 
@@ -145,7 +152,35 @@ def check():
     requested = ("full_block_fixed", "full_block_safe",
                  "full_mixed_fixed", "full_mixed_safe", "primary_mixed_fixed")
     bundle = {key: tables[key] for key in requested}
-    audit(path, rows, threads, game, bundle, True)
+    original = audit(path, rows, threads, game, bundle, True)
+    path = DATA/"feedback"
+    assert json.loads((path/"heldout.json").read_bytes()) == rows
+    programs, fixed = {}, {}
+    for scope in ("full", "primary"):
+        same_game, plan, variants = compile_study(scope=scope)
+        assert same_game == game
+        fixed[scope] = plan
+        programs.update({scope+"_block_"+k: v for k, v in variants.items()})
+    assert programs["full_block_fixed"] == bundle["full_block_fixed"]
+    assert programs["full_block_matched"] == bundle["full_block_safe"]
+    repeated = audit(path, rows, threads, game, programs, False)
+    for scope, plan in fixed.items():
+        key = scope+"_block_"
+        old = repeated[key+"fixed"]
+        guarded = repeated[key+"feedback"]
+        for before, after in zip(old, guarded, strict=True):
+            if before[1] == after[1]:
+                assert before[2] == after[2]
+                continue
+            k = shared(before[1], after[1])
+            assert k == (7 if scope == "full" else 12)
+            cap = cheapest_reference(game, before[1][:k], plan)
+            assert after[2] < cap <= before[2]
+    for key in ("fp32", "int8", "full_block_fixed", "full_block_safe"):
+        repeat = repeated[key.replace("_safe", "_matched")]
+        print("validation versus feedback", key, "changed masks",
+              sum(a[1] != b[1] for a, b in zip(original[key], repeat, strict=True)),
+              "changed predictions", sum(a[4] != b[4] for a, b in zip(original[key], repeat)))
 
 
 if __name__ == "__main__":
