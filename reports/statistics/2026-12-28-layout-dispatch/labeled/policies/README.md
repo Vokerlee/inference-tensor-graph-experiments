@@ -439,3 +439,25 @@ of 24 profiles. The small manual rules have only three relevant bits.
 Live measurements use one fixed price table. Each record lists name,
 class, within-class rank and, for each policy, effective votes, test
 sites, prediction, selected price, offline price and three times in ns.
+
+### The price of preserving a prefix
+
+[Threshold capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52445641333) ·
+[Records](allowances/final.jsonl.gz) · [Programs](allowances/tables.json)
+
+Use the `thresholds` option in the same workflow for this diagnostic
+and `local` for the preceding hand-written controls. The inputs are
+reused. The EPYC 9V74 host runs two threads. The field order is unchanged.
+The names `once` and the integers denote respectively zero and positive
+allowances above the new word optimum in profiled ns. Each makes at
+most one change, keeps all earlier kernels and preserves the original
+price on every profile. `continued` can change more than one block.
+
+Run `python -B -S scripts/layout_prefix_loss_check.py` for the observed
+cut conflict and the six distinct thresholds (check 61).
+Run `python -B -S scripts/layout_switch_check.py` for every profile,
+threshold and vote stream, followed by the live comparison (check 62).
+The paired ratio on just the changed inputs is conditional. The sum
+ratio charges all three timed executions on every input. An increased
+number of permissible words need not yield a large time saving.
+For your own data see [the compiler](../../../../../docs/layout-apply.md#price-a-change-when-earlier-layouts-are-fixed).
