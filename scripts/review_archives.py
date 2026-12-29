@@ -53,7 +53,7 @@ To check a real layer with NumPy but no compiler, follow the two-line
 example in docs/pbqp-fitting.md under “Keep admissible filters”.
 The six required changes have witnesses. Use the same command on your
 own input and report. Check 32 replays the full four-fit comparison
-from the saved integer costs.
+from the saved integer costs. Check 33 tests reusing a list after recalibration.
 
 ## Independent audit without a compiler
 
@@ -151,6 +151,7 @@ See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
         ("Compact worker reconstruction", "pbqp_compact_check"),
         ("Backups at first idleness", "pbqp_idle_backup", f"{RACES}/schedules/backup.json"),
         ("Minimum filter replacements", "pbqp_retain_check"),
+        ("Repeating calibration across captures", "pbqp_refit_stability"),
     ),
     (
         f"{RACES}/schedules/switches.json", f"{RACES}/schedules/README.md",
