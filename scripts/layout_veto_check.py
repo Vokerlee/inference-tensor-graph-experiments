@@ -21,7 +21,7 @@ def summary(name, before, after):
     """Report observed differences only. Images are not a population sample."""
     a, b = before, after
     paired = [x[3]/y[3] for x, y in zip(a, b, strict=True)]
-    assert len(paired) in (1000, 3925)
+    assert len(paired) in (1000, 3925, 5000)
     size = len(paired)//25
     batches = [median(paired[i:i+size]) for i in range(0, len(paired), size)]
     assert len(batches) == 25
@@ -57,7 +57,10 @@ def audit(folder, items, threads, game, bundle, matched):
     saved = json.loads((folder/f"programs-{threads}.json").read_bytes())
     assert {k: v.hex() for k, v in bundle.items()} == saved
     static = {"fp32": 0, "int8": 7}
-    if folder.name == "feedback":
+    if folder.name == "protected":
+        assert not matched
+        changes = set()  # Compared in layout_protection_check.
+    elif folder.name == "feedback":
         assert not matched
         changes = {k for k in bundle if k.endswith(("_matched", "_feedback"))}
         assert len(changes) == 4

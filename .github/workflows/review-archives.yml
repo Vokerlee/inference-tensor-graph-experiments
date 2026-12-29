@@ -5,6 +5,8 @@ on:
             - '.github/workflows/review-archives.yml'
             - 'scripts/review_archives.py'
             - 'scripts/layout_veto_check.py'
+            - 'scripts/layout_protect.py'
+            - 'scripts/layout_protection_check.py'
             - 'scripts/layout_feedback_table.py'
             - 'scripts/layout_reactive.py'
             - 'scripts/layout_guard_view.py'
