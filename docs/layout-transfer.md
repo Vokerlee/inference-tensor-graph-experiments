@@ -106,3 +106,34 @@ The price of that completion never increases because FP32 was an option.
 Compare actual predictions, timings and route prices, including repricing
 the unchanged paths on the second capture. Do not select thresholds after
 seeing evaluation labels.
+
+## Cost of observing the current tensor
+
+A fast mixed precision plan need not benefit from reading the activation.
+The first graded study compares programs that can select different
+products. To isolate observation, use a fresh price capture and ranks
+81–90 of validation filenames in each class. Keep the four networks,
+the calibration rule and the last-block restriction. Do not select
+networks or thresholds from these timings.
+
+Run five methods in three shuffled rounds at batch one. Compare all
+1000 scores for equality before timing the three equivalent methods
+and check their outputs again after each timed pass.
+
+- Eager evaluates the statistic at every nonterminal block.
+- Live omits it when every cell selects the same kernel and successor.
+- Replay supplies the required cells from an untimed pass on that input.
+  It keeps dynamic activation quantization and all selected operations.
+  Its difference from live includes cell lookup and control overhead.
+  This is a diagnostic with advance information.
+- FP32 and the cheapest static mixture use no observation. Optimize both
+  over all physical layouts. The static mixture can use any mode except
+  at the final block. It ignores per-image permissions and supplies a
+  lower bound on additive kernel price. Check its predictions separately.
+
+Prediction. At equal kernel sequences the price advantage over replay
+vanishes by construction. Eager can pay for many irrelevant tests if
+one mode already dominates. Compare paired latency ratios and omitted
+tests, retaining zero omissions, reversals and classification losses.
+Stop after one complete host capture. These 100 images per network
+measure execution overhead and do not establish accuracy equivalence.
