@@ -63,3 +63,41 @@ A rejection does not establish that no other dispatch strategy exists.
 The price comparison requires identical votes up to and including the
 first different mask. It does not bound task accuracy or wall time.
 Validate predictions and elapsed time with live inputs before deployment.
+
+## Decide whether to use the simple rule
+
+For a single mask on approval and zero on veto, run
+
+    python -B -S scripts/layout_greedy.py docs/layout-prices.json --mask 1
+
+This command tests **always accept** with the cheapest current transition.
+A final conversion is charged at the last block. Supply `--protect N` to
+require FP32 for both sides at a known position. Here that is a restriction
+on the comparison itself. The command ignores any stored incumbent.
+
+Read the three worst excesses, in the same units as the prices. Zero
+means that even the strongest rival in the indicated class cannot find
+a cheaper path. A positive gap includes both mask and kernel sequences
+that realize it.
+
+* **word** compares paths executing the same masks. Zero suffices when
+  the requests are binding.
+* **matched** also lets the rival decline approvals. Zero certifies
+  the simple rule against any subset of the same approvals.
+* **feedback** additionally lets the votes diverge after the first
+  different mask. Zero is sufficient even with that freedom. A positive
+  gap can require a divergence that never occurs in a given network.
+
+In the two-block example the gaps are 0, 0 and 2. At the first approval
+the simple policy spends 2 and the rival can spend 3. After divergence,
+the simple policy may see a veto and pay 4 at the second block while
+the rival sees approval and pays 1. The totals 6 and 4 explain the gap.
+Protecting the second block sets all three gaps to zero.
+
+The comparison assumes that both executions give identical votes up to
+and including the first mask change. It permits an offline rival. A
+failure demonstrates the limit of this guarantee, without proving that
+a different causal controller will always do better. Test every required
+profile. If a guarantee fails, try the fixed-schedule compiler above.
+If all required tests pass, greedy dispatch already suffices for the
+price criterion. It still needs an independent quality test.
