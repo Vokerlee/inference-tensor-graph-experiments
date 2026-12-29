@@ -213,3 +213,57 @@ a change late in the network can alter many predictions. On the two
 profiles, **only the final block** can change under this guard.
 The net loss was 250 correct answers in that comparison alone.
 Preserving a price does not certify the use of INT8 in that block.
+
+## Keeping a block in FP32 after compilation
+
+The last-block comparison above motivated this follow-up. We fixed
+the site to protect **before** running the next comparison. The input
+list comprises training filenames 211 through 710 in each class. They
+are distinct from the earlier policy comparisons and calibration data.
+This is a holdout for the choice of restriction. It is not a test of
+generalization beyond the original ImageNet pretraining set.
+
+[Capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52419269271) · [Input order](protected/heldout.json) · [Local tables](protected/programs-2.json) · [CPU](protected/cpu.txt)
+
+In the extracted archive set `PYTHONPATH=scripts` and use the following
+calls. Positions start at one. Apply the same restriction on all target
+profiles if a common precision program is required.
+
+```python
+from layout_feedback_table import compile_study
+from layout_protect import protect
+
+game, plan, tables = compile_study(threads=2, mode="block", scope="full")
+guarded = protect(tables["feedback"], plan, [12])
+```
+
+The function copies veto responses to the approval slots. Because the
+reference already requires FP32 at position 12, its issued masks and
+reference price do not change under this edit. The proof does not cover
+forcing zero at a block with nonzero incumbent commitments. An attempt
+to protect block 1 of this schedule fails by design.
+
+Run check 54 to verify all 4096 input streams and the measured pairs.
+The benchmark uses two threads. The matched policy has a price bound
+for shared approvals only. The feedback policy allows independent later
+votes. The two-profile control removes 22 profiles from the contract.
+Only compare elapsed times within this capture.
+
+| Policy | Median live ms | Correct of 5,000 |
+|---|---:|---:|
+| FP32 | 30.41 | 4,083 |
+| Fixed | 27.32 | 4,079 |
+| Matched | 18.27 | 3,837 |
+| Matched with last block protected | 18.90 | 4,020 |
+| Feedback | 23.80 | 3,848 |
+| Feedback with last block protected | 23.82 | 4,038 |
+| Two-profile fixed control | 19.63 | 3,984 |
+| INT8 | 7.94 | 3,402 |
+
+Times are per-method medians on an EPYC 9V45. The two protected policies
+gave 183 and 190 more correct answers than their unprotected counterparts.
+These are **net** differences. See check 54 for the discordant counts and
+paired time ratios. Neither protected policy recovered the entire gap to
+the 24-profile fixed schedule. A reader requiring the stronger price
+guarantee should compare the fixed and feedback rows directly, then
+test the quality margin on the intended inputs.
