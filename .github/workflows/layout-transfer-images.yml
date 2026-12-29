@@ -1,0 +1,65 @@
+name: Test limited precision lookahead on four networks
+on:
+    pull_request:
+        paths:
+            - 'scripts/layout_transfer_models.py'
+            - 'scripts/layout_transfer_images.py'
+            - '.github/workflows/layout-transfer-images.yml'
+    workflow_dispatch:
+        inputs:
+            mode:
+                description: Balanced images per class and timing repeats
+                type: choice
+                options: [smoke, full]
+                default: smoke
+permissions:
+    contents: read
+
+jobs:
+    inference:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 55
+        env:
+            MODE: ${{ inputs.mode || 'smoke' }}
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/layout_*.py
+                      /scripts/pbqp_decoder.py
+                      /scripts/pbqp_axis_runtime.py
+                      /scripts/pbqp_kernel_plan.py
+                      /scripts/pbqp_kernel_runtime.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Install CPU dependencies and fetch fixed checkpoints
+              run: |
+                  python -m pip install numpy==2.5.4 pillow==13.0.0
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu torchvision==0.26.0+cpu
+                  curl -fsSL --retry 3 --max-filesize 100000 https://storage.googleapis.com/download.tensorflow.org/data/imagenet_class_index.json -o imagenet_class_index.json
+                  curl -fsSL --retry 3 --max-filesize 65000000 'https://huggingface.co/timm/resmlp_12_224.fb_in1k/resolve/59a4112ca93db165fd828bef7d47d758ad84295b/pytorch_model.bin' -o resmlp.bin
+                  curl -fsSL --retry 3 --max-filesize 90000000 'https://huggingface.co/timm/deit_small_patch16_224.fb_in1k/resolve/91327a9c99f98fe6b524cd4d397b7226b80e1365/pytorch_model.bin' -o deit.bin
+            - name: Capture profiles and shuffled inference runs
+              run: |
+                  mkdir -p out
+                  lscpu > out/cpu.txt
+                  python -m pip freeze > out/environment.txt
+                  git rev-parse HEAD > out/revision.txt
+                  if [[ "$MODE" == full ]]; then
+                      python -B scripts/layout_transfer_images.py --full
+                  else
+                      python -B scripts/layout_transfer_images.py
+                  fi
+                  sha256sum *.bin ~/.cache/torch/hub/checkpoints/*.pth > out/weights.txt
+            - if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: transfer-${{ env.MODE }}
+                  path: out/
+                  retention-days: 7
+                  if-no-files-found: warn
