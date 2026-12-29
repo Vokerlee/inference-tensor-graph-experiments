@@ -1,5 +1,9 @@
 # Offline checks for the two graph studies
 
+For all development runs, controls and original workflow definitions,
+use the [full study snapshot](../reports/guide/graph-studies.md).
+The two smaller archives cover selected claims.
+
 Each archive can be built separately. Check out the revision used in
 the study. From the repository root, use Python 3.12 with assertions
 enabled. No neural network weights, network access or GPU are needed
