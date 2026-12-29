@@ -139,3 +139,35 @@ enough positions are eligible. This is a bound for one additive cost
 model. Measure elapsed time and task quality independently. Use the
 unrestricted feedback compiler when taking further opportunities after
 the first approval matters more than bounding the number of tests.
+
+### Allow an insertion before a later commitment
+
+```sh
+python -B -S scripts/layout_tail.py docs/layout-prices.json --anywhere --profile demo --mask 1 --budget 1 --votes 10 --output insertion.bin
+```
+
+With `--anywhere`, the policy can also test optional positions before or
+between fixed commitments. On a committed block the mask on approval is
+fixed and a veto requires zero. On an optional block there is just one
+possible addition. After the first change the program returns to the
+incumbent **rule**, consulting the approvals from its new activations.
+The original masks need not repeat.
+
+The demo as supplied gives no safe change. After the two price edits
+at the top of this guide, block 1 becomes eligible. The program can then
+change on both streams beginning with 1. The suffix-only compiler cannot
+change either one because the last commitment is at block 2.
+
+On each profile the compiler compares the maximum cost of returning
+to the rule after an insertion with the minimum cost of leaving it
+unchanged. Missing transitions reject an insertion. Both sides include
+the final restoration. The `offers` histogram now counts the eligible
+sites conditional on each stream of mandatory votes. The profile states
+needed to test eligibility are combined at compilation. The serialized
+policy still needs six bytes per reachable state. Prefer the smaller
+suffix-only variant when earlier optional positions never help.
+
+Check 59 compares with unrestricted policy search on short chains and
+enumerates continuations of all feasible fixed whole-block plans in the
+two measured profile groups. This guarantee does not cover changing a
+mandatory mask to a larger one when a later approval arrives.

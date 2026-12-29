@@ -250,6 +250,7 @@ Use `python -B -S scripts/layout_greedy.py docs/layout-prices.json --mask 1`.
 Check 56 charges the recorded setup time and compares fresh greedy policies.
 Check 57 verifies the attainable change count with a cap on extra tests.
 Check 58 compares observation alone, a single change and continuation on the same images.
+Check 59 admits optional tests throughout the chain and audits all fixed whole-block plans.
 See reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
@@ -317,6 +318,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Calibration to execution on one host", "layout_onboard_check"),
         ("Paid activation tests in a fixed FP32 suffix", "layout_tail_check"),
         ("Measuring a single additional activation test", "layout_query_check"),
+        ("Optional tests between mandatory commitments", "layout_insertions_check"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -339,7 +341,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         "scripts/layout_guard.py", f"{DISPATCH}/recovery/README.md", f"{DISPATCH}/recovery/prices.md",
         "scripts/layout_veto.py", "scripts/layout_deploy.py", "scripts/layout_feedback_table.py",
         "scripts/layout_protect.py", "scripts/layout_apply.py", "scripts/layout_apply_test.py",
-        "scripts/layout_tail.py", "scripts/layout_onboard.py", "scripts/layout_greedy.py", "docs/layout-prices.json", "docs/layout-apply.md",
+        "scripts/layout_insertions.py", "scripts/layout_tail.py", "scripts/layout_onboard.py", "scripts/layout_greedy.py", "docs/layout-prices.json", "docs/layout-apply.md",
         f"{DISPATCH}/labeled/policies/README.md",
         f"{DISPATCH}/labeled/README.md", f"{DISPATCH}/labeled/**/*.json",
         f"{DISPATCH}/labeled/**/*.txt", f"{DISPATCH}/labeled/**/*.gz",
