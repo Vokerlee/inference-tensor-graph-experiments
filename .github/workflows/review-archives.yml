@@ -9,6 +9,7 @@ on:
             - 'docs/layout-apply.md'
             - 'scripts/layout_apply*.py'
             - 'scripts/layout_greedy*.py'
+            - 'scripts/layout_onboard_check.py'
             - 'scripts/layout_protect.py'
             - 'scripts/layout_protection_check.py'
             - 'scripts/layout_feedback_table.py'
