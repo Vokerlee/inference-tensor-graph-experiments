@@ -4,6 +4,7 @@ on:
         paths:
             - '.github/workflows/review-archives.yml'
             - 'scripts/review_archives.py'
+            - 'scripts/layout_veto_check.py'
             - 'scripts/layout_guard_view.py'
             - 'scripts/layout_guard_view.html'
             - 'scripts/review_stops.*'
@@ -126,6 +127,13 @@ jobs:
               run: python -I -S scripts/review_archives.py pbqp out
             - name: Verify the extracted dispatch archive
               run: python -I -S scripts/review_archives.py layout out
+            - name: Export a two-slot dispatcher from the extracted archive
+              run: |
+                  d=$(mktemp -d)
+                  python -m zipfile -e out/layout-verification.zip "$d"
+                  cd "$d"
+                  python -B -S scripts/layout_deploy.py --votes 100001111000 --output policy.bin
+                  test -s policy.bin
             - name: Verify the interactive first proof replay
               run: |
                   python -I -S scripts/review_stops.py out/pbqp-stopping.html --check
