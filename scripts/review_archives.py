@@ -256,6 +256,8 @@ Check 61 prices one insertion after earlier kernel choices have become irrevocab
 Check 62 tests each resulting allowance and the paired execution records.
 Check 63 verifies the price margin of the frozen one-change policy and
 reconstructs paired speedups for repeated image measurements.
+Check 64 audits the schedules, test counts, prediction changes and timings
+on four networks. See reports/statistics/2026-12-28-layout-dispatch/transfer/README.md.
 See reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
@@ -328,6 +330,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Price of preserving an issued prefix", "layout_prefix_loss_check"),
         ("Replaying all one-switch prices", "layout_switch_check"),
         ("Stability of the one-change policy", "layout_margin_check"),
+        ("Precision and activation test costs across four classifiers", "layout_transfer_check"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
@@ -353,6 +356,11 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         "scripts/layout_switch_table.py",
         "docs/layout-switch.json", "scripts/layout_prefix_loss.py",
         "scripts/layout_hand_rules.py",
+        "scripts/layout_transfer.py", "scripts/layout_bands.py",
+        "scripts/layout_earliest.py", "scripts/layout_regret.py",
+        f"{DISPATCH}/transfer/README.md", f"{DISPATCH}/transfer/summary.json",
+        f"{DISPATCH}/transfer/*/*.json", f"{DISPATCH}/transfer/*/*.jsonl.gz",
+        f"{DISPATCH}/transfer/*/*.txt",
         "scripts/layout_insertions.py", "scripts/layout_tail.py", "scripts/layout_onboard.py", "scripts/layout_greedy.py", "docs/layout-prices.json", "docs/layout-apply.md",
         f"{DISPATCH}/labeled/policies/README.md",
         f"{DISPATCH}/labeled/README.md", f"{DISPATCH}/labeled/**/*.json",
