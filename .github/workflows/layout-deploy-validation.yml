@@ -9,18 +9,18 @@ on:
         inputs:
             study:
                 type: choice
-                options: [protected, feedback, matched]
-                default: protected
+                options: [protected-one, protected, feedback, matched]
+                default: protected-one
 permissions:
     contents: read
 
 jobs:
     images:
         runs-on: ubuntu-24.04
-        timeout-minutes: 76
+        timeout-minutes: 85
         env:
             OPENBLAS_NUM_THREADS: "1"
-            STUDY: ${{ inputs.study || 'protected' }}
+            STUDY: ${{ inputs.study || 'protected-one' }}
             OMP_NUM_THREADS: "1"
         steps:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

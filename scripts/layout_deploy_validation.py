@@ -41,10 +41,14 @@ def reserved(images):
     return calibration, heldout
 
 
+PROTECTED = {"protected": 2, "protected-one": 1}
+
+
 def controllers(study):
-    if study == "protected":
-        game, _, programs_for_study = protected_tables()
-        return 2, game, programs_for_study
+    if study in PROTECTED:
+        threads = PROTECTED[study]
+        game, _, programs_for_study = protected_tables(threads)
+        return threads, game, programs_for_study
     if study == "feedback":
         # Identical local kernels up to the first changed mask. No votes
         # are replayed in this comparison. Both sides see their own tensors.
@@ -78,7 +82,7 @@ def main(study):
     transform = ImageClassification(crop_size=224, resize_size=256,
                                     interpolation=InterpolationMode.BICUBIC)
     training = Imagenette("pictures", "train", "320px", download=True, transform=transform)
-    if study == "protected":
+    if study in PROTECTED:
         calibration, order = reserved(training)
         both, warm = training, calibration
     else:
@@ -91,7 +95,7 @@ def main(study):
     source = json.loads((ROOT/"labeled"/"training.json").read_bytes())
     assert source["classes"] == TARGETS and source["sha256"] == SHA
     assert [entry[1:] for entry in source["calibration"]] == [list(t[1:]) for t in calibration]
-    if study != "protected":
+    if study not in PROTECTED:
         assert source["validation"] == [[name, images.wnids[images._samples[i][1]]]
                                          for i, _, name in order]
     levels = [sorted(col)[74] for col in zip(*source["statistics"], strict=True)]
@@ -102,5 +106,5 @@ def main(study):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--study", choices=("matched", "feedback", "protected"), default="matched")
+    parser.add_argument("--study", choices=("matched", "feedback", *PROTECTED), default="matched")
     main(parser.parse_args().study)
