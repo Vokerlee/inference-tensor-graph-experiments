@@ -11,9 +11,10 @@ from layout_lookahead import offline, witness
 
 def make_game(profile):
     """Retain the cheapest realization of each request and exit."""
+    width = max(m for m, _ in profile['options']) + 1
     layers = []
     for costs in profile["costs"]:
-        layer = [[{} for _ in range(2)] for _ in range(2)]
+        layer = [[{} for _ in range(width)] for _ in range(2)]
         for k, ((m, f), prices) in enumerate(zip(profile["options"], costs, strict=True)):
             for p, price in enumerate(prices):
                 edge = price, f, k
@@ -26,6 +27,7 @@ def make_game(profile):
 def static(game, budget):
     """Minimum modelled price with at most budget INT8 blocks, last protected."""
     layers, end, start = game
+    assert all(len(row) == 2 for layer in layers for row in layer)
     states = {(start, 0): (0, ())}
     for i, layer in enumerate(layers):
         next_states = {}
@@ -96,4 +98,4 @@ def describe(game):
     report = certify(*game, limit=min(h, 5))
     if h <= 5:
         assert report["minimum"] == h
-    return dict(peak=peaks, certificates=report, greedy=witness(layers, end, start, 2))
+    return dict(peak=peaks, certificates=report, greedy=witness(layers, end, start, len(layers[0][0])))
