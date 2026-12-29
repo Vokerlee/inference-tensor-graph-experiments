@@ -60,11 +60,10 @@ def check_images():
     return path, images
 
 
-def check():
-    path, images = check_images()
-    game, plan, programs = study()
+def comparison(path, images, threads):
+    game, plan, programs = study(threads)
     streams(game, plan, programs)
-    tables = audit(path, images, 2, game, programs, False)
+    tables = audit(path, images, threads, game, programs, False)
     fixed = tables["fixed"]
     for mode in ("matched", "feedback"):
         left = tables[mode]
@@ -84,6 +83,18 @@ def check():
                     assert b[2] <= cheapest_reference(game, old[1][:k], plan) <= old[2]
         print(mode, "against fp32", round(median(x[3]/y[3] for x, y in
               zip(tables["fp32"], right, strict=True)), 4))
+    return tables
+
+
+def check():
+    path, images = check_images()
+    a = comparison(path, images, 2)
+    b = comparison(path, images, 1)
+    for k in a:
+        pairs = list(zip(a[k], b[k], strict=True))
+        print("across captures", k,
+              "mask differences", sum(x[1] != y[1] for x, y in pairs),
+              "prediction differences", sum(x[4] != y[4] for x, y in pairs))
 
 
 if __name__ == "__main__":
