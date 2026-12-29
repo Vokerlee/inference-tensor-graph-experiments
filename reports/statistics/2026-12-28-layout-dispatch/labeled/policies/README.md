@@ -54,6 +54,51 @@ bindings and restoration. Only skip the test when both slots are identical.
 An approval must authorize the selected subset. For a required mask
 use a matching kernel or obtain preview, without overriding the request.
 
+## When the activation changes later votes
+
+Use the feedback table when each approval is computed from the current
+tensor. The incumbent and replacement must start from the same input,
+read the same votes while their executed prefixes agree and bind equal
+masks to identical deterministic kernels. The first different mask can
+change every later vote. Accept a change only if every possible new
+continuation costs at most the cheapest continuation of the reference
+through the last common vote, separately for every price profile.
+An approval still has to retain the bits requested by the incumbent on
+that **observed** approval. The counterfactual reference is used only
+to bound the price. It need not process an image.
+
+From the extracted archive or the repository root, use a fresh output path.
+
+    python -B -S scripts/layout_feedback_table.py --votes 000001111111 --output guarded.bin
+    python -B -S scripts/layout_feedback_table.py --mode mixed
+
+The command prints the fixed schedule, the replacement for matched
+votes and the feedback table. Each line of prices compares one issued
+word with the reference at the point where their masks first differ.
+A matched policy can exceed this stronger limit. The binary contains
+only the feedback table. Reuse the six-byte state format above. For
+another graph pass its profile list, allowed masks and optional fixed
+mask tuple to `compile_feedback`. Bind the resulting program to the
+table for the selected profile before the first block. The input must
+satisfy the local greatest-language check used by `compile_pair`.
+
+| Profiles | Masks | Matched changes | Feedback changes | Matched changes exposed to a higher price |
+|---|---|---:|---:|---:|
+| 24 | Whole blocks | 2,368 | 1,024 | 320 |
+| 24 | Mixed | 2,176 | 0 | 1,336 |
+
+All counts are out of 4,096 possible vote streams. The last column
+counts the streams on which the **issued word** can cost more than
+some reference continuation on at least one profile. Even other words
+may become unavailable when the dispatcher has to commit before the
+suffix is known. In particular, zero changes in the mixed case means
+that a reader requiring this guarantee should keep the existing table.
+The table comparison does not imply a bound on elapsed time or prediction
+quality. Check 53 independently enumerates reference minima and bounds
+the number of possible first changes using only the all-veto continuation.
+
+[Results](../../recovery/reactive.json) · [Hosted run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52413542815)
+
 ## What was measured
 
 The first ten Imagenette2-320 training filenames per class supplied the
