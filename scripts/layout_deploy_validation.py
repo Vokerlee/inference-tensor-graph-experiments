@@ -1,10 +1,12 @@
-"""Evaluate the two frozen 24-profile policies on the complete validation set.
+"""Run frozen dispatch policies on the validation split or reserved training images.
 
-Same images as the earlier comparison of different controllers. The
-first application evidence used two disjoint subsets of the train split.
-There is no threshold selection or kernel remeasurement in this run.
+The protected study uses the first 500 training filenames per class after
+the previous 210. This is a holdout for policy assessment, not for the
+network's original pretraining. All 24-profile whole-block policies use
+the same activation test and the original frozen kernel prices.
 """
 import argparse
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -19,11 +21,30 @@ from layout_advice_test import ROOT
 from layout_deploy import programs
 from layout_feedback_table import compile_study
 from layout_guard_images import TARGETS, samples, validate_targets
-from layout_veto_images import OUT, bench
+from layout_protect import study as protected_tables
+from layout_veto_images import OUT, bench, pick
 from pbqp_axis_runtime import SHA, AxisGraph
 
 
+def reserved(images):
+    calibration, _ = pick(images)
+    ranks = Counter()
+    heldout = []
+    for i in sorted(range(len(images)), key=lambda j: str(images._samples[j][0])):
+        path, y = images._samples[i]
+        wnid = images.wnids[y]
+        ranks[wnid] += 1
+        if 210 < ranks[wnid] <= 710:
+            heldout.append((i, TARGETS[wnid], Path(path).name))
+    assert len(heldout) == 5000 and len(ranks) == 10
+    random.Random(2941).shuffle(heldout)
+    return calibration, heldout
+
+
 def controllers(study):
+    if study == "protected":
+        game, _, programs_for_study = protected_tables()
+        return 2, game, programs_for_study
     if study == "feedback":
         # Identical local kernels up to the first changed mask. No votes
         # are replayed in this comparison. Both sides see their own tensors.
@@ -57,26 +78,29 @@ def main(study):
     transform = ImageClassification(crop_size=224, resize_size=256,
                                     interpolation=InterpolationMode.BICUBIC)
     training = Imagenette("pictures", "train", "320px", download=True, transform=transform)
-    images = Imagenette("pictures", "val", "320px", transform=transform)
-    calibration, order = list(samples(training)), list(samples(images))
-    assert len(calibration) == 100 and len(order) == 3925
-    random.Random(777).shuffle(order)
+    if study == "protected":
+        calibration, order = reserved(training)
+        both, warm = training, calibration
+    else:
+        images = Imagenette("pictures", "val", "320px", transform=transform)
+        calibration, order = list(samples(training)), list(samples(images))
+        assert len(calibration) == 100 and len(order) == 3925
+        random.Random(777).shuffle(order)
+        both = torch.utils.data.ConcatDataset([images, training])
+        warm = [(len(images)+i, y, name) for i, y, name in calibration]
     source = json.loads((ROOT/"labeled"/"training.json").read_bytes())
     assert source["classes"] == TARGETS and source["sha256"] == SHA
     assert [entry[1:] for entry in source["calibration"]] == [list(t[1:]) for t in calibration]
-    assert source["validation"] == [[name, images.wnids[images._samples[i][1]]]
-                                     for i, _, name in order]
+    if study != "protected":
+        assert source["validation"] == [[name, images.wnids[images._samples[i][1]]]
+                                         for i, _, name in order]
     levels = [sorted(col)[74] for col in zip(*source["statistics"], strict=True)]
     (OUT/"heldout.json").write_text(json.dumps(order, indent=2)+"\n")
     threads, game, bundle = controllers(study)
-    # The benchmark warms on the first six items from its calibration
-    # argument. Offset their indices into the appended training split.
-    both = torch.utils.data.ConcatDataset([images, training])
-    warm = [(len(images)+i, y, name) for i, y, name in calibration]
     bench(graph, levels, both, warm, order, threads, game, bundle)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--study", choices=("matched", "feedback"), default="matched")
+    parser.add_argument("--study", choices=("matched", "feedback", "protected"), default="matched")
     main(parser.parse_args().study)
