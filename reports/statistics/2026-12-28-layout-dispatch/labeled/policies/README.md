@@ -157,3 +157,33 @@ of 40 images. Warm-up, repetitions and controls remain separate.
 Fresh capture uses the work and price workflows in the experiment
 repository. It needs the external images and checkpoint. The archive
 includes measurements and the standard-library verifier only.
+
+## Full validation split with frozen prices
+
+[Hosted capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52412812232) · [Frozen request code](../../../../../scripts/layout_deploy_validation.py) · [Input order](validation/heldout.json) · [Machine](validation/cpu.txt)
+
+Run the complete validation workflow with `study=matched` to repeat
+this comparison. The first 100 training examples, prices and thresholds
+are unchanged. The validation images were used in an earlier study of
+different controllers. They are separate from the training subsets above.
+We kept all 3,925 images, the original 1,000 output classes and the
+original order from the validation protocol. Check 52 now also prints
+results by groups of 157 consecutive images and by whether the issued
+masks changed. It compares all recorded prices against offline planning.
+
+| Policy | Median live ms | Correct |
+|---|---:|---:|
+| FP32 | 35.96 | 3,207 |
+| Whole block, fixed | 33.07 | 3,211 |
+| Whole block, matched guarantee | 24.40 | 3,000 |
+| Mixed, fixed | 30.03 | 3,011 |
+| Mixed, matched guarantee | 27.52 | 3,014 |
+| Mixed, fixed on two profiles | 20.37 | 2,858 |
+| INT8 | 14.49 | 2,732 |
+
+Here each invocation computes its own live approvals. The guarantee
+covers only the additional replay with common votes. The median for
+each method includes the activation tests actually performed. A ratio
+of two such medians is different from the median of paired ratios.
+The number correct alone cannot establish equal predictions. Inspect
+both directions of disagreement before changing a production policy.
