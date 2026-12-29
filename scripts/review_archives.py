@@ -225,6 +225,8 @@ to change the approval stream. Check 52 verifies the deployed schedules,
 replays matched votes and reports predictions and physical timing.
 Check 53 allows the reference votes to change after the first different
 mask. Use `python -B -S scripts/layout_feedback_table.py` for that contract.
+For your own chain, follow docs/layout-apply.md. Start with
+`python -B -S scripts/layout_apply.py docs/layout-prices.json --profile demo --votes 10`.
 Check 54 erases the last optional vote, verifies every resulting stream
 and checks the recorded predictions on 5000 other images.
 See reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md.
@@ -311,7 +313,8 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         f"{DISPATCH}/alphabets.json", f"{DISPATCH}/alphabets.md",
         "scripts/layout_guard.py", f"{DISPATCH}/recovery/README.md", f"{DISPATCH}/recovery/prices.md",
         "scripts/layout_veto.py", "scripts/layout_deploy.py", "scripts/layout_feedback_table.py",
-        "scripts/layout_protect.py",
+        "scripts/layout_protect.py", "scripts/layout_apply.py", "scripts/layout_apply_test.py",
+        "docs/layout-prices.json", "docs/layout-apply.md",
         f"{DISPATCH}/labeled/policies/README.md",
         f"{DISPATCH}/labeled/README.md", f"{DISPATCH}/labeled/**/*.json",
         f"{DISPATCH}/labeled/**/*.txt", f"{DISPATCH}/labeled/**/*.gz",

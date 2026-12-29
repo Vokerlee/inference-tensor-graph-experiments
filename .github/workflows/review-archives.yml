@@ -5,6 +5,9 @@ on:
             - '.github/workflows/review-archives.yml'
             - 'scripts/review_archives.py'
             - 'scripts/layout_veto_check.py'
+            - 'docs/layout-prices.json'
+            - 'docs/layout-apply.md'
+            - 'scripts/layout_apply*.py'
             - 'scripts/layout_protect.py'
             - 'scripts/layout_protection_check.py'
             - 'scripts/layout_feedback_table.py'
@@ -109,6 +112,8 @@ jobs:
                       /docs/pbqp-*.html
                       /docs/pbqp-fitting.md
                       /docs/layout-flag.html
+                      /docs/layout-prices.json
+                      /docs/layout-apply.md
                       /scripts/review_*.py
                       /scripts/review_stops.html
                       /scripts/layout_*.py
@@ -141,6 +146,9 @@ jobs:
                   test -s policy.bin
                   python -B -S scripts/layout_feedback_table.py --output feedback.bin
                   test -s feedback.bin
+                  python -B -S scripts/layout_apply.py docs/layout-prices.json --profile demo --votes 10 --output guarded.bin
+                  test -s guarded.bin
+                  python -B -S scripts/layout_apply_test.py
                   python -B -S scripts/layout_feedback_table.py --mode mixed
             - name: Verify the interactive first proof replay
               run: |
