@@ -1,11 +1,18 @@
-name: Confirm dispatch against hand-written controls
+name: Compare local and price-limited dispatch policies
 on:
     pull_request:
         paths:
             - 'scripts/layout_hand_images.py'
             - 'scripts/layout_hand_rules.py'
             - '.github/workflows/layout-hand-images.yml'
+            - 'scripts/layout_switch_table.py'
     workflow_dispatch:
+        inputs:
+            series:
+                type: choice
+                description: Policies to compare on the final image list
+                options: [local, thresholds]
+                default: local
 permissions:
     contents: read
 
@@ -14,6 +21,7 @@ jobs:
         runs-on: ubuntu-24.04
         timeout-minutes: 65
         env:
+            SERIES: ${{ inputs.series || 'thresholds' }}
             OPENBLAS_NUM_THREADS: "1"
             OMP_NUM_THREADS: "1"
         steps:
@@ -41,12 +49,12 @@ jobs:
                   curl -fsSL --retry 3 --max-filesize 65000000 'https://huggingface.co/timm/resmlp_12_224.fb_in1k/resolve/59a4112ca93db165fd828bef7d47d758ad84295b/pytorch_model.bin' -o resmlp.bin
             - name: Compare dispatch policies in shuffled order for each image
               run: |
-                  python -B scripts/layout_hand_images.py
+                  python -B scripts/layout_hand_images.py --series "$SERIES"
                   lscpu > out/cpu.txt
                   python -m pip freeze > out/environment.txt
             - if: always()
               uses: actions/upload-artifact@v4
               with:
-                  name: hand-images
+                  name: ${{ env.SERIES }}-images
                   path: out/
                   retention-days: 7

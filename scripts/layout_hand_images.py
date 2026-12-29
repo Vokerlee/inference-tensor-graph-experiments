@@ -1,9 +1,9 @@
-"""Confirm frozen whole-block programs on all remaining training filenames.
+"""Compare local controls or all price thresholds on the remaining training filenames.
 
-The six small control programs and the thresholds are specified before
-reading images. Compare the same mask rule with local versus planned
+The control programs and thresholds are specified before reading images. Compare the same mask rule with local versus planned
 kernels. Keep all predictions, precision votes and three raw paired times.
 """
+import argparse
 from collections import Counter
 import gzip
 from hashlib import sha256
@@ -24,6 +24,8 @@ from layout_guard_images import TARGETS, validate_targets
 from layout_hand_rules import compare, programs
 from layout_lookahead import evaluate, offline
 from layout_protect import study
+from layout_switch_table import compile_program
+from layout_tail_check import cohort, incumbent
 from layout_query_images import launch
 from layout_veto import replay
 from pbqp_axis_runtime import AxisGraph, OPTIONS, SHA
@@ -102,10 +104,22 @@ def capture(graph, game, blobs, data, train, test, levels):
 
 @torch.inference_mode()
 def main():
-    compare()
-    game, blobs = list(programs())[-1]
-    other, _, controls = study(2)
-    assert other == game and controls["fixed"] == blobs["fixed"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--series", choices=("local", "thresholds"), default="local")
+    opts = parser.parse_args()
+    game, _, controls = study(2)
+    if opts.series == "local":
+        compare()
+        other, blobs = list(programs())[-1]
+        assert other == game and controls["fixed"] == blobs["fixed"]
+    else:
+        games = cohort()
+        profile = next(reversed(games))
+        assert games[profile] == game
+        blobs = {"fixed": controls["fixed"]}
+        for allowance in (0, 4074, 13380, 33654, 56056, 72771):
+            key = str(allowance) if allowance else "once"
+            blobs[key] = compile_program(games, incumbent(), 7, profile, allowance, [12])
     blobs["continued"] = controls["feedback_protected"]
     OUT.mkdir(exist_ok=True)
     (OUT/"tables.json").write_text(json.dumps({k: v.hex() for k, v in blobs.items()})+"\n")
