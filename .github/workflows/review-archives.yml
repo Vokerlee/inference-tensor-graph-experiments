@@ -4,6 +4,8 @@ on:
         paths:
             - '.github/workflows/review-archives.yml'
             - 'scripts/review_archives.py'
+            - 'scripts/layout_margin_check.py'
+            - 'reports/statistics/2026-12-28-layout-dispatch/labeled/policies/replication/**'
             - 'scripts/layout_veto_check.py'
             - 'docs/layout-prices.json'
             - 'docs/layout-switch.json'
@@ -150,6 +152,8 @@ jobs:
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
+            - name: Check paired captures and frozen-price margins
+              run: python -B -S scripts/layout_margin_check.py
             - name: Verify the extracted graph search archive
               run: python -I -S scripts/review_archives.py pbqp out
             - name: Verify the extracted dispatch archive
