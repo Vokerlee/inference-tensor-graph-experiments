@@ -10,6 +10,7 @@ on:
             - 'scripts/layout_apply*.py'
             - 'scripts/layout_greedy*.py'
             - 'scripts/layout_onboard_check.py'
+            - 'scripts/layout_tail*.py'
             - 'scripts/layout_protect.py'
             - 'scripts/layout_protection_check.py'
             - 'scripts/layout_feedback_table.py'
@@ -153,6 +154,9 @@ jobs:
                   test -s guarded.bin
                   python -B -S scripts/layout_apply_test.py
                   python -B -S scripts/layout_greedy.py docs/layout-prices.json --mask 1
+                  python -c 'import json; d=json.load(open("docs/layout-prices.json")); d["incumbent"]=[0,0]; json.dump(d,open("tail.json","x"))'
+                  python -B -S scripts/layout_tail.py tail.json --profile demo --mask 1 --budget 1 --votes 01 --output once.bin
+                  test -s once.bin
                   python -B -S scripts/layout_feedback_table.py --mode mixed
             - name: Verify the interactive first proof replay
               run: |
