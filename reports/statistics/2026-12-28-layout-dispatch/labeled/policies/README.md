@@ -409,3 +409,33 @@ Bit zero refers to block 1. The [tables](protected/controls.json)
 include the isolated observations. Run `python -B -S scripts/layout_query_check.py`
 to recheck the programs, issued words, prices and paired summaries
 without images or pretrained weights.
+
+### Independent image list and hand-written rules
+
+[Capture](../../../../../.github/workflows/layout-hand-images.yml) ·
+[Run 52441624810](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52441624810) ·
+[Programs](last/tables.json) · [Records](last/final.jsonl.gz)
+
+Keep the model, 24 profiles and thresholds fixed. After the other
+comparisons, take every Imagenette training filename with rank greater
+than 810 in its class (1,369 images). The new list is distinct from
+those used to choose the policies. It is not a new domain or a holdout
+from model pretraining. On a two-thread Xeon 6975P-C, run the eight
+methods in three separately shuffled orders on each image. Check votes,
+predictions and prices across repeats before taking the per-method
+median on that image. No method is selected on this set.
+
+- `fixed` and `once` use the compiled paths. `continued` permits
+  further changes but protects block 12.
+- `simple` and `hand` use the same respective mask rules as `fixed`
+  and `once`, choosing kernels by immediate price. `extra` also
+  tests block 7 when block 6 received a veto.
+- `greedy` tests every block except 12 and chooses local kernels.
+  `fp32` uses the offline all-FP32 plan without activation tests.
+
+Check 60 (`python -B -S scripts/layout_hand_check.py`) separates invalid
+words, offline price changes and loss due to the physical path on each
+of 24 profiles. The small manual rules have only three relevant bits.
+Live measurements use one fixed price table. Each record lists name,
+class, within-class rank and, for each policy, effective votes, test
+sites, prediction, selected price, offline price and three times in ns.
