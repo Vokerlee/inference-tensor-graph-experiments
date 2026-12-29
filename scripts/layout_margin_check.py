@@ -111,7 +111,7 @@ def measurements(folder, game):
 def audit_timings():
     game = list(cohort().values())[-1]
     baseline, codes = measurements(DATA / "last", game)
-    for name in ("last", "allowances"):
+    for name in ("last", "allowances", "replication"):
         current, current_codes = measurements(DATA / name, game)
         assert current.keys() == baseline.keys()
         if name == "replication":
