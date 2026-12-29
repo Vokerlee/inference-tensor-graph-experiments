@@ -254,6 +254,8 @@ Check 59 admits optional tests throughout the chain and audits all fixed whole-b
 Check 60 compares local and compiled choices on all remaining training images.
 Check 61 prices one insertion after earlier kernel choices have become irrevocable.
 Check 62 tests each resulting allowance and the paired execution records.
+Check 63 verifies the price margin of the frozen one-change policy and
+reconstructs paired speedups for repeated image measurements.
 See reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md.
 See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
     (
@@ -325,6 +327,7 @@ See reports/statistics/2026-12-28-layout-dispatch/recovery/README.md.""",
         ("Local rules on separate images", "layout_hand_check"),
         ("Price of preserving an issued prefix", "layout_prefix_loss_check"),
         ("Replaying all one-switch prices", "layout_switch_check"),
+        ("Stability of the one-change policy", "layout_margin_check"),
     ),
     (
         *(f"scripts/layout_{part}.py" for part in (
