@@ -473,3 +473,58 @@ and continued-switching program. The kernel IDs specify the requested
 operations, not the instructions chosen by a native library. A mismatch
 does not identify the numerical cause. Keep output validation in the
 deployment test even if every recorded dispatch choice agrees.
+
+### Stability of the price comparison and repeated execution
+
+[Check 63](../../../../../scripts/layout_margin_check.py) ·
+[Capture workflow](../../../../../.github/workflows/layout-hand-images.yml) ·
+[Repeat records](replication/final.jsonl.gz) · [Programs](replication/tables.json) ·
+[CPU](replication/cpu.txt) · [Packages](replication/environment.txt)
+
+Run `python -B -S scripts/layout_margin_check.py` from the repository
+root or the extracted layout kit. Use both comparisons below when
+deciding whether to deploy the one-change rule.
+
+1. **Would changing recorded prices reverse the decision?** Hold both
+   kernel paths fixed. The baseline uses votes 1 and 6. The extra test
+   at 7 is needed only if vote 6 approves. Among eight triples, only
+   the two where both 6 and 7 approve change the path. Audit both
+   on all 24 profiles. Include the final conversion. Group by
+   (block, incoming layout, mask, kernel), with a separate terminal
+   entry for each final layout. Within each group subtract the fixed
+   charge from the one-change charge. A common entry cancels. If the
+   sum is −S and the absolute differences sum to D, a relative bound r
+   permits worst excess −S + rD. Raise prices for positive differences
+   and lower them for negative differences to attain the bound. Equal
+   costs are allowed. No charge difference means the order is stable.
+   The smallest safe radius across changed paths is 556995/10149417
+   (about 5.488%). At 10%, two comparisons on one profile can reverse.
+   Under a single multiplier shared by all entries of each block, the
+   minimum becomes 713662/814632 (about 87.605%). This tests frozen
+   paths. It cannot certify continued optimality, the cost of the
+   activation test, prediction agreement or elapsed time.
+2. **Does the observed timing recur?** Repeat the local comparison on
+   the same 1,369 images. The [new capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52532334953)
+   ran the `local` series at [9f18f025](https://github.com/Vokerlee/tensor-inference-experiments/tree/9f18f025ecc3491ff9877c4445492e18af1d2dbd).
+   Use the workflow with that revision, model digest and two threads.
+   Torch seed 173 and shuffle seed 52314 reproduce the original
+   protocol. The new job uses the original program bytes and order
+   schedule. It does not supply independent images. Take each policy's
+   median over three times per image, divide fixed by candidate,
+   then take the median across images. Check 63 also reports separate
+   round ratios, counts above one, and changed predictions relative
+   to the initial run of the same policy. The allowances capture
+   compares different controls but uses equivalent active rules.
+
+| Capture | Host | One change | Continued |
+| --- | --- | ---: | ---: |
+| Initial local comparison | Xeon 6975P-C | 1.0232 | 1.0495 |
+| Allowances | EPYC 9V74 | 1.0524 | 1.1129 |
+| Repeated local comparison | EPYC 7763 | 1.0234 | 1.0522 |
+
+The repeat gave 1,106 correct predictions for fixed, 1,107 for one
+change and 1,084 under continuation. Hand-written local choices gave
+1.0229 with 1,107 correct, greedy gave 1.2190 with 1,088 correct and
+FP32 gave 0.9566 with 1,109 correct. The compiled single-change rule
+preserves the modeled price comparison. These times do not establish
+a speed advantage over the hand-written single-change rule.

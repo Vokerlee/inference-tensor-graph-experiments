@@ -39,6 +39,11 @@ mobile captures, even though their paths start with `pbqp-`.
    submodules. Some pilots retain summaries only. Never infer individual
    samples from aggregates or treat new host timings as a checksum.
 
+The historical snapshot above stays fixed. The subsequent
+[dispatch stability check and repeat capture](../statistics/2026-12-28-layout-dispatch/labeled/policies/README.md#stability-of-the-price-comparison-and-repeated-execution)
+are included in the layout verification kit at the later experiment
+revision cited by the dispatch article. Run check 63 there.
+
 ## Which records support a decision?
 
 | Decision | Inspect | Repeat with external inputs |
