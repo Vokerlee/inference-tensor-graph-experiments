@@ -5,6 +5,8 @@ on:
             - '.github/workflows/review-archives.yml'
             - 'scripts/review_archives.py'
             - 'scripts/layout_veto_check.py'
+            - 'scripts/layout_feedback_table.py'
+            - 'scripts/layout_reactive.py'
             - 'scripts/layout_guard_view.py'
             - 'scripts/layout_guard_view.html'
             - 'scripts/review_stops.*'
@@ -134,6 +136,9 @@ jobs:
                   cd "$d"
                   python -B -S scripts/layout_deploy.py --votes 100001111000 --output policy.bin
                   test -s policy.bin
+                  python -B -S scripts/layout_feedback_table.py --output feedback.bin
+                  test -s feedback.bin
+                  python -B -S scripts/layout_feedback_table.py --mode mixed
             - name: Verify the interactive first proof replay
               run: |
                   python -I -S scripts/review_stops.py out/pbqp-stopping.html --check
