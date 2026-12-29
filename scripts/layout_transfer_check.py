@@ -9,6 +9,7 @@ import random
 from statistics import median, quantiles
 import sys
 
+from layout_band_comparison import check_small_example, compare_menus
 from layout_bands import MENUS, compare_alphabets, compile_bands, restrict
 from layout_regret import solve as minimax
 from layout_transfer import compile_trial, describe, immediate_route, local_rule, make_game
@@ -370,8 +371,10 @@ def read_control(folder, name, prior):
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions for the audit")
+    check_small_example()
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else TRANSFER
     output, seen, prior = {}, set(), {}
+    comparisons = {}
     for trial in ("binary", "bands"):
         folder = root/trial
         if not folder.exists() and len(sys.argv) > 1:
@@ -381,6 +384,9 @@ def main():
         files = None
         for model in NETWORKS:
             info, rows = read_run(folder, model, graded, "--smoke" in sys.argv)
+            if graded:
+                comparisons[model] = compare_menus(info, rows)
+                print("Menu comparison", model, json.dumps(comparisons[model]), flush=True)
             prior[model] = info
             results[model] = summarize(info, rows, graded)
             if files is None:
@@ -403,6 +409,11 @@ def main():
             output["control"][model] = result
             print("control", model, result["live_calls"], result["eager_over_live"])
     assert output
+    if comparisons:
+        if "--save" in sys.argv:
+            Path("replay.json").write_text(json.dumps(comparisons, indent=2, sort_keys=True)+"\n")
+        else:
+            assert comparisons == json.loads((root/"bands"/"replay.json").read_bytes())
     if "--save" in sys.argv:
         Path("summary.json").write_text(json.dumps(output, indent=2, sort_keys=True)+"\n")
     else:
