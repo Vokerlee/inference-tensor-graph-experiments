@@ -67,6 +67,7 @@ on:
             - 'scripts/pbqp_retain.py'
             - 'scripts/pbqp_retain_test.py'
             - 'scripts/pbqp_retain_check.py'
+            - 'scripts/pbqp_refit_stability.py'
             - 'scripts/pbqp_compact.cpp'
             - 'scripts/pbqp_pivot.cpp'
             - 'scripts/pbqp_cube.py'

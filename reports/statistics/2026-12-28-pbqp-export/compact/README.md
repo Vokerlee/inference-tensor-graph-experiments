@@ -92,3 +92,21 @@ and [answer.json](taef1/answer.json) allow a separate integer check of
 each retained assignment and each mandatory change. Run
 `python -B scripts/pbqp_retain_test.py` with NumPy and g++ to exercise the
 equality boundary, a rejected unnecessary edit and one versus four workers.
+
+### Reusing a replacement list after refitting
+
+Check 33 compares three groups of four pair-descent exports. Index 0
+denotes the timed export audit, 1 the minimum-change diagnostic above
+and 2 its [independent repeat](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52435929146)
+with files named `repeat-I.json`. All three use the same fitting images
+for each checkpoint and split. Each solves against its own activations.
+The unit compared across captures is (decoder, split, layer, channel).
+A hit says only that the channel needs a change on both inputs. The
+new coefficients still require a decision on the new graph.
+
+Run `python -B -S scripts/pbqp_refit_stability.py` to see which lists
+carry over, including a test of reserving all channels affected in
+either of the two remaining captures. Record the graph and its
+reference offset with the result. Reconstructing the graphs by running
+the network again can change the integer costs. The host metadata
+do not isolate the cause of these changes.
