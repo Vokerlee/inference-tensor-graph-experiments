@@ -1,4 +1,4 @@
-# Tensor Inference Experiments
+# Inference Tensor Graph Experiments
 
 [Find a result by topic, role and reading priority](reports/guide/README.md) · [Add evidence](reports/README.md#adding-a-report)
 
@@ -22,7 +22,7 @@ experiments.
 Clone the repository with its submodules:
 
 ```sh
-git clone --recurse-submodules https://github.com/Vokerlee/tensor-inference-experiments.git
+git clone --recurse-submodules https://github.com/Vokerlee/inference-tensor-graph-experiments.git
 ```
 
 For an existing checkout, or after checking out a historical revision:
