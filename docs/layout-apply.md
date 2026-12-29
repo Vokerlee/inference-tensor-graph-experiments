@@ -101,3 +101,41 @@ a different causal controller will always do better. Test every required
 profile. If a guarantee fails, try the fixed-schedule compiler above.
 If all required tests pass, greedy dispatch already suffices for the
 price criterion. It still needs an independent quality test.
+
+## Charge for observing the activation
+
+A fixed FP32 block can skip its activation test. An adaptive alternative
+may have to pay for that test even when the answer is no. In a tail
+where the fixed schedule has no remaining INT8 commitments, the compiler
+below can limit those extra tests per input.
+
+Provide an explicit incumbent. Keep its decisions through the last
+nonzero entry. In the remaining blocks allow zero or a single nonzero
+mask on approval. The following example changes the reference in a
+copy of the two-block file so that both positions are optional.
+
+    python -c 'import json; d=json.load(open("docs/layout-prices.json")); d["incumbent"]=[0,0]; json.dump(d,open("tail.json","x"))'
+    python -B -S scripts/layout_tail.py tail.json --profile demo --mask 1 --budget 1 --votes 01 --output once.bin
+
+After each reference prefix, the compiler tries each optional position
+in isolation and requires a recoverable path at no price increase on
+every profile. The table tests eligible positions in order until the
+first approval or exhaustion of the budget. It takes at most one optional
+INT8 opportunity. Read the approval only when the two slots in a state
+differ. A bound on the number of tests would be meaningless if the
+runtime computed them unconditionally.
+
+With budget 1 the example tests the first position and receives a veto
+on 01. With budget 2 it can then use INT8 at the second position. The
+three budgets 0, 1 and 2 allow changes on 0, 2 and 3 of the four possible
+streams respectively. `offers` counts distinct issued prefixes by their
+number of eligible positions. `changed` counts full binary streams, which
+need not be equally probable during inference.
+
+If each additional test costs at most c time units, the price including
+those tests exceeds the fixed price by at most budget times c. Under a
+constant positive fee the all-veto continuation attains this bound when
+enough positions are eligible. This is a bound for one additive cost
+model. Measure elapsed time and task quality independently. Use the
+unrestricted feedback compiler when taking further opportunities after
+the first approval matters more than bounding the number of tests.
