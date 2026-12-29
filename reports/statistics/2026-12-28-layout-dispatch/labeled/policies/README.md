@@ -249,21 +249,36 @@ for shared approvals only. The feedback policy allows independent later
 votes. The two-profile control removes 22 profiles from the contract.
 Only compare elapsed times within this capture.
 
-| Policy | Median live ms | Correct of 5,000 |
-|---|---:|---:|
-| FP32 | 30.41 | 4,083 |
-| Fixed | 27.32 | 4,079 |
-| Matched | 18.27 | 3,837 |
-| Matched with last block protected | 18.90 | 4,020 |
-| Feedback | 23.80 | 3,848 |
-| Feedback with last block protected | 23.82 | 4,038 |
-| Two-profile fixed control | 19.63 | 3,984 |
-| INT8 | 7.94 | 3,402 |
-
-Times are per-method medians on an EPYC 9V45. The two protected policies
+On the EPYC 9V45, the two protected policies
 gave 183 and 190 more correct answers than their unprotected counterparts.
 These are **net** differences. See check 54 for the discordant counts and
 paired time ratios. Neither protected policy recovered the entire gap to
 the 24-profile fixed schedule. A reader requiring the stronger price
 guarantee should compare the fixed and feedback rows directly, then
 test the quality margin on the intended inputs.
+
+### Rebind the same policy for one thread
+
+The [one-thread capture](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52421690069)
+uses a separate EPYC 9V74 host. Select `protected-one` in the same
+[workflow](../../../../../.github/workflows/layout-deploy-validation.yml).
+The 5,000 image identities, their order and the package versions agree
+with the two-thread capture. Check 54 rebuilds both local tables, reports
+mask and prediction differences per input, and checks every price.
+The files [cpu-1.txt](protected/cpu-1.txt) and
+[environment-1.txt](protected/environment-1.txt) describe the second run.
+Compare methods **within** a column. The hardware also changed, so the
+difference between columns does not isolate thread scaling.
+
+| Policy | One thread, median ms | Two threads, median ms | Correct in each capture |
+|---|---:|---:|---:|
+| FP32 | 66.24 | 30.41 | 4,083 |
+| Fixed | 60.12 | 27.32 | 4,079 |
+| Matched | 42.64 | 18.27 | 3,837 |
+| Matched with last block protected | 45.11 | 18.90 | 4,020 |
+| Feedback | 53.22 | 23.80 | 3,848 |
+| Feedback with last block protected | 53.26 | 23.82 | 4,038 |
+| Two-profile fixed control | 45.67 | 19.63 | 3,984 |
+| INT8 | 23.59 | 7.94 | 3,402 |
+
+For a different chain start with [the input format](../../../../../docs/layout-apply.md).
