@@ -6,10 +6,49 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from layout_regret import direct, solve
 from layout_transfer import compile_trial, describe, immediate_route, make_game, static
 
 
+def realize(loss):
+    """Two requests, two layouts and a prescribed worst excess at each delay."""
+    assert loss and loss[-1] == 0
+    assert all(a >= b for a, b in zip(loss, loss[1:]))
+    n = len(loss)
+    penalty = (n+1)*loss[0]+1
+    layers = []
+
+    def price(i, p, m, f):
+        if i == 0:
+            return 0
+        if m:
+            return penalty if f else (1-p)*loss[i-1]
+        return penalty if f != p else 0
+
+    for i in range(n):
+        # A common unit per block makes every transition strictly positive.
+        layers.append([[tuple((1+price(i, p, m, f), f, 2*m+f) for f in (0, 1))
+                        for m in (0, 1)] for p in (0, 1)])
+    return layers, (0, loss[0]), 0
+
+
 class TestTransfer(unittest.TestCase):
+    def test_every_small_delay_curve(self):
+        # direct() enumerates physical paths and plays the decision game
+        # without the dynamic program's normalization or state merging.
+        curves = comparisons = 0
+        for n in range(1, 7):
+            for seq in itertools.combinations_with_replacement(range(4), n-1):
+                target = seq[::-1] + (0,)
+                game = realize(target)
+                curves += 1
+                for d, wanted in enumerate(target):
+                    self.assertEqual(direct(*game, d), wanted, (target, d))
+                    self.assertEqual(solve(*game, d)["excess_ns"], wanted, (target, d))
+                    comparisons += 1
+        self.assertEqual(curves, 126)
+        print(f"{curves} preview curves, {comparisons} delay checks")
+
     def test_all_paths(self):
         rng = random.Random(4513)
         for _ in range(32):
