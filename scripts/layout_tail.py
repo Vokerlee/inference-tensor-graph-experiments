@@ -1,4 +1,4 @@
-"""Spend at most a specified number of extra tests after the last commitment."""
+"""Cap extra votes in a final FP32 segment or throughout the chain."""
 import argparse
 from collections import Counter
 from itertools import product
@@ -7,6 +7,7 @@ from pathlib import Path
 
 from layout_apply import configuration, natural, trace
 from layout_deploy import bind
+from layout_insertions import compile_insertions
 from layout_lookahead import offline
 from layout_portable import common, greatest
 
@@ -92,6 +93,8 @@ def main():
     parser.add_argument("--profile", required=True)
     parser.add_argument("--mask", type=int, required=True)
     parser.add_argument("--budget", type=int, required=True)
+    parser.add_argument("--anywhere", action="store_true",
+                        help="also allow optional tests before or between fixed commitments")
     parser.add_argument("--protect", type=int, action="append", default=[])
     parser.add_argument("--votes", help="optional test word of binary approvals")
     parser.add_argument("--output", type=Path, help="new file for the selected table")
@@ -106,8 +109,8 @@ def main():
         games = {k: configuration(v, size) for k, v in data["profiles"].items()}
         if args.profile not in games:
             raise ValueError("select one of the listed profiles")
-        report, blobs = compile_tail(list(games.values()), plan, args.mask,
-                                     args.budget, args.protect)
+        compiler = compile_insertions if args.anywhere else compile_tail
+        report, blobs = compiler(list(games.values()), plan, args.mask, args.budget, args.protect)
         blob = blobs[list(games).index(args.profile)]
         if args.votes is not None:
             if len(args.votes) != len(plan) or set(args.votes)-set("01"):
