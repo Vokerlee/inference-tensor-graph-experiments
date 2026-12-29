@@ -65,3 +65,30 @@ respective candidate times. Win counts use strict inequalities. This
 replays recorded measurements without model downloads. Fresh capture
 uses the pinned [complete export](../../../../.github/workflows/pbqp-compact.yml)
 and [diagnostic](../../../../.github/workflows/pbqp-export-phases.yml) workflows.
+
+## Minimum changes to an incumbent layer
+
+[Capture](../../../../.github/workflows/pbqp-retain.yml) ·
+[Run 52435244808](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52435244808) ·
+[Real-layer example](../../../../docs/pbqp-fitting.md#keep-admissible-filters)
+
+Each `retain-I.json` contains 33 layer inputs on the path generated
+by pair descent. Fitting photos and the tap menus are fixed at each
+layer. No repair affects a later calibration input in this diagnostic.
+Each channel row lists the initial total cost, exact minimum, certified
+lower bound, retained or replacement cost and number of changed proposal
+indices. All costs include the reference loss in integer units.
+The layer digest covers the PBQP tables. CPU, toolchain and environment
+records carry suffix `retain-I`.
+
+For the four captures, exact optimality requires changing 327 of 8,448
+filters. A one-percent tolerance requires 54. This experiment is a
+new capture. Compare with the timing runs using the graph digests from
+`python -B -S scripts/pbqp_retain_check.py` (check 32). Use counts only
+for their own input graphs. There is no new timing comparison.
+
+For the first affected layer in TAEF1 fit 0, [layer.npz](taef1/layer.npz)
+and [answer.json](taef1/answer.json) allow a separate integer check of
+each retained assignment and each mandatory change. Run
+`python -B scripts/pbqp_retain_test.py` with NumPy and g++ to exercise the
+equality boundary, a rejected unnecessary edit and one versus four workers.
