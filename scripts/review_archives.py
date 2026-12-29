@@ -43,6 +43,13 @@ Read docs/pbqp-fitting.md and run `python -B scripts/pbqp_fit.py`. The
 example checks 19,683 choices and the reconstruction from patches.
 Use the same dependencies as for the native search below.
 
+## Independent audit without a compiler
+
+With Python 3.12 and NumPy 2.5.4 run `python -B scripts/pbqp_integer_check.py`.
+This certifies the 66 stored optima using exact integer elimination instead
+of the native search bound. See docs/pbqp-fitting.md to check your own
+integer loss interval.
+
 ## Optional native search
 
 In a Linux x86-64 environment with Python 3.12, GCC 13, OpenMP and
@@ -150,7 +157,8 @@ See reports/statistics/2026-12-28-pbqp-export/compact/README.md.
         "scripts/pbqp_loss_bound.py", "scripts/pbqp_replay_sample.py", "scripts/pbqp_check_single.py",
         "scripts/pbqp_order_race.py", "scripts/pbqp_gram.py", "scripts/pbqp_pivot.py",
         f"{EXPORT}/compact/README.md", f"{EXPORT}/compact/*/*.txt",
-        "scripts/pbqp_compact.cpp", "scripts/pbqp_fit.py", "docs/pbqp-fitting.md",
+        "scripts/pbqp_compact.cpp", "scripts/pbqp_fit.py", "scripts/pbqp_integer_check.py",
+        "docs/pbqp-fitting.md",
         "scripts/pbqp_pivot.cpp", "scripts/pbqp_folded.cpp", "scripts/pbqp_recombine.cpp",
         DATA+"pbqp-geometry/compact/*/sample.npz",
         DATA+"pbqp-geometry/compact/single/*/single.json", f"{RACES}/*/race.json",
