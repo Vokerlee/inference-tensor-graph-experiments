@@ -11,6 +11,7 @@ on:
             - 'scripts/layout_greedy*.py'
             - 'scripts/layout_onboard_check.py'
             - 'scripts/layout_tail*.py'
+            - 'scripts/layout_query_check.py'
             - 'scripts/layout_protect.py'
             - 'scripts/layout_protection_check.py'
             - 'scripts/layout_feedback_table.py'

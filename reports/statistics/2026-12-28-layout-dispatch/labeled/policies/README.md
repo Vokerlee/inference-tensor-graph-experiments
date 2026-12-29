@@ -382,3 +382,30 @@ the two configurations throughout. FP32 was uniquely correct 47 times
 and the feedback policy 21 times. Apply the accuracy requirement before
 considering these estimates. If measurements are already available,
 exclude sunk profiling costs and compare the actual alternative tables.
+
+### The cost of the first observation
+
+A user with whole-block approvals can ask for one extra vote after the
+last committed block. On this 24-profile reference the test is at block
+7 and only follows an INT8 block 6. With a final veto, a single test
+covers exactly the same opportunities to depart from the reference as
+continued feedback. Later choices can have different consequences.
+
+[Capture](../../../../../.github/workflows/layout-query-images.yml)
+[52430211447](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/52430211447)
+uses the same 5,000 inputs and approvals for a follow-up diagnostic on
+an EPYC 9V74 with two threads. The inputs are reused. Only the test
+rule is shared, since different executions can see different activations.
+The order of seven methods was shuffled for each image. The probe-only
+control evaluates the statistic if eligible and discards its result.
+Its logits were compared element by element with the fixed logits
+during inference. The 73 isolated observations on calibration inputs
+had a median cost of 32.288 microseconds.
+
+The [records](protected/queries.jsonl.gz) store image name, target and,
+for each method, effective votes, queried positions, top-1 prediction,
+selected price, optimal price for the issued word and elapsed ns.
+Bit zero refers to block 1. The [tables](protected/controls.json)
+include the isolated observations. Run `python -B -S scripts/layout_query_check.py`
+to recheck the programs, issued words, prices and paired summaries
+without images or pretrained weights.
