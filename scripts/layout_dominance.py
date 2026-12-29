@@ -19,7 +19,7 @@ from layout_price_guard import execute
 from layout_upgrade import fixed, units
 
 
-def synthesize(games, rows, plan, allowed):
+def synthesize(games, rows, plan, allowed, *, ceiling=None):
     n = len(plan)
     rules = {}
 
@@ -34,8 +34,10 @@ def synthesize(games, rows, plan, allowed):
         if state is None:
             return False
         suffix = (0,)*(n-i)
-        if new != ref and any(a > b for a, b in zip(costs(new+suffix), costs(ref+suffix), strict=True)):
-            return False
+        if new != ref:
+            cap = costs(ref+suffix) if ceiling is None else ceiling(new, ref)
+            if any(a > b for a, b in zip(costs(new+suffix), cap, strict=True)):
+                return False
         if i == n:
             assert state == 0
             return True

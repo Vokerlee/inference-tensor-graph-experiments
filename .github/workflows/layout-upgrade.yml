@@ -13,6 +13,7 @@ on:
             - 'scripts/layout_price_guard.py'
             - 'scripts/layout_dominance.py'
             - 'scripts/layout_cheapest.py'
+            - 'scripts/layout_reactive.py'
             - 'scripts/layout_union.py'
             - 'reports/statistics/2026-12-28-layout-dispatch/labeled/**/profile-*.json'
             - 'scripts/layout_recovery.py'
@@ -53,6 +54,7 @@ jobs:
                       /scripts/layout_price_guard.py
                       /scripts/layout_dominance.py
                       /scripts/layout_cheapest.py
+                      /scripts/layout_reactive.py
                       /scripts/layout_union.py
                       /reports/statistics/2026-12-28-layout-dispatch/labeled/profile-*.json
                       /reports/statistics/2026-12-28-layout-dispatch/labeled/pilot/profile-*.json
@@ -80,6 +82,7 @@ jobs:
                   python -B -S scripts/layout_price_guard.py
                   python -B -S scripts/layout_dominance.py
                   python -B -S scripts/layout_cheapest.py
+                  python -B -S scripts/layout_reactive.py
             - uses: actions/upload-artifact@v4
               with:
                   name: upgrade
@@ -88,4 +91,5 @@ jobs:
                       price-check.json
                       dominance.json
                       cheapest.json
+                      reactive.json
                   retention-days: 7
