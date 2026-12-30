@@ -1,0 +1,49 @@
+{
+  "admission": {
+    "banks": 10,
+    "prefix": 59544,
+    "suffix": 10248
+  },
+  "raw": {
+    "fetches": 33282,
+    "hits": {
+      "latch": 32512,
+      "bank": 65278
+    },
+    "words": 260
+  },
+  "schedule": {
+    "first_intake": 1153,
+    "first_fill": 1195,
+    "first_issue": 2219,
+    "first_return": 2604,
+    "first_gather": 3628,
+    "first_store": 3647,
+    "ticks": 134715,
+    "tags": 309,
+    "arguments": 1114112,
+    "results": 1179648,
+    "shared": 17171072,
+    "strip": 152570,
+    "narrow_bank_floor": 174763,
+    "narrow_converter_floor": 262144
+  },
+  "arithmetic": {
+    "name": "decoder.up_blocks.3.resnets.0.conv2.weight",
+    "codes": "424b223b60da14b3478f3395eceda2dffdfe8f85f5658f317abc15a1843daf4e",
+    "output": "5cc7368e8bb93cfe514d48d34f2efb12bfd7f1b28597cc0947316683a5d1adbb",
+    "scalars": 8388608,
+    "scales": {
+      "1": 3136,
+      "2": 4032,
+      "4": 4096,
+      "8": 5120
+    },
+    "omitted_carry_mismatches": 8361935
+  },
+  "sources": {
+    "grouped-banks": "8d1c340e8249e73387669bd0db07b125382972c4789e05553afc8f443fa5ff93",
+    "square-return": "0781df613e95f0c76af7016f5eb439d992c115e1a06b8ad90b94fc23d54698ec",
+    "weight-arrivals": "2ccb7301dcdbc8562d79e65055eba16dcad42ee51b4026b52cee6a0774b6dba1"
+  }
+}

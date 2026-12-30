@@ -13,6 +13,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Can a shifted column finish the layer earlier?](statistics/2026-12-30-square-service/README.md) | 134715 model ticks against 152570 with the strip path. This requires full 512-byte local writes. |
 | [How many shift modes for two dots?](statistics/2026-12-30-square-return/README.md) | A single shift by 15 suffices at six on the ten banks. At fifteen, adaptive prefix residues with interval packing cover all ten. |
 | [Do joint bounds help in stereo?](statistics/2026-12-30-recurrent-stereo/README.md) | Matched-state error stays within 1/24. A similar-size static format exceeds it but drifts less from FP32 on all six scenes. |
 | [Does the fifth bit matter?](statistics/2026-12-30-activation-plane-service/README.md) | Window rounding cuts FP32 reconstruction drift on all held-out cases. Per-site scales are stronger but change the product sum. |
