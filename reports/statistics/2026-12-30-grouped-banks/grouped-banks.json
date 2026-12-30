@@ -1,0 +1,131 @@
+{
+  "moduli": [
+    65521,
+    65537
+  ],
+  "reader": {
+    "magnitude": 4256,
+    "integers": 8513,
+    "ties_per_value": 2
+  },
+  "individual": [
+    {
+      "cohort": "development",
+      "layer": "decoder.up_blocks.3.resnets.0.conv2.weight",
+      "codes": "7ca0f4d43bfdd6e4b068d14eb0e991a4820203bcf1a7f3c7759b06c78742e171",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "development",
+      "layer": "decoder.up_blocks.3.resnets.1.conv1.weight",
+      "codes": "6e64697805b67aed79957609f237ee33c19b1eedcc1e15f4d644cfba25dbf376",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "development",
+      "layer": "decoder.up_blocks.3.resnets.1.conv2.weight",
+      "codes": "e052d707222a90b603284b45875ad6eedd222132c616eb87dd06d17af1fc64c9",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "development",
+      "layer": "decoder.up_blocks.3.resnets.2.conv1.weight",
+      "codes": "e027a7e23f36fc3cf77f41d370ecc742c6911ad89f4c26f1513f811544795e15",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "development",
+      "layer": "decoder.up_blocks.3.resnets.2.conv2.weight",
+      "codes": "e7768a36abb57ad8a1fdceb63e6f38376bbf139bedbc823b12bb50fafc452c16",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.0.conv2.weight",
+      "codes": "424b223b60da14b3478f3395eceda2dffdfe8f85f5658f317abc15a1843daf4e",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.1.conv1.weight",
+      "codes": "a5bd4611c8384d8cac06db380bc4a69411dc7e307fcdc0127db712ab648b73c9",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.1.conv2.weight",
+      "codes": "d70ed330fce7b1aa3db44e19ff8b8dda6be06ce59c5c807bd128f5c5b7802472",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.2.conv1.weight",
+      "codes": "f5687519ba2951f2e6a4aec0341718faf991b9253028accb6dcbb3040e1760b6",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    },
+    {
+      "cohort": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.2.conv2.weight",
+      "codes": "bcefb9e8e13f979d1cab6ddbd6d980778847e92fb00225f9dc02e0f9c5cb8e8f",
+      "target": 126,
+      "tests": 128,
+      "full": 128,
+      "retries": 0,
+      "minimum": 126,
+      "exceptions": {}
+    }
+  ],
+  "omit_one": {
+    "target": 1152,
+    "tests": 10,
+    "full": 10,
+    "retries": 0,
+    "minimum": 1152,
+    "exceptions": {}
+  }
+}
