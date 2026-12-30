@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Pair compatibility settles unrestricted service | [Joint broadcast](statistics/2026-12-30-joint-broadcast/README.md) | The common slope and independent witnesses leave 1736 pairs at rank three. The new bound cannot exclude 256. | Require one simultaneous witness or construct a schedule. |
 | Two-panel impossibility extends to every assignment | [Swin2SR](statistics/2026-12-30-swin2sr-broadcast/README.md) | The average lower bound falls below the available 256 slots when readers may change rates. | Couple the lane assignments across input channels or supply a feasible schedule. |
 | Static projection must replay some TinyViT panels | [Column packets](statistics/2026-12-30-column-packets/README.md) | A common within-panel permutation with joint high digits covers the full input box. | Require independent columns or bound the cost of the codec and routing. |
 | Preserving the integer result preserves the original classifier | [TinyViT](statistics/2026-12-30-tinyvit-return/README.md) | Exact QKV reconstruction still leaves two changed top classes on eight inputs after W4/A8 conversion. | Distinguish quantization from dispatch and use labelled data for accuracy. |
