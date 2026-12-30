@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-recurrent-stereo](../../../statistics/2026-12-30-recurrent-stereo/README.md) | Joint gate precision saves 2.94% of the projected cache over separate bounds. Static widths at the same budget have smaller mean drift on every scene. | reviewed |
 | P1 | application | [2026-12-27-pbqp-decoder](../../../statistics/2026-12-27-pbqp-decoder/README.md) | Exact optimization of an additive response approximation ties or loses to direct calibration on two decoders. | reviewed |
 | P1 | application | [2026-12-27-pbqp-anchor](../../../statistics/2026-12-27-pbqp-anchor/README.md) | Enumeration loses or ties independent selection on two decoders with new inputs. | reviewed |
 | P1 | application | [2026-12-27-pbqp-stages](../../../statistics/2026-12-27-pbqp-stages/README.md) | Relaxing the block constraint helps both decoders. Independent site choices beat exact predicted distortion. | reviewed |

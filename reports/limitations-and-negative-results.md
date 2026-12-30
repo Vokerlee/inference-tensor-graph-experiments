@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Tighter worst-step control guarantees smaller final drift | [Recurrent stereo](statistics/2026-12-30-recurrent-stereo/README.md) | The budget control fails the local requirement on both levels of every scene and still has smaller final mean drift. | Test feedback and the final task instead of selecting by one gate. |
 | Use two formats wherever selective reads help | [U4 lines](statistics/2026-12-30-activation-plane-service/README.md) | The second layout saves only 0.20% and 0.24% over native after reuse. | Price the physical port or change the arithmetic contract. |
 | Four-bit activations and byte outputs imply that an input byte is enough | [Peak columns](statistics/2026-12-30-peak-columns/README.md) | The last two spatial vectors can expose every earlier column despite clipping. | Change the peak information, allow rereads or change the output requirement. |
 | A faster second pass also fits the original tensor storage | [Range replay](statistics/2026-12-30-range-replay/README.md) | Fixed starting pages reserve 38 MiB for a 12 MiB tensor. Inline links cut this to 8 MiB. | Reprice the register arrays and bank sharing before transferring the result. |
