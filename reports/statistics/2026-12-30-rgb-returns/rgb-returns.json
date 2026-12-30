@@ -1,0 +1,196 @@
+{
+  "answer_lower": 71181905641992521515008,
+  "controls": {
+    "checked_term_identities": 6480,
+    "combined_numerator_absolute_bound": 1839366144,
+    "common_peak_results": 3,
+    "embedding_factors": {
+      "19008": [
+        12,
+        11,
+        0
+      ],
+      "20592": [
+        13,
+        11,
+        0
+      ],
+      "20724": [
+        12,
+        12,
+        -1
+      ],
+      "20735": [
+        13,
+        11,
+        11
+      ],
+      "20736": [
+        12,
+        12,
+        0
+      ]
+    },
+    "exact_results": 6,
+    "raw_dot_absolute_bound": 18874368,
+    "rounded_error_at_most": [
+      "5423/4",
+      "5137/3",
+      "4235/3"
+    ],
+    "rounded_fraction_of_envelope": [
+      "493/4947011",
+      "467/4338793",
+      "385/4054727"
+    ],
+    "rounded_results": 3
+  },
+  "extra_bits_at_least": 0,
+  "failure": "answer count did not exclude three integer results",
+  "group_peaks": [
+    20735,
+    20736,
+    20724,
+    20736,
+    20592,
+    20736,
+    19008,
+    20736,
+    20736,
+    20736,
+    20736,
+    20736
+  ],
+  "impossible_below_absolute_error": "0",
+  "other_groups": {
+    "columns": 760,
+    "directions": 84,
+    "independent_sets": [
+      1,
+      370,
+      63360,
+      5992377
+    ],
+    "triple_pivot_sum": 17977131,
+    "weighted_count": 7983524418
+  },
+  "prediction_confirmed": false,
+  "product_limit": 4608,
+  "quantized_sha256": "150432b316311f1ba490783febe7169f7044710d5797bbe45ca0be5752ebd30b",
+  "source": {
+    "name": "decoder.conv_out.weight",
+    "sha256": "6a899308aebdd1384a03f52c24e30b9692780198373b1e3834042a53f1996da3",
+    "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/462165984030d82259a11f4367a4eed129e94a7b/vae/diffusion_pytorch_model.safetensors"
+  },
+  "three_result_capacity": 126015545373369505873921,
+  "witnesses": [
+    {
+      "columns": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -2,
+          0,
+          1
+        ]
+      ],
+      "determinant": 1,
+      "free_indices": [
+        10,
+        12,
+        13
+      ],
+      "group": 0,
+      "peak": 20735
+    },
+    {
+      "columns": [
+        [
+          -2,
+          -3,
+          -2
+        ],
+        [
+          4,
+          4,
+          3
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "determinant": -1,
+      "free_indices": [
+        0,
+        1,
+        2
+      ],
+      "group": 2,
+      "peak": 20724
+    },
+    {
+      "columns": [
+        [
+          -4,
+          0,
+          -1
+        ],
+        [
+          7,
+          0,
+          2
+        ],
+        [
+          0,
+          -1,
+          -4
+        ]
+      ],
+      "determinant": -1,
+      "free_indices": [
+        2,
+        3,
+        5
+      ],
+      "group": 4,
+      "peak": 20592
+    },
+    {
+      "columns": [
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "determinant": 11,
+      "free_indices": [
+        1,
+        5,
+        10
+      ],
+      "group": 6,
+      "peak": 19008
+    }
+  ]
+}
