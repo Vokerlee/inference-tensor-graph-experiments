@@ -4,6 +4,8 @@
 
 **Finding.** A shape-only mixed policy issued 17.66% fewer input vectors than the matched eight-bit control on four reused inputs. Reduction width and inverse work can change the preferred axes.
 
+[Shared filters](convolution/application-shared-filters.md) offer two distinct tests. Measured rank can identify independent responses, while a common tap can make a proposed output route unnecessary on the complete layer.
+
 **Limit.** Use the mixed static control. An issue count alone cannot establish latency or energy savings.
 
 **Evidence.** [winograd](../../2026-11-24-winograd.md) · [winograd reduction and output cost](../../2026-12-04-winograd-reduction-and-output-cost.md)
@@ -15,6 +17,7 @@ Choose the role first. The most useful entry points are marked P1. Historical la
 | Role | Collection | Reading priorities |
 |---|---|---|
 | foundation | [Convolution, im2col and Winograd](convolution/foundation-all.md) | P3 |
+| application | [Shared filters and response tests](convolution/application-shared-filters.md) | P1 |
 | application | [Common broadcast assignments](convolution/application-broadcast.md) | P1 |
 | application | [Matrix delivery and residual completion](convolution/application-delivery.md) | P1 |
 | application | [Convolution, im2col and Winograd](convolution/application-all.md) | P1, P2, P3 |
