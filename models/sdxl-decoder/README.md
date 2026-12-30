@@ -1,6 +1,15 @@
 # SDXL image decoder
 
-Pinned configuration and shape-only evidence for the decoder component.
+Pinned configuration, shape traces and selected trained operator tests.
+
+## Three output rows, 2026-12-30
+
+The [independent return test](../../reports/statistics/2026-12-30-rgb-returns/README.md)
+uses only the 3 × 128 × 3 × 3 trained RGB kernel. After per-row symmetric
+four-bit rounding, 370 of 760 free columns in the eight reference groups
+are nonzero. The count of distinct responses does not exclude three
+independently recoded byte dots. This concerns an operator input domain,
+without claims on the generated image distribution.
 
 
 ## Decode-path profile,2026-11-30
