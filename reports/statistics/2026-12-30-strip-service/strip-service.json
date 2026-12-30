@@ -1,0 +1,77 @@
+{
+  "arithmetic": {
+    "basis_products": 324,
+    "endpoint_products": 8,
+    "partial_bound": 1505280,
+    "numerator_bound": 144506880,
+    "signed_output_bound": 48384,
+    "divisions": 96769
+  },
+  "ports": {
+    "records": 147456,
+    "reloads": 1152,
+    "matrix_latency": 257,
+    "parent_sha256": "87c563cc2c01dc7c1ffb9d28e5dd9263a8a2f7f5be4e08b2644a52ec5e78f38e"
+  },
+  "lanes": {
+    "front_busy": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "front_rotation": 12,
+    "mix_busy": 12,
+    "inverse_busy": [
+      18,
+      18
+    ],
+    "division_busy": [
+      16,
+      16
+    ],
+    "period": 18
+  },
+  "memory": {
+    "arguments": {
+      "buffers": 1179648,
+      "weights": 589824,
+      "contexts": 65536,
+      "ring": 131072,
+      "raw": 9216,
+      "features": 13824,
+      "lane_state": 20480,
+      "control": 8192,
+      "bytes": 2017792
+    },
+    "results": {
+      "buffers": 1769472,
+      "gather": 18432,
+      "numerator": 8192,
+      "outputs": 8192,
+      "lane_state": 32768,
+      "control": 8192,
+      "bytes": 1845248
+    },
+    "common": {
+      "inputs": 37748736,
+      "weights": 589824,
+      "outputs": 17825792,
+      "bytes": 56164352
+    }
+  },
+  "delivery": {
+    "pairs": 8192,
+    "warm_period": 18,
+    "start": 2433,
+    "first_return": 5030,
+    "first_output": 7388,
+    "ticks": 154843,
+    "cold_overhead": 7387,
+    "separate_issue_bound": 163840,
+    "first_passing_batch": 3712,
+    "slack": 8997,
+    "int32_sink_bound": 262144,
+    "packed_records": 139264
+  }
+}
