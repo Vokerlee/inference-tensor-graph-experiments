@@ -15,6 +15,7 @@ Choose the role first. The most useful entry points are marked P1. Historical la
 | Role | Collection | Reading priorities |
 |---|---|---|
 | foundation | [Convolution, im2col and Winograd](convolution/foundation-all.md) | P3 |
+| application | [Common broadcast assignments](convolution/application-broadcast.md) | P1 |
 | application | [Convolution, im2col and Winograd](convolution/application-all.md) | P1, P2, P3 |
 | case | [additional studies · 2026-12-07 to 2026-12-16 (1)](convolution/case-other-1.md) | P2, P3 |
 | case | [additional studies · 2026-12-16 to 2026-12-20 (2)](convolution/case-other-2.md) | P2, P3 |

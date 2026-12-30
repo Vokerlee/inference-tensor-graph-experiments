@@ -3,7 +3,8 @@
 [Model paper](https://arxiv.org/abs/2209.11345) ·
 [Pinned checkpoint](https://huggingface.co/caidas/swin2SR-classical-sr-x2-64/tree/cee1c923c6a37361c6e5650b65dcf4be821e5d52) ·
 [Transformers implementation](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/swin2sr/modeling_swin2sr.py) ·
-[Broadcast evidence](../../reports/statistics/2026-12-30-swin2sr-broadcast/README.md)
+[Broadcast evidence](../../reports/statistics/2026-12-30-swin2sr-broadcast/README.md) ·
+[Shared assignment test](../../reports/statistics/2026-12-30-joint-broadcast/README.md)
 
 ## Graph location
 
