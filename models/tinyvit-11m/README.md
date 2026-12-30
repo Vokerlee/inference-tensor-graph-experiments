@@ -48,6 +48,16 @@ which tokens receive attention mass. Simple input centering leaves
 113.63% projected relative error versus 45.86% with head-specific
 restoration. Both figures use the dense quantized output as reference.
 
+### Changing scales on the input
+
+[Four-quarter shifts](../../reports/statistics/2026-12-30-scale-tiling/README.md)
+use the same 448-input integer value matrices. Both have full column
+rank. Every probe window contains a pair of scale masks differing
+on just one quarter. That suffices to separate two ordinary reduction
+chunks from two with an internal scale boundary for exact execution
+of the full code domain. Independent paired peak scales give smaller
+logit error against the original model in both blocks.
+
 ## Stage-three activation storage
 
 [Row balance](../../reports/statistics/2026-12-30-row-balance/README.md)

@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Saving a reduction chunk for shifted quarters also improves logit accuracy over independent paired scales | [Scale tiling](statistics/2026-12-30-scale-tiling/README.md) | The better fixed-weight result in block 1 reverses with the floating reference. Block 0 loses on both. | Price the downstream interaction of weight and activation errors under a common service limit. |
 | Three independent byte returns are excluded on trained RGB weights | [Joint answers](statistics/2026-12-30-rgb-returns/README.md) | The lower bound reaches only 56.5% of the upper bound. This neither constructs nor rules out three results. | A physical restriction couples the returns or a different delivery contract is justified. |
 | Any 11-bit Haar record fits with its scale header | [WaveDiff](statistics/2026-12-30-wavediff-storage/README.md) | Separate rows exceed 2 MiB by 16 KiB. Four-row strips fit by 512 bytes, too little for the inverse table. | Change the allocation, address granularity or delivered labels. |
 | Fixed groups and exact residual sums let A3 match every A4 row within its storage budget | [Group residuals](statistics/2026-12-30-group-residual/README.md) | All six require too many singleton channels. The original 55-singleton prediction holds for five. | Change the transmitted statistic or the error contract. |
