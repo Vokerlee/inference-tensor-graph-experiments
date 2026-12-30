@@ -7,6 +7,7 @@ estimates. An architecture name alone does not define a reproducible run.
 
 | Model | Conditions / role | Card |
 |---|---|---|
+| TinyViT-11M | 224×224 classifier, batch 8, six shared QKV inputs | [Card](tinyvit-11m/README.md) |
 | DINOv3 ViT-S | 256×256 image, batch1 | [Card](dinov3-small/README.md) |
 | ConvNeXt-V2 Tiny | 224×224 image, batch1 | [Card](convnextv2-tiny/README.md) |
 | SANA-Sprint0.6B | 1024×1024 image, batch1;32×32 latent;300 text tokens | [Card](sana-sprint-06b/README.md) |

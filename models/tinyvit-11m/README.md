@@ -1,0 +1,31 @@
+# TinyViT-11M
+
+[Checkpoint and config](https://huggingface.co/timm/tiny_vit_11m_224.dist_in22k_ft_in1k/tree/47df2afc2abd1405d5917a6ceabf9b921ca3d5ad) ·
+[Implementation](https://github.com/huggingface/pytorch-image-models/blob/v1.0.22/timm/models/tiny_vit.py) ·
+[Return study](../../reports/statistics/2026-12-30-tinyvit-return/README.md)
+
+## Graph
+
+The 224-pixel classifier has stage widths 64, 128, 256, 448 and
+depths 2, 2, 6, 2. In stage three each attention block projects
+the same normalized 256-component vector to query, key and value
+coordinates. There are eight heads with 32 coordinates per head
+per projection. The checkpoint interleaves the three sets inside
+each head. At 14 × 14 spatial positions the attention window
+covers the entire feature map.
+
+## Measurement boundary
+
+The [runner](../../scripts/tinyvit_return.py) pins the 44,070,040-byte
+safetensors file by SHA-256 and eight scikit-image samples by Git
+object identifier. It runs one batch of eight with the timm evaluation
+transform (bicubic, center crop, ImageNet normalization). The samples
+are unlabelled probes for comparing numerical paths.
+
+The six QKV operations use signed four-bit weight codes per
+output and eight-bit activation coding per position in the proposed
+path. The codes have peaks 7 and 127. Scales are floating point.
+All other operations remain FP32. The [measurements](../../reports/statistics/2026-12-30-tinyvit-return/tinyvit-return.json)
+separate restoring the quantized result from differences introduced
+by this quantization itself. Throughput on a device and classification
+accuracy remain unmeasured.
