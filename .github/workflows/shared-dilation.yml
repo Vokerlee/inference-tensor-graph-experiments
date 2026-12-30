@@ -1,0 +1,35 @@
+name: Check aligned convolution pairs
+on:
+    push:
+        branches: [ci/shared-dilation-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/shared_dilation.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Check tap identities, assignments and integer outputs
+              run: |
+                  python -B scripts/shared_dilation.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: shared-dilation
+                  retention-days: 2
+                  path: shared-dilation.json
+                  if-no-files-found: error
