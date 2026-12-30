@@ -1,0 +1,39 @@
+name: Check shared input and weight service
+on:
+    push:
+        branches: [ci/weight-arrivals-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/strip_circuits.py
+                      /scripts/strip_service.py
+                      /scripts/conditioned_image.py
+                      /scripts/weight_arrivals.py
+                      /reports/statistics/2026-12-30-conditioned-image/conditioned-image.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Check source conflicts, bank assignment and complete weight sweeps
+              run: |
+                  python -B scripts/weight_arrivals.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: weight-arrivals
+                  retention-days: 2
+                  path: weight-arrivals.json
+                  if-no-files-found: error
