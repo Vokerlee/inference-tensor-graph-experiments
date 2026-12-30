@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Choosing signed widths can rescue a bank at peak fifteen | [Square return](statistics/2026-12-30-square-return/README.md) | All ten signed matching problems fail. Five admit a 16-bit residue instead. | Price the interval encoder or a different receiver before relying on higher precision. |
 | Tighter worst-step control guarantees smaller final drift | [Recurrent stereo](statistics/2026-12-30-recurrent-stereo/README.md) | The budget control fails the local requirement on both levels of every scene and still has smaller final mean drift. | Test feedback and the final task instead of selecting by one gate. |
 | Use two formats wherever selective reads help | [U4 lines](statistics/2026-12-30-activation-plane-service/README.md) | The second layout saves only 0.20% and 0.24% over native after reuse. | Price the physical port or change the arithmetic contract. |
 | Four-bit activations and byte outputs imply that an input byte is enough | [Peak columns](statistics/2026-12-30-peak-columns/README.md) | The last two spatial vectors can expose every earlier column despite clipping. | Change the peak information, allow rereads or change the output requirement. |

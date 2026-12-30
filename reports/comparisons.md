@@ -13,6 +13,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [How many shift modes for two dots?](statistics/2026-12-30-square-return/README.md) | A single shift by 15 suffices at six on the ten banks. At fifteen, adaptive prefix residues with interval packing cover all ten. |
 | [Do joint bounds help in stereo?](statistics/2026-12-30-recurrent-stereo/README.md) | Matched-state error stays within 1/24. A similar-size static format exceeds it but drifts less from FP32 on all six scenes. |
 | [Does the fifth bit matter?](statistics/2026-12-30-activation-plane-service/README.md) | Window rounding cuts FP32 reconstruction drift on all held-out cases. Per-site scales are stronger but change the product sum. |
 | [Can a byte survive a late peak?](statistics/2026-12-30-peak-columns/README.md) | Ten trained banks need at least 9896 bits for the exact patch outputs against 2192 sufficient when the peak is already known. |
