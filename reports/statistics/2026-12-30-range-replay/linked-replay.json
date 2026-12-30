@@ -1,0 +1,183 @@
+{
+    "working_bits": 5112,
+    "scratch_bytes_per_lane": 65536,
+    "ticks": 78256,
+    "cases": {
+        "barely_positive": {
+            "pages": 97,
+            "writes": 12336,
+            "screen": "replay",
+            "screened_reads": 12336,
+            "forced_reads": 12336,
+            "positive": true
+        },
+        "barely_negative": {
+            "pages": 97,
+            "writes": 12336,
+            "screen": "replay",
+            "screened_reads": 12336,
+            "forced_reads": 12336,
+            "positive": false
+        },
+        "all_high": {
+            "pages": 97,
+            "writes": 12336,
+            "screen": "no crossing",
+            "screened_reads": 0,
+            "forced_reads": 0,
+            "positive": false
+        },
+        "zero": {
+            "pages": 97,
+            "writes": 12336,
+            "screen": "no crossing",
+            "screened_reads": 0,
+            "forced_reads": 0,
+            "positive": false
+        },
+        "coherent": {
+            "pages": 97,
+            "writes": 12336,
+            "screen": "upper",
+            "screened_reads": 0,
+            "forced_reads": 12336,
+            "positive": true
+        },
+        "full_replay": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 12336,
+            "positive": false
+        },
+        "spread": {
+            "pages": 230,
+            "writes": 24666,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 391,
+            "positive": false
+        },
+        "interleaved": {
+            "pages": 195,
+            "writes": 24671,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 4934,
+            "positive": false
+        },
+        "fragment_5461": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 2056,
+            "positive": false
+        },
+        "fragment_5462": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 2056,
+            "positive": false
+        },
+        "fragment_10923": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 4112,
+            "positive": false
+        },
+        "fragment_32767": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 12336,
+            "positive": false
+        },
+        "fragment_32768": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 12336,
+            "positive": false
+        },
+        "fragment_32769": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 12336,
+            "positive": false
+        },
+        "max_pages": {
+            "pages": 256,
+            "writes": 24649,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 12313,
+            "positive": false
+        },
+        "link_1": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "upper",
+            "screened_reads": 0,
+            "forced_reads": 0,
+            "positive": true
+        },
+        "link_339": {
+            "pages": 193,
+            "writes": 24671,
+            "screen": "upper",
+            "screened_reads": 0,
+            "forced_reads": 127,
+            "positive": true
+        },
+        "link_340": {
+            "pages": 193,
+            "writes": 24672,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 128,
+            "positive": false
+        },
+        "link_341": {
+            "pages": 194,
+            "writes": 24671,
+            "screen": "upper",
+            "screened_reads": 0,
+            "forced_reads": 128,
+            "positive": true
+        },
+        "link_342": {
+            "pages": 194,
+            "writes": 24671,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 129,
+            "positive": false
+        },
+        "link_681": {
+            "pages": 195,
+            "writes": 24672,
+            "screen": "upper",
+            "screened_reads": 0,
+            "forced_reads": 256,
+            "positive": true
+        },
+        "link_682": {
+            "pages": 195,
+            "writes": 24673,
+            "screen": "lower",
+            "screened_reads": 0,
+            "forced_reads": 257,
+            "positive": false
+        }
+    }
+}

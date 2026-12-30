@@ -13,6 +13,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [When is replay cheaper than a full scan?](statistics/2026-12-30-range-replay/README.md) | A pooled page directory bounds completion at 78,256 model ticks against 114,688 for a packed full scan. |
 | [Do joint activation choices improve RGB error?](statistics/2026-12-27-pbqp-decoder/README.md) | Exact optimization of an additive response approximation ties or loses to direct calibration on two decoders. |
 | [Which PBQP decisions survive execution?](statistics/2026-12-27-pbqp-applications/README.md) | XNNPACK tile timing reverses by shape. Optimized layouts track a constant plan on two decoders. |
 | [Can a higher precision reference rescue joint selection?](statistics/2026-12-27-pbqp-anchor/README.md) | Enumeration loses or ties independent selection on two decoders with new inputs. |
