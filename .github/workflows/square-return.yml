@@ -1,0 +1,46 @@
+name: Check one-word returns for a convolution square
+on:
+    push:
+        branches: [ci/square-return-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/binary_winograd.py
+                      /scripts/verify_winograd_return.py
+                      /scripts/trained_spatial_precision.py
+                      /scripts/paired_inverse.py
+                      /scripts/sd15_shapes.py
+                      /scripts/dense_operand_certificate.py
+                      /scripts/verify_dense_operands.py
+                      /scripts/verify_square_return.py
+                      /reports/statistics/2026-12-27-dense-operands/dense-operands.json
+                      /requirements.txt
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  grep -E '^numpy==' requirements.txt > "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --only-binary=:all: -r "$RUNNER_TEMP/trace.txt"
+            - run: |
+                  python -B scripts/verify_square_return.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: square-return
+                  retention-days: 2
+                  path: square-return.json
+                  if-no-files-found: error
