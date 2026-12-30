@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-shared-image](../../../statistics/2026-12-30-shared-image/README.md) | Sharing raw sites before local scaling serves one contiguous image in 330,033 model ticks, including skip alignment and scale tags. | reviewed |
 | P1 | application | [2026-12-30-inward-reductions](../../../statistics/2026-12-30-inward-reductions/README.md) | Two inward reductions meet the 257-tick interface. Without row delay a coefficient is overwritten while still in use. | reviewed |
 | P1 | application | [2026-12-30-staged-service](../../../statistics/2026-12-30-staged-service/README.md) | Five vector lanes per side and bank reuse serve 26 issues per block. The old final sink alone needs 32 ticks. | reviewed |
 | P1 | application | [2026-12-27-residual-finish](../../../statistics/2026-12-27-residual-finish/README.md) | Including the cold load and last clipped code beats a shared-direction issue bound for independent patches. | reviewed |
