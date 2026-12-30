@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| One narrow port suffices for the complete partial inverse | [Interval return](statistics/2026-12-31-interval-return/README.md) | Serialization of the two private accesses raises the floor to 262144 ticks. The full inverse uses less total storage despite more scratch. | Reopen with cheaper updates or a different return calendar. |
 | Preserving more local codes always gives smaller logit drift | [Routed value words](statistics/2026-12-31-routed-value/README.md) | The scan changes fewer codes overall. Fixed3 still wins against full V4 on two of four probes. All FP32 top classes coincide. | Require distinct labelled task examples before drawing quality conclusions. |
 | The smaller issue count survives a narrow return memory | [Square service](statistics/2026-12-30-square-service/README.md) | At 384 bytes per tick, storing the unchanged square words alone takes 174763 ticks. | Reopen for a different storage code or an earlier inverse. |
 | Choosing signed widths can rescue a bank at peak fifteen | [Square return](statistics/2026-12-30-square-return/README.md) | All ten signed matching problems fail. Five admit a 16-bit residue instead. | Price the interval encoder or a different receiver before relying on higher precision. |
