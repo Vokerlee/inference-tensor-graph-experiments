@@ -1,0 +1,41 @@
+name: Verify two inward matrix reductions against the staged schedule
+on:
+    push:
+        branches: [ci/inward-reductions-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/staged_banks.py
+                      /scripts/staged_lines.py
+                      /scripts/verify_staged_service.py
+                      /scripts/inward_reductions.py
+                      /reports/statistics/2026-12-27-dense-operands/dense-operands.json
+                      /reports/statistics/2026-12-30-staged-service/staged-service.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Replay the parent schedule and check the matrix path
+              run: |
+                  python -B scripts/verify_staged_service.py
+                  python -B scripts/inward_reductions.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: inward-reductions
+                  retention-days: 2
+                  path: inward-reductions.json
+                  if-no-files-found: error
