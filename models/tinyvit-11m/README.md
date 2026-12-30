@@ -56,3 +56,9 @@ maximum error at every row, five matrices exclude even one bit of
 savings from independent channel records on the full byte grid. In
 the first matrix a nonbinary code saves bits, but all six projections
 still require 98 payload units of 256 bytes.
+
+[Residual groups](../../reports/statistics/2026-12-30-group-residual/README.md)
+test a different interface on the same weights. For centered byte inputs
+and three retained bits per channel, exact residual sums for any fixed
+partition meeting all four-bit row bounds need at least 263 to 333
+additional bits per token, depending on the block. Only 256 bits are free.

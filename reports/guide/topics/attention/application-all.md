@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-group-residual](../../../statistics/2026-12-30-group-residual/README.md) | All six exclude exact residual sums at the A4 budget. The registered bound settles five, a subsequent count the sixth. | reviewed |
 | P1 | application | [2026-12-30-row-balance](../../../statistics/2026-12-30-row-balance/README.md) | No precision assignment removes a 256-byte unit from the six QKV payloads under the independent-channel full-box contract. | reviewed |
 | P1 | application | [2026-12-30-query-repair](../../../statistics/2026-12-30-query-repair/README.md) | The query mean accounts for 74% and 95% of squared projected error. Score weighting beats uniform restoration in both blocks. | reviewed |
 | P1 | application | [2026-12-30-value-delivery](../../../statistics/2026-12-30-value-delivery/README.md) | The routed local win reverses at the output of both trained blocks after optimizing the common path. Probe behavior differs. | reviewed |
