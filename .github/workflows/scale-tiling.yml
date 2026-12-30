@@ -1,0 +1,66 @@
+name: Test movable scale tiling on trained projections
+on:
+    push:
+        branches: [ci/scale-tiling-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+            MKL_NUM_THREADS: "1"
+            HF_HUB_OFFLINE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/tinyvit_return.py
+                      /scripts/scale_tiling.py
+                      /scripts/scale_tiling_summary.py
+                      /reports/statistics/2026-12-30-value-delivery/value-delivery.json
+                      /reports/statistics/2026-12-30-value-delivery/value-delivery.i8
+                      /scripts/value_delivery.py
+                      /scripts/tinyvit_delivery.py
+                      /scripts/return_port.py
+                      /requirements*.txt
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Install CPU variants and the pinned model implementation
+              run: |
+                  grep -hE '^(numpy|pillow|timm|huggingface-hub|safetensors)==' requirements*.txt > "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu torchvision==0.26.0+cpu pyyaml==6.0.3 -r "$RUNNER_TEMP/trace.txt"
+                  python -m pip freeze > environment.txt
+            - name: Check stationary products, scale masks and receiver errors
+              run: |
+                  lscpu | grep 'Model name'
+                  status=0
+                  python -B scripts/scale_tiling.py || status=$?
+                  if [ "$status" = 42 ]; then
+                      export ATEN_CPU_CAPABILITY=avx2
+                      export MKL_ENABLE_INSTRUCTIONS=AVX2
+                      export ONEDNN_MAX_CPU_ISA=AVX2
+                      python -B scripts/scale_tiling.py
+                      echo AVX2 > dispatch.txt
+                  else
+                      test "$status" = 0
+                      echo native > dispatch.txt
+                  fi
+                  python -B scripts/scale_tiling_summary.py scale-tiling.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: scale-tiling
+                  retention-days: 2
+                  path: |
+                      scale-tiling.json
+                      environment.txt
+                      dispatch.txt
+                  if-no-files-found: error
