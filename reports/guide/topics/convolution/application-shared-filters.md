@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-dilation-return-store](../../../statistics/2026-12-30-dilation-return-store/README.md) | Two free-order vectors or 438 raster vectors support full sharing on 72 by 72. One free-order vector recovers all but 72 issues. | reviewed |
 | P1 | application | [2026-12-30-shared-dilation](../../../statistics/2026-12-30-shared-dilation/README.md) | Whole-layer centre pairing beats the complete-grid guarantee. A shifted matching covers 2,522 pairs at 65 by 65, but a separate gain changes 165 bytes. | reviewed |
 | P1 | application | [2026-12-30-grouped-banks](../../../statistics/2026-12-30-grouped-banks/README.md) | Every contiguous 14-channel group and all ten nine-bank stacks give full column rank on the frozen integer filters. | reviewed |
 | P1 | application | [2026-12-30-tolerant-rank](../../../statistics/2026-12-30-tolerant-rank/README.md) | With one code of slack all ten banks still require full tap rank in some channel of any stationary replacement. | reviewed |

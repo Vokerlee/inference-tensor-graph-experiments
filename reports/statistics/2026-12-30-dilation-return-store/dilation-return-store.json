@@ -1,0 +1,87 @@
+{
+  "seed": 3185,
+  "control": {
+    "odd": 200,
+    "eligible": 1224,
+    "bounds": {
+      "3": 248,
+      "5": 444
+    }
+  },
+  "cases": [
+    {
+      "d": 1,
+      "reference": 1640,
+      "reference_bytes": "7fd5d4b183b4f0c26dfd2f146a59a71bef676a9568ca127569e5e1703c56c222",
+      "free": {
+        "64": {
+          "issues": 1576,
+          "saved": 64,
+          "shifted": 0,
+          "peak": 0
+        },
+        "92": {
+          "issues": 1548,
+          "saved": 92,
+          "shifted": 28,
+          "peak": 1
+        },
+        "98": {
+          "issues": 1542,
+          "saved": 98,
+          "shifted": 46,
+          "peak": 1
+        },
+        "100": {
+          "issues": 1540,
+          "saved": 100,
+          "shifted": 56,
+          "peak": 2
+        }
+      },
+      "raster": {
+        "issues": 1540,
+        "saved": 100,
+        "shifted": 80,
+        "peak": 13
+      }
+    },
+    {
+      "d": 6,
+      "reference": 59040,
+      "reference_bytes": "74f29207cb81edd7e43b43a7b3eead9a422f0b2606470bf5f7bc75f138844335",
+      "free": {
+        "64": {
+          "issues": 56736,
+          "saved": 2304,
+          "shifted": 0,
+          "peak": 0
+        },
+        "92": {
+          "issues": 55728,
+          "saved": 3312,
+          "shifted": 1008,
+          "peak": 1
+        },
+        "98": {
+          "issues": 55512,
+          "saved": 3528,
+          "shifted": 1656,
+          "peak": 1
+        },
+        "100": {
+          "issues": 55440,
+          "saved": 3600,
+          "shifted": 2016,
+          "peak": 2
+        }
+      },
+      "raster": {
+        "issues": 55440,
+        "saved": 3600,
+        "shifted": 2880,
+        "peak": 438
+      }
+    }
+  ]
+}
