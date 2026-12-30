@@ -41,3 +41,9 @@ the concatenated head outputs feed another 448-channel projection.
 The value delivery comparison keeps the query and key branches
 unchanged. Its W4 value rows, folded eight-bit output weights and
 pruning masks are proposed controls, not checkpoint properties.
+
+[Restoring the query mean](../../reports/statistics/2026-12-30-query-repair/README.md)
+uses the same two interventions. The second block is sensitive to
+which tokens receive attention mass. Simple input centering leaves
+113.63% projected relative error versus 45.86% with head-specific
+restoration. Both figures use the dense quantized output as reference.
