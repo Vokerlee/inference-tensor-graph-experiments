@@ -58,6 +58,12 @@ chunks from two with an internal scale boundary for exact execution
 of the full code domain. Independent paired peak scales give smaller
 logit error against the original model in both blocks.
 
+[Output slices](../../reports/statistics/2026-12-30-tile-bounds/README.md)
+retain sufficient local independence on one triple of row tiles
+in the first block and all four triples in the second. This permits
+a lower bound on visits with shared inputs and independent slice
+selection. No singleton tile passed the certificate.
+
 ## Stage-three activation storage
 
 [Row balance](../../reports/statistics/2026-12-30-row-balance/README.md)
