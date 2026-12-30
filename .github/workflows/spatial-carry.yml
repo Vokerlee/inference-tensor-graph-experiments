@@ -1,0 +1,38 @@
+name: Verify whole-image carry bounds at a depthwise return
+on:
+    push:
+        branches: [ci/spatial-carry-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/mobile_scale_input.py
+                      /scripts/verify_spatial_carry.py
+                      /requirements.txt
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  grep -E '^(numpy|pillow)==' requirements.txt > "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --only-binary=:all: -r "$RUNNER_TEMP/trace.txt"
+            - run: python -B scripts/verify_spatial_carry.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: spatial-carry
+                  retention-days: 2
+                  path: spatial-carry.json
+                  if-no-files-found: error
