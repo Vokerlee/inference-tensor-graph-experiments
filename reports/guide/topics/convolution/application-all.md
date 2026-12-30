@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-swin2sr-broadcast](../../../statistics/2026-12-30-swin2sr-broadcast/README.md) | The trained upsampler requires at least 536 slots per complete pair. The bound does not exclude arbitrary reader rates. | reviewed |
 | P1 | application | [2026-12-30-staged-service](../../../statistics/2026-12-30-staged-service/README.md) | Five vector lanes per side and bank reuse serve 26 issues per block. The old final sink alone needs 32 ticks. | reviewed |
 | P1 | application | [2026-12-30-tolerant-rank](../../../statistics/2026-12-30-tolerant-rank/README.md) | With one code of slack all ten banks still require full tap rank in some channel of any stationary replacement. | reviewed |
 | P1 | application | [2026-12-27-residual-finish](../../../statistics/2026-12-27-residual-finish/README.md) | Including the cold load and last clipped code beats a shared-direction issue bound for independent patches. | reviewed |

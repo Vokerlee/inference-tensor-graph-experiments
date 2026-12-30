@@ -7,6 +7,7 @@ estimates. An architecture name alone does not define a reproducible run.
 
 | Model | Conditions / role | Card |
 |---|---|---|
+| Swin2SR classical ×2 | Trained 64→256 pre-shuffle convolution, integer broadcast bounds | [Card](swin2sr-classical-x2/README.md) |
 | TinyViT-11M | 224×224 classifier, batch 8, six shared QKV inputs | [Card](tinyvit-11m/README.md) |
 | DINOv3 ViT-S | 256×256 image, batch1 | [Card](dinov3-small/README.md) |
 | ConvNeXt-V2 Tiny | 224×224 image, batch1 | [Card](convnextv2-tiny/README.md) |
