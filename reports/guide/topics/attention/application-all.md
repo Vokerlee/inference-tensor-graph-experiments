@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-column-packets](../../../statistics/2026-12-30-column-packets/README.md) | All 36 panels fit a static two-column codec with four high bits per field. Fixed adjacent pairs fail. | reviewed |
 | P1 | application | [2026-12-30-tinyvit-return](../../../statistics/2026-12-30-tinyvit-return/README.md) | A bound on two activation sums preserved every W4/A8 projection. The original FP32 classifier still disagreed on two probes. | reviewed |
 | P1 | application | [2026-12-27-shared-value-sum](../../../statistics/2026-12-27-shared-value-sum/README.md) | One shared sum improves peak coding on the archive. Fixed-unit narrow codes lose despite sharp uniform bounds. | reviewed |
 | P1 | application | [2026-12-27-score-phase](../../../statistics/2026-12-27-score-phase/README.md) | Score packets carry exact integer responses. Local maxima reduce receiver error on the archive. | reviewed |
