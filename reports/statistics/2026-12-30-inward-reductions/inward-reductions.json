@@ -1,0 +1,41 @@
+{
+  "schedule": {
+    "parent_sha256": "cf084ad31023fb808e5a196d6d08c33edb4f43cce3e3344a2f413b0845ba746a",
+    "panels": 2496,
+    "records": 319488,
+    "latency": 257,
+    "finish_tick": 330006,
+    "staged_lower": 331776,
+    "fused_lower": 276480
+  },
+  "paths": {
+    "input_skew": 16256,
+    "weight_skew": 16256,
+    "serial_skew_per_stream": 32640,
+    "horizontal_per_stream": 32512,
+    "internal_partial_links": 130048,
+    "column_alignment": 32512,
+    "serial_path_ticks_before_endpoint": 383,
+    "paired_path_ticks_before_endpoint": 255
+  },
+  "controls": {
+    "min_after_use": 1,
+    "min_before_use": 1,
+    "one_context_conflicting_columns": 128,
+    "unskewed_weights": {
+      "clock": 128,
+      "arm": 0,
+      "row": 127,
+      "column": 0,
+      "expected": 0,
+      "observed": 2
+    }
+  },
+  "replay": {
+    "issued_vectors": 512,
+    "columns": 128,
+    "modes": 5,
+    "signed_folds": 4129025,
+    "products": 16777216
+  }
+}
