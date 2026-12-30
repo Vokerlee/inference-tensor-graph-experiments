@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Any 11-bit Haar record fits with its scale header | [WaveDiff](statistics/2026-12-30-wavediff-storage/README.md) | Separate rows exceed 2 MiB by 16 KiB. Four-row strips fit by 512 bytes, too little for the inverse table. | Change the allocation, address granularity or delivered labels. |
 | Fixed groups and exact residual sums let A3 match every A4 row within its storage budget | [Group residuals](statistics/2026-12-30-group-residual/README.md) | All six require too many singleton channels. The original 55-singleton prediction holds for five. | Change the transmitted statistic or the error contract. |
 | Independent channel widths will remove a whole 256-byte unit in at least one QKV block | [Row balance](statistics/2026-12-30-row-balance/README.md) | The largest upper bound is 1,513 bits for arbitrary independent packets and 392 bits for fixed binary widths. | Reconsider if the input domain or the receiver changes. |
 | The best constant shift in output norm gives the fewest decision changes | [Attention correction](statistics/2026-12-30-query-repair/README.md) | In block 0 early centering changes one decision and the optimal shift changes two, even with less than half the projected error for the latter. | Count decision changes separately from pooled norms. |

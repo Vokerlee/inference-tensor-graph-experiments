@@ -13,6 +13,7 @@ estimates. An architecture name alone does not define a reproducible run.
 | ConvNeXt-V2 Tiny | 224×224 image, batch1 | [Card](convnextv2-tiny/README.md) |
 | SANA-Sprint0.6B | 1024×1024 image, batch1;32×32 latent;300 text tokens | [Card](sana-sprint-06b/README.md) |
 | DC-AE SANA decoder | 32×32×32 latent to1024×1024 RGB; decoder only | [Card](dc-ae-sana-decoder/README.md) |
+| WaveDiff | Generative detail skips, three distinct pinned geometries, no checkpoint | [Card](wavediff/README.md) |
 | SDXL decoder |1024×1024 RGB; decoder only, shape profile | [Card](sdxl-decoder/README.md) |
 | LTX-Video 0.9.7 transformer | sampled attention/FFN integer partials, steps 0/24/49; no new generation | [Card](ltx-video-097-transformer/README.md) |
 | LTX-Video0.9.7 decoder |17 frames at256×256; shape profile | [Card](ltx-video-097-decoder/README.md) |

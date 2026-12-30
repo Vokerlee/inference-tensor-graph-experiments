@@ -17,6 +17,7 @@ Choose the role first. The most useful entry points are marked P1. Historical la
 | foundation | [Interaction across sites](memory/foundation-interactions.md) | P1 |
 | foundation | [Spatial windows and residual reads](memory/foundation-windows.md) | P1 |
 | foundation | [Storage, reuse and compression](memory/foundation-all.md) | P1, P3 |
+| application | [WaveDiff detail stack](memory/application-wavediff.md) | P1 |
 | application | [Global context](memory/application-context.md) | P1 |
 | application | [grn](memory/application-grn.md) | P1, P2, P3 |
 | application | [convnext](memory/application-convnext.md) | P2, P3 |
