@@ -1,0 +1,129 @@
+{
+  "parent_sha256": "5fce2a5404b77137e4e8ab01fd9f5ceb90b7b72602f7c47f98bd7cb37465e01f",
+  "control": {
+    "pairs_on_original": 8192,
+    "worst_pairs_per_column": 85,
+    "worst_issues": 152960
+  },
+  "reserved_ticks": 129,
+  "initial_read": 2250,
+  "ring_words": 387,
+  "raw_hits": 114174,
+  "prefixes": [
+    2250,
+    4553,
+    4554
+  ],
+  "free_ticks": [
+    1488,
+    3276,
+    3276
+  ],
+  "results": [
+    {
+      "case": "original",
+      "delay": 2304,
+      "words": 2304,
+      "before_read": 2304,
+      "small_bank": 0,
+      "simultaneous": 0,
+      "forwarded": 0,
+      "injections": 147456,
+      "ticks": 154874,
+      "margin": -1914,
+      "arguments": 2041856,
+      "results": 1853952,
+      "common": 17498752
+    },
+    {
+      "case": "one_bank",
+      "delay": 816,
+      "words": 2304,
+      "before_read": 2304,
+      "small_bank": 0,
+      "simultaneous": 0,
+      "forwarded": 0,
+      "injections": 147456,
+      "ticks": 153386,
+      "margin": -426,
+      "arguments": 2041856,
+      "results": 1853952,
+      "common": 17498752
+    },
+    {
+      "case": "tie",
+      "delay": 390,
+      "words": 2304,
+      "before_read": 1878,
+      "small_bank": 213,
+      "simultaneous": 426,
+      "forwarded": 0,
+      "injections": 147456,
+      "ticks": 152960,
+      "margin": 0,
+      "arguments": 2041856,
+      "results": 1853952,
+      "common": 17498752
+    },
+    {
+      "case": "first_win",
+      "delay": 388,
+      "words": 2304,
+      "before_read": 1876,
+      "small_bank": 214,
+      "simultaneous": 428,
+      "forwarded": 0,
+      "injections": 147456,
+      "ticks": 152958,
+      "margin": 2,
+      "arguments": 2041856,
+      "results": 1853952,
+      "common": 17498752
+    },
+    {
+      "case": "no_delay",
+      "delay": 0,
+      "words": 2304,
+      "before_read": 1488,
+      "small_bank": 408,
+      "simultaneous": 816,
+      "forwarded": 0,
+      "injections": 147456,
+      "ticks": 152570,
+      "margin": 390,
+      "arguments": 2041856,
+      "results": 1853952,
+      "common": 17498752
+    },
+    {
+      "case": "direct_forward",
+      "delay": 0,
+      "words": 2304,
+      "before_read": 1488,
+      "small_bank": 0,
+      "simultaneous": 0,
+      "forwarded": 816,
+      "injections": 147456,
+      "ticks": 152570,
+      "margin": 390,
+      "arguments": 2041856,
+      "results": 1853952,
+      "common": 17498752
+    },
+    {
+      "case": "independent_halves",
+      "delay": 48,
+      "words": 1536,
+      "before_read": 1536,
+      "small_bank": 0,
+      "simultaneous": 0,
+      "forwarded": 0,
+      "injections": 147456,
+      "ticks": 152618,
+      "margin": 342,
+      "arguments": 1845248,
+      "results": 1853952,
+      "common": 17302144
+    }
+  ]
+}

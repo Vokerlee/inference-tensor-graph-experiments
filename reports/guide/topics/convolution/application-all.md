@@ -5,6 +5,7 @@
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
 | P1 | application | [2026-12-30-swin2sr-broadcast](../../../statistics/2026-12-30-swin2sr-broadcast/README.md) | The trained upsampler requires at least 536 slots per complete pair. The bound does not exclude arbitrary reader rates. | reviewed |
+| P1 | application | [2026-12-30-weight-arrivals](../../../statistics/2026-12-30-weight-arrivals/README.md) | Vertical dispatch ties on the original input. Raw retention plus two banks, forwarding or independent halves crosses the stronger worst-case deadline. | reviewed |
 | P1 | application | [2026-12-30-grouped-banks](../../../statistics/2026-12-30-grouped-banks/README.md) | Every contiguous 14-channel group and all ten nine-bank stacks give full column rank on the frozen integer filters. | reviewed |
 | P1 | application | [2026-12-30-tolerant-rank](../../../statistics/2026-12-30-tolerant-rank/README.md) | With one code of slack all ten banks still require full tap rank in some channel of any stationary replacement. | reviewed |
 | P1 | application | [2026-12-27-tied-receiver](../../../statistics/2026-12-27-tied-receiver/README.md) | Three rounding ties force identical affine rows at a fixed nonlinear receiver. One-code tolerance breaks this result. | reviewed |
