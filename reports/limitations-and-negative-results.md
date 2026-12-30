@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Preserving the integer result preserves the original classifier | [TinyViT](statistics/2026-12-30-tinyvit-return/README.md) | Exact QKV reconstruction still leaves two changed top classes on eight inputs after W4/A8 conversion. | Distinguish quantization from dispatch and use labelled data for accuracy. |
 | Fewer matrix issues suffice on the existing path | [Staged service](statistics/2026-12-30-staged-service/README.md) | The sink needs 32 ticks and two full result panels exceed 2 MiB. | A different output width, reuse order or service contract. |
 | Isolated RGB changes add across blocks | [pbqp-decoder](statistics/2026-12-27-pbqp-decoder/README.md) | The predicted and measured rankings already disagree on calibration data. | Require actual-output validation or change the response model. |
 | Static spill count predicts kernel time | [pbqp-applications](statistics/2026-12-27-pbqp-applications/README.md) | A kernel with more reload sites ran faster. | Trace the executed path on matched hosts. |
