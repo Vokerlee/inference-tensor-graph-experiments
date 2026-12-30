@@ -1,0 +1,219 @@
+{
+  "activation_and_weight_peak": 8,
+  "channels": 128,
+  "issues": 10,
+  "slots_per_issue": 256,
+  "divisor": 120,
+  "tests": 648,
+  "errors": 0,
+  "omitted_product_errors": 1,
+  "unsplit_endpoint_peak": 150,
+  "numerator_bounds": [
+    79822848,
+    46497792,
+    46497792,
+    79822848
+  ],
+  "stages": [
+    {
+      "point": [
+        1,
+        0
+      ],
+      "multiplier": 60,
+      "rows": [
+        0,
+        1
+      ],
+      "activations": [
+        112,
+        112
+      ],
+      "weights": [
+        8,
+        8
+      ],
+      "partial_sum_bound": 229376
+    },
+    {
+      "point": [
+        1,
+        0
+      ],
+      "multiplier": 30,
+      "rows": [
+        2,
+        2
+      ],
+      "activations": [
+        48,
+        8
+      ],
+      "weights": [
+        32,
+        8
+      ],
+      "partial_sum_bound": 204800
+    },
+    {
+      "point": [
+        0,
+        1
+      ],
+      "multiplier": 60,
+      "rows": [
+        0,
+        1
+      ],
+      "activations": [
+        112,
+        112
+      ],
+      "weights": [
+        8,
+        8
+      ],
+      "partial_sum_bound": 229376
+    },
+    {
+      "point": [
+        0,
+        1
+      ],
+      "multiplier": 30,
+      "rows": [
+        2,
+        2
+      ],
+      "activations": [
+        48,
+        8
+      ],
+      "weights": [
+        32,
+        8
+      ],
+      "partial_sum_bound": 204800
+    },
+    {
+      "point": [
+        1,
+        1
+      ],
+      "multiplier": 20,
+      "rows": [
+        0,
+        1
+      ],
+      "activations": [
+        80,
+        80
+      ],
+      "weights": [
+        24,
+        24
+      ],
+      "partial_sum_bound": 491520
+    },
+    {
+      "point": [
+        1,
+        -1
+      ],
+      "multiplier": 20,
+      "rows": [
+        1,
+        0
+      ],
+      "activations": [
+        80,
+        80
+      ],
+      "weights": [
+        24,
+        24
+      ],
+      "partial_sum_bound": 491520
+    },
+    {
+      "point": [
+        1,
+        -2
+      ],
+      "multiplier": 1,
+      "rows": [
+        0,
+        2
+      ],
+      "activations": [
+        96,
+        120
+      ],
+      "weights": [
+        112,
+        56
+      ],
+      "partial_sum_bound": 2236416
+    },
+    {
+      "point": [
+        1,
+        2
+      ],
+      "multiplier": 1,
+      "rows": [
+        1,
+        2
+      ],
+      "activations": [
+        96,
+        120
+      ],
+      "weights": [
+        112,
+        56
+      ],
+      "partial_sum_bound": 2236416
+    },
+    {
+      "point": [
+        2,
+        1
+      ],
+      "multiplier": -1,
+      "rows": [
+        0,
+        2
+      ],
+      "activations": [
+        96,
+        120
+      ],
+      "weights": [
+        112,
+        56
+      ],
+      "partial_sum_bound": 2236416
+    },
+    {
+      "point": [
+        2,
+        -1
+      ],
+      "multiplier": -1,
+      "rows": [
+        1,
+        2
+      ],
+      "activations": [
+        96,
+        120
+      ],
+      "weights": [
+        112,
+        56
+      ],
+      "partial_sum_bound": 2236416
+    }
+  ]
+}
