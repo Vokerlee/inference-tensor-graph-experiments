@@ -37,3 +37,14 @@ class, not an unrestricted firmware optimum.
 - Validate a full-page crossing, overflow at one entry past the cap,
   single-code concentration and reversals one integer unit from the
   threshold. Use deterministic inputs, without fitting to a trace.
+
+## Equal-capacity challenge
+
+A fixed first page per band reserves more than three times the raw
+tensor capacity. Replace these pages and the local link array by
+a pool of 256 pages of 128 words. Each page starts with its eight-bit
+predecessor and holds exactly 340 records. Predict at most 5,112 retained
+bits, 8 MiB of scratch over 128 lanes and 78,256 ticks. A first page
+containing only its first record must work without any actual word.
+Check all positions up to the cap, the allocation limit and the same
+two opposite decisions as above. Reject any discrepancy or extra store.

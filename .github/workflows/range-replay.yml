@@ -21,15 +21,19 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /scripts/range_replay.py
+                      /scripts/linked_replay.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
             - name: Check the stream layout, margins and word budgets
               run: |
                   python -B scripts/range_replay.py
+                  python -B scripts/linked_replay.py
             - uses: actions/upload-artifact@v4
               with:
                   name: range-replay
                   retention-days: 2
-                  path: range-replay.json
+                  path: |
+                      range-replay.json
+                      linked-replay.json
                   if-no-files-found: error
