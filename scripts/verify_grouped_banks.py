@@ -39,6 +39,7 @@ def lower_rank(matrix, modulus):
 
 
 def certify(matrix):
+    matrix = np.asarray(matrix, dtype=np.int64)
     ranks = []
     for prime in MODULI:
         ranks.append(lower_rank(matrix, prime))
