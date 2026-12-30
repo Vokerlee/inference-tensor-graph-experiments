@@ -13,6 +13,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Do joint bounds help in stereo?](statistics/2026-12-30-recurrent-stereo/README.md) | Matched-state error stays within 1/24. A similar-size static format exceeds it but drifts less from FP32 on all six scenes. |
 | [Does the fifth bit matter?](statistics/2026-12-30-activation-plane-service/README.md) | Window rounding cuts FP32 reconstruction drift on all held-out cases. Per-site scales are stronger but change the product sum. |
 | [Can a byte survive a late peak?](statistics/2026-12-30-peak-columns/README.md) | Ten trained banks need at least 9896 bits for the exact patch outputs against 2192 sufficient when the peak is already known. |
 | [When is replay cheaper than a full scan?](statistics/2026-12-30-range-replay/README.md) | A pooled page directory bounds completion at 78,256 model ticks against 114,688 for a packed full scan. |
