@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-value-delivery](../../../statistics/2026-12-30-value-delivery/README.md) | The routed local win reverses at the output of both trained blocks after optimizing the common path. Probe behavior differs. | reviewed |
 | P1 | application | [2026-12-30-column-packets](../../../statistics/2026-12-30-column-packets/README.md) | All 36 panels fit a static two-column codec with four high bits per field. Fixed adjacent pairs fail. | reviewed |
 | P1 | application | [2026-12-30-tinyvit-return](../../../statistics/2026-12-30-tinyvit-return/README.md) | A bound on two activation sums preserved every W4/A8 projection. The original FP32 classifier still disagreed on two probes. | reviewed |
 | P1 | application | [2026-12-27-shared-value-sum](../../../statistics/2026-12-27-shared-value-sum/README.md) | One shared sum improves peak coding on the archive. Fixed-unit narrow codes lose despite sharp uniform bounds. | reviewed |
