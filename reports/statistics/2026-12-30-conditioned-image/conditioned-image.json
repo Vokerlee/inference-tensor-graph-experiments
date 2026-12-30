@@ -1,0 +1,49 @@
+{
+  "parent_sha256": "8280290508ab35c62f309b12f3fb5db5ca813c07d87cee20e82718e7c161ed59",
+  "observations": {
+    "cuts": {
+      "2": [
+        -6,
+        -3,
+        -2,
+        1,
+        2,
+        5
+      ],
+      "4": [
+        -6,
+        -3,
+        2,
+        5
+      ],
+      "8": [
+        -5,
+        4
+      ]
+    },
+    "ties": 104,
+    "raw_levels": 97
+  },
+  "memory": {
+    "arguments": 2039808,
+    "results": 1853952,
+    "common": 17498752
+  },
+  "delivery": {
+    "raw_words": 147456,
+    "unique_words": 33282,
+    "stores": 65536,
+    "scale_histogram": {
+      "1": 4096,
+      "2": 4096,
+      "4": 4096,
+      "8": 4096
+    },
+    "max_tags": 276,
+    "first_output": 7428,
+    "ticks": 154874,
+    "deadline": 163840,
+    "margin": 8966,
+    "serial_converter_ticks": 294912
+  }
+}

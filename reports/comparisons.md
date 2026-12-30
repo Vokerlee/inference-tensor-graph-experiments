@@ -125,6 +125,7 @@ and the exact baseline.
 | [Which input path wins after attention?](statistics/2026-12-30-value-delivery/README.md) | Routed prefixes beat common byte selection on value peaks. The comparison reverses at the projected reader for both blocks and changes again with mixed fields. |
 | [Must a split return inspect the token?](statistics/2026-12-30-column-packets/README.md) | Static pairing of four high bits fits all 36 TinyViT panels. It trades a guard for local arithmetic and routing. |
 | [Can a split return also serve dense QKV?](statistics/2026-12-30-tinyvit-return/README.md) | Two mass tests admit all 56,448 row-panel pairs. A merged sum ties that count. Quantization changes two top classes. |
+| [Do overlapping coded windows keep the gain?](statistics/2026-12-30-conditioned-image/README.md) | A continuous raster, local scales and a signed reader retain 8,966 ticks of model slack. |
 | [When can two requests finish sooner together?](statistics/2026-12-30-strip-service/README.md) | For peak-six strips the forward basis, buffer widths and exact 17-bit store jointly meet a cold deadline. |
 | [Can a raster supply both branches?](statistics/2026-12-30-shared-image/README.md) | Horizontal reuse reduces aligned reads from 368,640 to 246,720. The phases of row starts determine the peak. |
 | [Can the matrix meet the scheduled handoff?](statistics/2026-12-30-inward-reductions/README.md) | Two inward 128-row reductions plus endpoint and alignment meet 257 ticks. With the same one-hop rule a 256-row chain takes 383 ticks before the endpoint. |
