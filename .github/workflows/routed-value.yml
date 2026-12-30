@@ -1,0 +1,45 @@
+name: Check routed value word observability
+on:
+    push:
+        branches: [ci/routed-value-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+            MKL_NUM_THREADS: "1"
+            HF_HUB_OFFLINE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/biformer_value.py
+                      /scripts/routed_low_word.py
+                      /requirements*.txt
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Install CPU variants and the pinned model implementation
+              run: |
+                  grep -hE '^(numpy|pillow|birder)==' requirements*.txt > "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu torchvision==0.26.0+cpu pyyaml==6.0.3 -r "$RUNNER_TEMP/trace.txt"
+                  python -m pip freeze > environment.txt
+            - name: Test necessary and sufficient reads and recompute logits
+              run: python -B scripts/biformer_value.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: routed-value
+                  retention-days: 2
+                  path: |
+                      routed-value.json
+                      environment.txt
+                  if-no-files-found: error
