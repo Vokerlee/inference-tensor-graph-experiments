@@ -1,0 +1,35 @@
+name: Check joint return capacity for trained RGB weights
+on:
+    push:
+        branches: [ci/rgb-returns-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/rgb_returns.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Check modular witnesses, independent counts and byte embeddings
+              run: |
+                  python -VV > environment.txt
+                  python -B scripts/rgb_returns.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: rgb-returns
+                  retention-days: 2
+                  path: |
+                      rgb-returns.json
+                      environment.txt
+                  if-no-files-found: error
