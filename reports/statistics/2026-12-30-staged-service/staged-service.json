@@ -1,0 +1,99 @@
+{
+  "arithmetic": {
+    "basis": 324,
+    "wrapped_peak": 138240,
+    "rounding": 131072,
+    "peak_16_rejected": true
+  },
+  "ranges": {
+    "peaks": {
+      "development": [
+        13,
+        15,
+        16,
+        16,
+        14
+      ],
+      "transfer": [
+        11,
+        15,
+        14,
+        15,
+        14
+      ]
+    },
+    "admitted": {
+      "development": 3,
+      "transfer": 5
+    }
+  },
+  "lanes": {
+    "front": [
+      26,
+      26,
+      26,
+      18,
+      18
+    ],
+    "back": [
+      22,
+      22,
+      24,
+      22,
+      22
+    ]
+  },
+  "groups": 96,
+  "blocks": 12288,
+  "memory": {
+    "arguments": {
+      "payload": 852480,
+      "maps": 13312,
+      "weights": 851968,
+      "contexts": 65536,
+      "ring": 131072,
+      "stages": 33280,
+      "temporaries": 10240,
+      "control": 8192,
+      "bytes": 1966080
+    },
+    "results": {
+      "payload": 1704960,
+      "maps": 13312,
+      "stages": 49152,
+      "temporaries": 20480,
+      "skip": 2048,
+      "bias": 256,
+      "control": 8192,
+      "bytes": 1798400
+    },
+    "on_die": {
+      "patches": 56623104,
+      "weights": 851968,
+      "bias": 256,
+      "bytes": 57475328
+    }
+  },
+  "reuse_margin": 1,
+  "collisions_without_swap": 1664,
+  "arguments": {
+    "records": 319488,
+    "slots_per_bank": 1665
+  },
+  "results": {
+    "records": 319488,
+    "slots_per_bank": 1665
+  },
+  "first_input": 3457,
+  "first_issue": 6863,
+  "first_result": 7120,
+  "first_output": 10528,
+  "finish": 330006,
+  "overhead": 10518,
+  "staged_bound": 331776,
+  "fused_bound": 276480,
+  "margin": 1770,
+  "first_strict_groups": 83,
+  "old_sink_bound": 393216,
+  "ping_pong_result_bytes": 3407872
+}
