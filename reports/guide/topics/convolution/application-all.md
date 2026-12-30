@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-tolerant-rank](../../../statistics/2026-12-30-tolerant-rank/README.md) | With one code of slack all ten banks still require full tap rank in some channel of any stationary replacement. | reviewed |
 | P1 | application | [2026-12-27-residual-finish](../../../statistics/2026-12-27-residual-finish/README.md) | Including the cold load and last clipped code beats a shared-direction issue bound for independent patches. | reviewed |
 | P1 | application | [2026-12-27-tied-receiver](../../../statistics/2026-12-27-tied-receiver/README.md) | Three rounding ties force identical affine rows at a fixed nonlinear receiver. One-code tolerance breaks this result. | reviewed |
 | P1 | application | [2026-12-27-dense-operands](../../../statistics/2026-12-27-dense-operands/README.md) | Even trained-weight specialization lacks independent directions for a cheaper minimal dense transform. | reviewed |
