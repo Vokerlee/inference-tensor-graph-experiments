@@ -130,7 +130,7 @@ def probe(model, batch, attention, expected, stored):
         query, key, _ = (part.transpose(1, 2) for part in qkv.unbind(3))
         scores = query * module.scale @ key.transpose(-2, -1)
         probs = (scores + module.get_attention_biases(hidden.device)).softmax(dim=-1)
-        assert digest(probs) == expected["attention_sha256"]
+        assert digest(probs) == expected["attention_sha256"], digest(probs)
         captured.update(probs=probs, x=x, original=output.clone())
 
     handle = attention.register_forward_hook(capture)
@@ -195,6 +195,9 @@ def main():
     assert len(blocks) == 2
     for block in blocks:
         block.attn.fused_attn = False
+    print(torch.backends.cpu.get_cpu_capability(), flush=True)
+    original = model(batch)
+    assert digest(original) == expected["original_logits_sha256"], digest(original)
     results = []
     size = 2 * INPUTS**2
     for i, block in enumerate(blocks):
