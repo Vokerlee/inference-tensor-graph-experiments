@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| The best constant shift in output norm gives the fewest decision changes | [Attention correction](statistics/2026-12-30-query-repair/README.md) | In block 0 early centering changes one decision and the optimal shift changes two, even with less than half the projected error for the latter. | Count decision changes separately from pooled norms. |
 | A four-issue path is usable from its value error alone | [Two TinyViT blocks](statistics/2026-12-30-value-delivery/README.md) | The projected criterion reverses the local decision. In one block every in-budget candidate changes at least six of eight top classes. | Preserve identifiable mixture components or change the reader contract. |
 | Pair compatibility settles unrestricted service | [Joint broadcast](statistics/2026-12-30-joint-broadcast/README.md) | The common slope and independent witnesses leave 1736 pairs at rank three. The new bound cannot exclude 256. | Require one simultaneous witness or construct a schedule. |
 | Two-panel impossibility extends to every assignment | [Swin2SR](statistics/2026-12-30-swin2sr-broadcast/README.md) | The average lower bound falls below the available 256 slots when readers may change rates. | Couple the lane assignments across input channels or supply a feasible schedule. |
