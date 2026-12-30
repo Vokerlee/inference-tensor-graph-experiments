@@ -1,0 +1,671 @@
+{
+  "checkpoint": "55ea4fb3a96010b933710ebf44fc965b070d5cd054d3f35e44f2d1320b4a714e",
+  "image": "834cda0012478c5edc8d43bade96d315dedeaab4",
+  "control": {
+    "real": 175,
+    "lower": 112,
+    "independent": 343
+  },
+  "reductions": {
+    "positive_replay_floor": 4,
+    "beats_no_replay": 4,
+    "loses_if_charged": 4
+  },
+  "layers": [
+    {
+      "name": "blocks.0.0.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        112,
+        112,
+        32
+      ],
+      "outputs": 401408,
+      "weight_digest": "67a7f7f14a3a7a3af54640dcb10ea90a7b856c49dd40a781b240e82c1ad1445e",
+      "output_digest": "ec0ad1fc8dc6ad1a26a0ae0bbf31641413d7d19658a01c62e8cd6520f3895b0f",
+      "early_bits": 1605632,
+      "late_bits": 4816896,
+      "source_plane": {
+        "bits": 1605632,
+        "aligned_bytes": 200704
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 1069406
+      },
+      "carry": {
+        "bits": 1743616,
+        "aligned_bytes": 229376
+      },
+      "complete": {
+        "bits": 3361792,
+        "aligned_bytes": 430080
+      },
+      "widths": {
+        "3": 5,
+        "4": 12,
+        "5": 14,
+        "6": 1
+      },
+      "omit_carry_wrong": 387966,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.1.0.conv_dw.weight",
+      "stride": 2,
+      "input_shape": [
+        112,
+        112,
+        96
+      ],
+      "outputs": 301056,
+      "weight_digest": "fc6517d7fbe89e9190e2493fe3aaff762e4acf98721ad3ed171c4ee4f94fc518",
+      "output_digest": "d6c8ba1e5b47b73d02e47c9efe080f2dfa80a429a2b5f6643bc11b14b5710533",
+      "early_bits": 1204224,
+      "late_bits": 3612672,
+      "source_plane": {
+        "bits": 4816896,
+        "aligned_bytes": 602112
+      },
+      "state_floor_bits": {
+        "with_replay": 1230487,
+        "without_replay": 2467357
+      },
+      "carry": {
+        "bits": 1530368,
+        "aligned_bytes": 200704
+      },
+      "complete": {
+        "bits": 2756544,
+        "aligned_bytes": 358400
+      },
+      "widths": {
+        "4": 1,
+        "5": 86,
+        "6": 9
+      },
+      "omit_carry_wrong": 277804,
+      "split_beats_floor": true,
+      "replay_is_paid": true
+    },
+    {
+      "name": "blocks.1.1.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        56,
+        56,
+        144
+      ],
+      "outputs": 451584,
+      "weight_digest": "928044a50188ffd2241d7710148139f115138d1b9f6df1605cd2c5edf6a19ab0",
+      "output_digest": "b6b0d9441ca227f226e2bada44eefef96e7c84c253cbc495d5d0cea6ed4c72bb",
+      "early_bits": 1806336,
+      "late_bits": 5419008,
+      "source_plane": {
+        "bits": 1806336,
+        "aligned_bytes": 229376
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 1520175
+      },
+      "carry": {
+        "bits": 2101120,
+        "aligned_bytes": 272384
+      },
+      "complete": {
+        "bits": 3973312,
+        "aligned_bytes": 501760
+      },
+      "widths": {
+        "3": 1,
+        "4": 54,
+        "5": 83,
+        "6": 6
+      },
+      "omit_carry_wrong": 439782,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.2.0.conv_dw.weight",
+      "stride": 2,
+      "input_shape": [
+        56,
+        56,
+        144
+      ],
+      "outputs": 112896,
+      "weight_digest": "bf7337c0815e18c335e059660ca674e2f9914a54a0fa952b2902447979476a23",
+      "output_digest": "a13d71d914c3b620f9d21b7e65a917ee27ff70162ab0621081ea853474a2a1d4",
+      "early_bits": 451584,
+      "late_bits": 1354752,
+      "source_plane": {
+        "bits": 1806336,
+        "aligned_bytes": 229376
+      },
+      "state_floor_bits": {
+        "with_replay": 467889,
+        "without_replay": 931899
+      },
+      "carry": {
+        "bits": 609952,
+        "aligned_bytes": 78848
+      },
+      "complete": {
+        "bits": 1084272,
+        "aligned_bytes": 136192
+      },
+      "widths": {
+        "5": 86,
+        "6": 58
+      },
+      "omit_carry_wrong": 104590,
+      "split_beats_floor": true,
+      "replay_is_paid": true
+    },
+    {
+      "name": "blocks.2.1.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        28,
+        28,
+        192
+      ],
+      "outputs": 150528,
+      "weight_digest": "7fedc427a1f6ab7ffe7f80bf548b0630cfa020e277c15adfff7eddc02a7cf2b1",
+      "output_digest": "16ea70c54b6d85dbddf5b97cd837e8d694b9fceffc728aa0121f9716d7244044",
+      "early_bits": 602112,
+      "late_bits": 1806336,
+      "source_plane": {
+        "bits": 602112,
+        "aligned_bytes": 78848
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 411431
+      },
+      "carry": {
+        "bits": 718144,
+        "aligned_bytes": 93184
+      },
+      "complete": {
+        "bits": 1330448,
+        "aligned_bytes": 172032
+      },
+      "widths": {
+        "3": 1,
+        "4": 56,
+        "5": 121,
+        "6": 14
+      },
+      "omit_carry_wrong": 143938,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.2.2.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        28,
+        28,
+        192
+      ],
+      "outputs": 150528,
+      "weight_digest": "a8fd86253506918bbfd44ac5dbe4d522911f6b5352879fa069d88c8da557b23e",
+      "output_digest": "0a91cd57804f4fe4c2d932540e25e2a5f824fa2472fe462be051be00cddaecea",
+      "early_bits": 602112,
+      "late_bits": 1806336,
+      "source_plane": {
+        "bits": 602112,
+        "aligned_bytes": 78848
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 472736
+      },
+      "carry": {
+        "bits": 722064,
+        "aligned_bytes": 93184
+      },
+      "complete": {
+        "bits": 1342208,
+        "aligned_bytes": 172032
+      },
+      "widths": {
+        "4": 53,
+        "5": 125,
+        "6": 14
+      },
+      "omit_carry_wrong": 140256,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.3.0.conv_dw.weight",
+      "stride": 2,
+      "input_shape": [
+        28,
+        28,
+        192
+      ],
+      "outputs": 37632,
+      "weight_digest": "631651397d3779addacac20b5c992817e15a6950c9067522f75270e91ab25089",
+      "output_digest": "b929c1cf92c9660c824d1d2018b14070a07dccffc62113959109d66b4f687ed0",
+      "early_bits": 150528,
+      "late_bits": 451584,
+      "source_plane": {
+        "bits": 602112,
+        "aligned_bytes": 78848
+      },
+      "state_floor_bits": {
+        "with_replay": 159854,
+        "without_replay": 314902
+      },
+      "carry": {
+        "bits": 205408,
+        "aligned_bytes": 28672
+      },
+      "complete": {
+        "bits": 364364,
+        "aligned_bytes": 46592
+      },
+      "widths": {
+        "5": 104,
+        "6": 88
+      },
+      "omit_carry_wrong": 33004,
+      "split_beats_floor": true,
+      "replay_is_paid": true
+    },
+    {
+      "name": "blocks.3.1.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        14,
+        14,
+        384
+      ],
+      "outputs": 75264,
+      "weight_digest": "c073b7ce745e31e07e29983a98c39b4addd804c79d7d053d3bd3ad009a1c441b",
+      "output_digest": "570a86b951a5f0a0ce890ab3d554fe097efba3cb2e749b1dedf7b76f08093733",
+      "early_bits": 301056,
+      "late_bits": 903168,
+      "source_plane": {
+        "bits": 301056,
+        "aligned_bytes": 39424
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 217458
+      },
+      "carry": {
+        "bits": 367500,
+        "aligned_bytes": 46592
+      },
+      "complete": {
+        "bits": 675220,
+        "aligned_bytes": 86016
+      },
+      "widths": {
+        "3": 2,
+        "4": 92,
+        "5": 239,
+        "6": 51
+      },
+      "omit_carry_wrong": 66746,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.3.2.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        14,
+        14,
+        384
+      ],
+      "outputs": 75264,
+      "weight_digest": "b8b36a69cc52e4ceec1da2a51a7409195c6bbe45a926d1824650dc1dc7e68672",
+      "output_digest": "8116fdce2be9c6d65ea08e71c3c581ddb0d9c800b963627c60fef05ff476abb4",
+      "early_bits": 301056,
+      "late_bits": 903168,
+      "source_plane": {
+        "bits": 301056,
+        "aligned_bytes": 39424
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 223513
+      },
+      "carry": {
+        "bits": 369264,
+        "aligned_bytes": 46592
+      },
+      "complete": {
+        "bits": 675024,
+        "aligned_bytes": 86016
+      },
+      "widths": {
+        "3": 1,
+        "4": 86,
+        "5": 245,
+        "6": 52
+      },
+      "omit_carry_wrong": 68150,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.3.3.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        14,
+        14,
+        384
+      ],
+      "outputs": 75264,
+      "weight_digest": "d9691060027dc871e8c035594591a8184c24cef004f8b08d3c75abef7cf772ef",
+      "output_digest": "95b1fd1d75ad5ec84c422b6e4eb33bcaa6039170953a966a1928d8675b33df24",
+      "early_bits": 301056,
+      "late_bits": 903168,
+      "source_plane": {
+        "bits": 301056,
+        "aligned_bytes": 39424
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 227745
+      },
+      "carry": {
+        "bits": 368480,
+        "aligned_bytes": 46592
+      },
+      "complete": {
+        "bits": 675612,
+        "aligned_bytes": 86016
+      },
+      "widths": {
+        "3": 2,
+        "4": 92,
+        "5": 234,
+        "6": 56
+      },
+      "omit_carry_wrong": 65514,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.4.0.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        14,
+        14,
+        384
+      ],
+      "outputs": 75264,
+      "weight_digest": "473e39ffcb4b93e4560a54fd773b6754562e323a86961bd25d5c9fc6a4476eae",
+      "output_digest": "b289640c77518626f6131772373e3a6dca07199e690fde8d7237c1499370ca8f",
+      "early_bits": 301056,
+      "late_bits": 903168,
+      "source_plane": {
+        "bits": 301056,
+        "aligned_bytes": 39424
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 147898
+      },
+      "carry": {
+        "bits": 339864,
+        "aligned_bytes": 43008
+      },
+      "complete": {
+        "bits": 645820,
+        "aligned_bytes": 82432
+      },
+      "widths": {
+        "3": 4,
+        "4": 218,
+        "5": 122,
+        "6": 40
+      },
+      "omit_carry_wrong": 68163,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.4.1.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        14,
+        14,
+        576
+      ],
+      "outputs": 112896,
+      "weight_digest": "68c286a879fa20f79dd31d3162503bb4add872d4c8d7e5ac0b161c9f276bc787",
+      "output_digest": "9b986b318792eba0beb5fcd2358e501e8da3f691a4493271173a5b86ebcf8f2a",
+      "early_bits": 451584,
+      "late_bits": 1354752,
+      "source_plane": {
+        "bits": 451584,
+        "aligned_bytes": 57344
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 346677
+      },
+      "carry": {
+        "bits": 558992,
+        "aligned_bytes": 71680
+      },
+      "complete": {
+        "bits": 1018808,
+        "aligned_bytes": 129024
+      },
+      "widths": {
+        "3": 2,
+        "4": 115,
+        "5": 368,
+        "6": 91
+      },
+      "omit_carry_wrong": 98372,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.4.2.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        14,
+        14,
+        576
+      ],
+      "outputs": 112896,
+      "weight_digest": "4b0fb5210eafec528ed9173d1e5a034a7cdaa8e3b35f0df47d0fd0135662d0f2",
+      "output_digest": "542a6bbd9adafe4d832aa2f901dc612d633f3700933582850bdf98f6d7846295",
+      "early_bits": 451584,
+      "late_bits": 1354752,
+      "source_plane": {
+        "bits": 451584,
+        "aligned_bytes": 57344
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 341836
+      },
+      "carry": {
+        "bits": 556052,
+        "aligned_bytes": 71680
+      },
+      "complete": {
+        "bits": 1016064,
+        "aligned_bytes": 129024
+      },
+      "widths": {
+        "3": 2,
+        "4": 125,
+        "5": 363,
+        "6": 86
+      },
+      "omit_carry_wrong": 94834,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.5.0.conv_dw.weight",
+      "stride": 2,
+      "input_shape": [
+        14,
+        14,
+        576
+      ],
+      "outputs": 28224,
+      "weight_digest": "9697c416f94dde549c78b33aea006d80e97033c3bcb936f334641bb4536327b9",
+      "output_digest": "196694f0c28e4efe6837dc828e88e84a3d6e24823fa4065fc4fa2ee56cd3e65c",
+      "early_bits": 112896,
+      "late_bits": 338688,
+      "source_plane": {
+        "bits": 451584,
+        "aligned_bytes": 57344
+      },
+      "state_floor_bits": {
+        "with_replay": 119633,
+        "without_replay": 235845
+      },
+      "carry": {
+        "bits": 154105,
+        "aligned_bytes": 19712
+      },
+      "complete": {
+        "bits": 274792,
+        "aligned_bytes": 35840
+      },
+      "widths": {
+        "5": 311,
+        "6": 265
+      },
+      "omit_carry_wrong": 18966,
+      "split_beats_floor": true,
+      "replay_is_paid": true
+    },
+    {
+      "name": "blocks.5.1.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        7,
+        7,
+        960
+      ],
+      "outputs": 47040,
+      "weight_digest": "9d2047dcb92e4f3d685c0757e7d07bf50060a88cda88f0197879abe66f5f9348",
+      "output_digest": "8b9911ed539e38db4e1aabfde752ee33a4c2c8c3de242f67984abfeae32387d9",
+      "early_bits": 188160,
+      "late_bits": 564480,
+      "source_plane": {
+        "bits": 188160,
+        "aligned_bytes": 25088
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 115309
+      },
+      "carry": {
+        "bits": 240982,
+        "aligned_bytes": 30464
+      },
+      "complete": {
+        "bits": 433454,
+        "aligned_bytes": 55552
+      },
+      "widths": {
+        "3": 1,
+        "4": 100,
+        "5": 639,
+        "6": 220
+      },
+      "omit_carry_wrong": 40920,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.5.2.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        7,
+        7,
+        960
+      ],
+      "outputs": 47040,
+      "weight_digest": "69de3c863c9b9fc759d36048199f4a252de303bb1779f0d4cf37bbfe19b11581",
+      "output_digest": "482907d72aafc7bcf1afa15b5150dc41f59f45a585ee45ffdb5d25fbdaf4f629",
+      "early_bits": 188160,
+      "late_bits": 564480,
+      "source_plane": {
+        "bits": 188160,
+        "aligned_bytes": 25088
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 113330
+      },
+      "carry": {
+        "bits": 239610,
+        "aligned_bytes": 30464
+      },
+      "complete": {
+        "bits": 431788,
+        "aligned_bytes": 55552
+      },
+      "widths": {
+        "3": 1,
+        "4": 140,
+        "5": 587,
+        "6": 232
+      },
+      "omit_carry_wrong": 37393,
+      "split_beats_floor": false,
+      "replay_is_paid": false
+    },
+    {
+      "name": "blocks.6.0.conv_dw.weight",
+      "stride": 1,
+      "input_shape": [
+        7,
+        7,
+        960
+      ],
+      "outputs": 47040,
+      "weight_digest": "b171bcca4d3385ee62f4e85f3c8584ea8e2bee6598b75e11da348886bb7e7236",
+      "output_digest": "31f4601037320b16af8724d933f589e35621a1e26125bd15d8e8dfcf7dbe6a1c",
+      "early_bits": 188160,
+      "late_bits": 564480,
+      "source_plane": {
+        "bits": 188160,
+        "aligned_bytes": 25088
+      },
+      "state_floor_bits": {
+        "with_replay": 0,
+        "without_replay": 123755
+      },
+      "carry": {
+        "bits": 275723,
+        "aligned_bytes": 35840
+      },
+      "complete": {
+        "bits": 464765,
+        "aligned_bytes": 59136
+      },
+      "widths": {
+        "3": 1,
+        "4": 5,
+        "5": 120,
+        "6": 834
+      },
+      "omit_carry_wrong": 29683,
+      "split_beats_floor": false,
+      "replay_is_paid": true
+    }
+  ]
+}
