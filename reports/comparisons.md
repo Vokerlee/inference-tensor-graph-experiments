@@ -13,6 +13,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Which sums cross the return port?](statistics/2026-12-31-interval-return/README.md) | 134851 ticks with two local words and 134981 with four, against 262144 or more through a 256-byte whole-pair link. Both require separate scratch ports. |
 | [When can attention skip a low word?](statistics/2026-12-31-routed-value/README.md) | All-mask bounds agree on 10366 of 10368 routes. Fewer changed local codes do not ensure smaller logit drift. |
 | [Can a shifted column finish the layer earlier?](statistics/2026-12-30-square-service/README.md) | 134715 model ticks against 152570 with the strip path. This requires full 512-byte local writes. |
 | [How many shift modes for two dots?](statistics/2026-12-30-square-return/README.md) | A single shift by 15 suffices at six on the ten banks. At fifteen, adaptive prefix residues with interval packing cover all ten. |

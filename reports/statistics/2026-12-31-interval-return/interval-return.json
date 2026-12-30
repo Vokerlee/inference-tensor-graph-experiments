@@ -1,0 +1,74 @@
+{
+  "source": "b627a6be9ed408543205f172ed279805544ab874e7a57c1b4bed10d879d96650",
+  "spatial_bounds": [
+    14496,
+    12822,
+    11694,
+    11604,
+    13512,
+    16518,
+    12720,
+    13662,
+    12708,
+    13368
+  ],
+  "intervals": {
+    "original": {
+      "first_two": 4,
+      "last_two": 4,
+      "prefix": 2,
+      "suffix": 2,
+      "inside": 2,
+      "words": 4,
+      "byte_floor": 131072
+    },
+    "clockwise": {
+      "first_two": 3,
+      "last_two": 3,
+      "prefix": 1,
+      "suffix": 1,
+      "inside": 1,
+      "words": 2,
+      "byte_floor": 65536
+    }
+  },
+  "partial": {
+    "first_write": 2740,
+    "first_gather": 3764,
+    "first_store": 3783,
+    "tags": 326,
+    "ticks": 134851,
+    "scratch": 65536,
+    "storage": 720896,
+    "scratch_bytes_per_bank_tick": 512,
+    "writes": 131072,
+    "link_bytes": 33554432,
+    "dense_scratch_steps": 131200
+  },
+  "full": {
+    "first_write": 3382,
+    "first_gather": 3894,
+    "first_store": 3913,
+    "tags": 343,
+    "ticks": 134981,
+    "scratch": 131072,
+    "storage": 524288,
+    "scratch_bytes_per_bank_tick": 1024,
+    "writes": 65536,
+    "link_bytes": 16777216,
+    "dense_scratch_steps": 131328
+  },
+  "strip_floor": 147456,
+  "raw_256_floor": 262144,
+  "serial_scratch_dense_floor": 262144,
+  "converter_128_floor": 262144,
+  "arithmetic": {
+    "name": "decoder.up_blocks.3.resnets.0.conv2.weight",
+    "scalar_count": 8388608,
+    "peak_spatial": 1762,
+    "partial": "5cc7368e8bb93cfe514d48d34f2efb12bfd7f1b28597cc0947316683a5d1adbb",
+    "full": "5cc7368e8bb93cfe514d48d34f2efb12bfd7f1b28597cc0947316683a5d1adbb",
+    "ordinary_shift": "ddcb78f486756f11b1946716e031b632cea96118816245ad170aa72302307139",
+    "ordinary_shift_wrong_bytes": 6269015
+  }
+}
