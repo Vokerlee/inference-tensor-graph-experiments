@@ -1,0 +1,55 @@
+name: Check joint context precision on recurrent stereo
+on:
+    push:
+        branches: [ci/recurrent-stereo-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    decoders:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 35
+        env:
+            OMP_NUM_THREADS: "2"
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/recurrent_stereo.py
+                      /requirements.txt
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Install CPU dependencies
+              run: |
+                  grep -E '^(numpy|pillow)==' requirements.txt > "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --only-binary=:all: opt-einsum==3.4.0 scipy==1.18.1 -r "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu
+            - name: Fetch five model source files and two checked assets
+              run: |
+                  root=https://raw.githubusercontent.com/princeton-vl/RAFT-Stereo/6e93ed2169bd858dbb43033988563f3b0bb49506
+                  mkdir -p inputs/core/utils
+                  for file in raft_stereo corr extractor update utils/utils; do
+                      curl -fsSL --retry 3 "$root/core/$file.py" -o "inputs/core/$file.py"
+                  done
+                  curl -fsSL --retry 3 --max-filesize 40000000 'https://huggingface.co/shriarul5273/RAFT-Stereo/resolve/97526bde05a11452d25cce032ccb1ad030bb775e/raftstereo-realtime.pth' -o inputs/realtime.pth
+                  curl -fsSL --retry 3 --max-filesize 5000000 'https://vision.middlebury.edu/stereo/data/scenes2005/ThirdSize/zip-2views/ALL-2views.zip' -o inputs/middlebury.zip
+                  echo "bf296740354438cdb318e3873117d2c742de1f95881e42047c7d608368930489  inputs/realtime.pth" | sha256sum --check
+                  echo "25451bdfe9118fbdc6edffb288663ccfbc0d0b8619f6db156fa935de4efa11ad  inputs/middlebury.zip" | sha256sum --check
+            - name: Audit matched updates and closed-loop disparity
+              run: |
+                  python -B scripts/recurrent_stereo.py
+                  python -VV > out/environment.txt
+                  python -m pip freeze >> out/environment.txt
+                  lscpu > out/cpu.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: recurrent-stereo
+                  retention-days: 2
+                  path: out
+                  if-no-files-found: error
