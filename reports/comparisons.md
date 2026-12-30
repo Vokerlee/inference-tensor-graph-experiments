@@ -13,6 +13,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Who owns the high plane?](statistics/2026-12-31-spatial-carry/README.md) | The first depthwise reduction uses 196 KiB beyond a shared four-bit plane. No replay needs over 301 KiB. A separate high-plane copy plus carries uses 784 KiB versus 350 KiB for a completed result. |
 | [When to reorder the inverse](statistics/2026-12-31-banked-inverse/README.md) | At the same private peak a third word saves 160 KiB of total return memory. With equal read and write prices, result access must cost over 4/3 as much as scratch for lower movement cost. |
 | [Which sums cross the return port?](statistics/2026-12-31-interval-return/README.md) | 134851 ticks with two local words and 134981 with four, against 262144 or more through a 256-byte whole-pair link. Both require separate scratch ports. |
 | [When can attention skip a low word?](statistics/2026-12-31-routed-value/README.md) | All-mask bounds agree on 10366 of 10368 routes. Fewer changed local codes do not ensure smaller logit drift. |

@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| The extra carry store saves memory on every image | [Spatial carry](statistics/2026-12-31-spatial-carry/README.md) | All four reductions reverse if a new copy of the high plane is charged. In 13 stride-one controls a receiver with a dot unit can process the low plane directly. | Test an actual shared lifetime and a deadline before deployment. |
 | Fewer result writes reduce overall traffic | [Banked inverse](statistics/2026-12-31-banked-inverse/README.md) | 37.5% fewer writes but 8 MiB more aggregate traffic than an eight-word gated schedule. | Reopen with a cheaper register update or measured prices. |
 | One narrow port suffices for the complete partial inverse | [Interval return](statistics/2026-12-31-interval-return/README.md) | Serialization of the two private accesses raises the floor to 262144 ticks. The full inverse uses less total storage despite more scratch. | Reopen with cheaper updates or a different return calendar. |
 | Preserving more local codes always gives smaller logit drift | [Routed value words](statistics/2026-12-31-routed-value/README.md) | The scan changes fewer codes overall. Fixed3 still wins against full V4 on two of four probes. All FP32 top classes coincide. | Require distinct labelled task examples before drawing quality conclusions. |
