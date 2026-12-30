@@ -1,0 +1,150 @@
+{
+  "inputs": {
+    "2026-12-30-inward-reductions/inward-reductions.json": "87c563cc2c01dc7c1ffb9d28e5dd9263a8a2f7f5be4e08b2644a52ec5e78f38e",
+    "2026-12-27-tied-receiver/tied-receiver.json": "5127d429a4355432a2a5987f47ee62f04f100a6b3af2e2c49cd110924648df85"
+  },
+  "source_shape": [
+    386,
+    514,
+    128
+  ],
+  "output_shape": [
+    384,
+    512,
+    128
+  ],
+  "traffic": {
+    "period_counts": {
+      "0+0": 1,
+      "0+8": 269,
+      "0+12": 2,
+      "12+0": 268,
+      "12+8": 11830,
+      "12+12": 94,
+      "18+0": 3,
+      "18+8": 93
+    },
+    "raw_reads": 246720,
+    "no_reuse_reads": 368640,
+    "converted_pairs": 319488,
+    "halo_pairs": 73152,
+    "skip_fifo_pairs": 2,
+    "min_skip_lead": 2,
+    "skip_prefetch_period": 271,
+    "skip_conversion_period": 272,
+    "first_use_in_period": 23,
+    "synchronized_cold_reads": 30
+  },
+  "storage": {
+    "argument_extra": {
+      "carry": 512,
+      "fifo": 512,
+      "scales": 512,
+      "comparator_pipeline": 256,
+      "quantizer_pipeline": 768,
+      "source_latch": 256,
+      "extra_control": 1024
+    },
+    "argument": 1969920,
+    "result": 1798528,
+    "image": 25395712,
+    "output": 25165824,
+    "scale_bytes": 12288,
+    "on_die": 51426048
+  },
+  "tight_scalar_cases": {
+    "11": 6,
+    "12": 6,
+    "13": 6,
+    "14": 6,
+    "15": 6
+  },
+  "banks": [
+    {
+      "source": "development",
+      "layer": "decoder.up_blocks.3.resnets.0.conv2.weight",
+      "peak": 13,
+      "units": 161,
+      "mass": 219,
+      "classification": "certified"
+    },
+    {
+      "source": "development",
+      "layer": "decoder.up_blocks.3.resnets.1.conv1.weight",
+      "peak": 15,
+      "units": 156,
+      "mass": 176,
+      "classification": "certified"
+    },
+    {
+      "source": "development",
+      "layer": "decoder.up_blocks.3.resnets.1.conv2.weight",
+      "peak": 16,
+      "units": 55,
+      "mass": 103,
+      "classification": "byte overflow"
+    },
+    {
+      "source": "development",
+      "layer": "decoder.up_blocks.3.resnets.2.conv1.weight",
+      "peak": 16,
+      "units": 210,
+      "mass": 283,
+      "classification": "byte overflow"
+    },
+    {
+      "source": "development",
+      "layer": "decoder.up_blocks.3.resnets.2.conv2.weight",
+      "peak": 14,
+      "units": 56,
+      "mass": 77,
+      "classification": "insufficient margins"
+    },
+    {
+      "source": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.0.conv2.weight",
+      "peak": 11,
+      "units": 289,
+      "mass": 624,
+      "classification": "certified"
+    },
+    {
+      "source": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.1.conv1.weight",
+      "peak": 15,
+      "units": 333,
+      "mass": 484,
+      "classification": "certified"
+    },
+    {
+      "source": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.1.conv2.weight",
+      "peak": 14,
+      "units": 198,
+      "mass": 244,
+      "classification": "certified"
+    },
+    {
+      "source": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.2.conv1.weight",
+      "peak": 15,
+      "units": 350,
+      "mass": 472,
+      "classification": "certified"
+    },
+    {
+      "source": "transfer",
+      "layer": "decoder.up_blocks.3.resnets.2.conv2.weight",
+      "peak": 14,
+      "units": 338,
+      "mass": 661,
+      "classification": "certified"
+    }
+  ],
+  "finish": 330033,
+  "margins": {
+    "pooled": 1743,
+    "quota": 3791
+  },
+  "literal_dense_im2col": 884736
+}
