@@ -94,9 +94,8 @@ def controls():
     assert result["exact_unresolved_including_zero"] == result["zero_packets"] == 15
     assert envelope.fixed_ranks()[0] == [10, 10]
     # Exhaust both endpoints over every retained prefix on two sites,
-    # including half ties. At unit tolerance a mass-only test can be strict.
+    # including half ties.
     values = np.arange(-8, 8)
-    strict = False
     for left in range(13):
         for right in range(13):
             if not (total := left + right):
@@ -111,5 +110,8 @@ def controls():
                     possible = 6 * lost <= 4 * tolerance * total + half_gap([left, right], 4)
                     assert not safe or span <= 2 * tolerance
                     assert span > 2 * tolerance or possible
-                    strict |= bool(not safe and span <= 2 * tolerance)
-    assert strict
+    # For 67:33 the mass exceeds 2/3, yet the endpoint diameters
+    # are all two. Small-denominator weights need not exhibit this.
+    lo = values[::4, None] * 67 + values[None, :] * 33
+    assert (np.rint((lo + 201) / 100) - np.rint(lo / 100)).max() == 2
+    assert 400 < 402 <= 400 + half_gap([67, 33], 4)
