@@ -102,10 +102,9 @@ def maximum_matching(odd):
 
 
 def raw_groups(shape):
-    """Count anchors and residue classes. Exhibit a disjoint lower witness."""
+    """Solve the small anchor conflicts separately per residue class."""
     sites = list(product(*(range(n - 8 * BASE) for n in shape)))
     classes = {}
-    used = set()
     for i, j in sites:
         group = i % BASE, j % BASE
         points = {
@@ -113,14 +112,18 @@ def raw_groups(shape):
             for r, step in ((BASE, 3 * BASE), (3 * BASE, BASE))
             for a, b in product(range(3), repeat=2)
         }
-        assert len(points) == 18
-        if group in classes:
-            assert any(q[0] == 3 * BASE for q in points & classes[group])
-        else:
-            assert not used.intersection(points)
-            used.update(points)
-            classes[group] = points
-    return dict(anchors=len(sites), disjoint=len(classes))
+        assert len(points) == 18 and all((x % BASE, y % BASE) == group
+                                         for _, x, y in points)
+        classes.setdefault(group, []).append(points)
+
+    def choose(candidates):
+        if not candidates:
+            return 0
+        head, *rest = candidates
+        compatible = [p for p in rest if head.isdisjoint(p)]
+        return max(choose(rest), 1 + choose(compatible))
+
+    return dict(anchors=len(sites), disjoint=sum(choose(v) for v in classes.values()))
 
 
 def divide(n, d):
