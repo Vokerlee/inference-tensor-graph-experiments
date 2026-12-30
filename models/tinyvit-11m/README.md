@@ -3,7 +3,8 @@
 [Checkpoint and config](https://huggingface.co/timm/tiny_vit_11m_224.dist_in22k_ft_in1k/tree/47df2afc2abd1405d5917a6ceabf9b921ca3d5ad) ·
 [Implementation](https://github.com/huggingface/pytorch-image-models/blob/v1.0.22/timm/models/tiny_vit.py) ·
 [Return study](../../reports/statistics/2026-12-30-tinyvit-return/README.md) ·
-[Static column packets](../../reports/statistics/2026-12-30-column-packets/README.md)
+[Static column packets](../../reports/statistics/2026-12-30-column-packets/README.md) ·
+[Value delivery](../../reports/statistics/2026-12-30-value-delivery/README.md)
 
 ## Graph
 
@@ -30,3 +31,13 @@ All other operations remain FP32. The [measurements](../../reports/statistics/20
 separate restoring the quantized result from differences introduced
 by this quantization itself. Throughput on a device and classification
 accuracy remain unmeasured.
+
+## Final-stage attention
+
+Each of the two final blocks has 49 tokens and 14 heads with
+32 value components per head. The normalized 448-channel vector
+feeds an interleaved query, key and value projection. After attention
+the concatenated head outputs feed another 448-channel projection.
+The value delivery comparison keeps the query and key branches
+unchanged. Its W4 value rows, folded eight-bit output weights and
+pruning masks are proposed controls, not checkpoint properties.
