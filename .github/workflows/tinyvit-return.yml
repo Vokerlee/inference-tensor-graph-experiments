@@ -16,7 +16,7 @@ jobs:
             MKL_NUM_THREADS: "1"
             HF_HUB_OFFLINE: "1"
         steps:
-            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30af803
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
               with:
                   persist-credentials: false
                   fetch-depth: 1
