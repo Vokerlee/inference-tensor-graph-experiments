@@ -1,0 +1,40 @@
+name: Verify shared source, scale and skip delivery
+on:
+    push:
+        branches: [ci/shared-image-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/staged_banks.py
+                      /scripts/staged_lines.py
+                      /scripts/verify_staged_service.py
+                      /scripts/shared_image.py
+                      /reports/statistics/2026-12-27-tied-receiver/tied-receiver.json
+                      /reports/statistics/2026-12-30-inward-reductions/inward-reductions.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Check the raster addresses, quantization and timing
+              run: |
+                  python -B scripts/shared_image.py
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: shared-image
+                  retention-days: 2
+                  path: shared-image.json
+                  if-no-files-found: error
