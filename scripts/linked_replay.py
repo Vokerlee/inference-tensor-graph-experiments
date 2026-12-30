@@ -105,7 +105,7 @@ def check(values: list[int], signs: list[int]) -> dict:
 def main() -> None:
     for count in range(base.CAP + 1):
         assert position(count) == count % RECORDS
-    streams = dict(base.inputs())
+    streams = {name: (values, signs) for name, values, signs in base.inputs()}
     alternating = [1, -1] * base.CAP
     streams["max_pages"] = (
         [32] * base.CAP + [96] * (base.CAP - 62)
