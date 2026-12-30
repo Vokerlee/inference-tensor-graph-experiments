@@ -2,7 +2,8 @@
 
 [Checkpoint and config](https://huggingface.co/timm/tiny_vit_11m_224.dist_in22k_ft_in1k/tree/47df2afc2abd1405d5917a6ceabf9b921ca3d5ad) ·
 [Implementation](https://github.com/huggingface/pytorch-image-models/blob/v1.0.22/timm/models/tiny_vit.py) ·
-[Return study](../../reports/statistics/2026-12-30-tinyvit-return/README.md)
+[Return study](../../reports/statistics/2026-12-30-tinyvit-return/README.md) ·
+[Static column packets](../../reports/statistics/2026-12-30-column-packets/README.md)
 
 ## Graph
 
