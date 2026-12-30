@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-31-routed-value](../../../statistics/2026-12-31-routed-value/README.md) | Exact answers force every low word on these scores. With unit tolerance, reuse reduces the scan advantage from 27.82% to 7.51% of reads. | reviewed |
 | P1 | application | [2026-12-30-tile-bounds](../../../statistics/2026-12-30-tile-bounds/README.md) | Shared byte preparation forces at least 10 and 12 tile visits. No individual row tile passed the ten-column independence certificate. | reviewed |
 | P1 | application | [2026-12-30-scale-tiling](../../../statistics/2026-12-30-scale-tiling/README.md) | Two-chunk obstruction in all 16 windows. Only one block benefits at fixed weights and that win disappears against floating logits. | reviewed |
 | P1 | application | [2026-12-30-group-residual](../../../statistics/2026-12-30-group-residual/README.md) | All six exclude exact residual sums at the A4 budget. The registered bound settles five, a subsequent count the sixth. | reviewed |
