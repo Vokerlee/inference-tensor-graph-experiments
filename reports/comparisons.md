@@ -13,6 +13,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Can a byte survive a late peak?](statistics/2026-12-30-peak-columns/README.md) | Ten trained banks need at least 9896 bits for the exact patch outputs against 2192 sufficient when the peak is already known. |
 | [When is replay cheaper than a full scan?](statistics/2026-12-30-range-replay/README.md) | A pooled page directory bounds completion at 78,256 model ticks against 114,688 for a packed full scan. |
 | [Do joint activation choices improve RGB error?](statistics/2026-12-27-pbqp-decoder/README.md) | Exact optimization of an additive response approximation ties or loses to direct calibration on two decoders. |
 | [Which PBQP decisions survive execution?](statistics/2026-12-27-pbqp-applications/README.md) | XNNPACK tile timing reverses by shape. Optimized layouts track a constant plan on two decoders. |

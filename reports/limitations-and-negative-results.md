@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Four-bit activations and byte outputs imply that an input byte is enough | [Peak columns](statistics/2026-12-30-peak-columns/README.md) | The last two spatial vectors can expose every earlier column despite clipping. | Change the peak information, allow rereads or change the output requirement. |
 | A faster second pass also fits the original tensor storage | [Range replay](statistics/2026-12-30-range-replay/README.md) | Fixed starting pages reserve 38 MiB for a 12 MiB tensor. Inline links cut this to 8 MiB. | Reprice the register arrays and bank sharing before transferring the result. |
 | Every output triple and each 128-row tile certify the full obstruction | [Tile bounds](statistics/2026-12-30-tile-bounds/README.md) | Only one triple passes in the first block, all four in the second. Individual sufficient tests fail everywhere. | A different interface or a justified shared byte program changes which witnesses are needed. |
 | Saving a reduction chunk for shifted quarters also improves logit accuracy over independent paired scales | [Scale tiling](statistics/2026-12-30-scale-tiling/README.md) | The better fixed-weight result in block 1 reverses with the floating reference. Block 0 loses on both. | Price the downstream interaction of weight and activation errors under a common service limit. |
