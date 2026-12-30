@@ -1,0 +1,42 @@
+name: Check local column independence on retained output slices
+on:
+    push:
+        branches: [ci/tile-bounds-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/tile_bounds.py
+                      /requirements.txt
+                      /reports/statistics/2026-12-30-value-delivery/value-delivery.i8
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Install the pinned numerical library
+              run: |
+                  grep '^numpy==' requirements.txt > "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --only-binary=:all: -r "$RUNNER_TEMP/trace.txt"
+            - name: Search with floating arithmetic, verify with integers
+              run: |
+                  python -B scripts/tile_bounds.py out
+                  python -B scripts/tile_bounds.py out --verify
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: tile-bounds
+                  retention-days: 2
+                  path: out/
+                  if-no-files-found: error
