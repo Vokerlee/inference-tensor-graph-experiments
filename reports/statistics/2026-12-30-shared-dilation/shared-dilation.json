@@ -1,0 +1,192 @@
+{
+  "rates": [
+    6,
+    12,
+    18
+  ],
+  "seed": 1401,
+  "channels": 4,
+  "counterexample": {
+    "raw": 8,
+    "ordinary": 8,
+    "separate": 4,
+    "ordinary_byte": 1,
+    "separate_byte": 0
+  },
+  "cases": [
+    {
+      "shape": [
+        33,
+        33
+      ],
+      "odd": [
+        441,
+        81,
+        9
+      ],
+      "triples": 9,
+      "independent": 8847,
+      "matching": 90,
+      "groups": {
+        "anchors": 0,
+        "disjoint": 0
+      },
+      "control": {
+        "high_steps": 1051,
+        "central": {
+          "issues": 8801,
+          "saved": 46,
+          "changed_bytes": 0,
+          "digest": "b45f9ca97749db1bf67cc81ee81464dfb27c5384cd7c16934f6078be57a63330"
+        },
+        "strict_fixed": {
+          "issues": 8788,
+          "saved": 59,
+          "changed_bytes": 0,
+          "digest": "b45f9ca97749db1bf67cc81ee81464dfb27c5384cd7c16934f6078be57a63330"
+        },
+        "separate": {
+          "issues": 8757,
+          "saved": 90,
+          "changed_bytes": 6,
+          "digest": "352590d1467c15a13109938f13a11382818b91118630e9bf760105d649d11d85"
+        },
+        "unequal": 31
+      }
+    },
+    {
+      "shape": [
+        65,
+        65
+      ],
+      "odd": [
+        2809,
+        1681,
+        841
+      ],
+      "triples": 841,
+      "independent": 46671,
+      "matching": 2522,
+      "groups": {
+        "anchors": 289,
+        "disjoint": 36
+      },
+      "control": {
+        "high_steps": 5108,
+        "central": {
+          "issues": 45401,
+          "saved": 1270,
+          "changed_bytes": 0,
+          "digest": "55daccf92609dc054fdea91ba8749e4c9650c1571e1a813f39fc0d5666753290"
+        },
+        "strict_fixed": {
+          "issues": 45101,
+          "saved": 1570,
+          "changed_bytes": 0,
+          "digest": "55daccf92609dc054fdea91ba8749e4c9650c1571e1a813f39fc0d5666753290"
+        },
+        "separate": {
+          "issues": 44149,
+          "saved": 2522,
+          "changed_bytes": 165,
+          "digest": "9b69a636a4463ab02edafe45dd36d206dfa19beedba9e86bbf64dec3ada8eac4"
+        },
+        "unequal": 952
+      }
+    },
+    {
+      "shape": [
+        33,
+        65
+      ],
+      "odd": [
+        1113,
+        369,
+        87
+      ],
+      "triples": 87,
+      "independent": 20166,
+      "matching": 456,
+      "groups": {
+        "anchors": 0,
+        "disjoint": 0
+      },
+      "control": {
+        "high_steps": 2210,
+        "central": {
+          "issues": 19940,
+          "saved": 226,
+          "changed_bytes": 0,
+          "digest": "ac5a2bd4fec58366a551346734c8296b347ffa246d24bfa26d8051ec9360de5a"
+        },
+        "strict_fixed": {
+          "issues": 19865,
+          "saved": 301,
+          "changed_bytes": 0,
+          "digest": "ac5a2bd4fec58366a551346734c8296b347ffa246d24bfa26d8051ec9360de5a"
+        },
+        "separate": {
+          "issues": 19710,
+          "saved": 456,
+          "changed_bytes": 22,
+          "digest": "624a21e79e1e14c3bc23eae1c465978b697ea4aca67cd5f2f74a9e4040ff8ab6"
+        },
+        "unequal": 155
+      }
+    },
+    {
+      "shape": [
+        72,
+        72
+      ],
+      "odd": [
+        3600,
+        2304,
+        1296
+      ],
+      "triples": 1296,
+      "independent": 59040,
+      "matching": 3600,
+      "groups": {
+        "anchors": 576,
+        "disjoint": 72
+      },
+      "control": {
+        "high_steps": 6313,
+        "central": {
+          "issues": 57226,
+          "saved": 1814,
+          "changed_bytes": 0,
+          "digest": "fff0e076974bfa68f1df3379c9ee56cbce77840d188e091fd6b09817b9e0e27c"
+        },
+        "strict_fixed": {
+          "issues": 56784,
+          "saved": 2256,
+          "changed_bytes": 0,
+          "digest": "fff0e076974bfa68f1df3379c9ee56cbce77840d188e091fd6b09817b9e0e27c"
+        },
+        "separate": {
+          "issues": 55440,
+          "saved": 3600,
+          "changed_bytes": 178,
+          "digest": "98e1b98dc7b03475bfadd23e0da4c9e0933a58b7f02cc3fe30c9deda789fe09b"
+        },
+        "unequal": 1344
+      }
+    },
+    {
+      "shape": [
+        73,
+        73
+      ],
+      "odd": [
+        3721,
+        2401,
+        1369
+      ],
+      "triples": 1369,
+      "independent": 60927,
+      "matching": 3721
+    }
+  ]
+}
