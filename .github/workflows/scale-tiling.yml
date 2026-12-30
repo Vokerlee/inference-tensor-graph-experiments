@@ -41,7 +41,19 @@ jobs:
                   python -m pip freeze > environment.txt
             - name: Check stationary products, scale masks and receiver errors
               run: |
-                  python -B scripts/scale_tiling.py
+                  lscpu | grep 'Model name'
+                  status=0
+                  python -B scripts/scale_tiling.py || status=$?
+                  if [ "$status" = 42 ]; then
+                      export ATEN_CPU_CAPABILITY=avx2
+                      export MKL_ENABLE_INSTRUCTIONS=AVX2
+                      export ONEDNN_MAX_CPU_ISA=AVX2
+                      python -B scripts/scale_tiling.py
+                      echo AVX2 > dispatch.txt
+                  else
+                      test "$status" = 0
+                      echo native > dispatch.txt
+                  fi
                   python -B scripts/scale_tiling_summary.py scale-tiling.json
             - uses: actions/upload-artifact@v4
               with:
@@ -50,4 +62,5 @@ jobs:
                   path: |
                       scale-tiling.json
                       environment.txt
+                      dispatch.txt
                   if-no-files-found: error

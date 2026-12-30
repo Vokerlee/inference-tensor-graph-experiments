@@ -197,7 +197,9 @@ def main():
         block.attn.fused_attn = False
     print(torch.backends.cpu.get_cpu_capability(), flush=True)
     original = model(batch)
-    assert digest(original) == expected["original_logits_sha256"], digest(original)
+    if digest(original) != expected["original_logits_sha256"]:
+        print("Unchanged logits differ from the frozen reference:", digest(original), flush=True)
+        raise SystemExit(42)
     results = []
     size = 2 * INPUTS**2
     for i, block in enumerate(blocks):
