@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-30-conditioned-image](../../../statistics/2026-12-30-conditioned-image/README.md) | Local conversion and delayed scale tags deliver a conditioned 256 by 256 output in 154,874 ticks with a 256-value converter. | reviewed |
 | P1 | application | [2026-12-30-strip-service](../../../statistics/2026-12-30-strip-service/README.md) | Joint strip execution delivers exact sums in 154,843 model ticks against a separate issue threshold of 163,840. A 32-bit store misses it. | reviewed |
 | P1 | application | [2026-12-30-shared-image](../../../statistics/2026-12-30-shared-image/README.md) | Sharing raw sites before local scaling serves one contiguous image in 330,033 model ticks, including skip alignment and scale tags. | reviewed |
 | P1 | application | [2026-12-30-inward-reductions](../../../statistics/2026-12-30-inward-reductions/README.md) | Two inward reductions meet the 257-tick interface. Without row delay a coefficient is overwritten while still in use. | reviewed |
