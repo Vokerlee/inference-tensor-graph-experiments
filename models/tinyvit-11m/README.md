@@ -47,3 +47,12 @@ uses the same two interventions. The second block is sensitive to
 which tokens receive attention mass. Simple input centering leaves
 113.63% projected relative error versus 45.86% with head-specific
 restoration. Both figures use the dense quantized output as reference.
+
+## Stage-three activation storage
+
+[Row balance](../../reports/statistics/2026-12-30-row-balance/README.md)
+uses the six existing W4 matrices. Under the uniform four-bit code's
+maximum error at every row, five matrices exclude even one bit of
+savings from independent channel records on the full byte grid. In
+the first matrix a nonbinary code saves bits, but all six projections
+still require 98 payload units of 256 bytes.
