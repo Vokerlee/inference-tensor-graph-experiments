@@ -4,6 +4,8 @@
 
 **Finding.** A shape-only mixed policy issued 17.66% fewer input vectors than the matched eight-bit control on four reused inputs. Reduction width and inverse work can change the preferred axes.
 
+[Matrix delivery](convolution/application-delivery.md) separates a change in numerical quality from a change in schedule. An exact digit repair helps with independent column service on a narrow path. A wider product changes the comparator.
+
 [Shared filters](convolution/application-shared-filters.md) offer two distinct tests. Measured rank can identify independent responses, while a common tap can make a proposed output route unnecessary on the complete layer.
 
 **Limit.** Use the mixed static control. An issue count alone cannot establish latency or energy savings.
