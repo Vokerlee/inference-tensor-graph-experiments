@@ -51,6 +51,7 @@ jobs:
                   done
             - name: Replay cyclic assignments and verify bounds
               run: |
+                  lscpu | grep "Model name"
                   python -B scripts/cyclic_issue.py
                   python -VV > out/environment.txt
                   python -m pip freeze >> out/environment.txt

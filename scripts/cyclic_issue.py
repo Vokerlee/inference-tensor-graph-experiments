@@ -167,6 +167,7 @@ def run():
         for file in source.HELD_OUT.split():
             decoded = model.decoder(model.encoder(source.image(root / file)))
             terminal = baseline.digest(decoded)
+            print(name, file, terminal, inputs[file]["rgb_sha256"], flush=True)
             assert terminal == inputs[file]["rgb_sha256"]
             case = Counter()
             for layer, old, ref in zip(layers, inputs[file]["layers"], checks[file]["layers"], strict=True):
