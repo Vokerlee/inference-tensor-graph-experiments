@@ -1,0 +1,60 @@
+name: Compare independent matrix groups at an ordered digit join
+on:
+    push:
+        branches: [ci/grouped-digits-*]
+    workflow_dispatch:
+permissions:
+    contents: read
+
+jobs:
+    decoders:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 25
+        env:
+            OMP_NUM_THREADS: "2"
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/activation_plane_service.py
+                      /scripts/ordered_repair.py
+                      /scripts/grouped_digits.py
+                      /reports/statistics/2026-12-31-ordered-repair/taesd.json
+                      /reports/statistics/2026-12-31-ordered-repair/taesdxl.json
+                      /reports/statistics/2026-12-30-activation-plane-service/inputs.json
+                      /requirements.txt
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Install CPU dependencies
+              run: |
+                  grep -E '^(numpy|pillow)==' requirements.txt > "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --only-binary=:all: -r "$RUNNER_TEMP/trace.txt"
+                  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu
+            - name: Read pinned checkpoints and images
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  mkdir inputs
+                  for file in taesd.py {taesd,taesdxl}_{encoder,decoder}.pth; do
+                      curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/madebyollin/taesd/contents/$file?ref=fdbae2df989db95761f482efb8977e1182fb68d2" > "inputs/$file"
+                  done
+                  for file in baboon.jpg board.jpg smarties.png cards.png home.jpg leuvenA.jpg messi5.jpg orange.jpg rubberwhale1.png squirrel_cls.jpg; do
+                      curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/opencv/opencv/contents/samples/data/$file?ref=49486f61fb25722cbcf586b7f4320921d46fb38e" > "inputs/$file"
+                  done
+            - name: Replay digests and verify independent groups
+              run: |
+                  python -B scripts/grouped_digits.py
+                  python -VV > out/environment.txt
+                  python -m pip freeze >> out/environment.txt
+                  lscpu > out/cpu.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: grouped-digits
+                  retention-days: 2
+                  path: out
+                  if-no-files-found: error
