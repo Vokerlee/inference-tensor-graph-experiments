@@ -13,6 +13,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Cyclic access or column repair?](statistics/2026-12-31-cyclic-issue/README.md) | The choice reverses between nine and ten extra routing ticks per tap on two decoder profiles. |
 | [Can a split array replace the column path?](statistics/2026-12-31-grouped-digits/README.md) | One write and overlapping staging retain a 17.82% and 17.43% reduction against the best finite groups per tap. Wider arithmetic and arbitrary pooling change the comparison. |
 | [When to send a digit to a separate column path](statistics/2026-12-31-ordered-repair/README.md) | Local admission cuts modeled schedule time by 16% versus the better fixed U2 route after setup. Exact preview alone saves under 1.31 ticks per tap and tile at the same queue. |
 | [Who owns the high plane?](statistics/2026-12-31-spatial-carry/README.md) | The first depthwise reduction uses 196 KiB beyond a shared four-bit plane. No replay needs over 301 KiB. A separate high-plane copy plus carries uses 784 KiB versus 350 KiB for a completed result. |
