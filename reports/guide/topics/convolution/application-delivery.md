@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-31-cyclic-issue](../../../statistics/2026-12-31-cyclic-issue/README.md) | Two live results with cyclic weight access beat four fixed-group floors even with free zero skips. | reviewed |
 | P1 | application | [2026-12-31-grouped-digits](../../../statistics/2026-12-31-grouped-digits/README.md) | The four-bank rule still beats the regular grouped calendars. Free pooling across 68 columns has a lower work floor. | reviewed |
 | P1 | application | [2026-12-31-ordered-repair](../../../statistics/2026-12-31-ordered-repair/README.md) | A four-tick local queue cuts selected U2 schedules by 16% on two W4/U4 decoders. Native U4 uses fewer issues. | reviewed |
 | P1 | application | [2026-12-30-activation-plane-service](../../../statistics/2026-12-30-activation-plane-service/README.md) | Direct window rounding improves decoder fidelity over repeated rounding but loses to site scales. Two layouts buy less than a quarter percent over native plus flag. | reviewed |
